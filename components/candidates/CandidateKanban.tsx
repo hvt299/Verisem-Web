@@ -7,7 +7,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { Mail, Phone, Eye, CheckCircle2, AlertTriangle, Users, GripVertical } from 'lucide-react';
 import { ApplicationStatus } from '@/types';
 import { KANBAN_COLUMNS } from '@/constants/application.constants';
-import { getPenaltyReasons } from '@/utils/score';
+import { getPenaltyReasons, hasRiskWarning } from '@/utils/score';
 
 interface CandidateKanbanProps {
     candidates: any[];
@@ -29,7 +29,7 @@ function CandidateCard({ cv, column, onPreviewCV }: {
     const breakdown = cv.ai_score?.score_breakdown || {};
     const isHigh = score >= 80;
     const isMed = score >= 50 && score < 80;
-    const hasPenalty = breakdown.penalty_score > 0 || breakdown.fraud_analysis?.detected;
+    const hasPenalty = hasRiskWarning(cv.candidate_info, breakdown);
 
     const style = {
         transform: CSS.Translate.toString(transform),
@@ -262,7 +262,7 @@ export default function CandidateKanban({ candidates, onStatusChange, onPreviewC
                             score={activeCv.ai_score?.total_score || 0}
                             isHigh={(activeCv.ai_score?.total_score || 0) >= 80}
                             isMed={(activeCv.ai_score?.total_score || 0) >= 50 && (activeCv.ai_score?.total_score || 0) < 80}
-                            hasPenalty={activeCv.ai_score?.score_breakdown?.penalty_score > 0 || activeCv.ai_score?.score_breakdown?.fraud_analysis?.detected}
+                            hasPenalty={hasRiskWarning(activeCv.candidate_info, activeCv.ai_score?.score_breakdown)}
                             breakdown={activeCv.ai_score?.score_breakdown || {}}
                             onPreviewCV={onPreviewCV}
                         />

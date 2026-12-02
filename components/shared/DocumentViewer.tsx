@@ -3,7 +3,7 @@
 import { X, FileText, Download, Mail, Phone, Briefcase, Award, Calendar, Lightbulb, AlertTriangle } from 'lucide-react';
 import { ApplicationStatus } from '@/types';
 import { APPLICATION_STATUS_CONFIG } from '@/constants/application.constants';
-import { getScoreTheme, getSubScoreClass, getPenaltyReasons } from '@/utils/score';
+import { getScoreTheme, getSubScoreClass, getPenaltyReasons, hasRiskWarning } from '@/utils/score';
 
 interface DocumentViewerProps {
     url: string;
@@ -176,7 +176,7 @@ export default function DocumentViewer({ url, filename = 'Tài liệu', candidat
                                 })()}
 
                                 {/* Cảnh báo Phạt (Động) */}
-                                {(candidate.ai_score.score_breakdown?.penalty_score > 0 || (candidate.ai_score.score_breakdown?.fraud_analysis?.reasons && candidate.ai_score.score_breakdown.fraud_analysis.reasons.length > 0)) && (
+                                {hasRiskWarning(cInfo, candidate.ai_score.score_breakdown) && (
                                     <div className="bg-error-50 dark:bg-error-900/20 p-3.5 rounded-xl border border-error-200 dark:border-error-800/50 flex items-start gap-2.5">
                                         <AlertTriangle className="w-5 h-5 text-error-500 shrink-0" />
                                         <div className="text-xs text-error-700 dark:text-error-400 leading-relaxed font-medium">

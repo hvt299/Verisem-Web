@@ -3,7 +3,7 @@
 import { Mail, Phone, Clock, Lightbulb, AlertTriangle, Sparkles, MailOpen, Eye, FileText, Trash2 } from 'lucide-react';
 import { ApplicationStatus } from '@/types';
 import { APPLICATION_STATUS_CONFIG } from "@/constants/application.constants";
-import { getPenaltyReasons, getScoreTheme, getSubScoreClass } from '@/utils/score';
+import { getPenaltyReasons, getScoreTheme, getSubScoreClass, hasRiskWarning } from '@/utils/score';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { getTierBadgeConfig } from '@/utils/tier-colors';
 
@@ -123,7 +123,7 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                         </div>
                                     )}
 
-                                    {(breakdown.penalty_score > 0 || (breakdown.fraud_analysis?.reasons && breakdown.fraud_analysis.reasons.length > 0)) && (
+                                    {hasRiskWarning(cInfo, breakdown) && (
                                         <div className="bg-rose-50 dark:bg-rose-900/20 p-2.5 rounded-lg border border-rose-100 dark:border-rose-800 flex items-start gap-2 mt-2">
                                             <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                                             <p className="text-[10px] text-rose-600 dark:text-rose-400 leading-relaxed">
