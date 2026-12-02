@@ -45,12 +45,28 @@ export const getScoreTheme = (score: number) => {
 };
 
 /**
+ * Kết quả forensics được BE lưu trên CV (cv_snapshot.candidate_info.fraud_analysis),
+ * không nằm trong ai_score.score_breakdown (COR-13). Giữ fallback cho dữ liệu cũ.
+ */
+export const getFraudAnalysis = (cvInfo: any, breakdown?: any): any =>
+    cvInfo?.fraud_analysis ?? breakdown?.fraud_analysis ?? null;
+
+/**
+ * Có cần hiển thị cảnh báo rủi ro không: bị trừ điểm hoặc forensics phát hiện bất thường
+ */
+export const hasRiskWarning = (cvInfo: any, breakdown: any): boolean => {
+    const fraud = getFraudAnalysis(cvInfo, breakdown);
+    return (breakdown?.penalty_score ?? 0) > 0 || !!fraud?.detected || (fraud?.reasons?.length ?? 0) > 0;
+};
+
+/**
  * Danh sách lý do bị trừ điểm AI
  */
 export const getPenaltyReasons = (cvInfo: any, breakdown: any, aiScore?: any): string => {
     const reasons: string[] = [];
 
-    const fraudReasons = cvInfo?.fraud_analysis?.reasons ?? [];
+    const fraud = getFraudAnalysis(cvInfo, breakdown);
+    const fraudReasons = fraud?.reasons ?? [];
 
     const fraudMap: Record<string, string> = {
         'Keyword stuffing': 'Nhồi nhét từ khóa',
@@ -72,7 +88,7 @@ export const getPenaltyReasons = (cvInfo: any, breakdown: any, aiScore?: any): s
                 return fraudMap[reason] ?? reason;
             })
         );
-    } else if (cvInfo?.fraud_analysis?.detected) {
+    } else if (fraud?.detected) {
         reasons.push('Có dấu hiệu gian lận CV');
     }
 

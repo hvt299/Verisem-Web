@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import Link from 'next/link';
 import { applicationService } from '@/features/application/application.service';
 import { useExploreJobs } from '@/features/application/useApplication';
-import { getScoreTheme, getPenaltyReasons } from '@/utils/score';
+import { getScoreTheme, getPenaltyReasons, hasRiskWarning } from '@/utils/score';
 import { useCredits } from '@/hooks/useCredits';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
@@ -33,6 +33,7 @@ export default function SelfScorePage() {
     const [selectedCv, setSelectedCv] = useState('');
     const [isScoring, setIsScoring] = useState(false);
     const [result, setResult] = useState<any>(null);
+    const [fraudAnalysis, setFraudAnalysis] = useState<any>(null);
 
     const handleScore = async () => {
         if (!selectedJob || !selectedCv) {
@@ -42,10 +43,12 @@ export default function SelfScorePage() {
 
         setIsScoring(true);
         setResult(null);
+        setFraudAnalysis(null);
         try {
-            const aiScore = await applicationService.selfScore(selectedJob, selectedCv);
+            const { ai_score: aiScore, fraud_analysis } = await applicationService.selfScore(selectedJob, selectedCv);
             setTimeout(() => {
                 setResult(aiScore);
+                setFraudAnalysis(fraud_analysis);
                 setIsScoring(false);
                 toast.success('Phân tích hoàn tất!');
             }, 1500);
@@ -324,7 +327,7 @@ export default function SelfScorePage() {
                                 </div>
 
                                 {/* Cảnh báo Penalty (Luôn hiển thị) */}
-                                {(breakdown.penalty_score > 0 || (breakdown.fraud_analysis?.reasons && breakdown.fraud_analysis.reasons.length > 0)) && (
+                                {hasRiskWarning({ fraud_analysis: fraudAnalysis }, breakdown) && (
                                     <div className="p-4 bg-error-50 dark:bg-error-900/20 border border-error-200 dark:border-error-800/50 rounded-2xl flex items-start gap-3">
                                         <AlertTriangle className="w-5 h-5 text-error-500 shrink-0 mt-0.5" />
                                         <div>
@@ -332,7 +335,7 @@ export default function SelfScorePage() {
                                                 Cảnh báo rủi ro: Bị trừ {breakdown.penalty_score} điểm.
                                             </p>
                                             <p className="text-xs font-medium text-error-600 dark:text-error-500 leading-relaxed">
-                                                {getPenaltyReasons({}, breakdown, result) || 'Hệ thống phát hiện dấu hiệu bất thường trong CV của bạn (vd: Font chữ ẩn, màu nền trùng lặp).'}
+                                                {getPenaltyReasons({ fraud_analysis: fraudAnalysis }, breakdown, result) || 'Hệ thống phát hiện dấu hiệu bất thường trong CV của bạn (vd: Font chữ ẩn, màu nền trùng lặp).'}
                                             </p>
                                         </div>
                                     </div>

@@ -44,14 +44,15 @@ export const applicationService = {
     },
 
     /**
-     * Chấm điểm thử CV với một Job (Self-score)
+     * Chấm điểm thử CV với một Job (Self-score).
+     * Trả về ai_score và fraud_analysis (kết quả forensics lưu trên CV, COR-13).
      */
-    async selfScore(jobId: string, cvId: string): Promise<any> {
+    async selfScore(jobId: string, cvId: string): Promise<{ ai_score: any; fraud_analysis: any }> {
         const response = await apiClient.post('/apply/self-score', {
             job_id: jobId,
             cv_document_id: cvId
         });
-        return response.data.ai_score;
+        return { ai_score: response.data.ai_score, fraud_analysis: response.data.fraud_analysis ?? null };
     },
 
     /**
