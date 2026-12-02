@@ -73,6 +73,9 @@ export const getPenaltyReasons = (cvInfo: any, breakdown: any, aiScore?: any): s
         'White text': 'Chèn chữ tàng hình (màu trắng)',
         'Hidden flag': 'Cố tình ẩn chữ (Hidden text)',
         'Outside page': 'Chèn chữ ngoài lề trang',
+        'Low-contrast text': 'Chữ cùng màu nền (khó nhìn thấy)',
+        'Prompt injection': 'Chèn lệnh điều khiển AI chấm điểm',
+        'Zero-width characters': 'Chèn ký tự vô hình (zero-width)',
     };
 
     if (fraudReasons.length) {
