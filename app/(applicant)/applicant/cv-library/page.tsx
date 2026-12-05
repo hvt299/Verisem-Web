@@ -149,7 +149,7 @@ export default function CVLibraryPage() {
             {!isQuotaExceeded && (
                 <div className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row gap-4 items-center">
                     <div className="flex-1 w-full">
-                        <input type="text" value={urlInput} onChange={e => setUrlInput(e.target.value)} placeholder="Nhập URL CV (VD: Google Drive, Notion...)" className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-medium focus:border-primary-500 transition-colors shadow-sm" disabled={isUploading} />
+                        <input type="text" value={urlInput} onChange={e => setUrlInput(e.target.value)} placeholder="Link file PDF/DOCX (VD: link chia sẻ Google Drive)" className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-medium focus:border-primary-500 transition-colors shadow-sm" disabled={isUploading} />
                     </div>
                     <div className="w-full md:w-1/3">
                         <input type="text" value={urlName} onChange={e => setUrlName(e.target.value)} placeholder="Tên hiển thị" className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-medium focus:border-primary-500 transition-colors shadow-sm" disabled={isUploading} />

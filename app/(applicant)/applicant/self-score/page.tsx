@@ -1,23 +1,23 @@
 'use client';
 
 import { useState } from 'react';
-import { Bot, FileText, Briefcase, AlertTriangle, CheckCircle2, XCircle, ChevronDown, Award, Sparkles, Target, Zap, GraduationCap, Activity } from 'lucide-react';
-import toast from 'react-hot-toast';
+import { Bot, FileText, Briefcase, AlertTriangle, CheckCircle2, XCircle, ChevronDown, Award, Sparkles, Target, Zap, GraduationCap, Activity, ArrowDown, Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import toast from 'react-hot-toast';
 import { applicationService } from '@/features/application/application.service';
 import { useExploreJobs } from '@/features/application/useApplication';
 import { getScoreTheme, getPenaltyReasons, hasRiskWarning } from '@/utils/score';
-import { useCredits } from '@/hooks/useCredits';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
+import { useCredits } from '@/hooks/useCredits';
 import ProFeatureLock from '@/components/shared/ProFeatureLock';
 import { ROUTES } from '@/constants/routes';
+import { AiMentorReview } from '@/types';
+
+const AI_MENTOR_COST = 1; // action_costs.APPLICANT_AI_CV_REVIEW
 
 export default function SelfScorePage() {
     const { jobs, cvLibrary: cvs, isLoading: isLoadingData } = useExploreJobs();
-    // Thay isPro bằng cờ feature và lấy thêm các hàm check/trừ credit
-    const { canUseAiCvReview, checkCredits, invalidateCredits } = useCredits();
-
     // Lấy thông tin gói cước để hiển thị chính xác hạn mức
     const { data: myPlanRes } = useSubscription();
     const { data: plansRes } = useSubscriptionPlans('applicant');
@@ -25,7 +25,8 @@ export default function SelfScorePage() {
     const currentPlan = plansRes?.data?.find((p: any) => p.plan_code === currentPlanCode);
     const maxScoresPerDay = currentPlan?.features?.max_self_scores_per_day || 3;
 
-    // Tìm gói cước linh hoạt để mở khóa AI Mentor (Không fix cứng tên gói)
+    // AI Mentor: mở theo cờ gói can_use_ai_cv_review, mỗi lần gọi mới trừ credit
+    const { canUseAiCvReview, checkCredits, invalidateCredits } = useCredits();
     const unlockPlan = plansRes?.data?.find((p: any) => p.features?.can_use_ai_cv_review);
     const unlockPlanName = unlockPlan?.name ? unlockPlan.name.replace('App ', '') : 'Plus';
 
@@ -34,6 +35,30 @@ export default function SelfScorePage() {
     const [isScoring, setIsScoring] = useState(false);
     const [result, setResult] = useState<any>(null);
     const [fraudAnalysis, setFraudAnalysis] = useState<any>(null);
+    // Cặp Job + CV của lần chấm gần nhất: AI Mentor phân tích đúng cặp này dù người dùng đổi lựa chọn sau đó
+    const [scoredPair, setScoredPair] = useState<{ jobId: string; cvId: string } | null>(null);
+    const [mentor, setMentor] = useState<AiMentorReview | null>(null);
+    const [isMentorLoading, setIsMentorLoading] = useState(false);
+
+    const handleMentor = async () => {
+        if (!scoredPair || isMentorLoading) return;
+        if (mentor === null && !checkCredits(AI_MENTOR_COST, 'AI Mentor')) return;
+        setIsMentorLoading(true);
+        try {
+            const res = await applicationService.aiMentor(scoredPair.jobId, scoredPair.cvId);
+            setMentor(res.data);
+            if (res.credits_charged > 0) {
+                invalidateCredits();
+                toast.success(`AI Mentor đã phân tích xong (-${res.credits_charged} Credit).`);
+            } else {
+                toast.success('Đã mở lại gợi ý trước đó (không trừ Credit).');
+            }
+        } catch (error: any) {
+            toast.error(error.response?.data?.detail || 'AI Mentor đang bận, vui lòng thử lại sau.');
+        } finally {
+            setIsMentorLoading(false);
+        }
+    };
 
     const handleScore = async () => {
         if (!selectedJob || !selectedCv) {
@@ -44,6 +69,8 @@ export default function SelfScorePage() {
         setIsScoring(true);
         setResult(null);
         setFraudAnalysis(null);
+        setMentor(null);
+        setScoredPair({ jobId: selectedJob, cvId: selectedCv });
         try {
             const { ai_score: aiScore, fraud_analysis } = await applicationService.selfScore(selectedJob, selectedCv);
             setTimeout(() => {
@@ -341,57 +368,69 @@ export default function SelfScorePage() {
                                     </div>
                                 )}
 
-                                {/* Khu vực AI Mentor (Mồi nhử bị làm mờ nếu không có cờ canUseAiCvReview) */}
+                                {/* AI Mentor: gợi ý viết lại câu văn trong CV theo JD */}
                                 <div className="relative mt-8">
                                     {!canUseAiCvReview && (
                                         <ProFeatureLock
                                             title="Mở khóa AI Mentor"
-                                            description={`Biết điểm yếu là chưa đủ. Nâng cấp gói ${unlockPlanName} để AI hướng dẫn bạn cách viết lại từng câu chữ, chèn keyword chuẩn ATS và tăng 80% tỷ lệ trúng tuyển.`}
+                                            description={`Nâng cấp gói ${unlockPlanName} để AI chỉ ra những câu văn trong CV chưa làm nổi bật sự phù hợp với JD và gợi ý cách viết lại (${AI_MENTOR_COST} Credit/lần).`}
                                             requiredTierName={unlockPlanName}
                                             requiredTierLevel={unlockPlan?.tier_level || 1}
                                         />
                                     )}
 
-                                    <div className={`bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 ${!canUseAiCvReview ? 'filter blur-[6px] pointer-events-none select-none opacity-40' : ''}`}>
-                                        <div className="flex items-center justify-between mb-4">
+                                    <div className={`bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 ${!canUseAiCvReview ? 'filter blur-[6px] pointer-events-none select-none opacity-40 min-h-60' : ''}`}>
+                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                                             <h4 className="text-lg font-black flex items-center gap-2 text-primary-600 dark:text-primary-400">
-                                                <Bot className="w-6 h-6" /> AI Mentor: Hướng dẫn khắc phục chi tiết
+                                                <Bot className="w-6 h-6" /> AI Mentor: Gợi ý sửa câu văn CV
                                             </h4>
-                                            {/* Nút chuẩn bị cho luồng API thực tế (Trừ Credit) */}
-                                            {canUseAiCvReview && (
+                                            {canUseAiCvReview && !mentor && (
                                                 <button
-                                                    onClick={() => {
-                                                        // Tạm thời mô phỏng check credit, giả sử cost = 1
-                                                        if (checkCredits(1, 'AI Mentor - Sửa lỗi CV')) {
-                                                            toast.success('Hợp lệ! Chức năng gọi API AI Mentor đang được tích hợp.');
-                                                            // Sau này gọi API xong nhớ gọi: invalidateCredits();
-                                                        }
-                                                    }}
-                                                    className="px-4 py-1.5 text-xs font-bold text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
+                                                    onClick={handleMentor}
+                                                    disabled={isMentorLoading || !scoredPair}
+                                                    className="px-4 py-1.5 text-xs font-bold text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-60 rounded-lg shadow-sm flex items-center gap-1.5 transition-colors w-fit"
                                                 >
-                                                    <Sparkles className="w-3.5 h-3.5" /> Nhận phân tích chuyên sâu (1 Credit)
+                                                    {isMentorLoading
+                                                        ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Đang phân tích...</>
+                                                        : <><Sparkles className="w-3.5 h-3.5" /> Nhận gợi ý ({AI_MENTOR_COST} Credit)</>}
                                                 </button>
                                             )}
                                         </div>
 
-                                        <div className="space-y-4">
-                                            <div className="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
-                                                <p className="font-bold text-sm text-slate-800 dark:text-white mb-2 flex items-center gap-2">
-                                                    <Sparkles className="w-4 h-4 text-amber-500" /> Tối ưu hóa Mô tả kinh nghiệm
-                                                </p>
-                                                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                                    Thay vì viết chung chung, hãy sử dụng cấu trúc [Hành động] + [Kết quả] + [Công cụ]. Ví dụ: "Sử dụng ReactJS để tối ưu hóa hiệu suất ứng dụng, giảm 30% thời gian tải trang."
-                                                </p>
+                                        {!mentor ? (
+                                            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                                AI đọc CV của bạn cùng JD này, chỉ ra những câu còn chung chung hoặc chưa làm nổi bật kỹ năng JD cần, và gợi ý cách viết lại. AI chỉ dùng thông tin có trong CV; chỗ cần số liệu sẽ để <strong>[X]</strong> để bạn tự điền. Phân tích lại cùng CV và JD không bị trừ thêm Credit.
+                                            </p>
+                                        ) : (
+                                            <div className="space-y-4">
+                                                {mentor.summary && (
+                                                    <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{mentor.summary}</p>
+                                                )}
+
+                                                {mentor.missing_skills?.length > 0 && (
+                                                    <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+                                                        <span className="font-bold">Kỹ năng JD yêu cầu chưa thấy trong CV:</span> {mentor.missing_skills.join(', ')}.
+                                                        {' '}Chỉ bổ sung nếu bạn thật sự có kinh nghiệm với chúng.
+                                                    </div>
+                                                )}
+
+                                                {mentor.suggestions.map((s, idx) => (
+                                                    <div key={idx} className="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                                                        <p className="text-sm text-slate-500 dark:text-slate-400 line-through decoration-red-400/70">{s.original}</p>
+                                                        <ArrowDown className="w-4 h-4 text-slate-400" />
+                                                        <p className="text-sm font-semibold text-success-700 dark:text-success-400">{s.rewrite}</p>
+                                                        {s.issue && <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Vì sao: {s.issue}</p>}
+                                                        {s.jd_keywords?.length > 0 && (
+                                                            <div className="flex flex-wrap gap-1.5 pt-1">
+                                                                {s.jd_keywords.map(k => (
+                                                                    <span key={k} className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300">{k}</span>
+                                                                ))}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                ))}
                                             </div>
-                                            <div className="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
-                                                <p className="font-bold text-sm text-slate-800 dark:text-white mb-2 flex items-center gap-2">
-                                                    <Sparkles className="w-4 h-4 text-amber-500" /> Bổ sung Keyword chuẩn ATS
-                                                </p>
-                                                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                                    Hệ thống nhận thấy bạn đang thiếu các keyword quan trọng mà JD yêu cầu. Khuyến nghị chèn thêm các từ khóa: <strong className="text-slate-800 dark:text-white">Microservices, Docker, CI/CD</strong> vào phần kỹ năng chuyên môn.
-                                                </p>
-                                            </div>
-                                        </div>
+                                        )}
                                     </div>
                                 </div>
                             </div>
@@ -400,16 +439,15 @@ export default function SelfScorePage() {
                 </div>
             </div>
 
-            {/* BANNER MỒI NHỬ GLOBAL (Chỉ hiển thị khi người dùng không có cờ canUseAiCvReview, xuất hiện kể cả khi chưa chấm điểm) */}
+            {/* Lời mời nâng cấp cho gói chưa mở AI Mentor (hiện cả khi chưa chấm điểm) */}
             {!canUseAiCvReview && (
-                <div className="mt-8 bg-white dark:bg-slate-900 rounded-3xl p-8 border border-primary-200 dark:border-primary-800/50 shadow-sm hover:shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 transition-colors">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+                <div className="mt-8 bg-white dark:bg-slate-900 rounded-3xl p-8 border border-primary-200 dark:border-primary-800/50 shadow-sm relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 transition-colors">
                     <div className="relative z-10">
                         <h3 className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-2 mb-2">
-                            <Sparkles className="w-6 h-6 text-warning-500" /> Mở khóa AI Mentor: Sửa CV theo thời gian thực
+                            <Sparkles className="w-6 h-6 text-warning-500" /> AI Mentor: biết câu nào trong CV cần sửa và sửa thế nào
                         </h3>
                         <p className="text-slate-600 dark:text-slate-400 text-sm max-w-2xl">
-                            Khám phá tiềm năng trúng tuyển của bạn. Nâng cấp gói <strong className="text-slate-800 dark:text-slate-200">{unlockPlanName}</strong> để AI phân tích chuyên sâu từng câu chữ, gợi ý cách viết lại và chèn keyword chuẩn ATS giúp tăng 80% cơ hội qua vòng hồ sơ.
+                            Nâng cấp gói <strong className="text-slate-800 dark:text-slate-200">{unlockPlanName}</strong> để AI đối chiếu CV với từng JD, chỉ ra câu văn còn chung chung và gợi ý cách viết lại từ chính kinh nghiệm của bạn.
                         </p>
                     </div>
                     <Link href={ROUTES.APPLICANT_BILLING} className="relative z-10 shrink-0 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl shadow-md shadow-primary-500/20 transition-all">

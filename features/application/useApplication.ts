@@ -182,7 +182,7 @@ export function useMyCvLibrary() {
         setIsUploading(true);
         try {
             await applicationService.addMyCVViaUrl({ url, display_name });
-            toast.success('Đã thêm CV từ URL!');
+            toast.success('Đã tải và phân tích CV từ URL!');
             await fetchLibrary();
         } catch (error: any) {
             toast.error(error.response?.data?.detail || "Lỗi khi thêm CV");

@@ -18,6 +18,8 @@ const ACTION_MAP: Record<string, string> = {
     'ADMIN_ADJUST': 'Admin điều chỉnh số dư Credit',
     'REFUND': 'Hoàn trả Credit xử lý AI',
     'REFUND_AI_FAILURE': 'Hoàn Credit do AI gián đoạn',
+    'APPLICANT_AI_CV_REVIEW': 'AI Mentor gợi ý sửa câu văn CV',
+    'REFUND_APPLICANT_AI_CV_REVIEW': 'Hoàn Credit AI Mentor do AI gián đoạn',
 };
 
 const PLAN_NAME_MAP: Record<string, string> = {

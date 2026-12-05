@@ -310,7 +310,7 @@ export default function PublicJobsPage() {
                     {/* Banner tài trợ / Khuyến mại phong cách TopCV / VietnamWorks */}
                     <PromoBanner
                         variant="ribbon"
-                        title={t('common.promo.pro_title', undefined, 'Nâng cấp Verisem Pro – Trải nghiệm AI Mentor Chấm điểm CV Không Giới Hạn')}
+                        title={t('common.promo.pro_title', undefined, 'Nâng cấp Verisem – AI Mentor gợi ý sửa CV, chấm điểm độ khớp đến 100 lần mỗi ngày')}
                         description={t('common.promo.pro_desc', undefined, 'Tối ưu hồ sơ năng lực theo chuẩn ATS quốc tế và nhận diện lỗ hổng kỹ năng trong 3 giây.')}
                         badge={t('common.promo.verisem_offer', undefined, 'Ưu đãi Verisem')}
                         ctaText={t('common.promo.explore_now', undefined, 'Khám phá ngay')}
