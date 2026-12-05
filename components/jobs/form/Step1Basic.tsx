@@ -8,6 +8,7 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { useTheme } from 'next-themes';
 import { JobFormData } from '@/types';
+import { toLocalDateInput } from '@/components/jobs/JobCampaignForm/job-form.utils';
 
 interface Step1Props {
     formData: JobFormData;
@@ -48,7 +49,7 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
         }));
     };
 
-    const today = useMemo(() => new Date().toISOString().split('T')[0], []);
+    const today = useMemo(() => toLocalDateInput(new Date()), []);
 
     // ---------------------------------------------------------
     // Select styles

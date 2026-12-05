@@ -4,7 +4,7 @@ import { clearAllAuthData, clearServerSession } from './auth-utils';
 import { ROUTES } from '../constants/routes';
 import { API_BASE_URL } from './api-base';
 
-// SEC-03: same-origin calls through the Next.js proxy (middleware.ts). The session is the
+// SEC-03: same-origin calls through the Next.js proxy (proxy.ts). The session is the
 // backend's httpOnly cookie, sent by the browser automatically; no token is kept in JS.
 const apiClient = axios.create({
     baseURL: API_BASE_URL,
@@ -34,7 +34,7 @@ apiClient.interceptors.response.use(
             const isLoginAttempt = ['/auth/login', '/auth/google', '/auth/linkedin'].some(p => url.includes(p));
             clearAllAuthData();
             // A rejected session cookie (expired, revoked, issued before SEC-04) is httpOnly, so
-            // only the API can delete it. Without this, middleware.ts would keep sending the user
+            // only the API can delete it. Without this, proxy.ts would keep sending the user
             // from /login back to the dashboard.
             if (!isLoginAttempt) await clearServerSession();
             // Bỏ qua chuyển hướng nếu đang kiểm tra phiên (/auth/me) hoặc người dùng đang ở các trang công khai (public)

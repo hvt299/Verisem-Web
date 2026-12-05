@@ -202,7 +202,7 @@ npm install
 Tạo tệp `.env.local` tại thư mục gốc của dự án:
 
 ```env
-# Địa chỉ máy chủ Backend API (chỉ phía server, không có /api/v1); middleware.ts chuyển /api/v1/* tới đây
+# Địa chỉ máy chủ Backend API (chỉ phía server, không có /api/v1); proxy.ts chuyển /api/v1/* tới đây
 BACKEND_ORIGIN=http://localhost:8000
 # Trùng PROXY_SHARED_SECRET của backend (để API giới hạn tần suất theo IP thật của trình duyệt)
 PROXY_SHARED_SECRET=
@@ -303,7 +303,7 @@ Verisem-Web/
 
 ## 6. Kết nối Backend API Service
 
-Trình duyệt gọi API tại `/api/v1/*` trên chính domain của web; `middleware.ts` chuyển tiếp tới **Verisem API Core** (`BACKEND_ORIGIN`, mặc định `http://localhost:8000`):
+Trình duyệt gọi API tại `/api/v1/*` trên chính domain của web; `proxy.ts` chuyển tiếp tới **Verisem API Core** (`BACKEND_ORIGIN`, mặc định `http://localhost:8000`):
 * Phiên đăng nhập là cookie `token` httpOnly do API đặt. JavaScript không đọc được token; web không tự lưu token và không gửi header `Authorization`.
 * Proxy gửi kèm IP thật của trình duyệt và `PROXY_SHARED_SECRET`, để API giới hạn tần suất theo từng người dùng.
 

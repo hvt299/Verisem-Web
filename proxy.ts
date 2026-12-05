@@ -17,7 +17,7 @@ function decodeJWT(token: string) {
 
 // SEC-03: the browser calls the API on this site's own origin (/api/v1/*) and this proxy
 // forwards to the backend. The backend's httpOnly "token" cookie is therefore first-party:
-// JavaScript cannot read it, and this middleware can still read it for page routing.
+// JavaScript cannot read it, and this proxy can still read it for page routing.
 const BACKEND_ORIGIN = (process.env.BACKEND_ORIGIN || 'http://localhost:8000').replace(/\/+$/, '');
 
 function proxyToBackend(request: NextRequest) {
@@ -37,7 +37,8 @@ function proxyToBackend(request: NextRequest) {
     return NextResponse.rewrite(target, { request: { headers } });
 }
 
-export function middleware(request: NextRequest) {
+// Next 16 renamed the middleware file convention to proxy (P3-1d); it runs on the Node.js runtime.
+export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
     if (pathname === '/api/v1' || pathname.startsWith('/api/v1/')) {
         return proxyToBackend(request);

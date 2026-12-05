@@ -58,6 +58,12 @@ export function createInitialJobFormData(): JobFormData {
     };
 }
 
+/** YYYY-MM-DD of a date in the browser's time zone, the format of <input type="date">. */
+export function toLocalDateInput(date: Date): string {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
 export function mapJobToFormData(job: Job): JobFormData {
     return {
         title: job.title || '',
@@ -66,7 +72,7 @@ export function mapJobToFormData(job: Job): JobFormData {
         employment_type: job.employment_type || 'Full-time',
         work_mode: job.work_mode || 'Office',
         headcount: job.headcount || 1,
-        deadline: job.deadline ? new Date(job.deadline).toISOString().split('T')[0] : '',
+        deadline: job.deadline ? toLocalDateInput(new Date(job.deadline)) : '',
         probation_period: job.probation_period || '2 tháng',
         gender_requirement: job.gender_requirement || 'Không yêu cầu',
         languages: normalizeFilterRequirements(job.languages),
@@ -111,7 +117,9 @@ export function mapFormDataToJobPayload(formData: JobFormData, company_id?: stri
     return {
         ...formData,
         company_id: company_id || '',
-        deadline: formData.deadline ? new Date(`${formData.deadline}T23:59:59Z`).toISOString() : undefined,
+        // End of the chosen day in the HR user's time zone (no "Z": parsed as local time); it used to be
+        // 23:59:59 UTC, which is 06:59 the next morning in Vietnam (P3-1d).
+        deadline: formData.deadline ? new Date(`${formData.deadline}T23:59:59`).toISOString() : undefined,
         required_skills: validReqSkills,
         preferred_skills: validPrefSkills,
         score_weights: toApiScoreWeights(formData.aiWeights),

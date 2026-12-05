@@ -2,8 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Job } from '@/types';
-import { jobService } from '@/features/job/job.service';
 import { systemService } from '@/features/system/system.service';
 import { companyService } from '@/features/company/company.service';
 import toast from 'react-hot-toast';
@@ -28,7 +26,6 @@ export default function LandingClient() {
     const { t } = useTranslation();
     const { isAuthenticated, user } = useAuthStore();
 
-    const [jobs, setJobs] = useState<Job[]>([]);
     const [uniqueCompanies, setUniqueCompanies] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isScrolled, setIsScrolled] = useState(false);
@@ -53,46 +50,23 @@ export default function LandingClient() {
     useEffect(() => {
         const fetchInitialData = async () => {
             try {
-                const [data, locationsRes, companiesRes] = await Promise.all([
-                    jobService.getPublicJobs(),
+                // Hot and latest jobs are fetched page by page by their own sections (P3-1d);
+                // the hero only needs locations, and the strip needs the verified companies.
+                const [locationsRes, companiesRes] = await Promise.all([
                     systemService.getLocations(),
                     companyService.getPublicCompanies(),
                 ]);
 
-                // Ánh xạ logo từ danh sách công ty vào danh sách job
-                const jobsWithLogos = data.map((job: Job) => {
-                    const matchedCompany = companiesRes.find((c: any) => c.id === job.company_id);
-                    return {
-                        ...job,
-                        company_logo: matchedCompany?.logo_url || null,
-                        company_name: matchedCompany?.name || job.company_name
-                    };
-                });
-
-                setJobs(jobsWithLogos);
-
-                const locations = locationsRes;
-
-                const industries = [
-                    ...new Set(
-                        data
-                            .map((job: any) => job.industry)
-                            .filter(Boolean)
-                    ),
-                ] as string[];
-
-                // Lấy trực tiếp company từ API public
-                // API đã có logo_url
                 setUniqueCompanies(companiesRes);
 
                 setFilterOptions({
-                    locations,
+                    locations: locationsRes,
                     workModes: [],
                     jobLevels: [],
                     employmentTypes: [],
                     skills: [],
                     companies: [],
-                    industries,
+                    industries: [],
                     educations: [],
                 });
             } catch (error) {
@@ -117,8 +91,8 @@ export default function LandingClient() {
             <CompanyMarquee companies={uniqueCompanies} onSelectCompany={handleSelectCompany} />
             <FeaturesSection />
             <StatsSection />
-            <HotJobsSection jobs={jobs} />
-            <LatestJobsSection jobs={jobs} />
+            <HotJobsSection />
+            <LatestJobsSection />
             <WorkflowSection />
             <FaqSection />
             <BottomCTA />

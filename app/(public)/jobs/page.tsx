@@ -2,13 +2,14 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { jobService } from '@/features/job/job.service';
+import Link from 'next/link';
+import { PublicJobsQuery, PublicJobsSort } from '@/features/job/job.service';
+import { usePublicJobsPage } from '@/features/job/usePublicJobsPage';
 import { systemService } from '@/features/system/system.service';
-import { Company, Job } from '@/types';
+import { Company } from '@/types';
 import JobSearchBar from '@/components/jobs/JobSearchBar';
 import JobCard from '@/components/jobs/JobCard';
-import { Briefcase, Loader2, LayoutGrid, List, XCircle, ChevronLeft, ChevronRight, Flame, Link, Clock3 } from 'lucide-react';
-import toast from 'react-hot-toast';
+import { Briefcase, Loader2, LayoutGrid, List, XCircle, ChevronLeft, ChevronRight, Flame, Clock3 } from 'lucide-react';
 
 import PublicHeader from '@/components/layout/PublicHeader';
 import PublicFooter from '@/components/layout/PublicFooter';
@@ -40,8 +41,7 @@ export default function PublicJobsPage() {
     };
 
     const handleFiltersChange = (newFilters: any) => {
-        setFilters(newFilters);
-        setCurrentPage(1);
+        setFilters(newFilters); // a new query starts at page 1 (usePublicJobsPage)
         if (typeof window !== 'undefined' && window.scrollY > 350) {
             scrollToResults();
         }
@@ -59,18 +59,20 @@ export default function PublicJobsPage() {
         scrollToResults();
     };
 
-    const [jobs, setJobs] = useState<Job[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
     const [isScrolled, setIsScrolled] = useState(false);
 
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
-    const [sortBy, setSortBy] = useState('newest');
-
-    const [currentPage, setCurrentPage] = useState(1);
-    const [hotPage, setHotPage] = useState(1);
-    const [latestPage, setLatestPage] = useState(1);
+    const [sortBy, setSortBy] = useState<PublicJobsSort>('newest');
+    const [hotSort, setHotSort] = useState<PublicJobsSort>('newest');
+    const [latestSort, setLatestSort] = useState<PublicJobsSort>('newest');
 
     const [searchQuery, setSearchQuery] = useState(searchParams.get('keyword') || '');
+    // The keyword goes to the server, so wait until typing pauses.
+    const [debouncedSearch, setDebouncedSearch] = useState(searchQuery);
+    useEffect(() => {
+        const id = setTimeout(() => setDebouncedSearch(searchQuery), 350);
+        return () => clearTimeout(id);
+    }, [searchQuery]);
     const [filters, setFilters] = useState({
         provinceCodes: searchParams.get('provinces')?.split(',').filter(Boolean) || [] as string[],
         districtCodes: searchParams.get('districts')?.split(',').filter(Boolean) || [] as string[],
@@ -129,134 +131,49 @@ export default function PublicJobsPage() {
     useEffect(() => {
         const fetchInitialData = async () => {
             try {
-                const [jobsData, companiesData, locationsRes] = await Promise.all([
-                    jobService.getPublicJobs(),
-                    apiClient.get('/companies/public/list').then(res => res.data), // Fetch danh sách công ty để lấy logo
+                const [companiesData, locationsRes] = await Promise.all([
+                    apiClient.get('/companies/public/list').then(res => res.data),
                     systemService.getLocations()
                 ]);
-
-                // Map logo công ty vào danh sách job
-                const jobsWithLogos = jobsData.map((job: Job) => {
-                    const matchedCompany = companiesData.find((c: Company) => c.id === job.company_id);
-                    return {
-                        ...job,
-                        company_logo: matchedCompany?.logo_url || null
-                    };
-                });
-
-                setJobs(jobsWithLogos);
-
-                const workModes = [...new Set(jobsData.map((job: any) => job.work_mode).filter(Boolean))] as string[];
-                const jobLevels = [...new Set(jobsData.map((job: any) => job.job_level).filter(Boolean))] as string[];
-                const employmentTypes = [...new Set(jobsData.map((job: any) => job.employment_type).filter(Boolean))] as string[];
-                const companies = [...new Set(jobsData.map((job: any) => job.company_name).filter(Boolean))] as string[];
-                const industries = [...new Set(jobsData.map((job: any) => job.industry).filter(Boolean))] as string[];
-
-                setFilterOptions({ locations: locationsRes, workModes, jobLevels, employmentTypes, skills: [], companies, industries, educations: [] });
+                const companyList: Company[] = Array.isArray(companiesData) ? companiesData : companiesData?.items || [];
+                const companies = [...new Set(companyList.map(c => c.name).filter(Boolean))] as string[];
+                setFilterOptions(prev => ({ ...prev, locations: locationsRes, companies }));
             } catch (error) {
-                console.error('Không thể tải danh sách việc làm:', error);
-            } finally {
-                setIsLoading(false);
+                console.error('Không thể tải bộ lọc việc làm:', error);
             }
         };
         fetchInitialData();
     }, []);
 
-    const filteredJobs = useMemo(() => {
-        let result = [...jobs];
+    // P3-1d: filtering, sorting and paging run on the server. Values keep the URL format; header
+    // links may pass several values ("Senior,Lead,Manager"), which the API accepts as a list.
+    const listQuery = useMemo<Omit<PublicJobsQuery, 'page' | 'page_size'>>(() => ({
+        q: debouncedSearch.trim() || undefined,
+        is_hot: filters.jobType === 'hot' || filters.isHot ? true : filters.jobType === 'normal' ? false : undefined,
+        industry: filters.industry || undefined,
+        company: filters.company || undefined,
+        provinces: filters.provinceCodes.join(',') || undefined,
+        districts: filters.districtCodes.join(',') || undefined,
+        wards: filters.wardCodes.join(',') || undefined,
+        foreign: filters.foreignLocation || undefined,
+        work_mode: filters.workMode || undefined,
+        job_level: filters.jobLevel || undefined,
+        employment_type: filters.employmentType || undefined,
+        salary: filters.salaryRange || undefined,
+        experience: filters.experienceRange || undefined,
+        skills: filters.skills.join(',') || undefined,
+        sort: sortBy,
+    }), [debouncedSearch, filters, sortBy]);
 
-        if (searchQuery.trim()) {
-            const query = searchQuery.toLowerCase();
-            result = result.filter(job =>
-                job.title?.toLowerCase().includes(query) ||
-                job.company_name?.toLowerCase().includes(query) ||
-                job.description?.toLowerCase().includes(query) ||
-                job.location?.street_address?.toLowerCase().includes(query)
-            );
-        }
+    const PAGE_SIZE = 10;
+    const results = usePublicJobsPage(listQuery, PAGE_SIZE);
+    const currentPage = results.page;
+    const setCurrentPage = results.setPage;
+    const totalResultPages = results.totalPages;
+    const isLoading = results.isLoading && results.jobs.length === 0;
 
-        if (filters.jobType === 'hot' || filters.isHot) {
-            result = result.filter(job => job.is_hot);
-        } else if (filters.jobType === 'normal') {
-            result = result.filter(job => !job.is_hot);
-        }
-        // Header links may pass several values ("Senior,Lead,Manager"), so every select-type filter accepts a list.
-        const anyOf = (value: string) => value.split(',').map(v => v.trim()).filter(Boolean);
-        if (filters.industry) {
-            const industries = anyOf(filters.industry);
-            result = result.filter(job => industries.includes(job.industry || ''));
-        }
-        if (filters.company) result = result.filter(job => job.company_name === filters.company);
-
-        const hasLocationFilter = filters.provinceCodes.length > 0 || filters.districtCodes.length > 0 || filters.wardCodes.length > 0 || filters.foreignLocation;
-        if (hasLocationFilter) {
-            result = result.filter(job => {
-                const matchProv = filters.provinceCodes.includes(job.location?.province_code || '');
-                const matchDist = filters.districtCodes.includes(job.location?.district_code || '');
-                const matchWard = filters.wardCodes.includes(job.location?.ward_code || '');
-                const matchForeign = filters.foreignLocation && job.location?.country !== 'Việt Nam' && job.location?.street_address?.toLowerCase().includes(filters.foreignLocation.toLowerCase());
-
-                return matchProv || matchDist || matchWard || matchForeign;
-            });
-        }
-
-        if (filters.workMode) {
-            const modes = anyOf(filters.workMode);
-            result = result.filter(job => modes.includes(job.work_mode || ''));
-        }
-        if (filters.jobLevel) {
-            const levels = anyOf(filters.jobLevel).map(l => l.toLowerCase());
-            result = result.filter(job => levels.includes((job.job_level || '').toLowerCase()));
-        }
-        if (filters.employmentType) {
-            const types = anyOf(filters.employmentType);
-            result = result.filter(job => types.includes(job.employment_type || ''));
-        }
-
-        if (filters.salaryRange === 'negotiable') {
-            result = result.filter(job => !job.salary?.min_salary && !job.salary?.max_salary);
-        } else if (filters.salaryRange) {
-            // "min-max" in VND; an empty max ("50000000-") means no upper bound.
-            const [minStr, maxStr] = filters.salaryRange.split('-');
-            const reqMin = parseInt(minStr) || 0;
-            const reqMax = parseInt(maxStr) || Number.POSITIVE_INFINITY;
-            result = result.filter(job => {
-                const jobMax = job.salary?.max_salary || 0;
-                return jobMax >= reqMin && jobMax <= reqMax;
-            });
-        }
-
-        if (filters.experienceRange === 'none') {
-            result = result.filter(job => !job.min_yoe);
-        } else if (filters.experienceRange === 'intern' || filters.experienceRange === 'fresher') {
-            const level = filters.experienceRange;
-            result = result.filter(job => (job.job_level || '').toLowerCase() === level);
-        } else if (filters.experienceRange) {
-            const [minExp, maxExp] = filters.experienceRange.split('-');
-            const reqMin = parseFloat(minExp) || 0;
-            const reqMax = parseFloat(maxExp) || Number.POSITIVE_INFINITY;
-            result = result.filter(job => {
-                const jobExp = job.min_yoe || 0;
-                return jobExp >= reqMin && jobExp <= reqMax;
-            });
-        }
-
-        if (filters.skills.length > 0) {
-            result = result.filter(job => filters.skills.some(skill => {
-                const jobSkills = job.required_skills?.map((s: any) => typeof s === 'string' ? s : s.name) || [];
-                return jobSkills.includes(skill);
-            }));
-        }
-
-        switch (sortBy) {
-            case 'newest': result.sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()); break;
-            case 'oldest': result.sort((a, b) => new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime()); break;
-            case 'salary_high': result.sort((a, b) => (b.salary?.max_salary || 0) - (a.salary?.max_salary || 0)); break;
-            case 'salary_low': result.sort((a, b) => (a.salary?.min_salary || 0) - (b.salary?.min_salary || 0)); break;
-        }
-
-        return result;
-    }, [jobs, searchQuery, filters, sortBy]);
+    const hot = usePublicJobsPage({ is_hot: true, sort: hotSort }, 9);
+    const latest = usePublicJobsPage({ sort: latestSort }, 9);
 
     const activeFiltersCount = Object.entries(filters).filter(([key, value]) => {
         if (key === 'jobType') return value === 'hot' || value === 'normal';
@@ -264,10 +181,6 @@ export default function PublicJobsPage() {
         if (Array.isArray(value)) return value.length > 0;
         return value !== '' && value !== false;
     }).length + (searchQuery ? 1 : 0);
-
-    useEffect(() => {
-        setCurrentPage(1);
-    }, [filters, searchQuery, sortBy]);
 
     const clearFilters = () => {
         setFilters({ provinceCodes: [], districtCodes: [], wardCodes: [], foreignLocation: '', workMode: '', jobLevel: '', employmentType: '', salaryRange: '', experienceRange: '', isHot: false, jobType: 'all', skills: [], company: '', industry: '', education: '' });
@@ -321,8 +234,8 @@ export default function PublicJobsPage() {
                         {t('jobs.title_prefix', undefined, 'Khám phá')}{' '}<span className="text-transparent bg-clip-text bg-linear-to-r from-primary-600 to-primary-400">{t('jobs.title_highlight', undefined, 'công việc mơ ước')}</span>
                     </h1>
                     <p className="text-slate-500 dark:text-slate-400 font-medium text-lg max-w-2xl mx-auto">
-                        {jobs.length > 0
-                            ? t('jobs.hero_subtitle', { count: jobs.length }, `Hơn ${jobs.length} cơ hội việc làm từ các doanh nghiệp hàng đầu đang chờ đón bạn.`)
+                        {latest.total > 0
+                            ? t('jobs.hero_subtitle', { count: latest.total }, `Hơn ${latest.total} cơ hội việc làm từ các doanh nghiệp hàng đầu đang chờ đón bạn.`)
                             : t('jobs.hero_subtitle_thousands', undefined, 'Hàng ngàn cơ hội việc làm từ các doanh nghiệp hàng đầu đang chờ đón bạn.')}
                     </p>
                 </div>
@@ -375,7 +288,7 @@ export default function PublicJobsPage() {
                         {/* Header điều hướng (ViewMode, Sort) */}
                         <div className="flex flex-col sm:flex-row items-center justify-between text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm gap-4">
                             <span className="font-bold text-slate-800 dark:text-slate-200">
-                                {t('jobs.found_results', { count: filteredJobs.length }, `Tìm thấy ${filteredJobs.length} vị trí phù hợp`)}
+                                {t('jobs.found_results', { count: results.total }, `Tìm thấy ${results.total} vị trí phù hợp`)}
                             </span>
 
                             <div className="flex items-center gap-4">
@@ -386,7 +299,7 @@ export default function PublicJobsPage() {
                                 )}
                                 <div className="flex items-center gap-2 border-r border-slate-200 dark:border-slate-700 pr-4">
                                     <label className="font-bold hidden sm:block">{t('jobs.sort.label', undefined, 'Sắp xếp:')}</label>
-                                    <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-white text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer">
+                                    <select value={sortBy} onChange={(e) => setSortBy(e.target.value as PublicJobsSort)} className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-white text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer">
                                         <option value="newest">{t('jobs.sort.newest', undefined, 'Mới nhất')}</option>
                                         <option value="oldest">{t('jobs.sort.oldest', undefined, 'Cũ nhất')}</option>
                                         <option value="salary_high">{t('jobs.sort.salary_high', undefined, 'Lương cao nhất')}</option>
@@ -409,7 +322,7 @@ export default function PublicJobsPage() {
                                 <Loader2 className="w-10 h-10 animate-spin mb-4" />
                                 <p className="text-slate-500 font-medium">{t('jobs.loading_jobs', undefined, 'Đang tải việc làm...')}</p>
                             </div>
-                        ) : filteredJobs.length === 0 ? (
+                        ) : results.jobs.length === 0 ? (
                             <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center">
                                 <XCircle className="w-12 h-12 text-slate-300 dark:text-slate-600 mb-4" />
                                 <p className="text-slate-500 font-medium mb-4">{t('jobs.no_results', undefined, 'Không tìm thấy việc làm phù hợp với tiêu chí lọc.')}</p>
@@ -421,32 +334,30 @@ export default function PublicJobsPage() {
                             <>
                                 {/* Grid kết quả lọc */}
                                 <div
-                                    className={`grid gap-5 ${viewMode === 'grid'
+                                    className={`grid gap-5 transition-opacity ${results.isLoading ? 'opacity-60' : ''} ${viewMode === 'grid'
                                         ? 'grid-cols-1 xl:grid-cols-2'
                                         : 'grid-cols-1'
                                         }`}
                                 >
-                                    {filteredJobs
-                                        .slice((currentPage - 1) * 10, currentPage * 10)
-                                        .map(job => (
-                                            <JobCard
-                                                key={job.id}
-                                                job={job}
-                                                viewMode={viewMode}
-                                            />
-                                        ))}
+                                    {results.jobs.map(job => (
+                                        <JobCard
+                                            key={job.id}
+                                            job={job}
+                                            viewMode={viewMode}
+                                        />
+                                    ))}
                                 </div>
 
                                 {/* Phân trang Kết quả lọc */}
-                                {Math.ceil(filteredJobs.length / 10) > 1 && (
+                                {totalResultPages > 1 && (
                                     <div className="mt-6 flex items-center justify-center gap-4">
                                         <button disabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)} className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                                             <ChevronLeft className="w-5 h-5" />
                                         </button>
                                         <span className="text-sm font-bold text-slate-600 dark:text-slate-400">
-                                            <span className="text-blue-600 dark:text-blue-400">{currentPage}</span> / {Math.ceil(filteredJobs.length / 10)}
+                                            <span className="text-blue-600 dark:text-blue-400">{currentPage}</span> / {totalResultPages}
                                         </span>
-                                        <button disabled={currentPage === Math.ceil(filteredJobs.length / 10)} onClick={() => handlePageChange(currentPage + 1)} className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                        <button disabled={currentPage >= totalResultPages} onClick={() => handlePageChange(currentPage + 1)} className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                                             <ChevronRight className="w-5 h-5" />
                                         </button>
                                     </div>
@@ -459,7 +370,7 @@ export default function PublicJobsPage() {
                 </div>
 
                 {/* ================= PHẦN 2: VIỆC LÀM HOT ================= */}
-                {jobs.filter(j => j.is_hot).length > 0 && (
+                {hot.total > 0 && (
                     <div className="w-full border-t border-slate-200 pt-16 dark:border-slate-800">
                         <div className="group/shop relative overflow-hidden rounded-2xl border border-orange-200/70 bg-linear-to-br from-orange-50/40 via-white to-rose-50/30 shadow-sm transition-all duration-500 hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/10 dark:border-orange-500/20 dark:bg-linear-to-br dark:from-slate-900 dark:via-slate-900 dark:to-orange-950/20 dark:hover:border-orange-500/40">
 
@@ -537,7 +448,7 @@ export default function PublicJobsPage() {
                                     </div>
 
                                     <Link
-                                        href={`${ROUTES.PUBLIC_JOBS}?is_hot=true`}
+                                        href={`${ROUTES.PUBLIC_JOBS}?jobType=hot`}
                                         className="flex shrink-0 items-center gap-1 text-sm font-bold text-orange-600 transition-colors hover:text-orange-700 dark:text-orange-500 dark:hover:text-orange-400"
                                     >
                                         {t('landing.hot_jobs.view_all', undefined, 'Xem tất cả')}
@@ -552,15 +463,14 @@ export default function PublicJobsPage() {
                                             {t('landing.hot_jobs.sort_by', undefined, 'Sắp xếp theo:')}
                                         </span>
 
-                                        <select className="h-9 cursor-pointer rounded-lg border border-orange-100 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-orange-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-                                            <option value="default">{t('landing.hot_jobs.sort_default', undefined, 'Mặc định')}</option>
-                                            <option value="salary_desc">{t('landing.hot_jobs.sort_salary', undefined, 'Lương cao nhất')}</option>
-                                            <option value="latest">{t('landing.hot_jobs.sort_latest', undefined, 'Mới cập nhật')}</option>
+                                        <select value={hotSort} onChange={(e) => setHotSort(e.target.value as PublicJobsSort)} className="h-9 cursor-pointer rounded-lg border border-orange-100 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-orange-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                                            <option value="newest">{t('landing.hot_jobs.sort_latest', undefined, 'Mới cập nhật')}</option>
+                                            <option value="salary_high">{t('landing.hot_jobs.sort_salary', undefined, 'Lương cao nhất')}</option>
                                         </select>
                                     </div>
 
                                     <span className="shrink-0 text-sm font-medium text-slate-400">
-                                        {t('landing.hot_jobs.jobs_count', { count: jobs.filter(j => j.is_hot).length }, `${jobs.filter(j => j.is_hot).length} việc làm`)}
+                                        {t('landing.hot_jobs.jobs_count', { count: hot.total }, `${hot.total} việc làm`)}
                                     </span>
                                 </div>
                             </div>
@@ -568,41 +478,38 @@ export default function PublicJobsPage() {
                             {/* Jobs */}
                             <div className="relative z-10 bg-linear-to-b from-transparent via-orange-50/10 to-orange-50/20 p-5 dark:via-orange-950/5 dark:to-orange-950/10 md:p-6">
                                 <motion.div
-                                    key={hotPage}
+                                    key={`${hot.page}-${hotSort}`}
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ duration: 0.3 }}
                                     className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
                                 >
-                                    {jobs
-                                        .filter(j => j.is_hot)
-                                        .slice((hotPage - 1) * 9, hotPage * 9)
-                                        .map(job => (
-                                            <HotJobItem key={job.id} job={job} />
-                                        ))}
+                                    {hot.jobs.map(job => (
+                                        <HotJobItem key={job.id} job={job} />
+                                    ))}
                                 </motion.div>
 
                                 {/* Pagination */}
-                                {Math.ceil(jobs.filter(j => j.is_hot).length / 9) > 1 && (
+                                {hot.totalPages > 1 && (
                                     <div className="mt-6 flex justify-center">
                                         <div className="flex items-center gap-1 rounded-full border border-orange-100 bg-orange-50/60 p-1 dark:border-slate-800 dark:bg-slate-800/70">
                                             <button
-                                                disabled={hotPage === 1}
-                                                onClick={() => setHotPage(p => p - 1)}
+                                                disabled={hot.page === 1}
+                                                onClick={() => hot.setPage(hot.page - 1)}
                                                 className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-white hover:text-orange-600 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-slate-700"
                                             >
                                                 <ChevronLeft className="h-4 w-4" />
                                             </button>
 
                                             <div className="min-w-16 px-2 text-center text-sm font-bold text-slate-500 dark:text-slate-400">
-                                                <span className="text-orange-600 dark:text-orange-500">{hotPage}</span>
+                                                <span className="text-orange-600 dark:text-orange-500">{hot.page}</span>
                                                 <span className="mx-1">/</span>
-                                                {Math.ceil(jobs.filter(j => j.is_hot).length / 9)}
+                                                {hot.totalPages}
                                             </div>
 
                                             <button
-                                                disabled={hotPage === Math.ceil(jobs.filter(j => j.is_hot).length / 9)}
-                                                onClick={() => setHotPage(p => p + 1)}
+                                                disabled={hot.page >= hot.totalPages}
+                                                onClick={() => hot.setPage(hot.page + 1)}
                                                 className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-white hover:text-orange-600 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-slate-700"
                                             >
                                                 <ChevronRight className="h-4 w-4" />
@@ -695,14 +602,14 @@ export default function PublicJobsPage() {
                                         {t('landing.latest_jobs.sort_by', undefined, 'Sắp xếp theo:')}
                                     </span>
 
-                                    <select className="h-9 cursor-pointer rounded-lg border border-blue-100 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-                                        <option value="latest">{t('landing.latest_jobs.sort_latest', undefined, 'Mới nhất')}</option>
-                                        <option value="salary_desc">{t('landing.latest_jobs.sort_salary', undefined, 'Lương cao nhất')}</option>
+                                    <select value={latestSort} onChange={(e) => setLatestSort(e.target.value as PublicJobsSort)} className="h-9 cursor-pointer rounded-lg border border-blue-100 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                                        <option value="newest">{t('landing.latest_jobs.sort_latest', undefined, 'Mới nhất')}</option>
+                                        <option value="salary_high">{t('landing.latest_jobs.sort_salary', undefined, 'Lương cao nhất')}</option>
                                     </select>
                                 </div>
 
                                 <span className="shrink-0 text-sm font-medium text-slate-400">
-                                    {t('landing.latest_jobs.jobs_count', { count: jobs.length }, `${jobs.length} việc làm`)}
+                                    {t('landing.latest_jobs.jobs_count', { count: latest.total }, `${latest.total} việc làm`)}
                                 </span>
                             </div>
                         </div>
@@ -710,41 +617,38 @@ export default function PublicJobsPage() {
                         {/* Jobs */}
                         <div className="relative z-10 bg-linear-to-b from-transparent via-blue-50/10 to-blue-50/20 p-5 dark:via-blue-950/5 dark:to-blue-950/10 md:p-6">
                             <motion.div
-                                key={latestPage}
+                                key={`${latest.page}-${latestSort}`}
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ duration: 0.3 }}
                                 className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
                             >
-                                {[...jobs]
-                                    .sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime())
-                                    .slice((latestPage - 1) * 9, latestPage * 9)
-                                    .map(job => (
-                                        <LatestJobItem key={job.id} job={job} />
-                                    ))}
+                                {latest.jobs.map(job => (
+                                    <LatestJobItem key={job.id} job={job} />
+                                ))}
                             </motion.div>
 
                             {/* Pagination */}
-                            {Math.ceil(jobs.length / 9) > 1 && (
+                            {latest.totalPages > 1 && (
                                 <div className="mt-6 flex justify-center">
                                     <div className="flex items-center gap-1 rounded-full border border-blue-100 bg-blue-50/60 p-1 dark:border-slate-800 dark:bg-slate-800/70">
                                         <button
-                                            disabled={latestPage === 1}
-                                            onClick={() => setLatestPage(p => p - 1)}
+                                            disabled={latest.page === 1}
+                                            onClick={() => latest.setPage(latest.page - 1)}
                                             className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-white hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-slate-700"
                                         >
                                             <ChevronLeft className="h-4 w-4" />
                                         </button>
 
                                         <div className="min-w-16 px-2 text-center text-sm font-bold text-slate-500 dark:text-slate-400">
-                                            <span className="text-blue-600 dark:text-blue-400">{latestPage}</span>
+                                            <span className="text-blue-600 dark:text-blue-400">{latest.page}</span>
                                             <span className="mx-1">/</span>
-                                            {Math.ceil(jobs.length / 9)}
+                                            {latest.totalPages}
                                         </div>
 
                                         <button
-                                            disabled={latestPage === Math.ceil(jobs.length / 9)}
-                                            onClick={() => setLatestPage(p => p + 1)}
+                                            disabled={latest.page >= latest.totalPages}
+                                            onClick={() => latest.setPage(latest.page + 1)}
                                             className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-white hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-slate-700"
                                         >
                                             <ChevronRight className="h-4 w-4" />

@@ -54,11 +54,9 @@ export default function PublicJobDetailPage() {
                         .catch(() => console.warn('Không thể tải thông tin công ty'));
                 }
 
-                jobService.getPublicJobs()
-                    .then((allJobs) => {
-                        const related = allJobs.filter((j: Job) => j.id !== jobData.id && (j.company_id === jobData.company_id || j.industry === jobData.industry)).slice(0, 4);
-                        setRelatedJobs(related);
-                    })
+                // Same company or same industry, without this job (filtered on the server).
+                jobService.getPublicJobs({ related_to: jobData.id, page_size: 4 })
+                    .then((res) => setRelatedJobs(res.items))
                     .catch(() => console.warn('Không thể tải việc làm liên quan'));
             })
             .catch((error: any) => {

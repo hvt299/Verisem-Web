@@ -23,6 +23,7 @@ export default function PublicCompanyDetailPage() {
     const { t } = useTranslation();
     const [company, setCompany] = useState<Company | null>(null);
     const [companyJobs, setCompanyJobs] = useState<Job[]>([]);
+    const [companyJobsTotal, setCompanyJobsTotal] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
     const [isScrolled, setIsScrolled] = useState(false);
 
@@ -78,9 +79,14 @@ export default function PublicCompanyDetailPage() {
         if (!params.id) return;
         const fetchData = async () => {
             try {
-                const [compRes, jobsRes] = await Promise.all([apiClient.get(`/companies/public/${params.id}`), jobService.getPublicJobs()]);
+                // The sidebar shows the first 3 open jobs; the total comes from the server.
+                const [compRes, jobsRes] = await Promise.all([
+                    apiClient.get(`/companies/public/${params.id}`),
+                    jobService.getPublicJobs({ company_id: String(params.id), status: 'open', page_size: 3 }),
+                ]);
                 setCompany(compRes.data);
-                setCompanyJobs(jobsRes.filter((job: Job) => String(job.company_id) === String(params.id)));
+                setCompanyJobs(jobsRes.items);
+                setCompanyJobsTotal(jobsRes.total);
             } catch (error) {
                 console.error('Failed to fetch company:', error);
             } finally {
@@ -392,14 +398,14 @@ export default function PublicCompanyDetailPage() {
                                     <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
                                         <Zap className="w-4 h-4" />
                                     </span>
-                                    <h3 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">{t('companies.detail.open_jobs', { count: companyJobs.length }) || 'Đang tuyển'}</h3>
+                                    <h3 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">{t('companies.detail.open_jobs', { count: companyJobsTotal }) || 'Đang tuyển'}</h3>
                                 </div>
-                                <span className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-black text-slate-500 dark:text-slate-400">{companyJobs.length}</span>
+                                <span className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-black text-slate-500 dark:text-slate-400">{companyJobsTotal}</span>
                             </div>
 
                             {companyJobs.length > 0 ? (
                                 <div className="space-y-3">
-                                    {companyJobs.slice(0, 3).map((job) => (
+                                    {companyJobs.map((job) => (
                                         <div key={job.id} onClick={() => router.push(ROUTES.PUBLIC_JOB_DETAIL(job.id))} className="cursor-pointer group p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-sm transition-all">
                                             <h4 className="mb-2 line-clamp-2 text-sm font-black leading-snug text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{job.title}</h4>
                                             <div className="flex flex-col gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">
@@ -414,8 +420,8 @@ export default function PublicCompanyDetailPage() {
                                             </div>
                                         </div>
                                     ))}
-                                    {companyJobs.length > 3 && (
-                                        <button className="w-full py-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-500/10 text-blue-600 dark:text-blue-400 font-black text-xs transition-colors">{t('common.actions.view_more') || 'Xem tất cả'} ({companyJobs.length})</button>
+                                    {companyJobsTotal > companyJobs.length && (
+                                        <button onClick={() => router.push(`${ROUTES.PUBLIC_JOBS}?company=${encodeURIComponent(company?.name || '')}`)} className="w-full py-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-500/10 text-blue-600 dark:text-blue-400 font-black text-xs transition-colors">{t('common.actions.view_more') || 'Xem tất cả'} ({companyJobsTotal})</button>
                                     )}
                                 </div>
                             ) : (
