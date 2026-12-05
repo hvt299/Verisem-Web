@@ -42,7 +42,7 @@ export default function TalentPoolPage() {
 
     const {
         candidates, jobs, isLoading, isUploading, uploadProgress, isMapping,
-        uploadFiles, deleteCV, mapCvToJob, mapMultipleCvsToJob
+        uploadFiles, deleteCV, bulkDeleteCVs, mapCvToJob, mapMultipleCvsToJob
     } = useTalentPool();
 
     // Lấy thông tin gói cước của HR để hiển thị hạn mức Parse CV
@@ -382,10 +382,11 @@ export default function TalentPoolPage() {
                             <button onClick={openBatchMap} className="flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-bold transition-colors whitespace-nowrap">
                                 <FolderOutput className="w-4 h-4" /> Đưa vào chiến dịch
                             </button>
-                            <button onClick={() => {
-                                toast.error('Tính năng xóa hàng loạt sẽ được cập nhật ở phiên bản tới!');
+                            <button onClick={async () => {
+                                const deleted = await bulkDeleteCVs(selectedCvIds);
+                                if (deleted.length > 0) setSelectedCvIds(prev => prev.filter(id => !deleted.includes(id)));
                             }} className="flex items-center gap-2 px-4 py-2 border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 rounded-xl text-sm font-bold transition-colors">
-                                <Trash2 className="w-4 h-4" /> Xóa tất cả
+                                <Trash2 className="w-4 h-4" /> Xóa đã chọn
                             </button>
                             <button onClick={() => setSelectedCvIds([])} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-white ml-2" title="Bỏ chọn">
                                 <X className="w-5 h-5" />

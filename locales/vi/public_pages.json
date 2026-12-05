@@ -245,7 +245,8 @@
     },
     "downgrade_blocked": "Không thể hạ cấp về gói Miễn phí do gói hiện tại vẫn còn hạn sử dụng.",
     "free_active_default": "Gói miễn phí đã được kích hoạt mặc định.",
-    "checkout_error": "Không thể tạo phiên thanh toán."
+    "checkout_error": "Không thể tạo phiên thanh toán.",
+    "member_cannot_buy": "Chỉ HR Owner mới được mua gói cước cho công ty."
   },
   "blog": {
     "hero": {

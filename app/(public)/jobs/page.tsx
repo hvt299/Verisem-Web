@@ -180,7 +180,12 @@ export default function PublicJobsPage() {
         } else if (filters.jobType === 'normal') {
             result = result.filter(job => !job.is_hot);
         }
-        if (filters.industry) result = result.filter(job => job.industry === filters.industry);
+        // Header links may pass several values ("Senior,Lead,Manager"), so every select-type filter accepts a list.
+        const anyOf = (value: string) => value.split(',').map(v => v.trim()).filter(Boolean);
+        if (filters.industry) {
+            const industries = anyOf(filters.industry);
+            result = result.filter(job => industries.includes(job.industry || ''));
+        }
         if (filters.company) result = result.filter(job => job.company_name === filters.company);
 
         const hasLocationFilter = filters.provinceCodes.length > 0 || filters.districtCodes.length > 0 || filters.wardCodes.length > 0 || filters.foreignLocation;
@@ -195,24 +200,44 @@ export default function PublicJobsPage() {
             });
         }
 
-        if (filters.workMode) result = result.filter(job => job.work_mode === filters.workMode);
-        if (filters.jobLevel) result = result.filter(job => job.job_level === filters.jobLevel);
+        if (filters.workMode) {
+            const modes = anyOf(filters.workMode);
+            result = result.filter(job => modes.includes(job.work_mode || ''));
+        }
+        if (filters.jobLevel) {
+            const levels = anyOf(filters.jobLevel).map(l => l.toLowerCase());
+            result = result.filter(job => levels.includes((job.job_level || '').toLowerCase()));
+        }
+        if (filters.employmentType) {
+            const types = anyOf(filters.employmentType);
+            result = result.filter(job => types.includes(job.employment_type || ''));
+        }
 
-        if (filters.salaryRange) {
+        if (filters.salaryRange === 'negotiable') {
+            result = result.filter(job => !job.salary?.min_salary && !job.salary?.max_salary);
+        } else if (filters.salaryRange) {
+            // "min-max" in VND; an empty max ("50000000-") means no upper bound.
             const [minStr, maxStr] = filters.salaryRange.split('-');
-            const reqMin = parseInt(minStr);
-            const reqMax = parseInt(maxStr);
+            const reqMin = parseInt(minStr) || 0;
+            const reqMax = parseInt(maxStr) || Number.POSITIVE_INFINITY;
             result = result.filter(job => {
                 const jobMax = job.salary?.max_salary || 0;
                 return jobMax >= reqMin && jobMax <= reqMax;
             });
         }
 
-        if (filters.experienceRange) {
+        if (filters.experienceRange === 'none') {
+            result = result.filter(job => !job.min_yoe);
+        } else if (filters.experienceRange === 'intern' || filters.experienceRange === 'fresher') {
+            const level = filters.experienceRange;
+            result = result.filter(job => (job.job_level || '').toLowerCase() === level);
+        } else if (filters.experienceRange) {
             const [minExp, maxExp] = filters.experienceRange.split('-');
+            const reqMin = parseFloat(minExp) || 0;
+            const reqMax = parseFloat(maxExp) || Number.POSITIVE_INFINITY;
             result = result.filter(job => {
                 const jobExp = job.min_yoe || 0;
-                return jobExp >= parseFloat(minExp) && jobExp <= parseFloat(maxExp);
+                return jobExp >= reqMin && jobExp <= reqMax;
             });
         }
 

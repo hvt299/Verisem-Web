@@ -5,6 +5,12 @@ import { CV, Job, JobStatus } from '@/types';
 import toast from 'react-hot-toast';
 import { useCredits } from '@/hooks/useCredits';
 
+/** Thông báo lỗi `detail` mà backend trả về, nếu có. */
+const apiDetail = (error: unknown): string | undefined => {
+    const detail = (error as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
+    return typeof detail === 'string' ? detail : undefined;
+};
+
 export function useTalentPool() {
     const { checkCredits, invalidateCredits } = useCredits();
     const [candidates, setCandidates] = useState<CV[]>([]);
@@ -80,7 +86,33 @@ export function useTalentPool() {
             toast.success("Đã xóa vĩnh viễn CV!");
             setCandidates(prev => prev.filter(cv => cv.id !== cvId));
         } catch (error) {
-            toast.error("Lỗi khi xóa CV");
+            toast.error(apiDetail(error) || "Lỗi khi xóa CV");
+        }
+    };
+
+    const MAX_BULK_DELETE = 100;
+
+    /** Trả về danh sách id đã xóa (rỗng nếu người dùng hủy hoặc lỗi). */
+    const bulkDeleteCVs = async (cvIds: string[]): Promise<string[]> => {
+        if (cvIds.length === 0) return [];
+        if (cvIds.length > MAX_BULK_DELETE) {
+            toast.error(`Mỗi lần chỉ xóa được tối đa ${MAX_BULK_DELETE} CV.`);
+            return [];
+        }
+        if (!confirm(`Xóa vĩnh viễn ${cvIds.length} CV đã chọn? Ứng viên tương ứng cũng sẽ bị gỡ khỏi các chiến dịch.`)) return [];
+        try {
+            const res = await candidateService.bulkDeleteCVs(cvIds);
+            const deleted = new Set(res.deleted_ids);
+            setCandidates(prev => prev.filter(cv => !deleted.has(cv.id)));
+            if (res.deleted_ids.length > 0) toast.success(`Đã xóa ${res.deleted_ids.length} CV.`);
+            if (res.skipped.length > 0) {
+                const reasons = Array.from(new Set(res.skipped.map(s => s.reason))).join(' · ');
+                toast.error(`Bỏ qua ${res.skipped.length} CV: ${reasons}`, { duration: 6000 });
+            }
+            return res.deleted_ids;
+        } catch (error) {
+            toast.error(apiDetail(error) || "Lỗi khi xóa CV hàng loạt");
+            return [];
         }
     };
 
@@ -143,6 +175,7 @@ export function useTalentPool() {
         isMapping,
         uploadFiles,
         deleteCV,
+        bulkDeleteCVs,
         mapCvToJob,
         mapMultipleCvsToJob,
         refetch: fetchData

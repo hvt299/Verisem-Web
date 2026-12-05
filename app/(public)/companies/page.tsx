@@ -161,8 +161,16 @@ export default function PublicCompaniesPage() {
         }
 
         // Cập nhật logic lọc theo mảng industries
-        if (filters.industry) result = result.filter(c => c.industries && c.industries.includes(filters.industry));
-        if (filters.size) result = result.filter(c => c.size === filters.size);
+        // Header links may pass several values ("51-200,201-1000"), so both filters accept a list.
+        const anyOf = (value: string) => value.split(',').map(v => v.trim()).filter(Boolean);
+        if (filters.industry) {
+            const industries = anyOf(filters.industry);
+            result = result.filter(c => (c.industries || []).some((i: string) => industries.includes(i)));
+        }
+        if (filters.size) {
+            const sizes = anyOf(filters.size);
+            result = result.filter(c => sizes.includes(c.size || ''));
+        }
 
         const hasLocationFilter = filters.provinceCodes.length > 0 || filters.districtCodes.length > 0 || filters.wardCodes.length > 0 || filters.foreignLocation;
         if (hasLocationFilter) {

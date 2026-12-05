@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useHRViewStore } from '@/store/useHRViewStore';
 import { useAuthStore } from '@/store/useAuthStore';
+import { UserRole } from '@/types';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area } from 'recharts';
 import { TrendingUp, Filter, Loader2, Activity, Database, Cloud, BarChart2 } from 'lucide-react';
 import ProFeatureLock from '@/components/shared/ProFeatureLock';
@@ -17,6 +18,8 @@ export default function AnalyticsPage() {
     const { hrViewMode } = useHRViewStore();
     const { user } = useAuthStore();
     const router = useRouter();
+    // Chỉ HR Owner đang ở chế độ Owner mới xem phân tích toàn công ty (HR Member luôn bị chặn).
+    const isMemberView = user?.role !== UserRole.HR_OWNER || hrViewMode === 'MEMBER';
     // LƯU Ý: CẤM XÓA VĨNH VIỄN ĐOẠN KIỂM TRA GÓI
     const { subscription, isLoading: isCreditsLoading } = useCredits();
 
@@ -41,7 +44,7 @@ export default function AnalyticsPage() {
     const [skillsViewMode, setSkillsViewMode] = useState<'cloud' | 'bar'>('cloud');
 
     useEffect(() => {
-        if (!user?.company_id || hrViewMode === 'MEMBER' || isCreditsLoading) return;
+        if (!user?.company_id || isMemberView || isCreditsLoading) return;
 
         const fetchAnalytics = async () => {
             try {
@@ -59,9 +62,9 @@ export default function AnalyticsPage() {
         } else {
             setIsLoading(false);
         }
-    }, [user?.company_id, hrViewMode, isPro, isCreditsLoading, days]);
+    }, [user?.company_id, isMemberView, isPro, isCreditsLoading, days]);
 
-    if (hrViewMode === 'MEMBER') {
+    if (isMemberView) {
         return (
             <div className="flex flex-col items-center justify-center h-[70vh] text-center">
                 <div className="w-16 h-16 bg-error-50 dark:bg-error-500/10 text-error-500 rounded-2xl flex items-center justify-center mb-4">

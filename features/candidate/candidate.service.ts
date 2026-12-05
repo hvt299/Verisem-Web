@@ -29,6 +29,14 @@ export const candidateService = {
     },
 
     /**
+     * Xóa vĩnh viễn nhiều CV (tối đa 100). CV không được phép xóa sẽ bị bỏ qua kèm lý do.
+     */
+    async bulkDeleteCVs(cvIds: string[]): Promise<{ status: string, message: string, deleted_ids: string[], skipped: { cv_id: string, reason: string }[] }> {
+        const response = await apiClient.post('/cv/bulk-delete', { cv_ids: cvIds });
+        return response.data;
+    },
+
+    /**
      * Đưa một CV từ kho vào một chiến dịch (Map to Job) và chấm điểm AI
      */
     async mapCvToJob(cvId: string, jobId: string): Promise<{ message: string, application_id: string }> {

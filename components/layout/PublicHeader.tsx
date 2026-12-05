@@ -92,12 +92,12 @@ export const getMegaJobsConfig = (t: (path: string, params?: any, fallback?: str
             title: t('common.header.mega_jobs.col_industry', undefined, 'Theo Ngành nghề hot'),
             icon: Briefcase,
             items: [
-                { label: t('common.header.mega_jobs.it_ai', undefined, 'Công nghệ thông tin / AI'), href: `${ROUTES.PUBLIC_JOBS}?industry=Công nghệ thông tin`, isHot: true },
-                { label: t('common.header.mega_jobs.business', undefined, 'Kinh doanh / Bán hàng'), href: `${ROUTES.PUBLIC_JOBS}?industry=Kinh doanh` },
-                { label: t('common.header.mega_jobs.marketing', undefined, 'Marketing / Truyền thông'), href: `${ROUTES.PUBLIC_JOBS}?industry=Marketing` },
-                { label: t('common.header.mega_jobs.finance', undefined, 'Tài chính / Kế toán'), href: `${ROUTES.PUBLIC_JOBS}?industry=Tài chính` },
-                { label: t('common.header.mega_jobs.hr', undefined, 'Hành chính / Nhân sự'), href: `${ROUTES.PUBLIC_JOBS}?industry=Nhân sự` },
-                { label: t('common.header.mega_jobs.design', undefined, 'Thiết kế / UI-UX'), href: `${ROUTES.PUBLIC_JOBS}?industry=Thiết kế` },
+                { label: t('common.header.mega_jobs.it_ai', undefined, 'Công nghệ thông tin / AI'), href: `${ROUTES.PUBLIC_JOBS}?industry=it`, isHot: true },
+                { label: t('common.header.mega_jobs.business', undefined, 'Kinh doanh / Bán hàng'), href: `${ROUTES.PUBLIC_JOBS}?industry=sales` },
+                { label: t('common.header.mega_jobs.marketing', undefined, 'Marketing / Truyền thông'), href: `${ROUTES.PUBLIC_JOBS}?industry=marketing` },
+                { label: t('common.header.mega_jobs.finance', undefined, 'Tài chính / Kế toán'), href: `${ROUTES.PUBLIC_JOBS}?industry=finance,accounting` },
+                { label: t('common.header.mega_jobs.hr', undefined, 'Hành chính / Nhân sự'), href: `${ROUTES.PUBLIC_JOBS}?industry=hr_admin_legal` },
+                { label: t('common.header.mega_jobs.design', undefined, 'Thiết kế / UI-UX'), href: `${ROUTES.PUBLIC_JOBS}?industry=design` },
             ],
         },
         {
@@ -106,8 +106,8 @@ export const getMegaJobsConfig = (t: (path: string, params?: any, fallback?: str
             items: [
                 { label: t('common.header.mega_jobs.intern', undefined, 'Thực tập sinh (Intern)'), href: `${ROUTES.PUBLIC_JOBS}?jobLevel=Intern` },
                 { label: t('common.header.mega_jobs.fresher', undefined, 'Mới tốt nghiệp (Fresher)'), href: `${ROUTES.PUBLIC_JOBS}?jobLevel=Fresher`, badge: t('common.header.badges.easy_apply', undefined, 'Dễ trúng tuyển') },
-                { label: t('common.header.mega_jobs.junior', undefined, 'Chuyên viên (Junior / Mid)'), href: `${ROUTES.PUBLIC_JOBS}?jobLevel=Junior` },
-                { label: t('common.header.mega_jobs.senior', undefined, 'Quản lý (Senior / Lead)'), href: `${ROUTES.PUBLIC_JOBS}?jobLevel=Senior` },
+                { label: t('common.header.mega_jobs.junior', undefined, 'Chuyên viên (Junior / Mid)'), href: `${ROUTES.PUBLIC_JOBS}?jobLevel=Junior,Middle` },
+                { label: t('common.header.mega_jobs.senior', undefined, 'Quản lý (Senior / Lead)'), href: `${ROUTES.PUBLIC_JOBS}?jobLevel=Senior,Lead,Manager` },
                 { label: t('common.header.mega_jobs.remote', undefined, 'Làm việc từ xa (Remote)'), href: `${ROUTES.PUBLIC_JOBS}?workMode=Remote`, badge: t('common.header.badges.trend', undefined, 'Xu hướng') },
                 { label: t('common.header.mega_jobs.hybrid', undefined, 'Làm kết hợp (Hybrid)'), href: `${ROUTES.PUBLIC_JOBS}?workMode=Hybrid` },
             ],
@@ -119,8 +119,8 @@ export const getMegaJobsConfig = (t: (path: string, params?: any, fallback?: str
                 { label: t('common.header.mega_jobs.jobs_hn', undefined, 'Việc làm tại Hà Nội'), href: `${ROUTES.PUBLIC_JOBS}?provinces=01` },
                 { label: t('common.header.mega_jobs.jobs_hcm', undefined, 'Việc làm tại TP. Hồ Chí Minh'), href: `${ROUTES.PUBLIC_JOBS}?provinces=79` },
                 { label: t('common.header.mega_jobs.jobs_dn', undefined, 'Việc làm tại Đà Nẵng'), href: `${ROUTES.PUBLIC_JOBS}?provinces=48` },
-                { label: t('common.header.mega_jobs.salary_20_50', undefined, 'Thu nhập 20 - 50 triệu'), href: `${ROUTES.PUBLIC_JOBS}?salaryRange=20-50` },
-                { label: t('common.header.mega_jobs.salary_over_50', undefined, 'Thu nhập trên 50 triệu'), href: `${ROUTES.PUBLIC_JOBS}?salaryRange=50-100`, badge: t('common.header.badges.high_salary', undefined, 'Lương cao') },
+                { label: t('common.header.mega_jobs.salary_20_50', undefined, 'Thu nhập 20 - 50 triệu'), href: `${ROUTES.PUBLIC_JOBS}?salaryRange=20000000-50000000` },
+                { label: t('common.header.mega_jobs.salary_over_50', undefined, 'Thu nhập trên 50 triệu'), href: `${ROUTES.PUBLIC_JOBS}?salaryRange=50000000-`, badge: t('common.header.badges.high_salary', undefined, 'Lương cao') },
             ],
         },
     ],
@@ -140,20 +140,20 @@ export const getMegaCompaniesConfig = (t: (path: string, params?: any, fallback?
             title: t('common.header.mega_companies.col_field', undefined, 'Theo Lĩnh vực hoạt động'),
             icon: Building2,
             items: [
-                { label: t('common.header.mega_companies.software_ai', undefined, 'Công nghệ phần mềm & AI'), href: `${ROUTES.PUBLIC_COMPANIES}?industry=Công nghệ thông tin`, isHot: true },
-                { label: t('common.header.mega_companies.finance_fintech', undefined, 'Tài chính & FinTech'), href: `${ROUTES.PUBLIC_COMPANIES}?industry=Tài chính` },
-                { label: t('common.header.mega_companies.ecommerce', undefined, 'Thương mại điện tử & Retail'), href: `${ROUTES.PUBLIC_COMPANIES}?industry=Thương mại điện tử` },
-                { label: t('common.header.mega_companies.consulting_hr', undefined, 'Dịch vụ tư vấn & Nhân sự'), href: `${ROUTES.PUBLIC_COMPANIES}?industry=Nhân sự` },
-                { label: t('common.header.mega_companies.education', undefined, 'Giáo dục & Đào tạo'), href: `${ROUTES.PUBLIC_COMPANIES}?industry=Giáo dục` },
+                { label: t('common.header.mega_companies.software_ai', undefined, 'Công nghệ phần mềm & AI'), href: `${ROUTES.PUBLIC_COMPANIES}?industry=it`, isHot: true },
+                { label: t('common.header.mega_companies.finance_fintech', undefined, 'Tài chính & FinTech'), href: `${ROUTES.PUBLIC_COMPANIES}?industry=finance` },
+                { label: t('common.header.mega_companies.ecommerce', undefined, 'Thương mại điện tử & Retail'), href: `${ROUTES.PUBLIC_COMPANIES}?industry=retail_lifestyle` },
+                { label: t('common.header.mega_companies.consulting_hr', undefined, 'Dịch vụ tư vấn & Nhân sự'), href: `${ROUTES.PUBLIC_COMPANIES}?industry=hr_admin_legal,consulting` },
+                { label: t('common.header.mega_companies.education', undefined, 'Giáo dục & Đào tạo'), href: `${ROUTES.PUBLIC_COMPANIES}?industry=education` },
             ],
         },
         {
             title: t('common.header.mega_companies.col_size', undefined, 'Theo Quy mô nhân sự'),
             icon: Users,
             items: [
-                { label: t('common.header.mega_companies.large_corp', undefined, 'Tập đoàn lớn (> 500 nhân sự)'), href: `${ROUTES.PUBLIC_COMPANIES}?size=500%2B`, badge: t('common.header.badges.top_tier', undefined, 'Top Tier') },
-                { label: t('common.header.mega_companies.medium_corp', undefined, 'Doanh nghiệp vừa (100 - 499)'), href: `${ROUTES.PUBLIC_COMPANIES}?size=100-499` },
-                { label: t('common.header.mega_companies.startup', undefined, 'Startup năng động (< 100)'), href: `${ROUTES.PUBLIC_COMPANIES}?size=1-99` },
+                { label: t('common.header.mega_companies.large_corp', undefined, 'Tập đoàn lớn (> 1000 nhân sự)'), href: `${ROUTES.PUBLIC_COMPANIES}?size=1000%2B`, badge: t('common.header.badges.top_tier', undefined, 'Top Tier') },
+                { label: t('common.header.mega_companies.medium_corp', undefined, 'Doanh nghiệp vừa (201 - 1000)'), href: `${ROUTES.PUBLIC_COMPANIES}?size=201-1000` },
+                { label: t('common.header.mega_companies.startup', undefined, 'Startup & doanh nghiệp nhỏ (≤ 200)'), href: `${ROUTES.PUBLIC_COMPANIES}?size=1-50,51-200` },
             ],
         },
         {
@@ -549,7 +549,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                                                 <ArrowRight className="w-3.5 h-3.5" />
                                                             </Link>
                                                             <Link
-                                                                href={`${ROUTES.PUBLIC_COMPANIES}?size=500%2B`}
+                                                                href={`${ROUTES.PUBLIC_COMPANIES}?size=1000%2B`}
                                                                 className="flex items-center justify-center w-full py-1 text-[11px] font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors"
                                                             >
                                                                 {t('common.header.mega_companies.view_all_large', undefined, 'Xem tập đoàn lớn →')}

@@ -558,3 +558,28 @@ p, span, a, label, li, td, th {
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
 }
 
+
+/* =========================================================
+   COMPANY LOGO MARQUEE (home page "trusted by")
+   GPU transform only; the duration comes from --marquee-duration so the speed
+   stays the same whatever the number of logos.
+   ========================================================= */
+@keyframes companyMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.company-marquee-track {
+  animation: companyMarquee var(--marquee-duration, 60s) linear infinite;
+  will-change: transform;
+}
+
+.company-marquee:hover .company-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-marquee-track {
+    animation: none;
+  }
+}

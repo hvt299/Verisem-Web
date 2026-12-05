@@ -8,6 +8,7 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { subscriptionService } from '@/features/subscription/subscription.service';
 import { useAuthStore } from '@/store/useAuthStore';
+import { UserRole } from '@/types';
 import CheckoutModal from '@/components/billing/CheckoutModal';
 import DowngradeBlockedModal, { DowngradeBlockedInfo, isDowngradeBlocked } from '@/components/billing/DowngradeBlockedModal';
 import PlanCard from '@/components/billing/PlanCard';
@@ -51,6 +52,9 @@ export default function HrBillingPage() {
     const [downgradeBlocked, setDowngradeBlocked] = useState<DowngradeBlockedInfo | null>(null);
     const [cycleFilter, setCycleFilter] = useState<'monthly' | 'yearly' | 'topup'>('monthly');
 
+    // Mua gói tiêu tiền của công ty nên chỉ HR Owner được làm (kể cả khi Owner đang ở chế độ Member).
+    const isMember = user?.role === UserRole.HR_MEMBER;
+
     const currentPlanTier = plans.find((p: any) => p.plan_code === planInfo?.current_plan_code)?.tier_level ?? (planInfo?.tier_level || 0);
 
     if (isMyPlanLoading || isPlansLoading) {
@@ -62,6 +66,10 @@ export default function HrBillingPage() {
     }
 
     const handleSubscribe = async (plan: any) => {
+        if (isMember) {
+            toast.error('Chỉ HR Owner mới được mua gói cước cho công ty.');
+            return;
+        }
         if (plan.current_price === 0) {
             if (currentPlanTier > 0) {
                 setDowngradeBlocked({
@@ -100,7 +108,11 @@ export default function HrBillingPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div>
                     <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Quản lý Gói cước & Credit</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Nâng cấp không gian làm việc để mở khóa toàn bộ sức mạnh AI.</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        {isMember
+                            ? 'Bạn đang xem với quyền HR Member. Chỉ HR Owner của công ty mới được mua hoặc nâng cấp gói.'
+                            : 'Nâng cấp không gian làm việc để mở khóa toàn bộ sức mạnh AI.'}
+                    </p>
                 </div>
             </div>
 

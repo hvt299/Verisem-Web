@@ -245,7 +245,8 @@
     },
     "downgrade_blocked": "Cannot downgrade to Free plan while current plan is still active.",
     "free_active_default": "Free plan is active by default.",
-    "checkout_error": "Could not create checkout session."
+    "checkout_error": "Could not create checkout session.",
+    "member_cannot_buy": "Only the HR Owner can buy plans for the company."
   },
   "blog": {
     "hero": {
