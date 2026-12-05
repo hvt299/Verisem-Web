@@ -1,33 +1,23 @@
 import axios from 'axios';
-import Cookies from 'js-cookie';
 import toast from 'react-hot-toast';
-import { clearAllAuthData } from './auth-utils';
+import { clearAllAuthData, clearServerSession } from './auth-utils';
 import { ROUTES } from '../constants/routes';
+import { API_BASE_URL } from './api-base';
 
+// SEC-03: same-origin calls through the Next.js proxy (middleware.ts). The session is the
+// backend's httpOnly cookie, sent by the browser automatically; no token is kept in JS.
 const apiClient = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1',
+    baseURL: API_BASE_URL,
     withCredentials: true,
     headers: {
         'Content-Type': 'application/json',
     },
 });
 
-// Request Interceptor: Tự động đính kèm token
-apiClient.interceptors.request.use(
-    (config) => {
-        const token = Cookies.get('token');
-        if (token && config.headers) {
-            config.headers.Authorization = `Bearer ${token}`;
-        }
-        return config;
-    },
-    (error) => Promise.reject(error)
-);
-
 // Response Interceptor: Xử lý lỗi toàn cục (Global Error Handling)
 apiClient.interceptors.response.use(
     (response) => response,
-    (error) => {
+    async (error) => {
         // Bỏ qua nếu là request từ Server Side (Next.js)
         if (typeof window === 'undefined') return Promise.reject(error);
 
@@ -40,9 +30,15 @@ apiClient.interceptors.response.use(
             : (Array.isArray(errorDetail) ? errorDetail[0]?.msg : null);
 
         if (status === 401) {
+            const url: string = error.config?.url || '';
+            const isLoginAttempt = ['/auth/login', '/auth/google', '/auth/linkedin'].some(p => url.includes(p));
             clearAllAuthData();
+            // A rejected session cookie (expired, revoked, issued before SEC-04) is httpOnly, so
+            // only the API can delete it. Without this, middleware.ts would keep sending the user
+            // from /login back to the dashboard.
+            if (!isLoginAttempt) await clearServerSession();
             // Bỏ qua chuyển hướng nếu đang kiểm tra phiên (/auth/me) hoặc người dùng đang ở các trang công khai (public)
-            const isAuthCheck = error.config?.url?.includes('/auth/me');
+            const isAuthCheck = url.includes('/auth/me');
             const pathname = window.location.pathname;
             const isProtectedPage = pathname.startsWith('/admin') || pathname.startsWith('/hr') || pathname.startsWith('/applicant');
 

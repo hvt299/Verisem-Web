@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import Cookies from 'js-cookie';
 import apiClient from '@/lib/api-client';
 import { clearAllAuthData } from '@/lib/auth-utils';
 import { User, UserRole } from '@/types';
@@ -17,7 +16,7 @@ interface AuthState {
     toggleSavedCompany: (companyId: string) => void;
     toggleSavedProfile: (profileId: string) => void;
     initAuth: () => Promise<void>;
-    login: (token: string, router: any) => Promise<void>;
+    login: (router: any) => Promise<void>;
     logout: (router: any) => void;
     updateUser: (userData: Partial<User>) => void;
 }
@@ -94,10 +93,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         }
     },
 
-    login: async (token: string, router: any) => {
+    // Called after a successful login request: the API has already set the httpOnly session
+    // cookie (SEC-03), so this only loads the user and redirects.
+    login: async (router: any) => {
         set({ loading: true });
-        // Fallback for non-HttpOnly client side
-        Cookies.set('token', token, { expires: 1, path: '/' });
 
         try {
             const res = await apiClient.get('/auth/me');

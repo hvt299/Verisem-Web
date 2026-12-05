@@ -84,7 +84,6 @@ Hệ thống được phát triển trên nền tảng công nghệ Front-end hi
 | **[TanStack React Query](https://tanstack.com/query/latest)** | `^5.104.5` | Quản lý trạng thái bất đồng bộ từ máy chủ (Server State), lưu đệm và cập nhật dữ liệu tự động |
 | **[Zustand](https://zustand.docs.pmnd.rs/)** | `^5.0.16` | Quản lý trạng thái Client tập trung (`useAuthStore`, `useHRViewStore`, `useUIStore`) |
 | **[Axios](https://axios-http.com/)** | `^1.20.0` | Tầng giao tiếp HTTP Client có cài đặt Interceptors tự động đính kèm Token và xử lý lỗi |
-| **[js-cookie](https://github.com/js-cookie/js-cookie)** | `^3.0.5` | Điều phối lưu trữ Access Token an toàn trên trình duyệt |
 
 ---
 
@@ -203,8 +202,10 @@ npm install
 Tạo tệp `.env.local` tại thư mục gốc của dự án:
 
 ```env
-# Địa chỉ máy chủ Backend API
-NEXT_PUBLIC_API_URL=http://localhost:8000
+# Địa chỉ máy chủ Backend API (chỉ phía server, không có /api/v1); middleware.ts chuyển /api/v1/* tới đây
+BACKEND_ORIGIN=http://localhost:8000
+# Trùng PROXY_SHARED_SECRET của backend (để API giới hạn tần suất theo IP thật của trình duyệt)
+PROXY_SHARED_SECRET=
 
 # Google OAuth 2.0 Client ID
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id_here.apps.googleusercontent.com
@@ -302,10 +303,9 @@ Verisem-Web/
 
 ## 6. Kết nối Backend API Service
 
-Ứng dụng Frontend được thiết kế để kết nối trực tiếp với **Verisem API Core** (chạy tại cổng mặc định `8000`):
-* Cấu hình chia sẻ tài nguyên (CORS) đã được mở và kiểm soát an toàn từ phía máy chủ.
-* Các yêu cầu HTTP bảo mật tự động được đóng gói kèm `Authorization: Bearer <token>` thông qua Axios Interceptors.
-* Đảm bảo cập nhật chính xác địa chỉ API trong tệp cấu hình: `NEXT_PUBLIC_API_URL=http://localhost:8000`.
+Trình duyệt gọi API tại `/api/v1/*` trên chính domain của web; `middleware.ts` chuyển tiếp tới **Verisem API Core** (`BACKEND_ORIGIN`, mặc định `http://localhost:8000`):
+* Phiên đăng nhập là cookie `token` httpOnly do API đặt. JavaScript không đọc được token; web không tự lưu token và không gửi header `Authorization`.
+* Proxy gửi kèm IP thật của trình duyệt và `PROXY_SHARED_SECRET`, để API giới hạn tần suất theo từng người dùng.
 
 ---
 

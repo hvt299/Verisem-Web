@@ -8,13 +8,13 @@ import { ROUTES } from '@/constants/routes';
 export function useAuthFlow() {
     const [isLoading, setIsLoading] = useState(false);
     const router = useRouter();
-    const { login: setAuthToken } = useAuthStore();
+    const { login: completeLogin } = useAuthStore();
 
     const login = async (payload: any) => {
         setIsLoading(true);
         try {
-            const res = await authService.login(payload);
-            setAuthToken(res.access_token, router);
+            await authService.login(payload);  // the API sets the httpOnly session cookie
+            await completeLogin(router);
             toast.success('Đăng nhập thành công!');
             return true;
         } catch (err: any) {
@@ -60,7 +60,7 @@ export function useAuthFlow() {
                 return { requireRole: true };
             }
 
-            setAuthToken(res.data.access_token, router);
+            await completeLogin(router);
             toast.success(actionType === 'login' ? 'Đăng nhập thành công!' : 'Đăng ký thành công!');
             return { success: true };
         } catch (err: any) {
