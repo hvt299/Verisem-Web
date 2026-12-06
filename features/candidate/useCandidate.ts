@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { candidateService } from './candidate.service';
 import { jobService } from '@/features/job/job.service';
-import { CV, Job, JobStatus } from '@/types';
+import { PoolCandidate, Job, JobStatus } from '@/types';
 import toast from 'react-hot-toast';
 import { useCredits } from '@/hooks/useCredits';
 
@@ -13,15 +13,16 @@ const apiDetail = (error: unknown): string | undefined => {
 
 export function useTalentPool() {
     const { checkCredits, invalidateCredits } = useCredits();
-    const [candidates, setCandidates] = useState<CV[]>([]);
+    const [candidates, setCandidates] = useState<PoolCandidate[]>([]);
     const [jobs, setJobs] = useState<Job[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isUploading, setIsUploading] = useState(false);
     const [isMapping, setIsMapping] = useState(false);
     const [uploadProgress, setUploadProgress] = useState({ current: 0, total: 0 });
 
-    const fetchData = useCallback(async () => {
-        setIsLoading(true);
+    /** silent: tải lại mà không thay cả trang bằng vòng xoay (sau khi xóa) */
+    const fetchData = useCallback(async (silent: boolean = false) => {
+        if (!silent) setIsLoading(true);
         try {
             const [cvData, jobData] = await Promise.all([
                 candidateService.getCandidatePool(),
@@ -84,7 +85,7 @@ export function useTalentPool() {
         try {
             await candidateService.deleteCV(cvId);
             toast.success("Đã xóa vĩnh viễn CV!");
-            setCandidates(prev => prev.filter(cv => cv.id !== cvId));
+            await fetchData(true);
         } catch (error) {
             toast.error(apiDetail(error) || "Lỗi khi xóa CV");
         }
@@ -102,8 +103,7 @@ export function useTalentPool() {
         if (!confirm(`Xóa vĩnh viễn ${cvIds.length} CV đã chọn? Ứng viên tương ứng cũng sẽ bị gỡ khỏi các chiến dịch.`)) return [];
         try {
             const res = await candidateService.bulkDeleteCVs(cvIds);
-            const deleted = new Set(res.deleted_ids);
-            setCandidates(prev => prev.filter(cv => !deleted.has(cv.id)));
+            if (res.deleted_ids.length > 0) await fetchData(true);
             if (res.deleted_ids.length > 0) toast.success(`Đã xóa ${res.deleted_ids.length} CV.`);
             if (res.skipped.length > 0) {
                 const reasons = Array.from(new Set(res.skipped.map(s => s.reason))).join(' · ');
@@ -166,8 +166,22 @@ export function useTalentPool() {
         }
     };
 
+    /** Gắn nhãn/ghi chú cho một người; trả về true nếu thành công. */
+    const savePoolLabels = async (row: PoolCandidate, tags: string[], note: string | null) => {
+        try {
+            const res = await candidateService.setPoolLabels(row.pool_key, tags, note);
+            setCandidates(prev => prev.map(c => c.pool_key === row.pool_key ? { ...c, tags: res.tags, pool_note: note } : c));
+            toast.success("Đã cập nhật nhãn");
+            return true;
+        } catch (error) {
+            toast.error(apiDetail(error) || "Lỗi khi lưu nhãn");
+            return false;
+        }
+    };
+
     return {
         candidates,
+        savePoolLabels,
         jobs,
         isLoading,
         isUploading,
@@ -178,6 +192,6 @@ export function useTalentPool() {
         bulkDeleteCVs,
         mapCvToJob,
         mapMultipleCvsToJob,
-        refetch: fetchData
+        refetch: () => fetchData()
     };
 }

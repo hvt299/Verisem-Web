@@ -1,5 +1,14 @@
 import apiClient from '@/lib/api-client';
 
+export interface Department {
+    id: string;
+    company_id: string;
+    name: string;
+    description?: string | null;
+    member_count: number;
+    job_count: number;
+}
+
 export const companyService = {
     lookupTax: async (taxCode: string) => {
         const response = await apiClient.get(`/companies/lookup-tax/${taxCode}`);
@@ -18,6 +27,32 @@ export const companyService = {
 
     getMembers: async () => {
         const response = await apiClient.get('/companies/members');
+        return response.data;
+    },
+
+    // ---- Phòng ban (P3 nhóm 3): chỉ là nhãn tổ chức, không dùng để phân quyền ----
+    getDepartments: async (): Promise<Department[]> => {
+        const response = await apiClient.get('/companies/departments');
+        return response.data;
+    },
+
+    createDepartment: async (name: string, description?: string): Promise<Department> => {
+        const response = await apiClient.post('/companies/departments', { name, description: description || null });
+        return response.data;
+    },
+
+    updateDepartment: async (id: string, payload: { name?: string; description?: string | null }) => {
+        const response = await apiClient.patch(`/companies/departments/${id}`, payload);
+        return response.data;
+    },
+
+    deleteDepartment: async (id: string) => {
+        const response = await apiClient.delete(`/companies/departments/${id}`);
+        return response.data;
+    },
+
+    setMemberDepartment: async (userId: string, departmentId: string | null) => {
+        const response = await apiClient.patch(`/companies/members/${userId}/department`, { department_id: departmentId });
         return response.data;
     },
 

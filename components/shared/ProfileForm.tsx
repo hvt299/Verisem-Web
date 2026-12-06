@@ -377,6 +377,23 @@ export default function ProfileForm() {
                         </>
                     )}
 
+                    {/* Săn ứng viên (P3 nhóm 3): ứng viên chủ động cho nhà tuyển dụng tìm thấy */}
+                    {isApplicant && (
+                        <label className="flex items-start justify-between gap-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 cursor-pointer">
+                            <span>
+                                <span className="block text-sm font-bold text-slate-700 dark:text-slate-200">{t('applicant.profile_form.searchable')}</span>
+                                <span className="block text-xs text-slate-500 dark:text-slate-400 mt-1">{t('applicant.profile_form.searchable_hint')}</span>
+                            </span>
+                            <input
+                                type="checkbox"
+                                role="switch"
+                                checked={!!profile.is_searchable}
+                                onChange={(e) => setProfile((prev: any) => ({ ...prev, is_searchable: e.target.checked }))}
+                                className="mt-1 w-5 h-5 accent-primary-600 shrink-0 cursor-pointer"
+                            />
+                        </label>
+                    )}
+
                     {/* BIO */}
                     <div className="space-y-2">
                         <label className="text-sm font-bold text-slate-700 dark:text-slate-300">{t('applicant.profile_form.bio')}</label>

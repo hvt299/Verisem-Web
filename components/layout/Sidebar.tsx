@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Briefcase, Users, FolderOpen, FileText, ClipboardCheck, Home, BarChart2, Settings, HelpCircle, ChevronLeft, ChevronRight, Hexagon, X, Building2, ShieldCheck, ArrowRightLeft, MessageSquare, Sliders, CreditCard, Star, Map, History, FileSignature, Bookmark, Heart, Mail, Send, Newspaper } from "lucide-react";
+import { LayoutDashboard, Briefcase, Users, FolderOpen, FileText, ClipboardCheck, Home, BarChart2, Settings, HelpCircle, ChevronLeft, ChevronRight, Hexagon, X, Building2, ShieldCheck, ArrowRightLeft, MessageSquare, Sliders, CreditCard, Star, Map, History, FileSignature, Bookmark, Heart, Mail, Send, Newspaper, Search, Flag } from "lucide-react";
 import { useState } from "react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useHRViewStore } from "@/store/useHRViewStore";
@@ -68,7 +68,13 @@ export default function Sidebar({
             href: ROUTES.HR_CANDIDATES
         },
         {
-            name: "Hồ sơ đã lưu",
+            name: "Săn ứng viên",
+            icon: Search,
+            href: ROUTES.HR_TALENT_DISCOVERY,
+            requiredTierLevel: 1
+        },
+        {
+            name: "Ứng viên săn được",
             icon: Bookmark,
             href: ROUTES.HR_SAVED_PROFILES
         }
@@ -92,7 +98,8 @@ export default function Sidebar({
         { name: "Quản lý CV", icon: FileText, href: ROUTES.ADMIN_CVS },
         { name: "Quản lý thư", icon: FileSignature, href: ROUTES.ADMIN_COVER_LETTERS },
         { name: "Quản lý blog", icon: Newspaper, href: ROUTES.ADMIN_BLOGS },
-        { name: "Hỗ trợ người dùng", icon: MessageSquare, href: ROUTES.ADMIN_SUPPORT_TICKETS }
+        { name: "Hỗ trợ người dùng", icon: MessageSquare, href: ROUTES.ADMIN_SUPPORT_TICKETS },
+        { name: "Báo cáo vi phạm", icon: Flag, href: ROUTES.ADMIN_REPORTS }
     ];
 
     const adminSystemMenu: MenuItem[] = [

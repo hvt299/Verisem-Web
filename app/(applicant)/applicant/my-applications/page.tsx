@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { FileText, Building2, Calendar, Eye, ExternalLink, Briefcase, ChevronRight, Search, ChevronLeft } from 'lucide-react';
+import { FileText, Building2, Calendar, Eye, ExternalLink, Briefcase, ChevronRight, Search, ChevronLeft, Undo2, CalendarClock } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import apiClient from '@/lib/api-client';
@@ -42,6 +42,26 @@ export default function MyApplicationsPage() {
     useEffect(() => {
         setCurrentPage(1);
     }, [searchTerm]);
+
+    const [withdrawingId, setWithdrawingId] = useState<string | null>(null);
+    const WITHDRAWABLE = ['new', 'reviewing', 'interview', 'offered'];
+
+    const withdraw = async (app: any) => {
+        if (!confirm(t('applicant.my_applications.withdraw_confirm', { job: app.job_title }))) return;
+        setWithdrawingId(app.id);
+        try {
+            await apiClient.post(`/apply/applications/${app.id}/withdraw`);
+            setApplications(prev => prev.map(a => a.id === app.id ? {
+                ...a, status: 'withdrawn',
+                interviews: (a.interviews || []).map((r: any) => r.status === 'scheduled' ? { ...r, status: 'cancelled' } : r),
+            } : a));
+            toast.success(t('applicant.my_applications.withdraw_done'));
+        } catch (error: any) {
+            toast.error(error?.response?.data?.detail || t('applicant.my_applications.withdraw_error'));
+        } finally {
+            setWithdrawingId(null);
+        }
+    };
 
     if (isLoading) {
         return (
@@ -135,6 +155,23 @@ export default function MyApplicationsPage() {
                                                 CV: {cvSnapshot.display_name || cvSnapshot.filename || t('applicant.common.unknown')}
                                             </span>
                                         </div>
+                                        {(app.interviews || []).filter((r: any) => r.status === 'scheduled').map((r: any) => (
+                                            <div key={r.id} className="pt-3 border-t border-slate-200 dark:border-slate-700 text-sm space-y-1">
+                                                <p className="flex items-center gap-2.5 font-bold text-purple-700 dark:text-purple-300">
+                                                    <CalendarClock className="w-4 h-4 shrink-0" />
+                                                    {t('applicant.my_applications.interview_at', {
+                                                        round: r.round_name,
+                                                        time: new Date(r.scheduled_time).toLocaleString(language === 'EN' ? 'en-US' : 'vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                                                    })}
+                                                </p>
+                                                {r.location && <p className="pl-6.5 text-xs text-slate-500 dark:text-slate-400">{r.location}</p>}
+                                                {r.meeting_url && /^https?:\/\//i.test(r.meeting_url) && (
+                                                    <a href={r.meeting_url} target="_blank" rel="noopener noreferrer" className="pl-6.5 text-xs font-bold text-primary-600 hover:underline block truncate">
+                                                        {t('applicant.my_applications.interview_join')}
+                                                    </a>
+                                                )}
+                                            </div>
+                                        ))}
                                     </div>
 
                                     {/* Footer Hành động */}
@@ -145,6 +182,17 @@ export default function MyApplicationsPage() {
                                         >
                                             <Eye className="w-4 h-4" /> {t('applicant.my_applications.view_cv')}
                                         </button>
+
+                                        {WITHDRAWABLE.includes(app.status || 'new') && (
+                                            <button
+                                                onClick={() => withdraw(app)}
+                                                disabled={withdrawingId === app.id}
+                                                className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-rose-600 transition-colors disabled:opacity-50"
+                                                title={t('applicant.my_applications.withdraw')}
+                                            >
+                                                <Undo2 className="w-4 h-4" /> {t('applicant.my_applications.withdraw')}
+                                            </button>
+                                        )}
 
                                         <Link
                                             href={ROUTES.PUBLIC_JOB_DETAIL(app.job_id)}

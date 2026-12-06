@@ -412,5 +412,29 @@
     "heading2": "Heading 2",
     "heading3": "Heading 3",
     "placeholder": "Enter content..."
+  },
+  "report": {
+    "button": "Report",
+    "title_job": "Report this job",
+    "title_company": "Report this company",
+    "intro": "Reports are reviewed by an administrator. Your details are not shared with the employer.",
+    "reason": "Reason",
+    "description": "Details",
+    "description_placeholder": "Describe what looks wrong (at least 10 characters)",
+    "email": "Email for our reply",
+    "submit": "Send report",
+    "cancel": "Cancel",
+    "success": "Report sent. Thank you!",
+    "error": "Could not send the report",
+    "too_short": "Details need at least 10 characters",
+    "email_required": "Please enter your email",
+    "reasons": {
+      "scam": "Scam / charging candidates",
+      "fake": "False information",
+      "spam": "Spam / duplicate posting",
+      "offensive": "Offensive or discriminatory content",
+      "other": "Other"
+    },
+    "title_review": "Report this review"
   }
 }

@@ -9,6 +9,7 @@ import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { useTheme } from 'next-themes';
 import { JobFormData } from '@/types';
 import { toLocalDateInput } from '@/components/jobs/JobCampaignForm/job-form.utils';
+import { useDepartments } from '@/features/company/useDepartments';
 
 interface Step1Props {
     formData: JobFormData;
@@ -18,6 +19,7 @@ interface Step1Props {
 export default function Step1Basic({ formData, setFormData }: Step1Props) {
     const { theme } = useTheme();
     const isDark = theme === 'dark';
+    const { departments } = useDepartments();
 
     // ---------------------------------------------------------
     // Subscription / HOT Job permission
@@ -260,6 +262,19 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
                             </span>
                         </div>
                     </div>
+
+                    {/* Department (P3 group 3): an organisational label, only when the company has departments */}
+                    {departments.length > 0 && (
+                        <div>
+                            <label htmlFor="job-department" className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">
+                                Phòng ban
+                            </label>
+                            <select id="job-department" value={formData.department_id || ''} onChange={e => updateField('department_id', e.target.value || null)} className="w-full p-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none dark:text-white shadow-sm transition-all focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10">
+                                <option value="">Chưa xếp phòng</option>
+                                {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+                            </select>
+                        </div>
+                    )}
 
                     {/* Deadline */}
                     <div>

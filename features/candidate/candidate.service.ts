@@ -1,12 +1,67 @@
 import apiClient from '@/lib/api-client';
-import { CV } from '@/types';
+import { PoolCandidate } from '@/types';
+
+/** Một ứng viên tìm được khi Săn ứng viên (không có email/SĐT). */
+export interface DiscoveredCandidate {
+    applicant_user_id: string;
+    full_name: string;
+    /** Gói ứng viên Pro/VIP (has_pro_badge). */
+    has_pro_badge?: boolean;
+    headline: string;
+    location: string | null;
+    expected_salary_min: number | null;
+    expected_salary_max: number | null;
+    years_of_experience: number | null;
+    education_level: string | null;
+    total_score: number;
+    match_tier: string | null;
+    matched_skills: string[];
+    missing_skills: string[];
+    already_applied: boolean;
+    is_saved: boolean;
+    invited: boolean;
+}
+
+export interface DiscoveryResult {
+    cached: boolean;
+    charged?: number;
+    generated_at?: string;
+    total_scanned?: number;
+    results: DiscoveredCandidate[] | null;
+}
+
+/** Ứng viên săn được (đã lưu). Email/SĐT chỉ có khi ứng viên đã nộp đơn vào công ty. */
+export interface HuntedCandidate {
+    id: string;
+    applicant_user_id: string;
+    full_name: string;
+    has_pro_badge?: boolean;
+    headline?: string | null;
+    expected_salary_min?: number | null;
+    expected_salary_max?: number | null;
+    is_searchable: boolean;
+    has_applied: boolean;
+    email: string | null;
+    phone: string | null;
+    notes?: string | null;
+    invitations: { job_id: string; job_title?: string; invited_at: string }[];
+    created_at?: string;
+}
 
 export const candidateService = {
     /**
-     * Lấy danh sách toàn bộ CV trong Talent Pool
+     * Kho hồ sơ: mỗi dòng là một người, từ CV do HR tải lên và/hoặc đơn ứng tuyển vào job của công ty
      */
-    async getCandidatePool(): Promise<CV[]> {
-        const response = await apiClient.get<CV[]>('/cv/pool');
+    async getCandidatePool(): Promise<PoolCandidate[]> {
+        const response = await apiClient.get<PoolCandidate[]>('/cv/pool');
+        return response.data;
+    },
+
+    /**
+     * Gắn nhãn và ghi chú cho một người trong kho (thay cho nút "Lưu hồ sơ" cũ)
+     */
+    async setPoolLabels(poolKey: string, tags: string[], note: string | null): Promise<{ status: string, tags: string[] }> {
+        const response = await apiClient.put('/cv/pool/labels', { pool_key: poolKey, tags, note });
         return response.data;
     },
 
@@ -49,6 +104,37 @@ export const candidateService = {
      */
     async mapMultipleCvsToJob(cvIds: string[], jobId: string): Promise<{ message: string, successful_maps: number, errors: string[] }> {
         const response = await apiClient.post(`/cv/map-batch`, { cv_ids: cvIds, job_id: jobId });
+        return response.data;
+    },
+
+    /** Kết quả Săn ứng viên lần trước của job (không trừ credit), hoặc results = null */
+    async getLastDiscovery(jobId: string): Promise<DiscoveryResult> {
+        const response = await apiClient.get(`/cv/talent-pool/discover/${jobId}`);
+        return response.data;
+    },
+
+    /** Chạy Săn ứng viên cho job: trừ credit nếu không có kết quả còn hạn, hoặc khi refresh */
+    async discoverTalents(jobId: string, refresh: boolean = false): Promise<DiscoveryResult> {
+        const response = await apiClient.post('/cv/talent-pool/discover', { job_id: jobId, refresh });
+        return response.data;
+    },
+
+    async getHuntedCandidates(): Promise<HuntedCandidate[]> {
+        const response = await apiClient.get('/cv/talent-pool/bookmarked');
+        return response.data;
+    },
+
+    async saveHuntedCandidate(applicantUserId: string): Promise<void> {
+        await apiClient.post('/cv/talent-pool/bookmark', { applicant_user_id: applicantUserId });
+    },
+
+    async removeHuntedCandidate(applicantUserId: string): Promise<void> {
+        await apiClient.delete(`/cv/talent-pool/bookmark/${applicantUserId}`);
+    },
+
+    /** Mời ứng tuyển: thông báo + email kèm link tới job */
+    async inviteCandidate(applicantUserId: string, jobId: string): Promise<{ status: string, message: string }> {
+        const response = await apiClient.post('/cv/talent-pool/invite', { applicant_user_id: applicantUserId, job_id: jobId });
         return response.data;
     }
 };

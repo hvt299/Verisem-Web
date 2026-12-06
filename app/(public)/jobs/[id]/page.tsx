@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { jobService } from '@/features/job/job.service';
 import apiClient from '@/lib/api-client';
 import { Job, Company } from '@/types';
-import { Building2, MapPin, Briefcase, ChevronLeft, UploadCloud, Loader2, DollarSign, Clock, GraduationCap, CheckCircle2, Star, FileText, Zap, Flame, CalendarDays, Users, Share2, Timer, UserCheck, XCircle, Heart, Globe, ExternalLink, Send, Eye, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Building2, MapPin, Briefcase, ChevronLeft, UploadCloud, Loader2, DollarSign, Clock, GraduationCap, CheckCircle2, Star, FileText, Zap, Flame, CalendarDays, Users, Share2, Timer, UserCheck, XCircle, Heart, Globe, ExternalLink, Send, Eye, Sparkles, ArrowUpRight, Flag } from 'lucide-react';
+import ReportModal from '@/components/modals/ReportModal';
 import toast from 'react-hot-toast';
 import PublicHeader from '@/components/layout/PublicHeader';
 import PublicFooter from '@/components/layout/PublicFooter';
@@ -31,6 +32,7 @@ export default function PublicJobDetailPage() {
 
     const [job, setJob] = useState<Job | null>(null);
     const [company, setCompany] = useState<Company | null>(null);
+    const [isReportOpen, setIsReportOpen] = useState(false);
     const [relatedJobs, setRelatedJobs] = useState<Job[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isScrolled, setIsScrolled] = useState(false);
@@ -50,7 +52,7 @@ export default function PublicJobDetailPage() {
                 setIsLoading(false);
 
                 if (jobData.company_id) {
-                    apiClient.get(`/companies/public/${jobData.company_id}`)
+                    apiClient.get(`/companies/public/${jobData.company_id}`, { params: { track: false } }) // not a company page view
                         .then((res) => setCompany(res.data))
                         .catch(() => console.warn('Không thể tải thông tin công ty'));
                 }
@@ -248,6 +250,11 @@ export default function PublicJobDetailPage() {
                                     {getDeadlineCountdown(job.deadline)}
                                 </span>
                             )}
+
+                            <button type="button" onClick={() => setIsReportOpen(true)} className="ml-auto inline-flex items-center gap-1.5 text-slate-400 hover:text-rose-500 transition-colors">
+                                <Flag className="w-3.5 h-3.5" />
+                                {t('common.report.button', undefined, 'Báo cáo vi phạm')}
+                            </button>
                         </div>
                     </div>
                 </section>
@@ -528,6 +535,7 @@ export default function PublicJobDetailPage() {
             </div>
 
             <div className="lg:hidden h-24 bg-slate-50 dark:bg-slate-950" />
+            {isReportOpen && <ReportModal targetType="job" targetId={job.id} targetName={job.title} onClose={() => setIsReportOpen(false)} />}
             <PublicFooter />
         </div>
     );

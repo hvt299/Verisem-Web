@@ -671,7 +671,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                         </span>
 
                                         {planInfo?.current_plan && role !== UserRole.ADMIN && (
-                                            <span className={cn('rounded-sm border px-1.5 py-0.5 text-[8px] font-black uppercase tracking-wider shadow-sm', planBadgeConfig.bg, planBadgeConfig.text, planBadgeConfig.border)}>
+                                            <span title={planInfo.current_plan} className={cn('max-w-28 truncate rounded-sm border px-1.5 py-0.5 text-[8px] font-black uppercase tracking-wider shadow-sm', planBadgeConfig.bg, planBadgeConfig.text, planBadgeConfig.border)}>
                                                 {planInfo.current_plan.replace('HR ', '').replace('App ', '')}
                                             </span>
                                         )}
@@ -689,7 +689,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-0">
                                                 <div className="min-w-0 sm:pr-3">
                                                     <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-400">{t('common.header.user_menu.current_plan', undefined, 'Gói hiện tại')}</span>
-                                                    <span className="mt-0.5 block text-xs font-bold text-blue-600 dark:text-blue-400 leading-snug" title={planInfo.current_plan}>{planInfo.current_plan}</span>
+                                                    <span className="mt-0.5 block truncate text-xs font-bold text-blue-600 dark:text-blue-400" title={planInfo.current_plan}>{planInfo.current_plan}</span>
                                                 </div>
 
                                                 <div className="border-t border-slate-200 pt-2 sm:border-l sm:border-t-0 sm:px-3 sm:pt-0 dark:border-slate-700">
@@ -705,7 +705,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                                         <CalendarDays className="h-3.5 w-3.5 text-blue-500" />
                                                         <span className="text-[9px] font-bold uppercase tracking-wide text-slate-400">{t('common.header.user_menu.expiry', undefined, 'Thời hạn')}</span>
                                                     </div>
-                                                    <span className="mt-0.5 block text-xs font-bold text-slate-700 dark:text-slate-200 leading-snug">{formatSubscriptionDate(planInfo.end_date)}</span>
+                                                    <span className="mt-0.5 block truncate text-xs font-bold text-slate-700 dark:text-slate-200">{planInfo.end_date ? formatSubscriptionDate(planInfo.end_date) : t('common.header.app.no_expiry')}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -908,10 +908,10 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                             <div className="flex items-center justify-between gap-3">
                                                 <div className="min-w-0">
                                                     <span className="block text-[9px] font-black uppercase tracking-wider text-slate-400">{t('common.header.user_menu.current_plan', undefined, 'Gói hiện tại')}</span>
-                                                    <span className="block text-sm font-black text-blue-600 dark:text-blue-400 leading-snug">{planInfo.current_plan}</span>
+                                                    <span className="block truncate text-sm font-black text-blue-600 dark:text-blue-400" title={planInfo.current_plan}>{planInfo.current_plan}</span>
                                                 </div>
 
-                                                <span className={cn('shrink-0 rounded-md border px-2 py-1 text-[9px] font-black uppercase', planBadgeConfig.bg, planBadgeConfig.text, planBadgeConfig.border)}>
+                                                <span className={cn('max-w-28 shrink-0 truncate rounded-md border px-2 py-1 text-[9px] font-black uppercase', planBadgeConfig.bg, planBadgeConfig.text, planBadgeConfig.border)}>
                                                     {planInfo.current_plan.replace('HR ', '').replace('App ', '')}
                                                 </span>
                                             </div>
@@ -930,7 +930,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                                         <CalendarDays className="h-3.5 w-3.5 text-blue-500" />
                                                         <span className="text-[9px] font-bold uppercase text-slate-400">{t('common.header.user_menu.expiry', undefined, 'Thời hạn')}</span>
                                                     </div>
-                                                    <span className="text-sm font-black text-slate-800 dark:text-white">{formatSubscriptionDate(planInfo.end_date)}</span>
+                                                    <span className="block truncate text-sm font-black text-slate-800 dark:text-white">{planInfo.end_date ? formatSubscriptionDate(planInfo.end_date) : t('common.header.app.no_expiry')}</span>
                                                 </div>
                                             </div>
                                         </div>

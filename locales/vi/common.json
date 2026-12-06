@@ -412,5 +412,29 @@
     "heading2": "Tiêu đề 2",
     "heading3": "Tiêu đề 3",
     "placeholder": "Nhập nội dung..."
+  },
+  "report": {
+    "button": "Báo cáo vi phạm",
+    "title_job": "Báo cáo tin tuyển dụng",
+    "title_company": "Báo cáo công ty",
+    "intro": "Báo cáo sẽ được Quản trị viên xem xét. Thông tin của bạn không được chia sẻ cho nhà tuyển dụng.",
+    "reason": "Lý do",
+    "description": "Mô tả chi tiết",
+    "description_placeholder": "Mô tả điều bạn thấy không đúng (tối thiểu 10 ký tự)",
+    "email": "Email nhận phản hồi",
+    "submit": "Gửi báo cáo",
+    "cancel": "Hủy",
+    "success": "Đã gửi báo cáo. Cảm ơn bạn!",
+    "error": "Không gửi được báo cáo",
+    "too_short": "Mô tả cần ít nhất 10 ký tự",
+    "email_required": "Vui lòng nhập email",
+    "reasons": {
+      "scam": "Lừa đảo / thu phí ứng viên",
+      "fake": "Thông tin sai sự thật",
+      "spam": "Spam / đăng trùng lặp",
+      "offensive": "Nội dung phản cảm, phân biệt đối xử",
+      "other": "Khác"
+    },
+    "title_review": "Báo cáo đánh giá"
   }
 }

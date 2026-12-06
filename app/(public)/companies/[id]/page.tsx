@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { useParams, useRouter, notFound } from 'next/navigation';
-import { Building2, MapPin, Users, Star, Eye, Globe, FileText, CheckCircle2, Briefcase, ChevronLeft, Loader2, XCircle, Share2, ShieldCheck, Map, Zap, DollarSign, Calendar, Heart, Image as ImageIcon } from 'lucide-react';
+import { Building2, MapPin, Users, Star, Eye, Globe, FileText, CheckCircle2, Briefcase, ChevronLeft, Loader2, XCircle, Share2, ShieldCheck, Map, Zap, DollarSign, Calendar, Heart, Image as ImageIcon, Flag } from 'lucide-react';
+import ReportModal from '@/components/modals/ReportModal';
+import CompanyReviews from '@/components/companies/CompanyReviews';
 import toast from 'react-hot-toast';
 import PublicHeader from '@/components/layout/PublicHeader';
 import PublicFooter from '@/components/layout/PublicFooter';
@@ -23,6 +25,7 @@ export default function PublicCompanyDetailPage() {
     const { isAuthenticated, user, savedCompanyIds, toggleSavedCompany } = useAuthStore();
     const { t } = useTranslation();
     const [company, setCompany] = useState<Company | null>(null);
+    const [isReportOpen, setIsReportOpen] = useState(false);
     const [companyJobs, setCompanyJobs] = useState<Job[]>([]);
     const [companyJobsTotal, setCompanyJobsTotal] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
@@ -186,6 +189,10 @@ export default function PublicCompanyDetailPage() {
                                     <Share2 className="w-4 h-4" />
                                     {t('common.actions.share') || 'Chia sẻ'}
                                 </button>
+                                <button onClick={() => setIsReportOpen(true)} title={t('common.report.button', undefined, 'Báo cáo vi phạm')} aria-label={t('common.report.button', undefined, 'Báo cáo vi phạm')}
+                                    className="shrink-0 flex items-center justify-center px-3.5 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-rose-500 hover:border-rose-200 transition-colors">
+                                    <Flag className="w-4 h-4" />
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -284,6 +291,9 @@ export default function PublicCompanyDetailPage() {
                                 </div>
                             </div>
                         </section>
+
+                        <CompanyReviews companyId={company.id}
+                            onSummary={(s) => setCompany(c => c ? { ...c, avg_rating: s.avg_rating, review_count: s.review_count } : c)} />
                     </div>
 
                     <aside className="lg:sticky lg:top-28 space-y-7 h-fit">
@@ -438,6 +448,7 @@ export default function PublicCompanyDetailPage() {
                 </div>
             </main>
 
+            {isReportOpen && company && <ReportModal targetType="company" targetId={company.id} targetName={company.name} onClose={() => setIsReportOpen(false)} />}
             <PublicFooter />
         </div>
     );

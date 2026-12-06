@@ -67,6 +67,7 @@ export function toLocalDateInput(date: Date): string {
 export function mapJobToFormData(job: Job): JobFormData {
     return {
         title: job.title || '',
+        department_id: job.department_id ?? null,
         industry: job.industry || '',
         job_level: job.job_level || 'Middle',
         employment_type: job.employment_type || 'Full-time',

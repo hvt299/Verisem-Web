@@ -256,7 +256,6 @@ export default function AnalyticsPage() {
                                 <h3 className="font-bold text-text text-lg">Hiệu quả Nguồn Ứng viên (ROI)</h3>
                                 <p className="text-sm font-medium text-text-muted mt-1">Kênh mang lại nhiều CV trúng tuyển nhất</p>
                             </div>
-                            {sourceData[0]?.is_mock && <span className="px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</span>}
                         </div>
                         <div className="h-72 w-full mt-auto">
                             {sourceData.length > 0 ? (<ResponsiveContainer width="100%" height="100%">
@@ -279,7 +278,6 @@ export default function AnalyticsPage() {
                                 <h3 className="font-bold text-text text-lg">Tốc độ Tuyển dụng</h3>
                                 <p className="text-sm font-medium text-text-muted mt-1">Thời gian trung bình (ngày)</p>
                             </div>
-                            {timeToHireData[0]?.is_mock && <span className="px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</span>}
                         </div>
                         <div className="h-72 w-full mt-auto">
                             {timeToHireData.length > 0 ? (<ResponsiveContainer width="100%" height="100%">
@@ -307,7 +305,6 @@ export default function AnalyticsPage() {
                                 <h3 className="font-bold text-text text-lg">Phân tích Tiêu chí Tử thần</h3>
                                 <p className="text-sm font-medium text-text-muted mt-1">Các yêu cầu bắt buộc khiến ứng viên rớt nhiều nhất</p>
                             </div>
-                            {knockoutData[0]?.is_mock && <span className="px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</span>}
                         </div>
                         <div className="h-72 w-full mt-auto">
                             {knockoutData.length > 0 ? (<ResponsiveContainer width="100%" height="100%">

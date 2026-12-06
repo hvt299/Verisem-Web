@@ -200,7 +200,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
                                 </span>
 
                                 {planInfo?.current_plan && role !== UserRole.ADMIN && (
-                                    <span className={cn('rounded-sm border px-1.5 py-0.5 text-[8px] font-black uppercase tracking-wider shadow-sm', planBadgeConfig.bg, planBadgeConfig.text, planBadgeConfig.border)}>
+                                    <span title={planInfo.current_plan} className={cn('max-w-28 truncate rounded-sm border px-1.5 py-0.5 text-[8px] font-black uppercase tracking-wider shadow-sm', planBadgeConfig.bg, planBadgeConfig.text, planBadgeConfig.border)}>
                                         {getPlanName()}
                                     </span>
                                 )}

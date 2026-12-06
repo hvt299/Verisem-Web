@@ -235,6 +235,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                                     {t('applicant.apply.step_terms')}
                                 </strong>
                                 {t('applicant.apply.terms_1')}<b>{t('applicant.apply.terms_ai')}</b>{t('applicant.apply.terms_2')}<b>{t('applicant.apply.terms_scam')}</b>{t('applicant.apply.terms_3')}
+                                <span className="block mt-1.5">{t('applicant.apply.terms_pool')}</span>
                             </label>
                         </div>
                     </div>

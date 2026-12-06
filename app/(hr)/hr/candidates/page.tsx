@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import {
     Search, GraduationCap, Briefcase, UploadCloud, FolderOutput,
-    LayoutList, LayoutGrid, X, Trash2, CheckSquare, ChevronLeft, ChevronRight, Activity
+    LayoutList, LayoutGrid, X, Trash2, CheckSquare, ChevronLeft, ChevronRight, Activity, Layers, Tag
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import Select from 'react-select';
@@ -13,8 +13,9 @@ import CandidateListView from '@/components/candidates/pool/CandidateListView';
 import CandidateGridView from '@/components/candidates/pool/CandidateGridView';
 import CandidateSkillsModal from '@/components/candidates/CandidateSkillsModal';
 import DocumentViewer from '@/components/shared/DocumentViewer';
+import PoolLabelsModal from '@/components/candidates/pool/PoolLabelsModal';
 
-import { CV } from '@/types';
+import { CV, PoolCandidate } from '@/types';
 import { useTalentPool } from '@/features/candidate/useCandidate';
 import { EDUCATION_LEVELS, EXPERIENCE_RANGES } from '@/constants/job.constants';
 import { useSubscription } from '@/hooks/useSubscription';
@@ -42,7 +43,7 @@ export default function TalentPoolPage() {
 
     const {
         candidates, jobs, isLoading, isUploading, uploadProgress, isMapping,
-        uploadFiles, deleteCV, bulkDeleteCVs, mapCvToJob, mapMultipleCvsToJob
+        uploadFiles, deleteCV, bulkDeleteCVs, mapCvToJob, mapMultipleCvsToJob, savePoolLabels
     } = useTalentPool();
 
     // Lấy thông tin gói cước của HR để hiển thị hạn mức Parse CV
@@ -55,6 +56,9 @@ export default function TalentPoolPage() {
     const [searchTerm, setSearchTerm] = useState('');
     const [filterEducation, setFilterEducation] = useState('');
     const [filterExperience, setFilterExperience] = useState('');
+    const [filterSource, setFilterSource] = useState<'' | 'hr_upload' | 'applied'>('');
+    const [filterTag, setFilterTag] = useState('');
+    const [labelRow, setLabelRow] = useState<PoolCandidate | null>(null);
 
     const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
     const [selectedCvIds, setSelectedCvIds] = useState<string[]>([]);
@@ -135,6 +139,8 @@ export default function TalentPoolPage() {
         label: `${job.title} (${job.company_name || 'Công ty'})`
     }));
 
+    const allTags = Array.from(new Set(candidates.flatMap(c => c.tags || []))).sort();
+
     const filteredCandidates = candidates.filter(cv => {
         const term = searchTerm.toLowerCase();
         const cInfo = cv.candidate_info || {};
@@ -142,8 +148,13 @@ export default function TalentPoolPage() {
         const edu = cInfo.education_level || '';
 
         const matchSearch = cv.filename?.toLowerCase().includes(term) ||
+            cInfo.full_name?.toLowerCase().includes(term) ||
             cInfo.email?.toLowerCase().includes(term) ||
+            (cv.tags || []).some(t => t.toLowerCase().includes(term)) ||
             (cv.extracted_skills || []).some((s) => s.name?.toLowerCase().includes(term));
+
+        if (filterSource && !cv.sources.includes(filterSource)) return false;
+        if (filterTag && !(cv.tags || []).includes(filterTag)) return false;
 
         let matchEdu = true;
         if (filterEducation && filterEducation !== 'Không yêu cầu') {
@@ -168,7 +179,7 @@ export default function TalentPoolPage() {
 
     useEffect(() => {
         setCurrentPage(1);
-    }, [searchTerm, filterEducation, filterExperience]);
+    }, [searchTerm, filterEducation, filterExperience, filterSource, filterTag]);
 
     const paginatedCandidates = filteredCandidates.slice((currentPage - 1) * pageSize, currentPage * pageSize);
     const totalPages = Math.ceil(filteredCandidates.length / pageSize);
@@ -183,7 +194,7 @@ export default function TalentPoolPage() {
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex-1">
                     <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Kho hồ sơ</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Lưu trữ tập trung. Phân tích 1 lần, ứng tuyển nhiều dự án.</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Mọi ứng viên của công ty: CV do HR tải lên và người đã ứng tuyển. Phân tích 1 lần, xét cho nhiều vị trí.</p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 shrink-0">
@@ -277,6 +288,29 @@ export default function TalentPoolPage() {
                             ))}
                         </select>
                     </div>
+                    <div className="relative min-w-40 flex-1">
+                        <Layers className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                        <select
+                            className="w-full pl-10 pr-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm font-bold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-primary-500 shadow-sm"
+                            value={filterSource}
+                            onChange={(e) => setFilterSource(e.target.value as '' | 'hr_upload' | 'applied')}
+                        >
+                            <option value="">Mọi nguồn</option>
+                            <option value="hr_upload">HR tải lên</option>
+                            <option value="applied">Ứng tuyển</option>
+                        </select>
+                    </div>
+                    <div className="relative min-w-40 flex-1">
+                        <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                        <select
+                            className="w-full pl-10 pr-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm font-bold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-primary-500 shadow-sm"
+                            value={filterTag}
+                            onChange={(e) => setFilterTag(e.target.value)}
+                        >
+                            <option value="">Mọi nhãn</option>
+                            {allTags.map(tag => <option key={tag} value={tag}>{tag}</option>)}
+                        </select>
+                    </div>
                 </div>
             </div>
 
@@ -314,6 +348,7 @@ export default function TalentPoolPage() {
                             onToggleSelect={handleToggleSelect}
                             onMapToJob={openSingleMap}
                             onViewSkills={setSelectedCandidateForSkills}
+                            onEditLabels={setLabelRow}
                             onPreviewCV={(url, name) => setPreviewFile({ url, name })}
                             onDeleteCV={deleteCV}
                         />
@@ -324,6 +359,7 @@ export default function TalentPoolPage() {
                             onToggleSelect={handleToggleSelect}
                             onMapToJob={openSingleMap}
                             onViewSkills={setSelectedCandidateForSkills}
+                            onEditLabels={setLabelRow}
                             onPreviewCV={(url, name) => setPreviewFile({ url, name })}
                             onDeleteCV={deleteCV}
                         />
@@ -383,8 +419,17 @@ export default function TalentPoolPage() {
                                 <FolderOutput className="w-4 h-4" /> Đưa vào chiến dịch
                             </button>
                             <button onClick={async () => {
-                                const deleted = await bulkDeleteCVs(selectedCvIds);
-                                if (deleted.length > 0) setSelectedCvIds(prev => prev.filter(id => !deleted.includes(id)));
+                                // Chỉ xóa được CV do HR tải lên; người chỉ có nguồn "Ứng tuyển" bị bỏ qua
+                                const rows = candidates.filter(c => selectedCvIds.includes(c.id));
+                                const hrIds = rows.map(c => c.hr_cv_id).filter((id): id is string => !!id);
+                                if (hrIds.length < rows.length) {
+                                    toast.error(`${rows.length - hrIds.length} hồ sơ chỉ có nguồn Ứng tuyển, không xóa được khỏi kho.`);
+                                }
+                                const deleted = await bulkDeleteCVs(hrIds);
+                                if (deleted.length > 0) {
+                                    const gone = new Set(rows.filter(c => c.hr_cv_id && deleted.includes(c.hr_cv_id)).map(c => c.id));
+                                    setSelectedCvIds(prev => prev.filter(id => !gone.has(id)));
+                                }
                             }} className="flex items-center gap-2 px-4 py-2 border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 rounded-xl text-sm font-bold transition-colors">
                                 <Trash2 className="w-4 h-4" /> Xóa đã chọn
                             </button>
@@ -442,6 +487,13 @@ export default function TalentPoolPage() {
                 </div>
             )}
 
+            {labelRow && (
+                <PoolLabelsModal
+                    row={labelRow}
+                    onClose={() => setLabelRow(null)}
+                    onSave={(tags, note) => savePoolLabels(labelRow, tags, note)}
+                />
+            )}
             {selectedCandidateForSkills && (
                 <CandidateSkillsModal
                     isOpen={!!selectedCandidateForSkills}

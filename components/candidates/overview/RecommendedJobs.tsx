@@ -20,7 +20,8 @@ export default function RecommendedJobs({ profile }: RecommendedJobsProps) {
     useEffect(() => {
         const fetchRecommendedJobs = async () => {
             try {
-                const res = await apiClient.get('/apply/jobs');
+                // P3 3.5: ranked by the skills of the applicant's CVs (was: the newest jobs of the platform)
+                const res = await apiClient.get('/apply/jobs/recommended');
                 const allJobs = res.data?.data || res.data || [];
                 setJobs(Array.isArray(allJobs) ? allJobs.slice(0, 4) : []);
             } catch (error) {
@@ -77,7 +78,7 @@ export default function RecommendedJobs({ profile }: RecommendedJobsProps) {
                                 {Array.isArray(job.required_skills) && job.required_skills.length > 0 && (
                                     <div className="flex flex-wrap gap-1.5 mt-auto">
                                         {job.required_skills.slice(0, 3).map((skill: string, idx: number) => (
-                                            <span key={idx} className="px-2 py-1 bg-card-bg border border-border rounded-md text-[10px] font-bold text-text-muted shadow-sm">
+                                            <span key={idx} className={`px-2 py-1 border rounded-md text-[10px] font-bold shadow-sm ${(job.matched_skills || []).includes(skill) ? 'bg-success-50 border-success-200 text-success-700 dark:bg-success-500/10 dark:border-success-500/30 dark:text-success-300' : 'bg-card-bg border-border text-text-muted'}`}>
                                                 {skill}
                                             </span>
                                         ))}

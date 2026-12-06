@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Building2, MapPin, Briefcase, Calendar, Edit2, Share2, MoreHorizontal, Flame, Eye, Users, Bookmark, BookmarkCheck, RefreshCw } from 'lucide-react';
+import { ArrowLeft, Building2, MapPin, Briefcase, Calendar, Edit2, Share2, MoreHorizontal, Flame, Eye, Users, Bookmark, RefreshCw, Download } from 'lucide-react';
 import { Job } from '@/types';
 import apiClient from '@/lib/api-client';
 import toast from 'react-hot-toast';
@@ -19,7 +19,6 @@ export default function JobDetailHeader({ jobInfo, companyInfo }: JobDetailHeade
     const router = useRouter();
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isSaved, setIsSaved] = useState(false);
     const [isRescoring, setIsRescoring] = useState(false);
 
     const handleRescore = async () => {
@@ -57,18 +56,26 @@ export default function JobDetailHeader({ jobInfo, companyInfo }: JobDetailHeade
         }
     };
 
-    const handleSave = () => {
-        // TODO: Gọi API lưu/bỏ lưu job của HR tại đây.
-        const nextSavedState = !isSaved;
-
-        setIsSaved(nextSavedState);
+    // P3 3.5: the CSV export existed in the backend (Pro plan and up) without a button.
+    const handleExport = async () => {
+        if (!jobInfo?.id) return;
         setIsMenuOpen(false);
-
-        toast.success(
-            nextSavedState
-                ? 'Đã lưu công việc vào danh sách theo dõi.'
-                : 'Đã bỏ lưu công việc.'
-        );
+        try {
+            const res = await apiClient.get(`/jobs/${jobInfo.id}/export`, { params: { format: 'csv' }, responseType: 'blob' });
+            const url = URL.createObjectURL(res.data as Blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `verisem_${(jobInfo.title || 'job').replace(/[^\p{L}\p{N}]+/gu, '_')}_xep_hang.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        } catch (error: any) {
+            let detail = 'Không xuất được file CSV.';
+            const data = error?.response?.data;
+            if (data instanceof Blob) {
+                try { detail = JSON.parse(await data.text())?.detail || detail; } catch { /* keep default */ }
+            }
+            toast.error(detail);
+        }
     };
 
     const fullAddress = jobInfo.location?.country && jobInfo.location.country !== 'Việt Nam'
@@ -111,14 +118,14 @@ export default function JobDetailHeader({ jobInfo, companyInfo }: JobDetailHeade
                                         <span>{isRescoring ? 'Đang chấm điểm...' : 'Chấm điểm lại toàn bộ CV'}</span>
                                     </button>
 
-                                    <button onClick={handleSave} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                        {isSaved ? <BookmarkCheck className="w-4 h-4 text-primary-500" /> : <Bookmark className="w-4 h-4 text-amber-500" />}
-                                        <span>{isSaved ? 'Bỏ lưu công việc' : 'Lưu công việc'}</span>
-                                    </button>
-
                                     <button onClick={handleShare} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                                         <Share2 className="w-4 h-4 text-primary-500" />
                                         <span>Chia sẻ công việc</span>
+                                    </button>
+
+                                    <button onClick={handleExport} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                        <Download className="w-4 h-4 text-emerald-500" />
+                                        <span>Xuất CSV bảng xếp hạng</span>
                                     </button>
                                 </div>
                             </div>

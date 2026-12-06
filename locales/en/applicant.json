@@ -164,7 +164,8 @@
     "upgrade": "Upgrade your plan",
     "cancel": "Cancel",
     "submitting": "Submitting...",
-    "submit": "Submit application"
+    "submit": "Submit application",
+    "terms_pool": "The company may also consider your application for other positions."
   },
   "profile_form": {
     "avatar": "Profile photo",
@@ -193,7 +194,9 @@
     "bio_placeholder_applicant": "A few lines about you, your skills and your goals...",
     "bio_placeholder": "A short introduction...",
     "saving": "Saving...",
-    "save": "Save changes"
+    "save": "Save changes",
+    "searchable": "Let employers find me",
+    "searchable_hint": "Employers using talent discovery will see your name, headline, skills and expected salary (not your e-mail or phone) and may invite you to apply. Your primary CV in the library is used."
   },
   "avatar": {
     "bad_type": "Please choose a JPG, PNG or WEBP image.",
@@ -234,7 +237,13 @@
     "no_match": "No application matches \"{term}\".",
     "empty_title": "You have not applied to any job yet",
     "empty_desc": "Explore the open jobs and send your CV!",
-    "find_jobs": "Find jobs"
+    "find_jobs": "Find jobs",
+    "withdraw": "Withdraw",
+    "withdraw_confirm": "Withdraw your application for \"{job}\"? The employer will be notified and this cannot be undone.",
+    "withdraw_done": "Application withdrawn",
+    "withdraw_error": "Could not withdraw the application, please try again",
+    "interview_at": "Interview {round}: {time}",
+    "interview_join": "Interview join link"
   },
   "dashboard": {
     "loading": "Loading your overview...",

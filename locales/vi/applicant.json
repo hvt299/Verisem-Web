@@ -164,7 +164,8 @@
     "upgrade": "Nâng cấp gói",
     "cancel": "Hủy bỏ",
     "submitting": "Đang nộp...",
-    "submit": "Xác nhận ứng tuyển"
+    "submit": "Xác nhận ứng tuyển",
+    "terms_pool": "Hồ sơ có thể được công ty xem xét cho vị trí khác."
   },
   "profile_form": {
     "avatar": "Ảnh đại diện",
@@ -193,7 +194,9 @@
     "bio_placeholder_applicant": "Viết vài dòng giới thiệu về bản thân, kỹ năng và định hướng...",
     "bio_placeholder": "Giới thiệu ngắn về bạn...",
     "saving": "Đang lưu...",
-    "save": "Lưu Thay Đổi"
+    "save": "Lưu Thay Đổi",
+    "searchable": "Cho nhà tuyển dụng tìm thấy tôi",
+    "searchable_hint": "Nhà tuyển dụng dùng Săn ứng viên sẽ thấy tên, tiêu đề, kỹ năng và mức lương mong muốn của bạn (không thấy email, số điện thoại) và có thể mời bạn ứng tuyển. Hệ thống dùng CV chính trong thư viện của bạn."
   },
   "avatar": {
     "bad_type": "Vui lòng chọn ảnh định dạng JPG, PNG hoặc WEBP.",
@@ -234,7 +237,13 @@
     "no_match": "Không có hồ sơ nào khớp với từ khóa \"{term}\".",
     "empty_title": "Bạn chưa ứng tuyển công việc nào",
     "empty_desc": "Hãy khám phá các cơ hội nghề nghiệp và gửi CV ngay nhé!",
-    "find_jobs": "Tìm việc ngay"
+    "find_jobs": "Tìm việc ngay",
+    "withdraw": "Rút hồ sơ",
+    "withdraw_confirm": "Rút hồ sơ ứng tuyển vị trí \"{job}\"? Nhà tuyển dụng sẽ được thông báo và bạn không thể hoàn tác.",
+    "withdraw_done": "Đã rút hồ sơ",
+    "withdraw_error": "Không rút được hồ sơ, vui lòng thử lại",
+    "interview_at": "Phỏng vấn {round}: {time}",
+    "interview_join": "Link tham gia phỏng vấn"
   },
   "dashboard": {
     "loading": "Đang tải dữ liệu tổng quan...",

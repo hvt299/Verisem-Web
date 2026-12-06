@@ -1,8 +1,9 @@
 'use client';
 
 import { X, FileText, Download, Mail, Phone, Briefcase, Award, Calendar, Lightbulb, AlertTriangle } from 'lucide-react';
-import { ApplicationStatus } from '@/types';
-import { APPLICATION_STATUS_CONFIG } from '@/constants/application.constants';
+import { ApplicationStatus, UserRole } from '@/types';
+import { useAuthStore } from '@/store/useAuthStore';
+import { APPLICATION_STATUS_CONFIG, nextStatuses } from '@/constants/application.constants';
 import { getScoreTheme, getSubScoreClass, getPenaltyReasons, hasRiskWarning } from '@/utils/score';
 import { useTranslation } from '@/store/useLanguageStore';
 
@@ -17,6 +18,7 @@ interface DocumentViewerProps {
 
 export default function DocumentViewer({ url, filename, candidate, jobTitle, onClose, onStatusChange }: DocumentViewerProps) {
     const { t, language } = useTranslation();
+    const isOwner = useAuthStore(s => s.user?.role) === UserRole.HR_OWNER;
     const displayName = filename || t('applicant.viewer.document');
     const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(`${url}?t=${Date.now()}`)}&embedded=true`;
 
@@ -220,7 +222,7 @@ export default function DocumentViewer({ url, filename, candidate, jobTitle, onC
                                     value={candidate?.status || ApplicationStatus.NEW}
                                     onChange={(e) => onStatusChange(e.target.value)}
                                 >
-                                    {Object.values(APPLICATION_STATUS_CONFIG).map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+                                    {Object.values(APPLICATION_STATUS_CONFIG).filter(s => s.id === (candidate?.status || ApplicationStatus.NEW) || nextStatuses(candidate?.status, isOwner).includes(s.id)).map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
                                 </select>
                             </div>
                         )}

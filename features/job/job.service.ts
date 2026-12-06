@@ -44,7 +44,16 @@ export const jobService = {
     },
 
     /**
-     * Lấy danh sách tất cả chiến dịch tuyển dụng
+     * Số chiến dịch đang mở của cả công ty và giới hạn của gói (HR Member chỉ thấy job được giao
+     * nên không đếm được từ danh sách)
+     */
+    async getActiveJobQuota(): Promise<{ active_jobs: number; max_active_jobs: number }> {
+        const response = await apiClient.get('/jobs/quota/active');
+        return response.data;
+    },
+
+    /**
+     * Lấy danh sách chiến dịch: Owner thấy cả công ty, Member chỉ thấy job được giao
      */
     async getJobs(): Promise<Job[]> {
         const response = await apiClient.get<Job[]>('/jobs');

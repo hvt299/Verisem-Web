@@ -14,6 +14,7 @@ import CompanyCulture from './CompanyCulture';
 import CompanyGallery from './CompanyGallery';
 import CompanyLegal from './CompanyLegal';
 import CompanyMembers from './CompanyMembers';
+import CompanyDepartments from './CompanyDepartments';
 
 export default function CompanySettingsSection({ user }: { user: any }) {
     const [activeTab, setActiveTab] = useState('info');
@@ -93,6 +94,12 @@ export default function CompanySettingsSection({ user }: { user: any }) {
                 >
                     Đội ngũ & Phân quyền
                 </button>
+                <button
+                    onClick={() => setActiveTab('departments')}
+                    className={`px-5 py-2 font-bold text-sm rounded-xl transition-colors ${activeTab === 'departments' ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+                >
+                    Phòng ban
+                </button>
             </div>
 
             {/* TAB HỒ SƠ DOANH NGHIỆP */}
@@ -128,6 +135,9 @@ export default function CompanySettingsSection({ user }: { user: any }) {
             {activeTab === 'members' && (
                 <CompanyMembers user={user} companyId={company.id} />
             )}
+
+            {/* TAB PHÒNG BAN */}
+            {activeTab === 'departments' && <CompanyDepartments />}
         </div>
     );
 }
