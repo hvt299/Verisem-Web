@@ -20,6 +20,7 @@ import { COMPANY_SIZES } from '@/constants/company.constants';
 import { ROUTES } from '@/constants/routes';
 import { applicationService } from '@/features/application/application.service';
 import { useTranslation } from '@/store/useLanguageStore';
+import { currentLocale } from '@/lib/i18n-label';
 
 export default function PublicJobDetailPage() {
     const params = useParams();
@@ -178,12 +179,12 @@ export default function PublicJobDetailPage() {
 
                                     <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 px-3 py-1.5 rounded-full border border-primary-100 dark:border-primary-500/20">
                                         <CalendarDays className="w-3.5 h-3.5" />
-                                        {t('jobs.details.posted_at', { date: new Date(job.created_at || Date.now()).toLocaleDateString('vi-VN') }) || `Đăng ngày ${new Date(job.created_at || Date.now()).toLocaleDateString('vi-VN')}`}
+                                        {t('jobs.details.posted_at', { date: new Date(job.created_at || Date.now()).toLocaleDateString(currentLocale()) }) || `Đăng ngày ${new Date(job.created_at || Date.now()).toLocaleDateString(currentLocale())}`}
                                     </span>
 
                                     <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700">
                                         <Eye className="w-3.5 h-3.5" />
-                                        {viewCount.toLocaleString('vi-VN')} {t('jobs.details.views')?.toLowerCase() || 'lượt xem'}
+                                        {viewCount.toLocaleString(currentLocale())} {t('jobs.details.views')?.toLowerCase() || 'lượt xem'}
                                     </span>
                                 </div>
 
@@ -453,7 +454,7 @@ export default function PublicJobDetailPage() {
                                 <InfoRow icon={<GraduationCap />} label={t('jobs.details.education') || 'Học vấn'} value={job.education?.min_level || (t('jobs.details.experience_none') || 'Không yêu cầu')} />
                                 <InfoRow icon={<Users />} label={t('jobs.details.headcount') || 'Số lượng tuyển'} value={job.headcount ? `${job.headcount} ${t('common.roles.applicant')?.toLowerCase() || 'người'}` : (t('jobs.details.deadline_unlimited') || 'Không giới hạn')} />
                                 <InfoRow icon={<UserCheck />} label={t('jobs.details.gender') || 'Giới tính'} value={job.gender_requirement || (t('jobs.details.experience_none') || 'Không yêu cầu')} />
-                                <InfoRow icon={<Timer />} label={t('jobs.details.probation') || 'Thử việc'} value={job.probation_period || 'Theo quy định'} />
+                                <InfoRow icon={<Timer />} label={t('jobs.details.probation') || 'Thử việc'} value={job.probation_period || t('jobs.details.probation_default')} />
 
                                 <div className="flex justify-between items-start gap-4 py-3.5 text-sm">
                                     <span className="text-slate-500 flex items-center gap-2 shrink-0">
@@ -463,7 +464,7 @@ export default function PublicJobDetailPage() {
 
                                     <div className="text-right">
                                         <div className={`font-bold ${isExpired ? 'text-rose-500' : 'text-slate-800 dark:text-slate-200'}`}>
-                                            {job.deadline ? new Date(job.deadline).toLocaleDateString('vi-VN') : (t('jobs.details.deadline_unlimited') || 'Không thời hạn')}
+                                            {job.deadline ? new Date(job.deadline).toLocaleDateString(currentLocale()) : (t('jobs.details.deadline_unlimited') || 'Không thời hạn')}
                                         </div>
 
                                         {!isExpired && job.deadline && (
@@ -479,7 +480,7 @@ export default function PublicJobDetailPage() {
                                         <Eye className="w-4 h-4" />
                                         {t('jobs.details.views') || 'Lượt xem'}
                                     </span>
-                                    <span className="font-black text-slate-800 dark:text-slate-200">{viewCount.toLocaleString('vi-VN')}</span>
+                                    <span className="font-black text-slate-800 dark:text-slate-200">{viewCount.toLocaleString(currentLocale())}</span>
                                 </div>
                             </div>
                         </div>

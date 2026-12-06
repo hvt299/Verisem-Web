@@ -9,8 +9,10 @@ import { UserRole } from '@/types';
 import apiClient from '@/lib/api-client';
 import { systemService, LocationUnit } from '@/features/system/system.service';
 import AvatarUpload from '@/components/shared/AvatarUpload';
+import { useTranslation } from '@/store/useLanguageStore';
 
 export default function ProfileForm() {
+    const { t } = useTranslation();
     const { user, updateUser } = useAuthStore();
     const { profile, setProfile, isLoading, isSaving, updateProfile } = useMyProfile();
 
@@ -128,8 +130,8 @@ export default function ProfileForm() {
                         size="lg"
                     />
                     <div className="text-center sm:text-left">
-                        <h2 className="text-xl font-black text-slate-800 dark:text-white mb-1">Ảnh đại diện</h2>
-                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">JPG, PNG tối đa 5MB. Ảnh sẽ hiển thị công khai trên nền tảng.</p>
+                        <h2 className="text-xl font-black text-slate-800 dark:text-white mb-1">{t('applicant.profile_form.avatar')}</h2>
+                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{t('applicant.profile_form.avatar_hint')}</p>
                     </div>
                 </div>
 
@@ -137,7 +139,7 @@ export default function ProfileForm() {
                     {/* THÔNG TIN CHUNG (Ai cũng có) */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Họ và tên <span className="text-error-500">*</span></label>
+                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300">{t('applicant.profile_form.full_name')} <span className="text-error-500">*</span></label>
                             <div className="relative">
                                 <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                                 <input
@@ -162,7 +164,7 @@ export default function ProfileForm() {
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Số điện thoại</label>
+                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300">{t('applicant.profile_form.phone')}</label>
                             <div className="relative">
                                 <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                                 <input
@@ -178,7 +180,7 @@ export default function ProfileForm() {
                         {/* BLOCK DÀNH RIÊNG CHO HR */}
                         {isHR && (
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Số máy lẻ (Tùy chọn)</label>
+                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300">{t('applicant.profile_form.extension')}</label>
                                 <div className="relative">
                                     <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                                     <input
@@ -196,7 +198,7 @@ export default function ProfileForm() {
                     {/* BLOCK DÀNH RIÊNG CHO HR (Chức danh nội bộ) */}
                     {isHR && (
                         <div className="space-y-2">
-                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Chức danh / Vai trò nội bộ</label>
+                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300">{t('applicant.profile_form.job_title')}</label>
                             <div className="relative">
                                 <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                                 <input
@@ -204,7 +206,7 @@ export default function ProfileForm() {
                                     value={profile.job_title_internal || ''}
                                     onChange={(e) => setProfile((prev: any) => ({ ...prev, job_title_internal: e.target.value }))}
                                     className="w-full pl-11 pr-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
-                                    placeholder="VD: Trưởng phòng Tuyển dụng, Chuyên viên Nhân sự..."
+                                    placeholder={t('applicant.profile_form.job_title_placeholder')}
                                 />
                             </div>
                         </div>
@@ -215,7 +217,7 @@ export default function ProfileForm() {
                         <>
                             <div className="space-y-2">
                                 <label className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                                    Tiêu đề hồ sơ (Headline) <span className="px-1.5 py-0.5 rounded text-[10px] bg-primary-100 text-primary-700">SEO CV</span>
+                                    {t('applicant.profile_form.headline')} <span className="px-1.5 py-0.5 rounded text-[10px] bg-primary-100 text-primary-700">SEO CV</span>
                                 </label>
                                 <div className="relative">
                                     <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -224,7 +226,7 @@ export default function ProfileForm() {
                                         value={profile.headline || ''}
                                         onChange={(e) => setProfile((prev: any) => ({ ...prev, headline: e.target.value }))}
                                         className="w-full pl-11 pr-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
-                                        placeholder="VD: Senior React Developer với 5 năm kinh nghiệm..."
+                                        placeholder={t('applicant.profile_form.headline_placeholder')}
                                     />
                                 </div>
                             </div>
@@ -233,12 +235,12 @@ export default function ProfileForm() {
                             <div className="md:col-span-2 space-y-4 pt-2">
                                 <div className="flex items-center justify-between">
                                     <label className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                                        Khu vực sinh sống
+                                        {t('applicant.profile_form.location')}
                                     </label>
                                     {(profile.current_location?.country || 'Việt Nam') === 'Việt Nam' && (
                                         <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
-                                            <button type="button" onClick={() => handleVersionChange('new')} className={`px-3 py-1 text-[10px] font-bold rounded-md transition-colors ${domesticVersion === 'new' ? 'bg-white dark:bg-slate-600 text-slate-800 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}>Mới (Hiện tại)</button>
-                                            <button type="button" onClick={() => handleVersionChange('old')} className={`px-3 py-1 text-[10px] font-bold rounded-md transition-colors ${domesticVersion === 'old' ? 'bg-white dark:bg-slate-600 text-slate-800 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}>Cũ (Trước 1/7/2025)</button>
+                                            <button type="button" onClick={() => handleVersionChange('new')} className={`px-3 py-1 text-[10px] font-bold rounded-md transition-colors ${domesticVersion === 'new' ? 'bg-white dark:bg-slate-600 text-slate-800 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}>{t('applicant.profile_form.units_new')}</button>
+                                            <button type="button" onClick={() => handleVersionChange('old')} className={`px-3 py-1 text-[10px] font-bold rounded-md transition-colors ${domesticVersion === 'old' ? 'bg-white dark:bg-slate-600 text-slate-800 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}>{t('applicant.profile_form.units_old')}</button>
                                         </div>
                                     )}
                                 </div>
@@ -249,26 +251,26 @@ export default function ProfileForm() {
                                         value={profile.current_location?.country || 'Việt Nam'}
                                         onChange={e => setProfile((prev: any) => ({ ...prev, current_location: { ...prev.current_location, country: e.target.value, province_code: '', district_code: '', ward_code: '' } }))}
                                     >
-                                        <option value="Việt Nam">Việt Nam</option>
-                                        <option value="Nước ngoài">Nước ngoài</option>
+                                        <option value="Việt Nam">{t('applicant.profile_form.vietnam')}</option>
+                                        <option value="Nước ngoài">{t('applicant.profile_form.abroad')}</option>
                                     </select>
 
                                     {(profile.current_location?.country || 'Việt Nam') === 'Việt Nam' ? (
                                         <>
                                             <select className="w-full px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all cursor-pointer" value={profile.current_location?.province_code || ''} onChange={handleProvinceChange}>
-                                                <option value="" disabled>Tỉnh/Thành phố</option>
+                                                <option value="" disabled>{t('applicant.profile_form.province')}</option>
                                                 {displayedProvinces.map(p => <option key={p.code} value={p.code}>{p.name}</option>)}
                                             </select>
 
                                             {domesticVersion === 'old' && (
                                                 <select className="w-full px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all cursor-pointer disabled:opacity-50" value={profile.current_location?.district_code || ''} onChange={handleDistrictChange} disabled={!profile.current_location?.province_code}>
-                                                    <option value="" disabled>Quận/Huyện</option>
+                                                    <option value="" disabled>{t('applicant.profile_form.district')}</option>
                                                     {districts.map(d => <option key={d.code} value={d.code}>{d.name}</option>)}
                                                 </select>
                                             )}
 
                                             <select className="w-full px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all cursor-pointer disabled:opacity-50" value={profile.current_location?.ward_code || ''} onChange={handleWardChange} disabled={domesticVersion === 'new' ? !profile.current_location?.province_code : !profile.current_location?.district_code}>
-                                                <option value="" disabled>Phường/Xã</option>
+                                                <option value="" disabled>{t('applicant.profile_form.ward')}</option>
                                                 {wards.map(w => <option key={w.code} value={w.code}>{w.name}</option>)}
                                             </select>
 
@@ -277,7 +279,7 @@ export default function ProfileForm() {
                                                 <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                                                 <input
                                                     type="text"
-                                                    placeholder="Số nhà, tên đường, thôn, xóm..."
+                                                    placeholder={t('applicant.profile_form.street_placeholder')}
                                                     className="w-full pl-11 pr-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
                                                     value={profile.current_location?.street_address || ''}
                                                     onChange={e => setProfile((prev: any) => ({ ...prev, current_location: { ...prev.current_location, street_address: e.target.value } }))}
@@ -301,7 +303,7 @@ export default function ProfileForm() {
 
                             {/* Lương mong muốn */}
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Lương mong muốn tối thiểu (VND)</label>
+                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300">{t('applicant.profile_form.min_salary')}</label>
                                 <div className="relative">
                                     <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                                     <input
@@ -316,7 +318,7 @@ export default function ProfileForm() {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Liên kết cá nhân (Portfolio, GitHub...)</label>
+                                    <label className="text-sm font-bold text-slate-700 dark:text-slate-300">{t('applicant.profile_form.links')}</label>
                                     {(profile.portfolio || []).map((url: string, idx: number) => (
                                         <div key={idx} className="flex items-center gap-2 mb-2">
                                             <div className="relative flex-1">
@@ -341,7 +343,7 @@ export default function ProfileForm() {
                                                     setProfile((prev: any) => ({ ...prev, portfolio: newPortfolio }));
                                                 }} 
                                                 className="p-3 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-colors"
-                                                title="Xóa liên kết"
+                                                title={t('applicant.profile_form.remove_link')}
                                             >
                                                 <X className="w-5 h-5" />
                                             </button>
@@ -354,7 +356,7 @@ export default function ProfileForm() {
                                         }} 
                                         className="text-sm font-bold text-primary-600 hover:text-primary-700 dark:text-primary-400 flex items-center gap-1"
                                     >
-                                        + Thêm liên kết
+                                        {t('applicant.profile_form.add_link')}
                                     </button>
                                 </div>
 
@@ -377,13 +379,13 @@ export default function ProfileForm() {
 
                     {/* BIO */}
                     <div className="space-y-2">
-                        <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Giới thiệu bản thân</label>
+                        <label className="text-sm font-bold text-slate-700 dark:text-slate-300">{t('applicant.profile_form.bio')}</label>
                         <textarea
                             value={profile.bio || ''}
                             onChange={(e) => setProfile((prev: any) => ({ ...prev, bio: e.target.value }))}
                             rows={4}
                             className="w-full px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-sm font-medium text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all resize-none"
-                            placeholder={isApplicant ? "Viết vài dòng giới thiệu về bản thân, kỹ năng và định hướng..." : "Giới thiệu ngắn về bạn..."}
+                            placeholder={isApplicant ? t('applicant.profile_form.bio_placeholder_applicant') : t('applicant.profile_form.bio_placeholder')}
                         />
                     </div>
 
@@ -394,7 +396,7 @@ export default function ProfileForm() {
                             className="w-full sm:w-auto px-8 py-3.5 bg-primary-600 hover:bg-primary-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 disabled:text-slate-500 text-white font-bold rounded-2xl transition-all shadow-md shadow-primary-500/20 disabled:shadow-none flex items-center justify-center gap-2 mt-4"
                         >
                             {isSaving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
-                            {isSaving ? 'Đang lưu...' : 'Lưu Thay Đổi'}
+                            {isSaving ? t('applicant.profile_form.saving') : t('applicant.profile_form.save')}
                         </button>
                     </div>
                 </form>

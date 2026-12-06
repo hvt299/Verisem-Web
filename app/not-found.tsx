@@ -6,8 +6,10 @@ import { Hexagon, Home, Search, ArrowLeft } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import AuthLogo from '@/components/ui/AuthLogo';
 import AuthPageBackground from '@/components/auth/AuthPageBackground';
+import { useTranslation } from '@/store/useLanguageStore';
 
 export default function NotFound() {
+    const { t } = useTranslation();
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center relative overflow-hidden selection:bg-primary-500/30 transition-colors font-sans pt-20 pb-16">
             {/* Background hình ảnh mờ giống ngoài trang chủ */}
@@ -29,10 +31,10 @@ export default function NotFound() {
                     4<span className="text-transparent bg-clip-text bg-linear-to-r from-primary-600 to-primary-500 dark:from-primary-400 dark:to-primary-300">0</span>4
                 </h1>
                 <h2 className="text-2xl md:text-3xl font-bold text-slate-800 dark:text-slate-200 mb-4">
-                    Không tìm thấy trang
+                    {t('common.system.not_found_title')}
                 </h2>
                 <p className="text-slate-500 dark:text-slate-400 font-medium max-w-md mx-auto mb-10 leading-relaxed">
-                    Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc tạm thời không thể truy cập. Hệ thống Verisem không thể định tuyến yêu cầu này.
+                    {t('common.system.not_found_desc')}
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -40,14 +42,14 @@ export default function NotFound() {
                         href={ROUTES.PUBLIC_JOBS}
                         className="px-6 py-3.5 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-all flex items-center justify-center gap-2 w-full sm:w-auto shadow-sm backdrop-blur-md"
                     >
-                        <Search className="w-4 h-4" /> Khám phá việc làm
+                        <Search className="w-4 h-4" /> {t('common.system.explore_jobs')}
                     </Link>
 
                     <Link
                         href={ROUTES.HOME}
                         className="px-6 py-3.5 bg-primary-600 text-white font-bold rounded-xl hover:bg-primary-700 transition-all shadow-lg shadow-primary-500/20 flex items-center justify-center gap-2 w-full sm:w-auto"
                     >
-                        <Home className="w-4 h-4" /> Về trang chủ
+                        <Home className="w-4 h-4" /> {t('common.system.back_home')}
                     </Link>
                 </div>
             </motion.div>

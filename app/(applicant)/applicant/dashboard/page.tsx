@@ -11,8 +11,10 @@ import RecentApplications from '@/components/candidates/overview/RecentApplicati
 import RecommendedJobs from '@/components/candidates/overview/RecommendedJobs';
 import ApplicantAnalytics from '@/components/candidates/overview/ApplicantAnalytics';
 import { useCurrentTime } from '@/hooks/useCurrentTime';
+import { useTranslation } from '@/store/useLanguageStore';
 
 export default function ApplicantOverviewPage() {
+    const { t } = useTranslation();
     const { user } = useAuthStore();
     const { profile, isLoading: isProfileLoading } = useMyProfile();
     const [applications, setApplications] = useState<any[]>([]);
@@ -46,8 +48,8 @@ export default function ApplicantOverviewPage() {
                         <div className="w-8 h-8 rounded-full border-4 border-primary-200 dark:border-primary-500/20 border-t-primary-600 dark:border-t-primary-400 animate-spin" />
                     </div>
                 </div>
-                <p className="text-text font-bold mt-5">Đang tải dữ liệu tổng quan...</p>
-                <p className="text-text-subtle text-sm mt-1">Đang đồng bộ hồ sơ và hoạt động ứng tuyển</p>
+                <p className="text-text font-bold mt-5">{t('applicant.dashboard.loading')}</p>
+                <p className="text-text-subtle text-sm mt-1">{t('applicant.dashboard.loading_hint')}</p>
             </main>
         );
     }
@@ -75,17 +77,17 @@ export default function ApplicantOverviewPage() {
 
                                 <div>
                                     <div className="flex flex-wrap items-center gap-3 mb-2">
-                                        <h1 className="text-2xl lg:text-3xl font-black text-text tracking-tight">Tổng quan Ứng viên</h1>
+                                        <h1 className="text-2xl lg:text-3xl font-black text-text tracking-tight">{t('applicant.dashboard.title')}</h1>
                                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-50 dark:bg-success-500/10 border border-success-100 dark:border-success-500/20 text-success-600 dark:text-success-400 text-[10px] font-black uppercase tracking-widest shadow-sm">
                                             <span className="relative flex w-1.5 h-1.5">
                                                 <span className="absolute inline-flex w-full h-full rounded-full bg-success-400 opacity-75 animate-ping" />
                                                 <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-success-500" />
                                             </span>
-                                            Đang hoạt động
+                                            {t('applicant.dashboard.active')}
                                         </span>
                                     </div>
 
-                                    <p className="text-sm text-text-muted max-w-2xl">Theo dõi sức khỏe hồ sơ, lịch sử ứng tuyển và các cơ hội việc làm phù hợp với bạn.</p>
+                                    <p className="text-sm text-text-muted max-w-2xl">{t('applicant.dashboard.subtitle')}</p>
 
                                     <div className="flex flex-wrap items-center gap-3 mt-4">
                                         <div className="inline-flex items-center gap-2 text-xs font-bold text-text-muted bg-background/80 border border-border rounded-lg px-3 py-1.5 shadow-sm">
@@ -98,7 +100,7 @@ export default function ApplicantOverviewPage() {
                                                 <span className="absolute inline-flex w-full h-full rounded-full bg-success-400 opacity-75 animate-ping" />
                                                 <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-success-500" />
                                             </span>
-                                            Hệ thống trực tuyến
+                                            {t('applicant.dashboard.online')}
                                         </div>
                                     </div>
                                 </div>
@@ -132,10 +134,10 @@ export default function ApplicantOverviewPage() {
 
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h2 className="text-base lg:text-lg font-black text-text tracking-tight">Chỉ số nhanh</h2>
-                                    <span className="hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-100 dark:border-primary-500/20 text-[9px] font-black uppercase tracking-widest">Tổng quan</span>
+                                    <h2 className="text-base lg:text-lg font-black text-text tracking-tight">{t('applicant.dashboard.quick_stats')}</h2>
+                                    <span className="hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-100 dark:border-primary-500/20 text-[9px] font-black uppercase tracking-widest">{t('applicant.dashboard.overview_badge')}</span>
                                 </div>
-                                <p className="text-xs text-text-subtle mt-1">Các chỉ số chính trong hành trình ứng tuyển của bạn</p>
+                                <p className="text-xs text-text-subtle mt-1">{t('applicant.dashboard.quick_stats_hint')}</p>
                             </div>
                         </div>
                     </div>
@@ -159,8 +161,8 @@ export default function ApplicantOverviewPage() {
                                     <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-success-500 animate-pulse" />
                                 </div>
                                 <div>
-                                    <h2 className="text-lg font-black text-text">Phân tích Hồ sơ</h2>
-                                    <p className="text-xs text-text-subtle mt-0.5">Theo dõi dữ liệu và hiệu suất ứng tuyển của bạn</p>
+                                    <h2 className="text-lg font-black text-text">{t('applicant.dashboard.analytics')}</h2>
+                                    <p className="text-xs text-text-subtle mt-0.5">{t('applicant.dashboard.analytics_hint')}</p>
                                 </div>
                             </div>
                         </div>
@@ -170,7 +172,7 @@ export default function ApplicantOverviewPage() {
                                 <span className="absolute inline-flex w-full h-full rounded-full bg-success-400 animate-ping opacity-75" />
                                 <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-success-500" />
                             </span>
-                            Đang phân tích
+                            {t('applicant.dashboard.analyzing')}
                         </span>
                     </div>
 
@@ -190,8 +192,8 @@ export default function ApplicantOverviewPage() {
                             </div>
 
                             <div>
-                                <h2 className="text-base font-black text-text">Hoạt động ứng tuyển gần đây</h2>
-                                <p className="text-xs text-text-subtle mt-0.5">Theo dõi lịch sử và trạng thái các hồ sơ đã ứng tuyển</p>
+                                <h2 className="text-base font-black text-text">{t('applicant.dashboard.recent')}</h2>
+                                <p className="text-xs text-text-subtle mt-0.5">{t('applicant.dashboard.recent_hint')}</p>
                             </div>
                         </div>
 
@@ -211,8 +213,8 @@ export default function ApplicantOverviewPage() {
                             </div>
 
                             <div>
-                                <h2 className="text-base font-black text-text">Việc làm phù hợp</h2>
-                                <p className="text-xs text-text-subtle mt-0.5">Cơ hội được đề xuất dựa trên hồ sơ của bạn</p>
+                                <h2 className="text-base font-black text-text">{t('applicant.dashboard.recommended')}</h2>
+                                <p className="text-xs text-text-subtle mt-0.5">{t('applicant.dashboard.recommended_hint')}</p>
                             </div>
                         </div>
 

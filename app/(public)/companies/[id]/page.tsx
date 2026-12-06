@@ -15,6 +15,7 @@ import { COMPANY_SIZES } from '@/constants/company.constants';
 import { ROUTES } from '@/constants/routes';
 import { applicationService } from '@/features/application/application.service';
 import { useTranslation } from '@/store/useLanguageStore';
+import { currentLocale } from '@/lib/i18n-label';
 
 export default function PublicCompanyDetailPage() {
     const params = useParams();
@@ -170,7 +171,7 @@ export default function PublicCompanyDetailPage() {
                                         </span>
                                         <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-black text-slate-600 dark:text-slate-300">
                                             <Eye className="w-4 h-4" />
-                                            {(company.view_count || 0).toLocaleString('vi-VN')} {t('jobs.details.views')?.toLowerCase() || 'lượt xem'}
+                                            {(company.view_count || 0).toLocaleString(currentLocale())} {t('jobs.details.views')?.toLowerCase() || 'lượt xem'}
                                         </span>
                                     </div>
                                 </div>
@@ -362,7 +363,7 @@ export default function PublicCompanyDetailPage() {
                                         </div>
                                         <div>
                                             <p className="mb-0.5 text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">{t('companies.detail.member_since', undefined, 'Ngày gia nhập')}</p>
-                                            <p className="text-sm font-black text-slate-700 dark:text-slate-200">{new Date(company.created_at).toLocaleDateString('vi-VN')}</p>
+                                            <p className="text-sm font-black text-slate-700 dark:text-slate-200">{new Date(company.created_at).toLocaleDateString(currentLocale())}</p>
                                         </div>
                                     </div>
                                 )}

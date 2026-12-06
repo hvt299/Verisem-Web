@@ -2,12 +2,14 @@
 
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, AreaChart, Area, Cell } from 'recharts';
 import { Target, TrendingUp, Activity, Crosshair, Database, Radio } from 'lucide-react';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface ApplicantAnalyticsProps {
     metrics: any;
 }
 
 export default function ApplicantAnalytics({ metrics }: ApplicantAnalyticsProps) {
+    const { t } = useTranslation();
     if (!metrics) return null;
 
     const { funnel, ai_radar, activity_trend } = metrics.charts || {};
@@ -25,9 +27,9 @@ export default function ApplicantAnalytics({ metrics }: ApplicantAnalyticsProps)
                             <Target className="w-5 h-5 text-primary-500" />
                             <span className="absolute -right-1 -top-1 w-1.5 h-1.5 rounded-full bg-primary-500 animate-ping opacity-60" />
                         </div>
-                        <h2 className="text-xl font-black text-text tracking-tight">Phân tích Hiệu suất Hồ sơ</h2>
+                        <h2 className="text-xl font-black text-text tracking-tight">{t('applicant.overview.analytics.title')}</h2>
                     </div>
-                    <p className="text-xs text-text-subtle font-medium mt-1 ml-7">Phân tích hành trình ứng tuyển và sức mạnh hồ sơ của bạn</p>
+                    <p className="text-xs text-text-subtle font-medium mt-1 ml-7">{t('applicant.overview.analytics.subtitle')}</p>
                 </div>
 
                 <div className="inline-flex items-center gap-2 w-fit px-3 py-1.5 rounded-lg bg-background border border-border text-[10px] font-black uppercase tracking-widest text-text-subtle shadow-sm">
@@ -41,7 +43,7 @@ export default function ApplicantAnalytics({ metrics }: ApplicantAnalyticsProps)
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <AnalyticsCard>
-                    <AnalyticsHeader icon={<TrendingUp className="w-4 h-4 text-primary-600 dark:text-primary-400" />} iconClassName="bg-primary-50 dark:bg-primary-500/10 border-primary-100 dark:border-primary-500/20" title="Phễu Ứng tuyển" description="Tỷ lệ chuyển đổi qua các vòng tuyển dụng" />
+                    <AnalyticsHeader icon={<TrendingUp className="w-4 h-4 text-primary-600 dark:text-primary-400" />} iconClassName="bg-primary-50 dark:bg-primary-500/10 border-primary-100 dark:border-primary-500/20" title={t('applicant.overview.analytics.funnel')} description={t('applicant.overview.analytics.funnel_desc')} />
 
                     <div className="relative flex-1 min-h-[350px] w-full p-4">
                         {hasFunnelData ? (
@@ -51,7 +53,7 @@ export default function ApplicantAnalytics({ metrics }: ApplicantAnalyticsProps)
                                     <XAxis type="number" allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11, fontWeight: 600 }} />
                                     <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text)', fontSize: 11, fontWeight: 700 }} width={95} />
                                     <RechartsTooltip cursor={{ fill: 'var(--color-surface-hover)', opacity: 0.5 }} labelStyle={{ color: 'var(--color-text)', fontWeight: 700 }} itemStyle={{ color: 'var(--color-text)', fontWeight: 700 }} contentStyle={{ borderRadius: '10px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)' }} />
-                                    <Bar dataKey="value" name="Số lượng" radius={[0, 6, 6, 0]} barSize={18} isAnimationActive animationBegin={100} animationDuration={900} animationEasing="ease-out">
+                                    <Bar dataKey="value" name={t('applicant.overview.analytics.count')} radius={[0, 6, 6, 0]} barSize={18} isAnimationActive animationBegin={100} animationDuration={900} animationEasing="ease-out">
                                         {funnel.map((entry: any, index: number) => (
                                             <Cell key={`funnel-cell-${index}`} fill={entry.fill || 'var(--color-primary-500)'} />
                                         ))}
@@ -59,13 +61,13 @@ export default function ApplicantAnalytics({ metrics }: ApplicantAnalyticsProps)
                                 </BarChart>
                             </ResponsiveContainer>
                         ) : (
-                            <ChartEmptyState icon={<Database className="w-6 h-6" />} title="Chưa có dữ liệu phễu ứng tuyển" description="Dữ liệu sẽ xuất hiện khi hệ thống ghi nhận các hoạt động ứng tuyển của bạn." />
+                            <ChartEmptyState icon={<Database className="w-6 h-6" />} title={t('applicant.overview.analytics.funnel_empty')} description={t('applicant.overview.analytics.funnel_empty_desc')} />
                         )}
                     </div>
                 </AnalyticsCard>
 
                 <AnalyticsCard>
-                    <AnalyticsHeader icon={<Crosshair className="w-4 h-4 text-info-600 dark:text-info-400" />} iconClassName="bg-info-50 dark:bg-info-500/10 border-info-100 dark:border-info-500/20" title="Điểm AI Trung bình" description="Sức mạnh CV theo từng tiêu chí đánh giá" />
+                    <AnalyticsHeader icon={<Crosshair className="w-4 h-4 text-info-600 dark:text-info-400" />} iconClassName="bg-info-50 dark:bg-info-500/10 border-info-100 dark:border-info-500/20" title={t('applicant.overview.analytics.radar')} description={t('applicant.overview.analytics.radar_desc')} />
 
                     <div className="relative flex-1 min-h-75 w-full p-4">
                         {hasRadarData ? (
@@ -74,12 +76,12 @@ export default function ApplicantAnalytics({ metrics }: ApplicantAnalyticsProps)
                                     <PolarGrid stroke="var(--color-border)" opacity={0.5} />
                                     <PolarAngleAxis dataKey="subject" tick={{ fill: 'var(--color-text-subtle)', fontSize: 11, fontWeight: 600 }} />
                                     <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-                                    <Radar name="Điểm Match" dataKey="A" stroke="var(--color-info-500)" fill="var(--color-info-500)" fillOpacity={0.3} strokeWidth={2} isAnimationActive animationBegin={150} animationDuration={900} animationEasing="ease-out" />
+                                    <Radar name={t('applicant.overview.analytics.match_score')} dataKey="A" stroke="var(--color-info-500)" fill="var(--color-info-500)" fillOpacity={0.3} strokeWidth={2} isAnimationActive animationBegin={150} animationDuration={900} animationEasing="ease-out" />
                                     <RechartsTooltip contentStyle={{ borderRadius: '10px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', color: 'var(--color-text)', fontWeight: 'bold' }} />
                                 </RadarChart>
                             </ResponsiveContainer>
                         ) : (
-                            <ChartEmptyState icon={<Crosshair className="w-6 h-6" />} title="Chưa có điểm AI" description="Điểm đánh giá sẽ xuất hiện khi CV của bạn được hệ thống phân tích." />
+                            <ChartEmptyState icon={<Crosshair className="w-6 h-6" />} title={t('applicant.overview.analytics.radar_empty')} description={t('applicant.overview.analytics.radar_empty_desc')} />
                         )}
                     </div>
                 </AnalyticsCard>
@@ -94,8 +96,8 @@ export default function ApplicantAnalytics({ metrics }: ApplicantAnalyticsProps)
                         </div>
 
                         <div>
-                            <h3 className="font-black text-text text-sm">Hoạt động Ứng tuyển</h3>
-                            <p className="text-xs font-medium text-text-subtle mt-1">Số lượng chiến dịch bạn đã nộp CV trong 14 ngày gần đây</p>
+                            <h3 className="font-black text-text text-sm">{t('applicant.overview.analytics.activity')}</h3>
+                            <p className="text-xs font-medium text-text-subtle mt-1">{t('applicant.overview.analytics.activity_desc')}</p>
                         </div>
                     </div>
 
@@ -124,11 +126,11 @@ export default function ApplicantAnalytics({ metrics }: ApplicantAnalyticsProps)
 
                                 <RechartsTooltip cursor={{ stroke: 'var(--color-success-500)', strokeWidth: 1, strokeDasharray: '4 4' }} contentStyle={{ borderRadius: '10px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', color: 'var(--color-text)', fontWeight: 'bold' }} />
 
-                                <Area type="monotone" dataKey="applied" name="Số lần nộp" stroke="var(--color-success-500)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorApplied)" isAnimationActive animationBegin={200} animationDuration={900} animationEasing="ease-out" />
+                                <Area type="monotone" dataKey="applied" name={t('applicant.overview.analytics.applied')} stroke="var(--color-success-500)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorApplied)" isAnimationActive animationBegin={200} animationDuration={900} animationEasing="ease-out" />
                             </AreaChart>
                         </ResponsiveContainer>
                     ) : (
-                        <ChartEmptyState icon={<Activity className="w-6 h-6" />} title="Chưa có hoạt động ứng tuyển" description="Các hoạt động nộp CV của bạn sẽ được hiển thị tại đây khi có dữ liệu." />
+                        <ChartEmptyState icon={<Activity className="w-6 h-6" />} title={t('applicant.overview.analytics.activity_empty')} description={t('applicant.overview.analytics.activity_empty_desc')} />
                     )}
                 </div>
             </AnalyticsCard>

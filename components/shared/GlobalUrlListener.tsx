@@ -25,7 +25,7 @@ export default function GlobalUrlListener() {
 
         const applyJobId = searchParams.get('applyJobId');
         if (applyJobId && isAuthenticated) {
-            _setApplyModalState(true, applyJobId, 'Vị trí ứng tuyển');
+            _setApplyModalState(true, applyJobId, null); // ApplyModalGate shows the translated default title
 
             // Xóa param khỏi URL để tránh F5 lại mở modal
             const newParams = new URLSearchParams(searchParams.toString());

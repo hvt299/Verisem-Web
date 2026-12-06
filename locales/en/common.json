@@ -132,6 +132,22 @@
       "close_menu": "Close menu",
       "select_language": "Select language",
       "toggle_theme": "Toggle theme"
+    },
+    "home": "Verisem home",
+    "select_language": "Choose language",
+    "toggle_theme": "Toggle theme",
+    "switch_to_dark": "Switch to dark mode",
+    "switch_to_light": "Switch to light mode",
+    "app": {
+      "no_plan": "No plan",
+      "open_menu": "Open menu",
+      "search": "Search...",
+      "no_expiry": "No expiry",
+      "account_settings": "Account settings",
+      "system_settings": "System settings",
+      "audit_logs": "Activity log",
+      "support": "User support",
+      "billing": "Manage subscription"
     }
   },
   "footer": {
@@ -166,5 +182,235 @@
     "cv_scoring_title": "AI Resume Matching & Scoring",
     "cv_scoring_desc": "Leverage AI ATS technology to analyze compatibility between your profile and this job.",
     "cv_scoring_cta": "Score CV Now"
+  },
+  "ui": {
+    "apply_position": "Job position",
+    "checking_session": "Checking your session...",
+    "pro_lock": {
+      "title": "Locked feature",
+      "description": "Upgrade your plan to unlock the AI features and get more out of Verisem.",
+      "button": "Upgrade to unlock"
+    },
+    "scroll_top": "Back to top",
+    "support": "Support"
+  },
+  "sidebar": {
+    "applicant": {
+      "dashboard": "Overview",
+      "cv_library": "CV library",
+      "cover_letters": "Cover letters",
+      "applications": "My applications",
+      "saved_jobs": "Saved jobs",
+      "saved_companies": "Saved companies",
+      "self_score": "AI self-assessment"
+    },
+    "settings": "Settings",
+    "help": "Help",
+    "home": "Back to home",
+    "expand": "Expand sidebar",
+    "collapse": "Collapse sidebar",
+    "workspace": {
+      "admin": "System administration",
+      "applicant": "Applicant workspace",
+      "owner": "Company management",
+      "member": "Recruiter"
+    }
+  },
+  "notifications": {
+    "all_read_done": "All notifications marked as read",
+    "mark_error": "Could not mark the notification",
+    "deleted": "Notification deleted",
+    "delete_error": "Could not delete the notification",
+    "title": "Notifications",
+    "unread": "{count} unread",
+    "all_read": "All caught up",
+    "mark_all": "Mark all as read",
+    "close": "Close notifications",
+    "empty": "No notifications yet",
+    "empty_hint": "New notifications will appear here",
+    "status": "Status: {status}",
+    "mark_read": "Mark as read",
+    "delete": "Delete notification",
+    "view_all": "View all notifications"
+  },
+  "application_status": {
+    "new": "New",
+    "reviewing": "Under review",
+    "interview": "Interview",
+    "offered": "Offer",
+    "hired": "Hired",
+    "rejected": "Rejected",
+    "withdrawn": "Withdrawn",
+    "expired": "Expired"
+  },
+  "options": {
+    "industries": {
+      "sales": "Sales",
+      "marketing": "Marketing/PR/Advertising",
+      "customer_service": "Customer Service/Operations",
+      "hr_admin_legal": "HR/Administration/Legal",
+      "it": "Information Technology",
+      "labor": "General Labor",
+      "finance": "Finance/Banking/Insurance",
+      "realestate": "Real Estate",
+      "construction": "Construction",
+      "accounting": "Accounting/Auditing/Tax",
+      "manufacturing": "Manufacturing",
+      "education": "Education/Training",
+      "retail_lifestyle": "Retail/Consumer Services",
+      "media_publishing": "Film/TV/Journalism/Publishing",
+      "electronics_telecom": "Electrical/Electronics/Telecom",
+      "logistics": "Logistics/Purchasing/Warehousing/Transport",
+      "consulting": "Professional Consulting",
+      "healthcare": "Pharma/Healthcare/Biotech",
+      "design": "Design",
+      "hospitality": "Hospitality/Tourism",
+      "energy_agriculture": "Energy/Environment/Agriculture",
+      "driver": "Drivers",
+      "translation": "Translation/Interpretation",
+      "law": "Law",
+      "other": "Other"
+    },
+    "job_levels": {
+      "Intern": "Intern",
+      "Fresher": "Fresher",
+      "Junior": "Junior",
+      "Middle": "Middle",
+      "Senior": "Senior",
+      "Lead": "Team Lead",
+      "Manager": "Manager",
+      "Director": "Director",
+      "Executive": "Executive (C-Level)"
+    },
+    "employment_types": {
+      "Full-time": "Full-time",
+      "Part-time": "Part-time",
+      "Contract": "Contract",
+      "Freelance": "Freelance",
+      "Internship": "Internship",
+      "Temporary": "Temporary"
+    },
+    "work_modes": {
+      "Office": "On-site",
+      "Hybrid": "Hybrid",
+      "Remote": "Remote"
+    },
+    "salary_ranges": {
+      "all": "All salaries",
+      "negotiable": "Negotiable",
+      "under_10m": "Under 10M",
+      "10_15m": "10 - 15M",
+      "15_20m": "15 - 20M",
+      "20_30m": "20 - 30M",
+      "30_50m": "30 - 50M",
+      "50_70m": "50 - 70M",
+      "70_100m": "70 - 100M",
+      "over_100m": "Over 100M"
+    },
+    "experience_ranges": {
+      "all": "All experience levels",
+      "none": "No experience required",
+      "intern": "Intern",
+      "fresher": "Fresher",
+      "under_1": "Under 1 year",
+      "1_2": "1 - 2 years",
+      "2_3": "2 - 3 years",
+      "3_5": "3 - 5 years",
+      "5_7": "5 - 7 years",
+      "over_7": "Over 7 years"
+    },
+    "education": {
+      "none": "No minimum requirement",
+      "vocational": "Vocational or higher",
+      "college": "College or higher",
+      "bachelor": "Bachelor's degree or higher",
+      "master": "Master's degree or higher"
+    },
+    "gender": {
+      "any": "Any",
+      "male": "Male",
+      "female": "Female"
+    },
+    "industry_groups": {
+      "business": "Business & Operations",
+      "tech": "Engineering & Technology",
+      "professional": "Professional & Other"
+    },
+    "company_sizes": {
+      "s1_50": "1-50 employees",
+      "s51_200": "51-200 employees",
+      "s201_1000": "201-1000 employees",
+      "s1000_plus": "1000+ employees"
+    },
+    "company_status": {
+      "verified": "Verified",
+      "pending": "Pending review",
+      "rejected": "Rejected",
+      "suspended": "Suspended",
+      "unknown": "Unknown"
+    },
+    "job_badge": {
+      "active": "Open",
+      "closed": "Closed",
+      "expired": "Expired"
+    }
+  },
+  "system": {
+    "not_found_title": "Page not found",
+    "not_found_desc": "The page you are looking for may have been removed, renamed or is temporarily unavailable. Verisem could not route this request.",
+    "explore_jobs": "Explore jobs",
+    "back_home": "Back to home",
+    "error_title": "Oops! Something went wrong.",
+    "error_desc": "We cannot process your request right now. The issue has been logged and we will fix it as soon as possible.",
+    "error_log": "Error details",
+    "error_internal": "Internal application error",
+    "loading": "Loading, please wait...",
+    "linkedin_processing": "Signing in with LinkedIn..."
+  },
+  "format": {
+    "not_updated": "Not updated",
+    "invalid_date": "Invalid date",
+    "password_weak": "Weak",
+    "password_medium": "Medium",
+    "password_strong": "Strong",
+    "forever": "No expiry"
+  },
+  "score": {
+    "fit": "Good fit",
+    "fair": "Fair",
+    "not_met": "Not a fit",
+    "job_hopping": "Frequent job changes",
+    "career_gap": "Long career gap ({months} months)",
+    "missing_required": "Missing required skills ({skills})",
+    "below_criteria": "Does not meet the system criteria",
+    "fraud": {
+      "keyword_stuffing": "Keyword stuffing",
+      "white_text": "Hidden white text",
+      "hidden_flag": "Deliberately hidden text",
+      "outside_page": "Text placed outside the page",
+      "low_contrast": "Text matching the background color",
+      "prompt_injection": "Prompt injection aimed at the AI scorer",
+      "zero_width": "Invisible zero-width characters",
+      "tiny_font": "Extremely small font",
+      "detected": "Signs of CV fraud"
+    }
+  },
+  "api_errors": {
+    "session_expired": "Your session has expired. Please sign in again.",
+    "forbidden": "Access denied: you do not have permission to do this.",
+    "payment_required": "Not enough credits, or your plan needs an upgrade.",
+    "too_many_requests": "You are going too fast. Please wait a moment.",
+    "server_error": "Internal server error. Please try again later.",
+    "network_error": "Cannot reach the server. Please check your network connection."
+  },
+  "credits": {
+    "this_feature": "This feature",
+    "insufficient": "{action} requires {cost} AI credits. Your balance is too low, please top up!"
+  },
+  "editor": {
+    "paragraph": "Paragraph",
+    "heading2": "Heading 2",
+    "heading3": "Heading 3",
+    "placeholder": "Enter content..."
   }
 }

@@ -105,5 +105,9 @@
     "social_media": "Mạng xã hội"
   },
   "title_prefix": "Khám phá",
-  "title_highlight": "doanh nghiệp hàng đầu"
+  "title_highlight": "doanh nghiệp hàng đầu",
+  "anonymous": "Công ty Ẩn danh",
+  "filters": {
+    "clear_count": "Xóa ({count}) bộ lọc"
+  }
 }

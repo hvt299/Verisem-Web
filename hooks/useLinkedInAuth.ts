@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef } from 'react';
+import { tr } from '@/lib/i18n-label';
 
 const LINKEDIN_AUTH_URL = 'https://www.linkedin.com/oauth/v2/authorization';
 
@@ -25,11 +26,11 @@ export function useLinkedInAuth({ onSuccess, onError }: UseLinkedInAuthOptions) 
             popupRef.current?.close();
 
             if (event.data.error) {
-                onError('Đăng nhập LinkedIn thất bại hoặc đã bị huỷ');
+                onError(tr('auth.linkedin.failed'));
                 return;
             }
             if (!event.data.code || event.data.state !== savedState) {
-                onError('Phiên xác thực LinkedIn không hợp lệ, vui lòng thử lại');
+                onError(tr('auth.linkedin.invalid_state'));
                 return;
             }
             onSuccess(event.data.code);
@@ -42,7 +43,7 @@ export function useLinkedInAuth({ onSuccess, onError }: UseLinkedInAuthOptions) 
     const linkedInLogin = useCallback(() => {
         const clientId = process.env.NEXT_PUBLIC_LINKEDIN_CLIENT_ID || '';
         if (!clientId) {
-            onError('Thiếu cấu hình NEXT_PUBLIC_LINKEDIN_CLIENT_ID');
+            onError(tr('auth.linkedin.missing_config'));
             return;
         }
 
@@ -70,7 +71,7 @@ export function useLinkedInAuth({ onSuccess, onError }: UseLinkedInAuthOptions) 
         );
 
         if (!popupRef.current) {
-            onError('Trình duyệt đã chặn cửa sổ popup. Vui lòng cho phép popup và thử lại.');
+            onError(tr('auth.linkedin.popup_blocked'));
             return;
         }
 

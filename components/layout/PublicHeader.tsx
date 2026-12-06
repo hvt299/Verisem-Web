@@ -43,6 +43,7 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { cn } from '@/utils/utils';
 import { getTierBadgeConfig } from '@/utils/tier-colors';
 import { formatSubscriptionDate } from '@/utils/format';
+import { currentLocale } from '@/lib/i18n-label';
 
 interface PublicHeaderProps {
     isAuthenticated?: boolean;
@@ -696,7 +697,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                                         <Zap className="h-3.5 w-3.5 text-amber-500" fill="currentColor" />
                                                         <span className="text-[9px] font-bold uppercase tracking-wide text-slate-400">{t('common.header.user_menu.credits', undefined, 'Credits')}</span>
                                                     </div>
-                                                    <span className="mt-0.5 block text-xs font-bold text-slate-700 dark:text-slate-200">{(planInfo.credits_remaining || 0).toLocaleString('vi-VN')}</span>
+                                                    <span className="mt-0.5 block text-xs font-bold text-slate-700 dark:text-slate-200">{(planInfo.credits_remaining || 0).toLocaleString(currentLocale())}</span>
                                                 </div>
 
                                                 <div className="border-t border-slate-200 pt-2 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0 dark:border-slate-700">
@@ -921,7 +922,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                                         <Zap className="h-3.5 w-3.5 text-amber-500" fill="currentColor" />
                                                         <span className="text-[9px] font-bold uppercase text-slate-400">{t('common.header.user_menu.credits', undefined, 'Credits')}</span>
                                                     </div>
-                                                    <span className="text-sm font-black text-slate-800 dark:text-white">{(planInfo.credits_remaining || 0).toLocaleString('vi-VN')}</span>
+                                                    <span className="text-sm font-black text-slate-800 dark:text-white">{(planInfo.credits_remaining || 0).toLocaleString(currentLocale())}</span>
                                                 </div>
 
                                                 <div className="rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-700 dark:bg-slate-900">

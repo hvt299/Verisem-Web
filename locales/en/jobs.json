@@ -112,7 +112,8 @@
     "copy_link_error": "Failed to copy link.",
     "location_unspecified": "Address not specified",
     "standard_hours": "Per company policy",
-    "updating": "Updating"
+    "updating": "Updating",
+    "probation_default": "As per company policy"
   },
   "hero_title": "Discover Your Dream Career",
   "hero_subtitle": "Over {count} career opportunities from top employers are waiting for you.",

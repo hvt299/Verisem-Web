@@ -9,8 +9,11 @@ import { applicationService } from '@/features/application/application.service';
 import { NOTIFICATION_CONFIG, APPLICATION_STATUS_CONFIG } from '@/constants/application.constants';
 import { ROUTES } from '@/constants/routes';
 import { cn } from '@/utils/utils';
+import { useTranslation } from '@/store/useLanguageStore';
+import { currentLocale } from '@/lib/i18n-label';
 
 export default function NotificationBell() {
+    const { t } = useTranslation();
     const { user, isAuthenticated, loading } = useAuthStore();
     const [notifications, setNotifications] = useState<Notification[]>([]);
     const [isOpen, setIsOpen] = useState(false);
@@ -26,14 +29,14 @@ export default function NotificationBell() {
 
     const getRoleDisplayName = () => {
         if (role === UserRole.HR_OWNER || role === UserRole.HR_MEMBER) {
-            return 'Nhà tuyển dụng';
+            return t('common.roles.hr');
         }
 
         if (role === UserRole.ADMIN) {
-            return 'Quản trị viên';
+            return t('common.roles.admin');
         }
 
-        return 'Ứng viên';
+        return t('common.roles.applicant');
     };
 
     const getNotificationRoute = () => {
@@ -108,9 +111,9 @@ export default function NotificationBell() {
                 }))
             );
 
-            toast.success('Đã đánh dấu tất cả thông báo là đã đọc');
+            toast.success(t('common.notifications.all_read_done'));
         } catch (error) {
-            toast.error('Không thể đánh dấu thông báo');
+            toast.error(t('common.notifications.mark_error'));
         }
     };
 
@@ -122,19 +125,20 @@ export default function NotificationBell() {
                 prev.filter((n) => n.id !== notificationId)
             );
 
-            toast.success('Đã xóa thông báo');
+            toast.success(t('common.notifications.deleted'));
         } catch (error) {
-            toast.error('Không thể xóa thông báo');
+            toast.error(t('common.notifications.delete_error'));
         }
     };
 
     const getStatusText = (status: string) => {
-        return APPLICATION_STATUS_CONFIG[status as ApplicationStatus]?.label || status;
+        const label = APPLICATION_STATUS_CONFIG[status as ApplicationStatus]?.label;
+        return label ? t(`common.application_status.${status}`, undefined, label) : status;
     };
 
     return (
         <div className="relative" ref={dropdownRef}>
-            <button type="button" onClick={async () => { const next = !isOpen; setIsOpen(next); if (next) await fetchNotifications(); }} className={cn('relative flex h-10 w-10 items-center justify-center rounded-full transition-colors', isOpen ? 'bg-slate-100 text-blue-600 dark:bg-slate-800 dark:text-blue-400' : 'text-slate-500 hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400')} aria-expanded={isOpen} aria-haspopup="menu" aria-label="Thông báo">
+            <button type="button" onClick={async () => { const next = !isOpen; setIsOpen(next); if (next) await fetchNotifications(); }} className={cn('relative flex h-10 w-10 items-center justify-center rounded-full transition-colors', isOpen ? 'bg-slate-100 text-blue-600 dark:bg-slate-800 dark:text-blue-400' : 'text-slate-500 hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400')} aria-expanded={isOpen} aria-haspopup="menu" aria-label={t('common.notifications.title')}>
                 <Bell className={cn('h-4.5 w-4.5', unreadCount > 0 && 'animate-pulse')} />
 
                 {unreadCount > 0 && (
@@ -149,9 +153,9 @@ export default function NotificationBell() {
                     <div className="border-b border-slate-100 px-4 pb-3 pt-2 dark:border-slate-800">
                         <div className="flex items-center justify-between gap-3">
                             <div>
-                                <h3 className="text-sm font-bold text-slate-800 dark:text-white">Thông báo</h3>
+                                <h3 className="text-sm font-bold text-slate-800 dark:text-white">{t('common.notifications.title')}</h3>
                                 <p className="mt-0.5 text-xs text-slate-400">
-                                    {unreadCount > 0 ? `${unreadCount} thông báo chưa đọc` : 'Tất cả thông báo đã đọc'}
+                                    {unreadCount > 0 ? t('common.notifications.unread', { count: unreadCount }) : t('common.notifications.all_read')}
                                 </p>
                             </div>
 
@@ -159,11 +163,11 @@ export default function NotificationBell() {
                                 {unreadCount > 0 && (
                                     <button type="button" onClick={markAllAsRead} className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 dark:text-blue-400 dark:hover:bg-blue-500/10">
                                         <CheckCheck className="h-3.5 w-3.5" />
-                                        Đánh dấu tất cả
+                                        {t('common.notifications.mark_all')}
                                     </button>
                                 )}
 
-                                <button type="button" onClick={() => setIsOpen(false)} className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200" aria-label="Đóng thông báo">
+                                <button type="button" onClick={() => setIsOpen(false)} className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200" aria-label={t('common.notifications.close')}>
                                     <X className="h-4 w-4" />
                                 </button>
                             </div>
@@ -178,11 +182,11 @@ export default function NotificationBell() {
                                 </div>
 
                                 <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                                    Chưa có thông báo nào
+                                    {t('common.notifications.empty')}
                                 </p>
 
                                 <p className="mt-1 text-xs text-slate-400">
-                                    Các thông báo mới sẽ xuất hiện tại đây
+                                    {t('common.notifications.empty_hint')}
                                 </p>
                             </div>
                         ) : (
@@ -226,25 +230,25 @@ export default function NotificationBell() {
                                                                 return (
                                                                     <span className={cn('mt-2 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium', badgeColor)}>
                                                                         <RefreshCw className="h-3 w-3 animate-spin-slow" />
-                                                                        Trạng thái: {getStatusText(notification.application_status_snapshot)}
+                                                                        {t('common.notifications.status', { status: getStatusText(notification.application_status_snapshot) })}
                                                                     </span>
                                                                 );
                                                             })()}
 
                                                             <p className="mt-3 flex items-center gap-1 text-xs text-slate-400">
                                                                 <Clock className="h-3 w-3" />
-                                                                {new Date(notification.created_at).toLocaleString('vi-VN')}
+                                                                {new Date(notification.created_at).toLocaleString(currentLocale())}
                                                             </p>
                                                         </div>
 
                                                         <div className="flex shrink-0 items-center gap-1">
                                                             {isUnread && (
-                                                                <button type="button" onClick={() => markAsRead(notification.id)} className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-500/10 dark:hover:text-blue-400" title="Đánh dấu đã đọc">
+                                                                <button type="button" onClick={() => markAsRead(notification.id)} className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-500/10 dark:hover:text-blue-400" title={t('common.notifications.mark_read')}>
                                                                     <Eye className="h-3.5 w-3.5" />
                                                                 </button>
                                                             )}
 
-                                                            <button type="button" onClick={() => deleteNotification(notification.id)} className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10" title="Xóa thông báo">
+                                                            <button type="button" onClick={() => deleteNotification(notification.id)} className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10" title={t('common.notifications.delete')}>
                                                                 <X className="h-3.5 w-3.5" />
                                                             </button>
                                                         </div>
@@ -260,7 +264,7 @@ export default function NotificationBell() {
 
                     <div className="border-t border-slate-100 bg-slate-50 p-3 text-center dark:border-slate-800 dark:bg-slate-800/50">
                         <a href={getNotificationRoute()} onClick={() => setIsOpen(false)} className="text-sm font-bold text-blue-600 transition-colors hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300">
-                            Xem tất cả thông báo
+                            {t('common.notifications.view_all')}
                         </a>
                     </div>
                 </div>

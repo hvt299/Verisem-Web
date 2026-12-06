@@ -2,10 +2,14 @@ import { useState, useEffect, useCallback } from 'react';
 import { applicationService } from './application.service';
 import { Job, CV, Application, Notification, NotificationReadStatus } from '@/types';
 import toast from 'react-hot-toast';
+import { useLanguageStore } from '@/store/useLanguageStore';
 
 /**
  * Hook quản lý Trang Khám phá Việc làm (Apply Page)
  */
+// Toasts and confirms run at event time: read the current language from the store, not from a hook.
+const tr = (key: string, params?: Record<string, string | number>) => useLanguageStore.getState().t(`applicant.toasts.${key}`, params);
+
 export function useExploreJobs() {
     const [jobs, setJobs] = useState<Job[]>([]);
     const [cvLibrary, setCvLibrary] = useState<CV[]>([]);
@@ -39,7 +43,7 @@ export function useExploreJobs() {
                 educations: [...new Set(data.map((j: any) => j.education?.min_level).filter(Boolean))] as string[]
             });
         } catch (error) {
-            toast.error('Không thể tải dữ liệu');
+            toast.error(tr('load_error'));
         } finally {
             setIsLoading(false);
         }
@@ -70,7 +74,7 @@ export function useMyApplications() {
             setApps(appsData);
             setNotifications(notifData);
         } catch (error) {
-            toast.error('Không thể tải dữ liệu');
+            toast.error(tr('load_error'));
         } finally {
             setIsLoading(false);
         }
@@ -85,7 +89,7 @@ export function useMyApplications() {
             await applicationService.markNotificationAsRead(id);
             setNotifications(prev => prev.map(n => n.id === id ? { ...n, status: NotificationReadStatus.READ } : n));
         } catch {
-            toast.error('Lỗi khi cập nhật thông báo');
+            toast.error(tr('notification_update_error'));
         }
     };
 
@@ -93,9 +97,9 @@ export function useMyApplications() {
         try {
             await applicationService.deleteNotification(id);
             setNotifications(prev => prev.filter(n => n.id !== id));
-            toast.success('Đã xóa thông báo');
+            toast.success(tr('notification_deleted'));
         } catch {
-            toast.error('Lỗi khi xóa thông báo');
+            toast.error(tr('notification_delete_error'));
         }
     };
 
@@ -117,7 +121,7 @@ export function useMyCvLibrary() {
             const data = await applicationService.getMyCvLibrary();
             setCvs(data);
         } catch (error) {
-            toast.error('Lỗi tải thư viện CV');
+            toast.error(tr('cv_library_error'));
         } finally {
             setIsLoading(false);
         }
@@ -134,7 +138,7 @@ export function useMyCvLibrary() {
         const validFiles = Array.from(files).filter(file => file.size <= MAX_FILE_SIZE);
 
         if (validFiles.length < files.length) {
-            toast.error(`Đã bỏ qua ${files.length - validFiles.length} file vì vượt quá giới hạn 5MB.`);
+            toast.error(tr('skipped_large', { count: files.length - validFiles.length }));
         }
 
         if (validFiles.length === 0) return;
@@ -155,26 +159,26 @@ export function useMyCvLibrary() {
                 await applicationService.uploadMyCV(formData);
                 successCount++;
             } catch (error: any) {
-                toast.error(`Lỗi tải lên ${file.name}: ${error.response?.data?.detail || "Không rõ lỗi"}`);
+                toast.error(tr('upload_error', { name: file.name, detail: error.response?.data?.detail || tr('unknown_error') }));
             }
         }
 
         setIsUploading(false);
         if (successCount > 0) {
-            toast.success(`Đã tải lên thành công ${successCount} CV!`);
+            toast.success(tr('cv_uploaded', { count: successCount }));
             await fetchLibrary();
         }
     };
 
     const deleteCV = async (cvId: string, name: string) => {
-        if (!confirm(`Bạn có chắc chắn muốn xóa CV "${name}" khỏi thư viện? Các hồ sơ đã nộp bằng CV này sẽ KHÔNG bị ảnh hưởng.`)) return;
+        if (!confirm(tr('cv_delete_confirm', { name }))) return;
 
         try {
             await applicationService.deleteMyCV(cvId);
-            toast.success("Đã xóa CV thành công!");
+            toast.success(tr('cv_deleted'));
             setCvs(prev => prev.filter(cv => cv.id !== cvId));
         } catch (error: any) {
-            toast.error(error.response?.data?.detail || "Lỗi khi xóa CV");
+            toast.error(error.response?.data?.detail || tr('cv_delete_error'));
         }
     };
 
@@ -182,10 +186,10 @@ export function useMyCvLibrary() {
         setIsUploading(true);
         try {
             await applicationService.addMyCVViaUrl({ url, display_name });
-            toast.success('Đã tải và phân tích CV từ URL!');
+            toast.success(tr('cv_url_added'));
             await fetchLibrary();
         } catch (error: any) {
-            toast.error(error.response?.data?.detail || "Lỗi khi thêm CV");
+            toast.error(error.response?.data?.detail || tr('cv_add_error'));
         } finally {
             setIsUploading(false);
         }
@@ -209,7 +213,7 @@ export function useCoverLetterLibrary() {
             const data = await applicationService.getMyCoverLetters();
             setCoverLetters(data);
         } catch (error) {
-            toast.error('Lỗi tải thư viện Thư giới thiệu');
+            toast.error(tr('cl_library_error'));
         } finally {
             setIsLoading(false);
         }
@@ -226,7 +230,7 @@ export function useCoverLetterLibrary() {
         const validFiles = Array.from(files).filter(file => file.size <= MAX_FILE_SIZE);
 
         if (validFiles.length < files.length) {
-            toast.error(`Đã bỏ qua ${files.length - validFiles.length} file vì vượt quá giới hạn 5MB.`);
+            toast.error(tr('skipped_large', { count: files.length - validFiles.length }));
         }
 
         if (validFiles.length === 0) return;
@@ -247,13 +251,13 @@ export function useCoverLetterLibrary() {
                 await applicationService.uploadCoverLetter(formData);
                 successCount++;
             } catch (error: any) {
-                toast.error(`Lỗi tải lên ${file.name}: ${error.response?.data?.detail || "Không rõ lỗi"}`);
+                toast.error(tr('upload_error', { name: file.name, detail: error.response?.data?.detail || tr('unknown_error') }));
             }
         }
 
         setIsUploading(false);
         if (successCount > 0) {
-            toast.success(`Đã tải lên thành công ${successCount} Thư giới thiệu!`);
+            toast.success(tr('cl_uploaded', { count: successCount }));
             await fetchLibrary();
         }
     };
@@ -262,24 +266,24 @@ export function useCoverLetterLibrary() {
         setIsUploading(true);
         try {
             await applicationService.addCoverLetterViaUrl({ url, display_name });
-            toast.success('Đã thêm Thư giới thiệu từ URL!');
+            toast.success(tr('cl_url_added'));
             await fetchLibrary();
         } catch (error: any) {
-            toast.error(error.response?.data?.detail || "Lỗi khi thêm");
+            toast.error(error.response?.data?.detail || tr('cl_add_error'));
         } finally {
             setIsUploading(false);
         }
     };
 
     const deleteCoverLetter = async (clId: string, name: string) => {
-        if (!confirm(`Bạn có chắc chắn muốn xóa Thư giới thiệu "${name}" khỏi thư viện? Các hồ sơ đã nộp sẽ KHÔNG bị ảnh hưởng.`)) return;
+        if (!confirm(tr('cl_delete_confirm', { name }))) return;
 
         try {
             await applicationService.deleteCoverLetter(clId);
-            toast.success("Đã xóa Thư giới thiệu thành công!");
+            toast.success(tr('cl_deleted'));
             setCoverLetters(prev => prev.filter(cl => cl.id !== clId));
         } catch (error: any) {
-            toast.error(error.response?.data?.detail || "Lỗi khi xóa");
+            toast.error(error.response?.data?.detail || tr('cl_delete_error'));
         }
     };
 
@@ -302,7 +306,7 @@ export function useMyProfile() {
             const data = await applicationService.getMyProfile();
             setProfile(data);
         } catch (error) {
-            toast.error('Không thể tải thông tin profile');
+            toast.error(tr('profile_load_error'));
         } finally {
             setIsLoading(false);
         }
@@ -316,10 +320,10 @@ export function useMyProfile() {
         setIsSaving(true);
         try {
             await applicationService.updateMyProfile(newProfile);
-            toast.success('Cập nhật thông tin thành công!');
+            toast.success(tr('profile_saved'));
             updateAuthContext({ full_name: newProfile.full_name, avatar_url: newProfile.avatar_url || newProfile.avatar }); // Sync với Navbar
         } catch (error: any) {
-            toast.error(error.response?.data?.detail || 'Không thể cập nhật thông tin');
+            toast.error(error.response?.data?.detail || tr('profile_save_error'));
         } finally {
             setIsSaving(false);
         }

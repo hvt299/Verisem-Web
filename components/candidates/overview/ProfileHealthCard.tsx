@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ShieldCheck, ChevronRight, AlertCircle, UserRound, Sparkles } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface ProfileHealthCardProps {
     user: any;
@@ -8,6 +9,7 @@ interface ProfileHealthCardProps {
 }
 
 export default function ProfileHealthCard({ user, profile }: ProfileHealthCardProps) {
+    const { t } = useTranslation();
     let score = 20;
     if (profile?.phone) score += 20;
     if (profile?.headline) score += 20;
@@ -16,12 +18,12 @@ export default function ProfileHealthCard({ user, profile }: ProfileHealthCardPr
 
     const getGreeting = () => {
         const hour = new Date().getHours();
-        if (hour < 12) return 'Chào buổi sáng';
-        if (hour < 18) return 'Chào buổi chiều';
-        return 'Chào buổi tối';
+        if (hour < 12) return t('applicant.overview.health.morning');
+        if (hour < 18) return t('applicant.overview.health.afternoon');
+        return t('applicant.overview.health.evening');
     };
 
-    const firstName = user?.full_name?.split(' ').pop() || 'Bạn';
+    const firstName = user?.full_name?.split(' ').pop() || t('applicant.overview.health.you');
     const isComplete = score >= 100;
 
     return (
@@ -49,11 +51,11 @@ export default function ProfileHealthCard({ user, profile }: ProfileHealthCardPr
                                     <span className="absolute inline-flex w-full h-full rounded-full bg-success-400 opacity-75 animate-ping" />
                                     <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-success-500" />
                                 </span>
-                                Hồ sơ đang hoạt động
+                                {t('applicant.overview.health.active')}
                             </span>
                         </div>
 
-                        <p className="text-sm text-text-muted font-medium mb-6 line-clamp-2 max-w-3xl mx-auto lg:mx-0">{profile?.headline || 'Hãy cập nhật tiêu đề hồ sơ để AI dễ dàng nhận diện và đề xuất những việc làm phù hợp với bạn.'}</p>
+                        <p className="text-sm text-text-muted font-medium mb-6 line-clamp-2 max-w-3xl mx-auto lg:mx-0">{profile?.headline || t('applicant.overview.health.no_headline')}</p>
 
                         <div className="relative max-w-3xl bg-background/70 dark:bg-black/10 rounded-2xl p-5 border border-border shadow-sm">
                             <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-primary-500/30 to-transparent" />
@@ -64,8 +66,8 @@ export default function ProfileHealthCard({ user, profile }: ProfileHealthCardPr
                                         <ShieldCheck className="w-4 h-4 text-primary-600 dark:text-primary-400" />
                                     </div>
                                     <div className="text-left">
-                                        <p className="text-[10px] font-black uppercase tracking-widest text-text-subtle">Sức khỏe hồ sơ</p>
-                                        <p className="text-xs font-medium text-text-muted mt-0.5">Mức độ hoàn thiện thông tin</p>
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-text-subtle">{t('applicant.overview.health.title')}</p>
+                                        <p className="text-xs font-medium text-text-muted mt-0.5">{t('applicant.overview.health.completeness')}</p>
                                     </div>
                                 </div>
 
@@ -83,18 +85,18 @@ export default function ProfileHealthCard({ user, profile }: ProfileHealthCardPr
                                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-4">
                                     <p className="text-xs font-medium text-warning-600 dark:text-warning-400 flex items-center gap-1.5 text-left">
                                         <AlertCircle className="w-4 h-4 shrink-0" />
-                                        Bổ sung thông tin để tăng cơ hội được nhà tuyển dụng chú ý.
+                                        {t('applicant.overview.health.incomplete')}
                                     </p>
 
                                     <Link href={ROUTES.APPLICANT_PROFILE} className="group/action inline-flex items-center justify-center gap-1.5 text-xs font-bold text-text bg-card-bg hover:bg-surface-hover border border-border hover:border-primary-300 dark:hover:border-primary-700 px-4 py-2.5 rounded-xl transition-all shadow-sm hover:shadow-md shrink-0">
-                                        Cập nhật ngay
+                                        {t('applicant.overview.health.update_now')}
                                         <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover/action:translate-x-0.5" />
                                     </Link>
                                 </div>
                             ) : (
                                 <div className="flex items-center gap-2 text-xs font-bold text-success-600 dark:text-success-400 mt-4 text-left">
                                     <Sparkles className="w-4 h-4 shrink-0" />
-                                    Tuyệt vời! Hồ sơ của bạn đã sẵn sàng chinh phục nhà tuyển dụng.
+                                    {t('applicant.overview.health.complete')}
                                 </div>
                             )}
                         </div>

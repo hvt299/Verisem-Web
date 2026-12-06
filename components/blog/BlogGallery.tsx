@@ -2,13 +2,16 @@
 
 import { useState, useEffect } from 'react';
 import { Images, Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface BlogGalleryProps {
     images: string[];
     title?: string;
 }
 
-export default function BlogGallery({ images, title = 'Bộ sưu tập hình ảnh thực tế' }: BlogGalleryProps) {
+export default function BlogGallery({ images, title: titleProp }: BlogGalleryProps) {
+    const { t } = useTranslation();
+    const title = titleProp ?? t('public_pages.blog.gallery.title');
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
     // Lắng nghe phím ESC & mũi tên để điều khiển Lightbox
@@ -37,7 +40,7 @@ export default function BlogGallery({ images, title = 'Bộ sưu tập hình ả
     if (!images || images.length === 0) return null;
 
     return (
-        <section aria-label="Bộ sưu tập ảnh bài viết" className="pt-6 font-sans">
+        <section aria-label={t('public_pages.blog.gallery.aria')} className="pt-6 font-sans">
             <div className="flex items-center gap-2 mb-4">
                 <div className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
                     <Images className="w-4 h-4" />
@@ -46,7 +49,7 @@ export default function BlogGallery({ images, title = 'Bộ sưu tập hình ả
                     {title}
                 </h3>
                 <span className="text-xs font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
-                    {images.length} ảnh
+                    {t('public_pages.blog.gallery.count', { count: images.length })}
                 </span>
             </div>
 
@@ -60,7 +63,7 @@ export default function BlogGallery({ images, title = 'Bộ sưu tập hình ả
                     >
                         <img
                             src={imgUrl}
-                            alt={`Hình ảnh minh họa ${idx + 1}`}
+                            alt={t('public_pages.blog.gallery.image_alt', { index: idx + 1 })}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             loading="lazy"
                         />
@@ -70,7 +73,7 @@ export default function BlogGallery({ images, title = 'Bộ sưu tập hình ả
                             </span>
                         </div>
                         <span className="absolute bottom-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900/70 text-white backdrop-blur-xs">
-                            Ảnh 0{idx + 1}
+                            {t('public_pages.blog.gallery.image_label', { index: `0${idx + 1}` })}
                         </span>
                     </div>
                 ))}
@@ -89,7 +92,7 @@ export default function BlogGallery({ images, title = 'Bộ sưu tập hình ả
                         type="button"
                         onClick={() => setLightboxIndex(null)}
                         className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
-                        title="Đóng (Esc)"
+                        title={t('public_pages.blog.gallery.close')}
                     >
                         <X className="w-6 h-6" />
                     </button>
@@ -108,7 +111,7 @@ export default function BlogGallery({ images, title = 'Bộ sưu tập hình ả
                                 setLightboxIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : images.length - 1));
                             }}
                             className="absolute left-3 sm:left-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
-                            title="Ảnh trước (Mũi tên trái)"
+                            title={t('public_pages.blog.gallery.prev')}
                         >
                             <ChevronLeft className="w-6 h-6" />
                         </button>
@@ -121,7 +124,7 @@ export default function BlogGallery({ images, title = 'Bộ sưu tập hình ả
                     >
                         <img
                             src={images[lightboxIndex]}
-                            alt={`Phóng to ảnh ${lightboxIndex + 1}`}
+                            alt={t('public_pages.blog.gallery.zoom_alt', { index: lightboxIndex + 1 })}
                             className="max-h-[80vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/10"
                         />
                     </div>
@@ -135,7 +138,7 @@ export default function BlogGallery({ images, title = 'Bộ sưu tập hình ả
                                 setLightboxIndex((prev) => (prev !== null && prev < images.length - 1 ? prev + 1 : 0));
                             }}
                             className="absolute right-3 sm:right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
-                            title="Ảnh tiếp theo (Mũi tên phải)"
+                            title={t('public_pages.blog.gallery.next')}
                         >
                             <ChevronRight className="w-6 h-6" />
                         </button>

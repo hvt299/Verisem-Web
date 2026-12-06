@@ -136,8 +136,8 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
     };
 
     const handleLookupTax = async () => {
-        if (!hrInfo.taxCode.trim()) return toast.error("Vui lòng nhập Mã số thuế");
-        const loadingToast = toast.loading("Đang tra cứu dữ liệu...");
+        if (!hrInfo.taxCode.trim()) return toast.error(t('auth.hr_form.tax_required'));
+        const loadingToast = toast.loading(t('auth.hr_form.tax_lookup_loading'));
         try {
             const res = await companyService.lookupTax(hrInfo.taxCode);
             const actualData = res?.data?.data || res?.data || res;
@@ -145,7 +145,7 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
             const companyName = actualData.company_name || actualData.name || '';
             const rawAddress = actualData.address || '';
 
-            if (!companyName) throw new Error("Mã số thuế hợp lệ nhưng không tải được tên công ty.");
+            if (!companyName) throw new Error(t('auth.hr_form.tax_lookup_no_name'));
 
             let newLocation = { ...hrInfo.location, street_address: rawAddress };
 
@@ -163,9 +163,9 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
                 location: newLocation
             }));
 
-            toast.success("Đã tìm thấy và tự động điền địa chỉ!", { id: loadingToast });
+            toast.success(t('auth.hr_form.tax_lookup_success'), { id: loadingToast });
         } catch (e: any) {
-            toast.error(e.message || e.response?.data?.detail || "Không tìm thấy dữ liệu doanh nghiệp", { id: loadingToast });
+            toast.error(e.message || e.response?.data?.detail || t('auth.hr_form.tax_lookup_not_found'), { id: loadingToast });
         }
     };
 
@@ -224,7 +224,7 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
                         options={GROUPED_INDUSTRIES}
                         styles={customSelectStyles}
                         placeholder={t('auth.hr_form.industry_placeholder', undefined, 'Chọn lĩnh vực...')}
-                        noOptionsMessage={() => "Không tìm thấy"}
+                        noOptionsMessage={() => t('auth.hr_form.no_options')}
                         value={(hrInfo.industries || []).map((val: string) => {
                             const ind = INDUSTRIES.find(i => i.value === val);
                             return ind ? { value: ind.value, label: ind.label } : null;

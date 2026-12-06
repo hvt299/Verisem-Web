@@ -112,7 +112,8 @@
     "copy_link_error": "Không thể sao chép liên kết.",
     "location_unspecified": "Chưa cập nhật chi tiết",
     "standard_hours": "Theo quy định của công ty",
-    "updating": "Đang cập nhật"
+    "updating": "Đang cập nhật",
+    "probation_default": "Theo quy định"
   },
   "hero_title": "Khám phá công việc mơ ước",
   "hero_subtitle": "Hơn {count} cơ hội việc làm từ các doanh nghiệp hàng đầu đang chờ đón bạn.",

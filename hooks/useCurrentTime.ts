@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { formatOverviewDate } from '@/utils/format';
+import { currentLocale } from '@/lib/i18n-label';
 
 export function useCurrentTime() {
     const [currentTime, setCurrentTime] = useState('');
@@ -10,7 +11,7 @@ export function useCurrentTime() {
         const updateTime = () => {
             const now = new Date();
 
-            const timeStr = now.toLocaleTimeString('vi-VN', {
+            const timeStr = now.toLocaleTimeString(currentLocale(), {
                 hour: '2-digit',
                 minute: '2-digit'
             });

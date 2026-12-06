@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/useAuthStore';
 import { ROUTES } from '@/constants/routes';
+import { tr } from '@/lib/i18n-label';
 
 export function useAuthFlow() {
     const [isLoading, setIsLoading] = useState(false);
@@ -15,11 +16,11 @@ export function useAuthFlow() {
         try {
             await authService.login(payload);  // the API sets the httpOnly session cookie
             await completeLogin(router);
-            toast.success('Đăng nhập thành công!');
+            toast.success(tr('auth.toasts.login_success'));
             return true;
         } catch (err: any) {
             const detail = err.response?.data?.detail;
-            const errorMsg = typeof detail === 'string' ? detail : (Array.isArray(detail) ? detail[0].msg.replace('Value error, ', '') : 'Lỗi đăng nhập!');
+            const errorMsg = typeof detail === 'string' ? detail : (Array.isArray(detail) ? detail[0].msg.replace('Value error, ', '') : tr('auth.toasts.login_error'));
             toast.error(errorMsg);
             return false;
         } finally {
@@ -32,15 +33,15 @@ export function useAuthFlow() {
         try {
             await authService.register(payload);
             if (hasInviteToken) {
-                toast.success('Gia nhập công ty thành công! Đang chuyển hướng...', { duration: 3000 });
+                toast.success(tr('auth.toasts.join_company_success'), { duration: 3000 });
             } else {
-                toast.success('Đăng ký thành công! Vui lòng kiểm tra email để kích hoạt.', { duration: 5000 });
+                toast.success(tr('auth.toasts.register_success'), { duration: 5000 });
             }
             router.push(ROUTES.LOGIN);
             return true;
         } catch (err: any) {
             const detail = err.response?.data?.detail;
-            toast.error(typeof detail === 'string' ? detail : 'Lỗi kết nối máy chủ');
+            toast.error(typeof detail === 'string' ? detail : tr('auth.toasts.server_error'));
             return false;
         } finally {
             setIsLoading(false);
@@ -61,12 +62,12 @@ export function useAuthFlow() {
             }
 
             await completeLogin(router);
-            toast.success(actionType === 'login' ? 'Đăng nhập thành công!' : 'Đăng ký thành công!');
+            toast.success(actionType === 'login' ? tr('auth.toasts.login_success') : tr('auth.toasts.social_register_success'));
             return { success: true };
         } catch (err: any) {
             toast.error(
                 err.response?.data?.detail ||
-                `Lỗi xác thực ${provider}`
+                tr('auth.toasts.social_error', { provider })
             );
 
             return {
@@ -81,10 +82,10 @@ export function useAuthFlow() {
         setIsLoading(true);
         try {
             await authService.forgotPassword(email);
-            toast.success('Link khôi phục đã được gửi!');
+            toast.success(tr('auth.toasts.reset_link_sent'));
             return true;
         } catch (error) {
-            toast.error('Có lỗi xảy ra. Vui lòng thử lại sau.');
+            toast.error(tr('auth.toasts.generic_error'));
             return false;
         } finally {
             setIsLoading(false);

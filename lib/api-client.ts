@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { clearAllAuthData, clearServerSession } from './auth-utils';
 import { ROUTES } from '../constants/routes';
 import { API_BASE_URL } from './api-base';
+import { tr } from './i18n-label';
 
 // SEC-03: same-origin calls through the Next.js proxy (proxy.ts). The session is the
 // backend's httpOnly cookie, sent by the browser automatically; no token is kept in JS.
@@ -43,24 +44,24 @@ apiClient.interceptors.response.use(
             const isProtectedPage = pathname.startsWith('/admin') || pathname.startsWith('/hr') || pathname.startsWith('/applicant');
 
             if (!isAuthCheck && isProtectedPage && !pathname.includes(ROUTES.LOGIN)) {
-                toast.error('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.');
+                toast.error(tr('common.api_errors.session_expired'));
                 window.location.href = ROUTES.LOGIN;
             }
         }
         else if (status === 403) {
-            toast.error(errorMessage || 'Từ chối truy cập: Bạn không có quyền thực hiện thao tác này.');
+            toast.error(errorMessage || tr('common.api_errors.forbidden'));
         }
         else if (status === 402) {
-            toast.error(errorMessage || 'Tài khoản không đủ Credit hoặc yêu cầu nâng cấp gói cước.');
+            toast.error(errorMessage || tr('common.api_errors.payment_required'));
         }
         else if (status === 429) {
-            toast.error('Bạn thao tác quá nhanh. Vui lòng đợi một lát.');
+            toast.error(tr('common.api_errors.too_many_requests'));
         }
         else if (status >= 500) {
-            toast.error('Lỗi máy chủ nội bộ. Vui lòng thử lại sau.');
+            toast.error(tr('common.api_errors.server_error'));
         }
         else if (!error.response) {
-            toast.error('Không thể kết nối đến máy chủ. Kiểm tra đường truyền mạng.');
+            toast.error(tr('common.api_errors.network_error'));
         }
 
         return Promise.reject(error);

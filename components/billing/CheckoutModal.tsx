@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 import { X, Copy, Download, Loader2, CheckCircle2, FlaskConical } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { subscriptionService } from '@/features/subscription/subscription.service';
+import { useTranslation } from '@/store/useLanguageStore';
+import { currentLocale } from '@/lib/i18n-label';
 
 interface CheckoutModalProps {
     isOpen: boolean;
@@ -22,6 +24,7 @@ const getSecondsLeft = (expiresAt?: string) => {
 };
 
 export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData }: CheckoutModalProps) {
+    const { t } = useTranslation();
     const [timeLeft, setTimeLeft] = useState(DEFAULT_TTL_SECONDS);
     const [isDownloading, setIsDownloading] = useState(false);
     const [isSimulating, setIsSimulating] = useState(false);
@@ -47,13 +50,13 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
             setTimeLeft(secondsLeft);
             if (secondsLeft <= 0) {
                 clearInterval(timer);
-                toast.error('Đã hết thời gian thanh toán. Vui lòng tạo lại mã QR mới.');
+                toast.error(t('billing.checkout.timeout'));
                 onCloseRef.current();
             }
         }, 1000);
 
         return () => clearInterval(timer);
-    }, [isOpen, orderCode, expiresAt]);
+    }, [isOpen, orderCode, expiresAt, t]);
 
     // Polling: Kiểm tra trạng thái đơn hàng mỗi 5 giây
     useEffect(() => {
@@ -64,7 +67,7 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
                 const res = await subscriptionService.getOrder(orderCode);
                 if (res.data?.status === 'paid') {
                     clearInterval(pollTimer);
-                    toast.success('Thanh toán thành công! Hệ thống đã cập nhật gói cước.');
+                    toast.success(t('billing.checkout.paid'));
                     onSuccessRef.current();
                 }
             } catch (error) {
@@ -73,7 +76,7 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
         }, 5000);
 
         return () => clearInterval(pollTimer);
-    }, [isOpen, orderCode]);
+    }, [isOpen, orderCode, t]);
 
     if (!isOpen || !checkoutData) return null;
 
@@ -85,7 +88,7 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
 
     const handleCopy = (text: string, label: string) => {
         navigator.clipboard.writeText(text);
-        toast.success(`Đã sao chép ${label}`);
+        toast.success(t('billing.checkout.copied', { label }));
     };
 
     const handleDownloadQR = async () => {
@@ -102,7 +105,7 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
             document.body.removeChild(link);
             window.URL.revokeObjectURL(url);
         } catch (error) {
-            toast.error('Lỗi khi tải ảnh QR');
+            toast.error(t('billing.checkout.qr_download_error'));
         } finally {
             setIsDownloading(false);
         }
@@ -112,10 +115,10 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
         try {
             setIsSimulating(true);
             await subscriptionService.simulatePayment(checkoutData.order_code);
-            toast.success('[Giả lập] Thanh toán thành công! Hệ thống đã cập nhật gói cước.');
+            toast.success(t('billing.checkout.simulated_paid'));
             onSuccess();
         } catch (error: any) {
-            toast.error(error.response?.data?.detail || 'Giả lập thanh toán thất bại');
+            toast.error(error.response?.data?.detail || t('billing.checkout.simulate_error'));
         } finally {
             setIsSimulating(false);
         }
@@ -127,7 +130,7 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
 
                 {/* Header */}
                 <div className="bg-slate-50 dark:bg-slate-800/50 p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                    <h3 className="text-lg font-black text-slate-800 dark:text-white">Thanh toán qua chuyển khoản ngân hàng</h3>
+                    <h3 className="text-lg font-black text-slate-800 dark:text-white">{t('billing.checkout.title')}</h3>
                     <div className="flex items-center gap-4">
                         <span className="text-rose-500 font-mono font-bold text-lg bg-rose-50 dark:bg-rose-500/10 px-3 py-1 rounded-lg">
                             {formatTime(timeLeft)}
@@ -144,7 +147,7 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
                     {/* Cột Trái: QR Code */}
                     <div className="flex flex-col items-center">
                         <p className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-4 text-center">
-                            Cách 1: Mở app ngân hàng / Ví điện tử và <span className="text-primary-600">quét mã QR</span>
+                            {t('billing.checkout.way1')} <span className="text-primary-600">{t('billing.checkout.way1_highlight')}</span>
                         </p>
                         <div className="w-64 h-64 bg-white border border-slate-200 p-2 rounded-2xl shadow-sm relative mb-6">
                             <img src={checkoutData.qr_url} alt="VietQR" className="w-full h-full object-contain rounded-xl" />
@@ -155,11 +158,11 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
                             className="flex items-center gap-2 px-6 py-2.5 bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-900/50 font-bold rounded-xl transition-colors text-sm"
                         >
                             {isDownloading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                            Tải ảnh QR
+                            {t('billing.checkout.download_qr')}
                         </button>
 
                         <div className="mt-6 flex items-center gap-2 text-sm font-medium text-slate-500">
-                            Trạng thái: <Loader2 className="w-4 h-4 animate-spin text-primary-500" /> <span className="animate-pulse">Đang chờ thanh toán...</span>
+                            {t('billing.checkout.status')} <Loader2 className="w-4 h-4 animate-spin text-primary-500" /> <span className="animate-pulse">{t('billing.checkout.waiting')}</span>
                         </div>
 
                         {IS_PAYMENT_SIMULATION_ENABLED && checkoutData.order_code && (
@@ -169,7 +172,7 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
                                 className="mt-4 flex items-center gap-2 px-4 py-2 border border-dashed border-amber-400 text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/10 hover:bg-amber-100 dark:hover:bg-amber-900/20 font-bold rounded-xl transition-colors text-xs disabled:opacity-50"
                             >
                                 {isSimulating ? <Loader2 className="w-4 h-4 animate-spin" /> : <FlaskConical className="w-4 h-4" />}
-                                [DEV] Giả lập thanh toán thành công
+                                {t('billing.checkout.simulate')}
                             </button>
                         )}
                     </div>
@@ -177,45 +180,45 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
                     {/* Cột Phải: Chuyển khoản thủ công */}
                     <div className="flex flex-col">
                         <p className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-4 text-center md:text-left">
-                            Cách 2: Chuyển khoản <span className="text-primary-600">thủ công</span> theo thông tin
+                            {t('billing.checkout.way2')} <span className="text-primary-600">{t('billing.checkout.way2_highlight')}</span>
                         </p>
 
                         <div className="bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
                             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700/50">
-                                <span className="text-sm text-slate-500 font-medium">Ngân hàng</span>
+                                <span className="text-sm text-slate-500 font-medium">{t('billing.checkout.bank')}</span>
                                 <span className="text-sm font-bold text-slate-800 dark:text-white">{checkoutData.bank_name}</span>
                             </div>
 
                             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700/50">
-                                <span className="text-sm text-slate-500 font-medium">Thụ hưởng</span>
+                                <span className="text-sm text-slate-500 font-medium">{t('billing.checkout.beneficiary')}</span>
                                 <span className="text-sm font-bold text-slate-800 dark:text-white uppercase">{checkoutData.account_name}</span>
                             </div>
 
                             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700/50">
-                                <span className="text-sm text-slate-500 font-medium">Số tài khoản</span>
+                                <span className="text-sm text-slate-500 font-medium">{t('billing.checkout.account_number')}</span>
                                 <div className="flex items-center gap-2">
                                     <span className="text-lg font-black text-primary-600">{checkoutData.bank_account}</span>
-                                    <button onClick={() => handleCopy(checkoutData.bank_account, 'Số tài khoản')} className="p-1.5 text-slate-400 hover:text-primary-600 bg-white dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
+                                    <button onClick={() => handleCopy(checkoutData.bank_account, t('billing.checkout.account_number'))} className="p-1.5 text-slate-400 hover:text-primary-600 bg-white dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
                                         <Copy className="w-3.5 h-3.5" />
                                     </button>
                                 </div>
                             </div>
 
                             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700/50">
-                                <span className="text-sm text-slate-500 font-medium">Số tiền</span>
+                                <span className="text-sm text-slate-500 font-medium">{t('billing.checkout.amount')}</span>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-lg font-black text-slate-800 dark:text-white">{checkoutData.amount.toLocaleString('vi-VN')} ₫</span>
-                                    <button onClick={() => handleCopy(checkoutData.amount.toString(), 'Số tiền')} className="p-1.5 text-slate-400 hover:text-primary-600 bg-white dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
+                                    <span className="text-lg font-black text-slate-800 dark:text-white">{checkoutData.amount.toLocaleString(currentLocale())} ₫</span>
+                                    <button onClick={() => handleCopy(checkoutData.amount.toString(), t('billing.checkout.amount'))} className="p-1.5 text-slate-400 hover:text-primary-600 bg-white dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
                                         <Copy className="w-3.5 h-3.5" />
                                     </button>
                                 </div>
                             </div>
 
                             <div className="flex justify-between items-center">
-                                <span className="text-sm text-slate-500 font-medium">Nội dung CK</span>
+                                <span className="text-sm text-slate-500 font-medium">{t('billing.checkout.transfer_content')}</span>
                                 <div className="flex items-center gap-2">
                                     <span className="text-sm font-black text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/20 px-2 py-1 rounded">{checkoutData.transfer_content}</span>
-                                    <button onClick={() => handleCopy(checkoutData.transfer_content, 'Nội dung CK')} className="p-1.5 text-slate-400 hover:text-primary-600 bg-white dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
+                                    <button onClick={() => handleCopy(checkoutData.transfer_content, t('billing.checkout.transfer_content'))} className="p-1.5 text-slate-400 hover:text-primary-600 bg-white dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
                                         <Copy className="w-3.5 h-3.5" />
                                     </button>
                                 </div>
@@ -225,7 +228,7 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
                         <div className="mt-6 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/50 p-4 rounded-xl flex items-start gap-3">
                             <CheckCircle2 className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                             <p className="text-sm text-amber-800 dark:text-amber-400 font-medium">
-                                Lưu ý: Vui lòng giữ nguyên nội dung chuyển khoản <strong className="font-black">{checkoutData.transfer_content}</strong> để hệ thống tự động xác nhận đơn hàng của bạn.
+                                {t('billing.checkout.note_before')}<strong className="font-black">{checkoutData.transfer_content}</strong>{t('billing.checkout.note_after')}
                             </p>
                         </div>
                     </div>

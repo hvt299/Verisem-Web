@@ -10,6 +10,7 @@ import { UserRole } from "@/types";
 import { cn } from "@/utils/utils";
 import { getTierBadgeConfig } from "@/utils/tier-colors";
 import { ROUTES } from "@/constants/routes";
+import { useTranslation } from '@/store/useLanguageStore';
 
 type MenuItem = {
     name: string;
@@ -40,6 +41,7 @@ export default function Sidebar({
     const isHrOwner = role === UserRole.HR_OWNER;
 
     const { hrViewMode, setHrViewMode } = useHRViewStore();
+    const { t } = useTranslation();
     const [adminMenuGroup, setAdminMenuGroup] = useState<'MANAGEMENT' | 'SYSTEM'>('MANAGEMENT');
 
     const viewMode = isHrOwner ? hrViewMode : 'MEMBER';
@@ -104,37 +106,37 @@ export default function Sidebar({
 
     const applicantMenu: MenuItem[] = [
         {
-            name: "Tổng quan",
+            name: t('common.sidebar.applicant.dashboard'),
             icon: LayoutDashboard,
             href: ROUTES.APPLICANT_DASHBOARD
         },
         {
-            name: "Thư viện CV",
+            name: t('common.sidebar.applicant.cv_library'),
             icon: FolderOpen,
             href: ROUTES.APPLICANT_CV_LIBRARY
         },
         {
-            name: "Thư giới thiệu",
+            name: t('common.sidebar.applicant.cover_letters'),
             icon: FileSignature,
             href: ROUTES.APPLICANT_COVER_LETTERS
         },
         {
-            name: "Việc làm đã nộp",
+            name: t('common.sidebar.applicant.applications'),
             icon: FileText,
             href: ROUTES.APPLICANT_APPLICATIONS
         },
         {
-            name: "Việc làm đã lưu",
+            name: t('common.sidebar.applicant.saved_jobs'),
             icon: Bookmark,
             href: ROUTES.APPLICANT_SAVED_JOBS
         },
         {
-            name: "Công ty đã lưu",
+            name: t('common.sidebar.applicant.saved_companies'),
             icon: Heart,
             href: ROUTES.APPLICANT_SAVED_COMPANIES
         },
         {
-            name: "Tự đánh giá AI",
+            name: t('common.sidebar.applicant.self_score'),
             icon: ClipboardCheck,
             href: ROUTES.APPLICANT_SELF_SCORE
         }
@@ -156,7 +158,7 @@ export default function Sidebar({
 
     const bottomItems: MenuItem[] = [
         {
-            name: "Cài đặt",
+            name: t('common.sidebar.settings'),
             icon: Settings,
             href: isAdmin
                 ? ROUTES.ADMIN_SETTINGS
@@ -165,12 +167,12 @@ export default function Sidebar({
                     : ROUTES.HR_SETTINGS
         },
         {
-            name: "Trợ giúp",
+            name: t('common.sidebar.help'),
             icon: HelpCircle,
             href: ROUTES.SUPPORT
         },
         {
-            name: "Về trang chủ",
+            name: t('common.sidebar.home'),
             icon: Home,
             href: ROUTES.HOME
         }
@@ -300,7 +302,7 @@ export default function Sidebar({
                 <button
                     onClick={() => setIsCollapsed(!isCollapsed)}
                     className="absolute -right-3 top-6 z-50 hidden h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-white shadow-lg shadow-primary-500/30 transition-all duration-200 hover:scale-110 hover:bg-primary-500 md:flex"
-                    aria-label={isCollapsed ? "Mở rộng sidebar" : "Thu gọn sidebar"}
+                    aria-label={isCollapsed ? t('common.sidebar.expand') : t('common.sidebar.collapse')}
                 >
                     {isCollapsed
                         ? <ChevronRight className="h-4 w-4" />
@@ -380,12 +382,12 @@ export default function Sidebar({
                         {(!isCollapsed || isMobileOpen) && (
                             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-500">
                                 {isAdmin
-                                    ? "Quản trị hệ thống"
+                                    ? t('common.sidebar.workspace.admin')
                                     : role === UserRole.APPLICANT
-                                        ? "Không gian Ứng viên"
+                                        ? t('common.sidebar.workspace.applicant')
                                         : viewMode === 'OWNER'
-                                            ? "Quản lý Doanh nghiệp"
-                                            : "Chuyên viên Tuyển dụng"}
+                                            ? t('common.sidebar.workspace.owner')
+                                            : t('common.sidebar.workspace.member')}
                             </p>
                         )}
                     </div>

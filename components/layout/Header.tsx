@@ -16,6 +16,7 @@ import { getTierBadgeConfig } from '@/utils/tier-colors';
 import { useQueryClient } from '@tanstack/react-query';
 import { formatSubscriptionDate } from '@/utils/format';
 import { LANGUAGES } from './PublicHeader';
+import { currentLocale } from '@/lib/i18n-label';
 
 interface HeaderProps {
     setIsMobileOpen: (val: boolean) => void;
@@ -101,7 +102,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
 
     const getPlanName = () => {
         if (!planInfo?.current_plan) {
-            return 'Chưa có gói';
+            return t('common.header.app.no_plan');
         }
 
         return planInfo.current_plan
@@ -121,7 +122,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
             {/* LEFT */}
             <div className="flex items-center gap-4">
                 {/* Mobile Menu */}
-                <button onClick={() => setIsMobileOpen(true)} className="rounded-full p-2.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400 md:hidden" aria-label="Mở menu">
+                <button onClick={() => setIsMobileOpen(true)} className="rounded-full p-2.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400 md:hidden" aria-label={t('common.header.app.open_menu')}>
                     <Menu className="h-5 w-5" />
                 </button>
 
@@ -129,7 +130,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
                 <div className="hidden w-80 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 transition-all focus-within:border-blue-400 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800/60 dark:focus-within:border-blue-500/50 dark:focus-within:bg-slate-800 md:flex">
                     <Search className="h-4.5 w-4.5 shrink-0 text-slate-400" />
 
-                    <input type="text" placeholder="Tìm kiếm..." className="w-full border-none bg-transparent text-sm font-medium text-slate-700 outline-none placeholder:text-slate-400 dark:text-slate-200" />
+                    <input type="text" placeholder={t('common.header.app.search')} className="w-full border-none bg-transparent text-sm font-medium text-slate-700 outline-none placeholder:text-slate-400 dark:text-slate-200" />
                 </div>
             </div>
 
@@ -137,7 +138,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
             <div className="flex items-center gap-1 md:gap-2">
                 {/* Language */}
                 <div className="relative" ref={languageRef}>
-                    <button type="button" onClick={() => setIsLanguageOpen((prev) => !prev)} className={cn('flex h-10 items-center gap-1.5 rounded-full px-2.5 text-xs font-bold transition-colors', isLanguageOpen ? 'bg-slate-100 text-blue-600 dark:bg-slate-800 dark:text-blue-400' : 'text-slate-500 hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400')} title="Chọn ngôn ngữ" aria-label="Chọn ngôn ngữ" aria-expanded={isLanguageOpen}>
+                    <button type="button" onClick={() => setIsLanguageOpen((prev) => !prev)} className={cn('flex h-10 items-center gap-1.5 rounded-full px-2.5 text-xs font-bold transition-colors', isLanguageOpen ? 'bg-slate-100 text-blue-600 dark:bg-slate-800 dark:text-blue-400' : 'text-slate-500 hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400')} title={t('common.header.select_language')} aria-label={t('common.header.select_language')} aria-expanded={isLanguageOpen}>
                         <img src={selectedLanguage.flag} alt={selectedLanguage.name} className="h-4 w-6 rounded-sm object-cover shadow-sm" />
                         <span>{selectedLanguage.code}</span>
                         <ChevronDown className={cn('h-3 w-3 text-slate-400 transition-transform duration-200', isLanguageOpen && 'rotate-180')} />
@@ -162,7 +163,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
 
                 {/* Theme */}
                 {mounted && (
-                    <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400" aria-label="Chuyển đổi giao diện" title="Chuyển đổi giao diện">
+                    <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400" aria-label={t('common.header.toggle_theme')} title={t('common.header.toggle_theme')}>
                         {theme === 'dark' ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
                     </button>
                 )}
@@ -217,7 +218,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
                                 <div className="mx-2 mb-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/60">
                                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-0">
                                         <div className="min-w-0 sm:pr-3">
-                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-400">Gói hiện tại</span>
+                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-400">{t('common.header.user_menu.current_plan')}</span>
                                             <span className="mt-0.5 block truncate text-xs font-bold text-blue-600 dark:text-blue-400" title={planInfo.current_plan}>{planInfo.current_plan}</span>
                                         </div>
 
@@ -226,15 +227,15 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
                                                 <Zap className="h-3.5 w-3.5 text-amber-500" fill="currentColor" />
                                                 <span className="text-[9px] font-bold uppercase tracking-wide text-slate-400">Credits</span>
                                             </div>
-                                            <span className="mt-0.5 block text-xs font-bold text-slate-700 dark:text-slate-200">{(planInfo.credits_remaining || 0).toLocaleString('vi-VN')}</span>
+                                            <span className="mt-0.5 block text-xs font-bold text-slate-700 dark:text-slate-200">{(planInfo.credits_remaining || 0).toLocaleString(currentLocale())}</span>
                                         </div>
 
                                         <div className="border-t border-slate-200 pt-2 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0 dark:border-slate-700">
                                             <div className="flex items-center gap-1.5">
                                                 <CalendarDays className="h-3.5 w-3.5 text-blue-500" />
-                                                <span className="text-[9px] font-bold uppercase tracking-wide text-slate-400">Thời hạn</span>
+                                                <span className="text-[9px] font-bold uppercase tracking-wide text-slate-400">{t('common.header.user_menu.expiry')}</span>
                                             </div>
-                                            <span className="mt-0.5 block truncate text-xs font-bold text-slate-700 dark:text-slate-200">{formatSubscriptionDate(planInfo.end_date)}</span>
+                                            <span className="mt-0.5 block truncate text-xs font-bold text-slate-700 dark:text-slate-200">{planInfo.end_date ? formatSubscriptionDate(planInfo.end_date) : t('common.header.app.no_expiry')}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -243,7 +244,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
                             {/* Profile */}
                             <Link href={profileRoute} onClick={() => setIsDropdownOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800/50 dark:hover:text-blue-400">
                                 <Settings className="h-4 w-4" />
-                                Thiết lập thông tin
+                                {t('common.header.app.account_settings')}
                             </Link>
 
                                                         {/* Admin Quick Links */}
@@ -251,15 +252,15 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
                                 <>
                                     <Link href={ROUTES.ADMIN_SYSTEM_SETTINGS} onClick={() => setIsDropdownOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800/50 dark:hover:text-blue-400">
                                         <Sliders className="h-4 w-4" />
-                                        Cấu hình hệ thống
+                                        {t('common.header.app.system_settings')}
                                     </Link>
                                     <Link href={ROUTES.ADMIN_AUDIT_LOGS} onClick={() => setIsDropdownOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800/50 dark:hover:text-blue-400">
                                         <HistoryIcon className="h-4 w-4" />
-                                        Lịch sử hoạt động
+                                        {t('common.header.app.audit_logs')}
                                     </Link>
                                     <Link href={ROUTES.ADMIN_SUPPORT_TICKETS} onClick={() => setIsDropdownOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800/50 dark:hover:text-blue-400">
                                         <MessageSquare className="h-4 w-4" />
-                                        Hỗ trợ người dùng
+                                        {t('common.header.app.support')}
                                     </Link>
                                 </>
                             )}
@@ -268,7 +269,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
                             {role !== UserRole.ADMIN && (
                                 <Link href={billingRoute} onClick={() => setIsDropdownOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800/50 dark:hover:text-blue-400">
                                     <CreditCard className="h-4 w-4" />
-                                    Quản lý gói cước
+                                    {t('common.header.app.billing')}
                                 </Link>
                             )}
 
@@ -277,7 +278,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
                             {/* Logout */}
                             <button type="button" onClick={() => { setIsDropdownOpen(false); logout(router); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-bold text-rose-500 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10">
                                 <LogOut className="h-4 w-4" />
-                                Đăng xuất
+                                {t('common.header.user_menu.logout')}
                             </button>
                         </div>
                     )}

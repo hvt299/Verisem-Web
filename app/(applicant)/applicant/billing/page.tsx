@@ -13,16 +13,14 @@ import DowngradeBlockedModal, { DowngradeBlockedInfo, isDowngradeBlocked } from 
 import BillingLedger from '@/components/billing/BillingLedger';
 import OrderHistory from '@/components/billing/OrderHistory';
 import PlanCard from '@/components/billing/PlanCard';
+import { useTranslation } from '@/store/useLanguageStore';
 
-const CREDIT_SOURCE_LABELS: Record<string, string> = {
-    subscription: 'credit theo gói',
-    topup: 'credit mua lẻ',
-    admin: 'credit được tặng',
-    free: 'credit miễn phí',
-    legacy: 'credit cũ',
-};
+// Credit sources with a label in billing.applicant.sources.<source>
+const CREDIT_SOURCES = new Set(['subscription', 'topup', 'admin', 'free', 'legacy']);
 
 export default function ApplicantBillingPage() {
+    const { t, language } = useTranslation();
+    const locale = language === 'EN' ? 'en-US' : 'vi-VN';
     const queryClient = useQueryClient();
     const { data: myPlanRes, isLoading: isMyPlanLoading } = useSubscription();
     const { data: plansRes, isLoading: isPlansLoading } = useSubscriptionPlans('applicant');
@@ -60,14 +58,14 @@ export default function ApplicantBillingPage() {
             if (currentPlanTier > 0) {
                 setDowngradeBlocked({
                     code: 'PLAN_DOWNGRADE_BLOCKED',
-                    message: 'Không thể hạ cấp về gói Miễn phí do gói hiện tại vẫn còn hạn sử dụng.',
+                    message: t('billing.applicant.free_downgrade_blocked'),
                     current_plan: planInfo?.current_plan,
                     current_period_end: planInfo?.period_end,
                     target_plan: plan.name,
                 });
                 return;
             }
-            toast.error('Gói miễn phí đã được kích hoạt mặc định.');
+            toast.error(t('billing.applicant.free_already_active'));
             return;
         }
         try {
@@ -80,7 +78,7 @@ export default function ApplicantBillingPage() {
             if (isDowngradeBlocked(detail)) {
                 setDowngradeBlocked(detail);
             } else {
-                toast.error(typeof detail === 'string' ? detail : 'Không thể tạo phiên thanh toán.');
+                toast.error(typeof detail === 'string' ? detail : t('billing.applicant.checkout_error'));
             }
         } finally {
             setProcessingPlanCode(null);
@@ -92,8 +90,8 @@ export default function ApplicantBillingPage() {
             {/* HEADER */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Nâng cấp Hồ sơ</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Sử dụng sức mạnh AI để làm nổi bật CV, gia tăng 300% cơ hội trúng tuyển.</p>
+                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">{t('billing.applicant.title')}</h1>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t('billing.applicant.subtitle')}</p>
                 </div>
             </div>
 
@@ -102,23 +100,23 @@ export default function ApplicantBillingPage() {
                 <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 blur-3xl rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
                 <div className="relative z-5 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                     <div>
-                        <p className="text-slate-500 dark:text-slate-400 font-bold text-xs uppercase tracking-wider mb-1">Gói Tài khoản hiện tại</p>
+                        <p className="text-slate-500 dark:text-slate-400 font-bold text-xs uppercase tracking-wider mb-1">{t('billing.applicant.current_plan')}</p>
                         <h2 className="text-3xl font-black text-slate-800 dark:text-white flex items-center gap-2">
-                            {planInfo?.current_plan || 'Đang tải...'}
+                            {planInfo?.current_plan || t('billing.applicant.loading')}
                             {planInfo?.current_plan_code !== 'app_free' && (
                                 <ShieldCheck className="w-6 h-6 text-primary-500" />
                             )}
                         </h2>
                         {planInfo && (
                             <p className="text-sm font-medium text-slate-500 mt-2">
-                                Thời hạn: <span className="font-bold text-slate-700 dark:text-slate-300">
-                                    {planInfo.period_end ? new Date(planInfo.period_end).toLocaleDateString('vi-VN') : 'Vĩnh viễn'}
+                                {t('billing.applicant.valid_until')} <span className="font-bold text-slate-700 dark:text-slate-300">
+                                    {planInfo.period_end ? new Date(planInfo.period_end).toLocaleDateString(locale) : t('billing.applicant.forever')}
                                 </span>
                             </p>
                         )}
                     </div>
                     <div>
-                        <p className="text-slate-500 dark:text-slate-400 font-bold text-xs uppercase tracking-wider mb-1">Credit AI (Sửa CV, Phân tích)</p>
+                        <p className="text-slate-500 dark:text-slate-400 font-bold text-xs uppercase tracking-wider mb-1">{t('billing.applicant.credits_label')}</p>
                         <div className="flex items-center gap-2">
                             <Zap className="w-8 h-8 text-amber-500" fill="currentColor" />
                             <h2 className="text-3xl font-black text-slate-800 dark:text-white">{planInfo?.credits_remaining || 0}</h2>
@@ -128,9 +126,9 @@ export default function ApplicantBillingPage() {
                                 {creditBreakdown.map((item: any) => (
                                     <li key={item.grant_id} className="text-xs font-medium text-slate-500 dark:text-slate-400">
                                         <span className="font-bold text-slate-700 dark:text-slate-300">{item.remaining}</span>{' '}
-                                        {CREDIT_SOURCE_LABELS[item.source] || item.source}
+                                        {CREDIT_SOURCES.has(item.source) ? t(`billing.applicant.sources.${item.source}`) : item.source}
                                         {' · '}
-                                        {item.expires_at ? `hết hạn ${new Date(item.expires_at).toLocaleDateString('vi-VN')}` : 'không hết hạn'}
+                                        {item.expires_at ? t('billing.applicant.expires_on', { date: new Date(item.expires_at).toLocaleDateString(locale) }) : t('billing.applicant.never_expires')}
                                     </li>
                                 ))}
                             </ul>
@@ -142,8 +140,8 @@ export default function ApplicantBillingPage() {
             {/* BỘ LỌC CHU KỲ / LOẠI GÓI (Đồng bộ với /pricing) */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
                 <div>
-                    <h3 className="text-lg font-black text-slate-800 dark:text-white tracking-tight">Chọn gói dịch vụ phù hợp</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mở rộng cơ hội trúng tuyển và tối ưu CV cùng công nghệ AI hàng đầu.</p>
+                    <h3 className="text-lg font-black text-slate-800 dark:text-white tracking-tight">{t('billing.applicant.choose_title')}</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{t('billing.applicant.choose_subtitle')}</p>
                 </div>
                 <div className="inline-flex items-center p-1 bg-white/90 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs backdrop-blur-md">
                     <button
@@ -154,7 +152,7 @@ export default function ApplicantBillingPage() {
                                 : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 border border-transparent'
                         }`}
                     >
-                        Gói Tháng
+                        {t('billing.applicant.monthly')}
                     </button>
                     <button
                         onClick={() => setCycleFilter('yearly')}
@@ -164,9 +162,9 @@ export default function ApplicantBillingPage() {
                                 : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 border border-transparent'
                         }`}
                     >
-                        <span>Gói Năm</span>
+                        <span>{t('billing.applicant.yearly')}</span>
                         <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400">
-                            Tiết kiệm 20%
+                            {t('billing.applicant.save_20')}
                         </span>
                     </button>
                     <button
@@ -177,7 +175,7 @@ export default function ApplicantBillingPage() {
                                 : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 border border-transparent'
                         }`}
                     >
-                        Nạp Lẻ Credit AI
+                        {t('billing.applicant.topup')}
                     </button>
                 </div>
             </div>
@@ -204,7 +202,7 @@ export default function ApplicantBillingPage() {
                             isCurrentPlan={isCurrentPlan}
                             isProcessing={processingPlanCode === plan.plan_code}
                             onSubscribe={handleSubscribe}
-                            customButtonText="Nâng cấp ngay"
+                            customButtonText={t('billing.applicant.upgrade_now')}
                             isDowngrade={isDowngrade}
                         />
                     );

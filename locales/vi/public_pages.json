@@ -341,6 +341,42 @@
       "print_title": "In bài viết"
     },
     "min_read": "p đọc",
-    "views": "lượt xem"
+    "views": "lượt xem",
+    "categories": {
+      "interview": "Phỏng vấn",
+      "cv_writing": "Viết CV",
+      "career_path": "Định hướng",
+      "hr_corner": "Góc HR",
+      "ai_tech": "AI & Công nghệ",
+      "market_insights": "Thị trường"
+    },
+    "fallback": {
+      "roles": {
+        "cv_writing": "Chuyên gia Đánh giá Hồ sơ & ATS",
+        "interview": "Cố vấn Nhân sự & Phỏng vấn Cấp cao",
+        "career_path": "Chuyên gia Tư vấn Lộ trình Sự nghiệp",
+        "hr_corner": "Chuyên gia Chiến lược Tuyển dụng",
+        "ai_tech": "Kỹ sư Thuật toán NLP & AI",
+        "market_insights": "Nhà phân tích Thị trường Lao động"
+      },
+      "author_name": "Ban Biên Tập Verisem",
+      "author_role": "Ban Biên Tập Chuyên môn",
+      "author_bio": "Đội ngũ cố vấn và chuyên gia của Verisem, chuyên nghiên cứu phương pháp tối ưu hóa tuyển dụng và kết nối nhân tài ứng dụng công nghệ AI.",
+      "takeaway_1": "Nắm vững bản chất yêu cầu tuyển dụng và chuẩn hóa từ khóa tương thích.",
+      "takeaway_2": "Định lượng các kết quả công việc để chứng minh năng lực thực tế.",
+      "takeaway_3": "Tận dụng công nghệ AI và công cụ so khớp để gia tăng cơ hội thành công.",
+      "verified_author": "Tác giả được xác thực"
+    },
+    "gallery": {
+      "title": "Bộ sưu tập hình ảnh thực tế",
+      "aria": "Bộ sưu tập ảnh bài viết",
+      "count": "{count} ảnh",
+      "image_alt": "Hình ảnh minh họa {index}",
+      "image_label": "Ảnh {index}",
+      "close": "Đóng (Esc)",
+      "prev": "Ảnh trước (Mũi tên trái)",
+      "next": "Ảnh tiếp theo (Mũi tên phải)",
+      "zoom_alt": "Phóng to ảnh {index}"
+    }
   }
 }

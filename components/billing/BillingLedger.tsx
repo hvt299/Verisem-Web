@@ -1,84 +1,71 @@
 'use client';
 
 import { Sparkles, Loader2, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { useTranslation } from '@/store/useLanguageStore';
+import { currentLocale } from '@/lib/i18n-label';
 
 interface BillingLedgerProps {
     transactions: any[];
     isLoading: boolean;
 }
 
-const ACTION_MAP: Record<string, string> = {
-    'AI_CV_SCORING': 'Chấm điểm CV tự động bằng AI',
-    'AI_INTERVIEW_GEN': 'Tạo bộ câu hỏi phỏng vấn thông minh',
-    'AI_JD_PARSING': 'Phân tích & Tối ưu hóa JD tuyển dụng',
-    'AI_COVER_LETTER': 'Tối ưu Thư ứng tuyển (Cover Letter)',
-    'AI_CANDIDATE_MATCH': 'Phân tích độ phù hợp ứng viên',
-    'INITIAL_GRANT': 'Cấp Credit kích hoạt gói cước',
-    'FREE_PLAN_CREDITS': 'Credit kích hoạt gói Miễn phí',
-    'ADMIN_ADJUST': 'Admin điều chỉnh số dư Credit',
-    'REFUND': 'Hoàn trả Credit xử lý AI',
-    'REFUND_AI_FAILURE': 'Hoàn Credit do AI gián đoạn',
-    'APPLICANT_AI_CV_REVIEW': 'AI Mentor gợi ý sửa câu văn CV',
-    'REFUND_APPLICANT_AI_CV_REVIEW': 'Hoàn Credit AI Mentor do AI gián đoạn',
+// Action codes with a label in locales/*/billing.json (billing.ledger.actions.<code>)
+const ACTION_KEYS = new Set([
+    'AI_CV_SCORING', 'AI_INTERVIEW_GEN', 'AI_JD_PARSING', 'AI_COVER_LETTER', 'AI_CANDIDATE_MATCH',
+    'INITIAL_GRANT', 'FREE_PLAN_CREDITS', 'ADMIN_ADJUST', 'REFUND', 'REFUND_AI_FAILURE',
+    'APPLICANT_AI_CV_REVIEW', 'REFUND_APPLICANT_AI_CV_REVIEW',
+]);
+
+const PLAN_BASE_NAMES: Record<string, string> = {
+    hr_enterprise: 'HR Enterprise', hr_pro: 'HR Pro', hr_growth: 'HR Growth',
+    app_vip: 'App VIP', app_pro: 'App Pro', app_plus: 'App Plus',
+};
+const FIXED_PLAN_NAMES: Record<string, string> = { hr_free: 'HR Starter', app_free: 'App Basic' };
+
+type Translate = ReturnType<typeof useTranslation>['t'];
+
+const formatPlanName = (planCode: string, t: Translate) => {
+    if (FIXED_PLAN_NAMES[planCode]) return FIXED_PLAN_NAMES[planCode];
+    const topup = planCode.match(/^(?:hr|app)_topup_(\d+)$/);
+    if (topup) return t('billing.ledger.topup', { count: Number(topup[1]).toLocaleString(currentLocale()) });
+    const period = planCode.match(/^(.*)_(monthly|yearly)$/);
+    if (period && PLAN_BASE_NAMES[period[1]]) {
+        const name = PLAN_BASE_NAMES[period[1]];
+        return period[2] === 'yearly' ? t('billing.ledger.yearly', { name }) : name;
+    }
+    return planCode;
 };
 
-const PLAN_NAME_MAP: Record<string, string> = {
-    'hr_enterprise_yearly': 'HR Enterprise (1 Năm)',
-    'hr_enterprise_monthly': 'HR Enterprise',
-    'hr_pro_yearly': 'HR Pro (1 Năm)',
-    'hr_pro_monthly': 'HR Pro',
-    'hr_growth_yearly': 'HR Growth (1 Năm)',
-    'hr_growth_monthly': 'HR Growth',
-    'hr_free': 'HR Starter',
-    'hr_topup_100': 'Gói nạp 100 Credit AI',
-    'hr_topup_500': 'Gói nạp 500 Credit AI',
-    'hr_topup_1500': 'Gói nạp 1.500 Credit AI',
-    'hr_topup_5000': 'Gói nạp 5.000 Credit AI',
-    'app_vip_yearly': 'App VIP (1 Năm)',
-    'app_vip_monthly': 'App VIP',
-    'app_pro_yearly': 'App Pro (1 Năm)',
-    'app_pro_monthly': 'App Pro',
-    'app_plus_yearly': 'App Plus (1 Năm)',
-    'app_plus_monthly': 'App Plus',
-    'app_free': 'App Basic',
-    'app_topup_50': 'Gói nạp 50 Credit AI',
-    'app_topup_150': 'Gói nạp 150 Credit AI',
-    'app_topup_400': 'Gói nạp 400 Credit AI',
-    'app_topup_1000': 'Gói nạp 1.000 Credit AI',
-};
-
-const formatAction = (actionType: string = '') => {
-    if (!actionType) return 'Giao dịch Credit';
-    if (ACTION_MAP[actionType]) return ACTION_MAP[actionType];
+const formatAction = (actionType: string, t: Translate) => {
+    if (!actionType) return t('billing.ledger.actions.default');
+    if (ACTION_KEYS.has(actionType)) return t(`billing.ledger.actions.${actionType}`);
     if (actionType.startsWith('PURCHASE_')) {
-        const planCode = actionType.replace('PURCHASE_', '');
-        const planName = PLAN_NAME_MAP[planCode] || planCode;
-        return `Cấp Credit từ ${planName}`;
+        return t('billing.ledger.purchase', { plan: formatPlanName(actionType.replace('PURCHASE_', ''), t) });
     }
     if (actionType.startsWith('UPGRADE_')) {
-        const planCode = actionType.replace('UPGRADE_', '');
-        const planName = PLAN_NAME_MAP[planCode] || planCode;
-        return `Nâng cấp gói ${planName}`;
+        return t('billing.ledger.upgrade', { plan: formatPlanName(actionType.replace('UPGRADE_', ''), t) });
     }
     if (actionType.startsWith('ADMIN_GRANT_')) {
-        return `Quản trị viên cấp Credit: ${actionType.replace('ADMIN_GRANT_', '')}`;
+        return t('billing.ledger.admin_grant', { reason: actionType.replace('ADMIN_GRANT_', '') });
     }
     if (actionType.startsWith('REFUND_')) {
-        return `Hoàn trả Credit: ${actionType.replace('REFUND_', '')}`;
+        return t('billing.ledger.refund', { reason: actionType.replace('REFUND_', '') });
     }
     return actionType;
 };
 
 export default function BillingLedger({ transactions, isLoading }: BillingLedgerProps) {
+    const { t, language } = useTranslation();
+    const locale = language === 'EN' ? 'en-US' : 'vi-VN';
     return (
         <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
             <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h3 className="text-lg font-black text-slate-800 dark:text-white flex items-center gap-2">
-                        <Sparkles className="w-5 h-5 text-amber-500" /> Nhật ký Sử dụng Credit AI
+                        <Sparkles className="w-5 h-5 text-amber-500" /> {t('billing.ledger.title')}
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
-                        Lịch sử chi tiết các lượt cấp phát và tiêu hao Credit khi sử dụng các tính năng trí tuệ nhân tạo.
+                        {t('billing.ledger.subtitle')}
                     </p>
                 </div>
             </div>
@@ -86,10 +73,10 @@ export default function BillingLedger({ transactions, isLoading }: BillingLedger
                 <table className="w-full text-left border-collapse">
                     <thead className="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase text-slate-500 font-bold">
                         <tr>
-                            <th className="p-4 pl-6">Thời gian</th>
-                            <th className="p-4">Tính năng / Hoạt động</th>
-                            <th className="p-4 text-center">Biến động</th>
-                            <th className="p-4 text-center pr-6">Số dư còn lại</th>
+                            <th className="p-4 pl-6">{t('billing.ledger.col_time')}</th>
+                            <th className="p-4">{t('billing.ledger.col_action')}</th>
+                            <th className="p-4 text-center">{t('billing.ledger.col_change')}</th>
+                            <th className="p-4 text-center pr-6">{t('billing.ledger.col_balance')}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -100,13 +87,13 @@ export default function BillingLedger({ transactions, isLoading }: BillingLedger
                                 // credit_cost < 0 hoặc delta > 0 là cộng credit
                                 const isAddition = (tx.credit_cost !== undefined && tx.credit_cost < 0) || (tx.delta !== undefined && tx.delta > 0);
                                 const amount = tx.delta !== undefined ? Math.abs(tx.delta) : Math.abs(tx.credit_cost || 0);
-                                const displayCost = isAddition ? `+${amount.toLocaleString('vi-VN')}` : `-${amount.toLocaleString('vi-VN')}`;
+                                const displayCost = isAddition ? `+${amount.toLocaleString(locale)}` : `-${amount.toLocaleString(locale)}`;
                                 const action = tx.action_type || tx.reason || '';
 
                                 return (
                                     <tr key={tx.id || tx._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/20 transition-colors">
                                         <td className="p-4 pl-6 text-sm text-slate-600 dark:text-slate-300 font-medium whitespace-nowrap">
-                                            {new Date(tx.created_at).toLocaleString('vi-VN')}
+                                            {new Date(tx.created_at).toLocaleString(locale)}
                                         </td>
                                         <td className="p-4 text-sm font-bold text-slate-800 dark:text-white">
                                             <div className="flex items-center gap-2">
@@ -119,7 +106,7 @@ export default function BillingLedger({ transactions, isLoading }: BillingLedger
                                                         <ArrowUpRight className="w-3.5 h-3.5" />
                                                     </span>
                                                 )}
-                                                <span>{formatAction(action)}</span>
+                                                <span>{formatAction(action, t)}</span>
                                             </div>
                                         </td>
                                         <td className="p-4 text-center">
@@ -132,13 +119,13 @@ export default function BillingLedger({ transactions, isLoading }: BillingLedger
                                             </span>
                                         </td>
                                         <td className="p-4 text-center pr-6 font-black text-slate-700 dark:text-slate-200">
-                                            {(tx.balance_after || 0).toLocaleString('vi-VN')}
+                                            {(tx.balance_after || 0).toLocaleString(locale)}
                                         </td>
                                     </tr>
                                 );
                             })
                         ) : (
-                            <tr><td colSpan={4} className="p-8 text-center text-slate-500 font-medium">Chưa có lượt sử dụng Credit AI nào được ghi nhận.</td></tr>
+                            <tr><td colSpan={4} className="p-8 text-center text-slate-500 font-medium">{t('billing.ledger.empty')}</td></tr>
                         )}
                     </tbody>
                 </table>

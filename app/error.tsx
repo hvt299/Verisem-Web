@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { AlertOctagon, RefreshCcw, Home, Terminal, Search } from 'lucide-react';
 import Link from 'next/link';
 import { ROUTES } from '@/constants/routes';
+import { useTranslation } from '@/store/useLanguageStore';
 
 export default function GlobalError({
     error,
@@ -13,6 +14,7 @@ export default function GlobalError({
     error: Error & { digest?: string };
     reset: () => void;
 }) {
+    const { t } = useTranslation();
     // Tự động log lỗi ra console hoặc gửi lên Sentry/Datadog nếu có
     useEffect(() => {
         console.error('Hệ thống Verisem phát hiện lỗi nghiêm trọng:', error);
@@ -34,19 +36,19 @@ export default function GlobalError({
                 </div>
 
                 <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-3">
-                    Oops! Đã xảy ra sự cố.
+                    {t('common.system.error_title')}
                 </h2>
                 <p className="text-slate-600 dark:text-slate-400 text-sm font-medium mb-6">
-                    Hệ thống không thể xử lý yêu cầu của bạn lúc này. Chúng tôi đã ghi nhận sự cố và sẽ khắc phục sớm nhất có thể.
+                    {t('common.system.error_desc')}
                 </p>
 
                 {/* Khối hiển thị chi tiết lỗi (Hữu ích khi debug) */}
                 <div className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-4 mb-8 text-left overflow-hidden">
                     <div className="flex items-center gap-2 mb-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
-                        <Terminal className="w-4 h-4" /> Log chi tiết
+                        <Terminal className="w-4 h-4" /> {t('common.system.error_log')}
                     </div>
                     <p className="text-xs font-mono text-hot-600 dark:text-hot-500 wrap-break-word line-clamp-3">
-                        {error.message || "Lỗi ứng dụng nội bộ (Internal Application Error)"}
+                        {error.message || t('common.system.error_internal')}
                     </p>
                 </div>
 
@@ -55,13 +57,13 @@ export default function GlobalError({
                         href={ROUTES.PUBLIC_JOBS}
                         className="flex-1 px-6 py-3.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm"
                     >
-                        <Search className="w-4 h-4" /> Khám phá việc làm
+                        <Search className="w-4 h-4" /> {t('common.system.explore_jobs')}
                     </Link>
                     <Link
                         href={ROUTES.HOME}
                         className="flex-1 px-6 py-3.5 bg-primary-600 text-white font-bold rounded-xl hover:bg-primary-700 transition-colors shadow-lg shadow-primary-500/20 flex items-center justify-center gap-2"
                     >
-                        <Home className="w-4 h-4" /> Về Trang chủ
+                        <Home className="w-4 h-4" /> {t('common.system.back_home')}
                     </Link>
                 </div>
             </motion.div>

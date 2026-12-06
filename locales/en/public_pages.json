@@ -278,8 +278,8 @@
       "all_categories": "All Topics",
       "select_category": "Select topic...",
       "filters_btn": "Filters",
-      "view_grid": "Grid View",
-      "view_list": "List View",
+      "view_grid": "Grid view",
+      "view_list": "List view",
       "deep_filters": "Advanced Filters",
       "applying_count": "({count} criteria applied)",
       "clear_all": "Clear All",
@@ -341,6 +341,42 @@
       "print_title": "Print article"
     },
     "min_read": "m read",
-    "views": "views"
+    "views": "views",
+    "categories": {
+      "interview": "Interviews",
+      "cv_writing": "CV Writing",
+      "career_path": "Career Path",
+      "hr_corner": "HR Corner",
+      "ai_tech": "AI & Technology",
+      "market_insights": "Market Insights"
+    },
+    "fallback": {
+      "roles": {
+        "cv_writing": "CV & ATS Review Specialist",
+        "interview": "Senior HR & Interview Advisor",
+        "career_path": "Career Path Consultant",
+        "hr_corner": "Recruitment Strategy Specialist",
+        "ai_tech": "NLP & AI Algorithm Engineer",
+        "market_insights": "Labor Market Analyst"
+      },
+      "author_name": "Verisem Editorial Team",
+      "author_role": "Professional Editorial Team",
+      "author_bio": "Verisem’s team of advisors and experts, researching ways to optimize recruitment and connect talent with AI technology.",
+      "takeaway_1": "Understand what the job really requires and align your keywords with it.",
+      "takeaway_2": "Quantify your work results to prove your real-world ability.",
+      "takeaway_3": "Use AI and matching tools to improve your chances of success.",
+      "verified_author": "Verified author"
+    },
+    "gallery": {
+      "title": "Photo gallery",
+      "aria": "Article photo gallery",
+      "count": "{count} photos",
+      "image_alt": "Illustration {index}",
+      "image_label": "Photo {index}",
+      "close": "Close (Esc)",
+      "prev": "Previous photo (Left arrow)",
+      "next": "Next photo (Right arrow)",
+      "zoom_alt": "Enlarged photo {index}"
+    }
   }
 }

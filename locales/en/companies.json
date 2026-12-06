@@ -105,5 +105,9 @@
     "social_media": "Social Media"
   },
   "title_prefix": "Discover",
-  "title_highlight": "Top Companies"
+  "title_highlight": "Top Companies",
+  "anonymous": "Anonymous company",
+  "filters": {
+    "clear_count": "Clear ({count}) filters"
+  }
 }

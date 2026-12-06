@@ -1,12 +1,14 @@
 'use client';
 
 import Link from 'next/link'; import { Briefcase, Clock, Award, FolderOpen, ArrowUpRight, TrendingUp } from 'lucide-react'; import { ROUTES } from '@/constants/routes';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface QuickStatsCardsProps {
     applications: any[];
 }
 
 export default function QuickStatsCards({ applications }: QuickStatsCardsProps) {
+    const { t } = useTranslation();
     const totalApplied = applications.length;
 
     const pending = applications.filter((a) =>
@@ -34,16 +36,16 @@ export default function QuickStatsCards({ applications }: QuickStatsCardsProps) 
                         <div>
                             <div className="flex items-center gap-2">
                                 <h2 className="text-base lg:text-lg font-black text-text tracking-tight">
-                                    Chỉ số hoạt động
+                                    {t('applicant.overview.stats.title')}
                                 </h2>
 
                                 <span className="hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-100 dark:border-primary-500/20 text-[9px] font-black uppercase tracking-widest">
-                                    Tổng quan
+                                    {t('applicant.dashboard.overview_badge')}
                                 </span>
                             </div>
 
                             <p className="text-xs text-text-subtle mt-1">
-                                Theo dõi nhanh hành trình ứng tuyển của bạn
+                                {t('applicant.overview.stats.subtitle')}
                             </p>
                         </div>
                     </div>
@@ -54,7 +56,7 @@ export default function QuickStatsCards({ applications }: QuickStatsCardsProps) 
                             <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-success-500" />
                         </span>
 
-                        Dữ liệu cập nhật
+                        {t('applicant.overview.stats.updated')}
                     </div>
                 </div>
             </div>
@@ -63,7 +65,7 @@ export default function QuickStatsCards({ applications }: QuickStatsCardsProps) 
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                     <StatCard
                         index={0}
-                        title="Việc làm đã nộp"
+                        title={t('applicant.overview.stats.applied')}
                         value={totalApplied}
                         icon={Briefcase}
                         color="text-primary-600 dark:text-primary-400"
@@ -74,7 +76,7 @@ export default function QuickStatsCards({ applications }: QuickStatsCardsProps) 
 
                     <StatCard
                         index={1}
-                        title="Đang chờ xem xét"
+                        title={t('applicant.overview.stats.pending')}
                         value={pending}
                         icon={Clock}
                         color="text-warning-600 dark:text-warning-400"
@@ -85,7 +87,7 @@ export default function QuickStatsCards({ applications }: QuickStatsCardsProps) 
 
                     <StatCard
                         index={2}
-                        title="Lọt vào vòng trong"
+                        title={t('applicant.overview.stats.shortlisted')}
                         value={success}
                         icon={Award}
                         color="text-success-600 dark:text-success-400"
@@ -160,6 +162,7 @@ function StatCard({
 }
 
 function LibraryCard() {
+    const { t } = useTranslation();
     return (
         <Link
             href={ROUTES.APPLICANT_CV_LIBRARY}
@@ -182,12 +185,12 @@ function LibraryCard() {
 
                 <div className="mt-5">
                     <p className="text-[10px] text-text-subtle font-black uppercase tracking-widest">
-                        Thư viện CV
+                        {t('common.sidebar.applicant.cv_library')}
                     </p>
 
                     <div className="flex items-center gap-1.5 mt-1">
                         <p className="text-sm font-black text-info-600 dark:text-info-400 group-hover:text-info-700 dark:group-hover:text-info-300 transition-colors">
-                            Quản lý hồ sơ
+                            {t('applicant.overview.stats.manage')}
                         </p>
 
                         <ArrowUpRight className="w-3.5 h-3.5 text-info-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
