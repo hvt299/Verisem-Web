@@ -142,8 +142,11 @@ export const companyService = {
         return response.data.data;
     },
 
-    uploadFile: async (formData: FormData) => {
+    // isPrivate (SEC-06): documents with business or personal data, e.g. the KYC licence. The API
+    // stores them as private files and returns a short-lived link instead of a public URL.
+    uploadFile: async (formData: FormData, isPrivate = false) => {
         const response = await apiClient.post('/upload', formData, {
+            params: isPrivate ? { private: true } : undefined,
             headers: {
                 'Content-Type': 'multipart/form-data',
             },

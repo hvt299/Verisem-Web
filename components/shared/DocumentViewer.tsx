@@ -20,7 +20,24 @@ export default function DocumentViewer({ url, filename, candidate, jobTitle, onC
     const { t, language } = useTranslation();
     const isOwner = useAuthStore(s => s.user?.role) === UserRole.HR_OWNER;
     const displayName = filename || t('applicant.viewer.document');
-    const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(`${url}?t=${Date.now()}`)}&embedded=true`;
+    // Private files come as {BACKEND_URL}/api/v1/files/view?token=...&ext=pdf links (SEC-06).
+    // PDFs are shown by the browser's own viewer: the Google Docs viewer fetches the file from
+    // Google's servers, which cannot reach a local backend and should not receive CV links anyway.
+    // Word files cannot be rendered by the browser, so they still go through the Google viewer.
+    const fileExt = (() => {
+        try {
+            const u = new URL(url, typeof window === 'undefined' ? 'http://localhost' : window.location.href);
+            const hint = u.searchParams.get('ext');
+            if (hint) return hint.toLowerCase();
+            const fromPath = u.pathname.split('.').pop() || '';
+            if (/^(pdf|docx?)$/i.test(fromPath)) return fromPath.toLowerCase();
+        } catch { /* fall through */ }
+        return (filename?.split('.').pop() || '').toLowerCase();
+    })();
+    const isWord = fileExt === 'doc' || fileExt === 'docx';
+    const viewerUrl = isWord
+        ? `https://docs.google.com/gview?url=${encodeURIComponent(`${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`)}&embedded=true`
+        : url;
 
     const cInfo = candidate?.cv_snapshot?.candidate_info || candidate?.candidate_info || {};
     const score = candidate?.ai_score?.total_score || 0;
