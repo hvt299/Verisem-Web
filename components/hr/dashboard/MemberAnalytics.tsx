@@ -39,12 +39,11 @@ export default function MemberAnalytics({ charts }: { charts: any }) {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <AnalyticsCard>
-                    <AnalyticsHeader icon={<Activity className="w-4 h-4 text-primary-600 dark:text-primary-400" />} iconClassName="bg-primary-50 dark:bg-primary-500/10 border-primary-100 dark:border-primary-500/20" title="Tốc độ Xử lý Hồ sơ" description="Số lượng hồ sơ đã chuyển trạng thái trong 14 ngày gần nhất" />
+                    <AnalyticsHeader icon={<Activity className="w-4 h-4 text-primary-600 dark:text-primary-400" />} iconClassName="bg-primary-50 dark:bg-primary-500/10 border-primary-100 dark:border-primary-500/20" title="Tốc độ Xử lý Hồ sơ" description="Số lần bạn chuyển trạng thái hồ sơ mỗi ngày, 14 ngày gần nhất" />
 
                     <div className="relative h-[300px] w-full p-4">
                         {hasVelocityData ? (
                             <>
-                                {daily_assigned_cvs[0]?.is_mock && <div className="absolute top-0 right-4 z-10 px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</div>}
                                 <div className="absolute inset-8 rounded-full bg-primary-500/2.5 dark:bg-primary-500/4 blur-2xl pointer-events-none" />
 
                                 <ResponsiveContainer width="100%" height="100%">
@@ -80,7 +79,6 @@ export default function MemberAnalytics({ charts }: { charts: any }) {
                     <div className="relative h-[300px] w-full p-4">
                         {hasAiScoreData ? (
                             <>
-                                {ai_score_histogram[0]?.is_mock && <div className="absolute top-0 right-4 z-10 px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</div>}
                                 <ResponsiveContainer width="100%" height="100%">
                                     <BarChart data={ai_score_histogram} margin={{ top: 10, right: 8, left: -20, bottom: 4 }}>
                                         <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="var(--color-border)" opacity={0.5} />
@@ -129,7 +127,6 @@ export default function MemberAnalytics({ charts }: { charts: any }) {
                 <div className="relative h-90 w-full p-4">
                     {hasStatusData ? (
                         <div className="relative w-full h-full">
-                            {status_distribution[0]?.is_mock && <div className="absolute top-0 right-4 z-10 px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</div>}
                             <div className="absolute inset-16 rounded-full bg-success-500/2.5 dark:bg-success-500/4 blur-3xl pointer-events-none" />
 
                             <ResponsiveContainer width="100%" height="100%">
@@ -177,11 +174,10 @@ export default function MemberAnalytics({ charts }: { charts: any }) {
             </AnalyticsCard>
 
                 <AnalyticsCard>
-                    <AnalyticsHeader icon={<BarChart2 className="w-4 h-4 text-info-600 dark:text-info-400" />} iconClassName="bg-info-50 dark:bg-info-500/10 border-info-100 dark:border-info-500/20" title="Thời gian xử lý" description="Số ngày ngâm CV trung bình" />
+                    <AnalyticsHeader icon={<BarChart2 className="w-4 h-4 text-info-600 dark:text-info-400" />} iconClassName="bg-info-50 dark:bg-info-500/10 border-info-100 dark:border-info-500/20" title="Thời gian xử lý" description="Số ngày trung bình từ lúc nộp đến khi hồ sơ được xử lý lần đầu" />
                     <div className="relative h-[300px] w-full p-4">
                         {hasTimeData ? (
                             <>
-                                {charts.time_in_stage[0]?.is_mock && <div className="absolute top-0 right-4 z-10 px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</div>}
                                 <ResponsiveContainer width="100%" height="100%">
                                                                         <AreaChart data={charts.time_in_stage} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                                         <defs>
@@ -209,7 +205,6 @@ export default function MemberAnalytics({ charts }: { charts: any }) {
                     <div className="relative h-[300px] w-full p-4">
                         {hasFunnelData ? (
                             <>
-                                {charts.personal_funnel[0]?.is_mock && <div className="absolute top-0 right-4 z-10 px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</div>}
                                 <ResponsiveContainer width="100%" height="100%">
                                     <BarChart data={charts.personal_funnel} margin={{ top: 10, right: 8, left: -20, bottom: 4 }}>
                                         <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="var(--color-border)" opacity={0.5} />

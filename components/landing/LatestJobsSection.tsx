@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion, Variants } from 'framer-motion';
 import { ChevronRight, ChevronLeft, MapPin, Building2, DollarSign, Clock3 } from 'lucide-react';
@@ -8,10 +8,7 @@ import { Job } from '@/types';
 import { formatSalaryRange } from '@/utils/format';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
-
-interface LatestJobsSectionProps {
-    jobs: Job[];
-}
+import { usePublicJobsPage } from '@/features/job/usePublicJobsPage';
 
 type SortOption = 'latest' | 'salary_desc';
 
@@ -89,39 +86,23 @@ export const LatestJobItem = ({
     );
 };
 
-export default function LatestJobsSection({ jobs }: LatestJobsSectionProps) {
+/** Latest jobs, 6 per page, paged on the server (P3-1d). */
+export default function LatestJobsSection() {
     const { t } = useTranslation();
-    const [currentPage, setCurrentPage] = useState(1);
     const [sortBy, setSortBy] = useState<SortOption>('latest');
     const itemsPerPage = 6;
 
-    const sortedJobs = useMemo(() => {
-        const result = [...jobs];
+    const { jobs: currentJobs, total, totalPages: serverPages, page, setPage } =
+        usePublicJobsPage({ sort: sortBy === 'salary_desc' ? 'salary_high' : 'newest' }, itemsPerPage);
+    const totalPages = Math.max(1, serverPages);
+    const safeCurrentPage = page;
+    const setCurrentPage = (update: (p: number) => number) => setPage(update(page));
 
-        if (sortBy === 'salary_desc') {
-            result.sort((a, b) => Number(b.salary?.max_salary ?? 0) - Number(a.salary?.max_salary ?? 0));
-        } else {
-            result.sort((a, b) =>
-                new Date(b.updated_at || b.created_at || 0).getTime() -
-                new Date(a.updated_at || a.created_at || 0).getTime()
-            );
-        }
-
-        return result;
-    }, [jobs, sortBy]);
-
-    const totalPages = Math.max(1, Math.ceil(sortedJobs.length / itemsPerPage));
-    const safeCurrentPage = Math.min(currentPage, totalPages);
-    const currentJobs = sortedJobs.slice(
-        (safeCurrentPage - 1) * itemsPerPage,
-        safeCurrentPage * itemsPerPage
-    );
-
-    if (!jobs || jobs.length === 0) return null;
+    // Hidden until the first page arrives, and when there is nothing to show.
+    if (total === 0) return null;
 
     const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         setSortBy(e.target.value as SortOption);
-        setCurrentPage(1);
     };
 
     return (
@@ -218,7 +199,7 @@ export default function LatestJobsSection({ jobs }: LatestJobsSectionProps) {
                             </div>
 
                             <span className="shrink-0 text-sm font-medium text-slate-400">
-                                {t('landing.latest_jobs.jobs_count', { count: sortedJobs.length }, `${sortedJobs.length} việc làm`)}
+                                {t('landing.latest_jobs.jobs_count', { count: total }, `${total} việc làm`)}
                             </span>
                         </div>
                     </div>

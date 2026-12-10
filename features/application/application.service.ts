@@ -1,5 +1,5 @@
 import apiClient from '@/lib/api-client';
-import { Job, CV, Application, Notification } from '@/types';
+import { Job, CV, Application, Notification, AiMentorReview } from '@/types';
 
 export const applicationService = {
     /**
@@ -53,6 +53,14 @@ export const applicationService = {
             cv_document_id: cvId
         });
         return { ai_score: response.data.ai_score, fraud_analysis: response.data.fraud_analysis ?? null };
+    },
+
+    /**
+     * AI Mentor: gợi ý viết lại các câu trong CV theo JD (trừ credit, có cache theo CV + Job)
+     */
+    async aiMentor(jobId: string, cvId: string): Promise<{ cached: boolean; credits_charged: number; data: AiMentorReview }> {
+        const response = await apiClient.post('/apply/ai-mentor', { job_id: jobId, cv_document_id: cvId });
+        return response.data;
     },
 
     /**

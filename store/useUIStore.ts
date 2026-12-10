@@ -29,7 +29,7 @@ export const useUIStore = create<UIState>((set) => ({
         set({
             isApplyModalOpen: true,
             applyJobId: jobId,
-            applyJobTitle: jobTitle || 'Vị trí ứng tuyển'
+            applyJobTitle: jobTitle || ''  // ApplyModalGate shows the translated default
         });
     },
 

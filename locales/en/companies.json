@@ -105,5 +105,40 @@
     "social_media": "Social Media"
   },
   "title_prefix": "Discover",
-  "title_highlight": "Top Companies"
+  "title_highlight": "Top Companies",
+  "anonymous": "Anonymous company",
+  "filters": {
+    "clear_count": "Clear ({count}) filters"
+  },
+  "reviews": {
+    "title": "Candidate reviews",
+    "subtitle": "About the hiring experience, only from candidates who were interviewed or got a result here",
+    "count": "{count} reviews",
+    "none": "No reviews yet.",
+    "verified": "Verified candidate",
+    "verified_hint": "Applied and reached the interview or a result at this company",
+    "anonymous": "Anonymous",
+    "rule": "Only candidates who were interviewed or received a hiring result from this company can review it. Reviews are always anonymous.",
+    "write": "Write a review",
+    "edit": "Edit review",
+    "delete": "Delete",
+    "delete_confirm": "Delete your review?",
+    "your_review": "Your review",
+    "rating": "Rating",
+    "comment_placeholder": "Share how the process went: scheduling, interviews, response time... (optional)",
+    "save": "Submit review",
+    "cancel": "Cancel",
+    "saved": "Review saved",
+    "deleted": "Review deleted",
+    "error": "Could not save the review",
+    "pick_rating": "Please choose a rating",
+    "reply_label": "Reply from the company",
+    "reply": "Reply",
+    "reply_placeholder": "The company's public reply",
+    "reply_save": "Save reply",
+    "reply_saved": "Reply saved",
+    "show_more": "Show more reviews",
+    "edited": "edited",
+    "report": "Report review"
+  }
 }

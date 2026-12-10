@@ -6,9 +6,11 @@ import Header from '@/components/layout/Header';
 import NotificationToast from '@/components/shared/NotificationToast';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Hexagon } from 'lucide-react';
+import { useTranslation } from '@/store/useLanguageStore';
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
     const { loading } = useAuthStore();
+    const { t } = useTranslation();
     const [isCollapsed, setIsCollapsed] = useState(false);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
     const [mounted, setMounted] = useState(false);
@@ -33,7 +35,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
                         VERI<span className="text-primary-600 dark:text-primary-400">SEM</span>
                     </h2>
                     <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-2 animate-pulse">
-                        Đang xác thực phiên đăng nhập...
+                        {t('common.ui.checking_session')}
                     </p>
                 </div>
             </div>

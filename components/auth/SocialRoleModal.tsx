@@ -46,12 +46,12 @@ export default function SocialRoleModal({
     const isHrMember = selectedRole === UserRole.HR_MEMBER;
 
     const handleSubmit = () => {
-        if (!agreeTerms) return toast.error('Vui lòng đồng ý với Điều khoản dịch vụ!');
+        if (!agreeTerms) return toast.error(t('auth.social_role.terms_required'));
         
         if (selectedRole === UserRole.HR_OWNER && (
             !hrInfo.companyName.trim() || !hrInfo.taxCode.trim() || hrInfo.industries.length === 0 || !hrInfo.size
         )) {
-            return toast.error('Vui lòng điền đầy đủ Tên công ty, MST, Ngành nghề và Quy mô!');
+            return toast.error(t('auth.social_role.company_required'));
         }
 
         onSubmit(selectedRole, hrInfo);
@@ -124,7 +124,7 @@ export default function SocialRoleModal({
                                 <input type="checkbox" checked={agreeConsulting} onChange={e => setAgreeConsulting(e.target.checked)} className="peer w-4 h-4 rounded border-border-hover text-primary-600 focus:ring-primary-500 cursor-pointer transition-all" />
                             </div>
                             <div className="text-sm text-text leading-relaxed font-medium">
-                                Tôi đồng ý nhận thông tin tư vấn để được hỗ trợ đăng tin nhanh, cách tối ưu hiệu quả tin đăng và các giải pháp tuyển dụng phù hợp (Tùy chọn).
+                                {t('auth.social_role.consulting_consent')}
                             </div>
                         </label>
                     )}
@@ -135,7 +135,7 @@ export default function SocialRoleModal({
                     disabled={isLoading}
                     className="w-full bg-button-primary-bg hover:bg-button-primary-hover disabled:bg-primary-400 dark:disabled:bg-primary-800 text-button-primary-text py-3.5 rounded-button mt-6 font-bold shadow-sm transition-all"
                 >
-                    {isLoading ? 'Đang xử lý...' : 'Hoàn tất & Gia nhập'}
+                    {isLoading ? t('auth.social_role.processing') : t('auth.social_role.submit')}
                 </button>
             </div>
         </div>

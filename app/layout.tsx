@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
+import { cookies } from "next/headers";
 import { Providers } from "./providers";
+import { LANGUAGE_COOKIE, languageFromCookie } from "@/lib/language";
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
@@ -19,9 +21,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Render in the language the user picked (cookie written by the language switcher) so the server HTML
+  // matches the client. Reading cookies makes pages render per request.
+  const language = languageFromCookie((await cookies()).get(LANGUAGE_COOKIE)?.value);
+
   return (
-    <html lang="vi" className={beVietnamPro.className} suppressHydrationWarning>
+    <html lang={language.toLowerCase()} className={beVietnamPro.className} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -31,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className={`${beVietnamPro.variable} ${beVietnamPro.className} font-sans antialiased`} suppressHydrationWarning>
-        <Providers>
+        <Providers initialLanguage={language}>
           {children}
         </Providers>
       </body>

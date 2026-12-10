@@ -249,7 +249,7 @@ export default function BlogSearchBar({
                                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                                 }`}
                                 title={t('public_pages.blog.search.view_grid', undefined, 'Xem dạng lưới')}
-                                aria-label="Xem dạng lưới"
+                                aria-label={t('public_pages.blog.search.view_grid')}
                             >
                                 <LayoutGrid className="w-4 h-4" />
                             </button>
@@ -262,7 +262,7 @@ export default function BlogSearchBar({
                                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                                 }`}
                                 title={t('public_pages.blog.search.view_list', undefined, 'Xem dạng danh sách')}
-                                aria-label="Xem dạng danh sách"
+                                aria-label={t('public_pages.blog.search.view_list')}
                             >
                                 <List className="w-4 h-4" />
                             </button>

@@ -29,7 +29,7 @@ export default function PromoBanner({
     const { t } = useTranslation();
     const [dismissed, setDismissed] = useState(false);
 
-    const displayTitle = title || t('common.promo.pro_title', undefined, 'Nâng cấp Verisem Pro – Trải nghiệm AI Mentor Chấm điểm CV Không Giới Hạn');
+    const displayTitle = title || t('common.promo.pro_title', undefined, 'Nâng cấp Verisem – AI Mentor gợi ý sửa CV, chấm điểm độ khớp đến 100 lần mỗi ngày');
     const displayDescription = description || t('common.promo.pro_desc', undefined, 'Tối ưu hồ sơ năng lực theo tiêu chuẩn ATS quốc tế và nhận diện lỗ hổng kỹ năng trong 3 giây.');
     const displayBadge = badge || t('common.promo.sponsored', undefined, 'Được tài trợ');
     const displayCtaText = ctaText || t('common.promo.explore_now', undefined, 'Khám phá ngay');

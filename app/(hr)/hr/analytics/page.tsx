@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useHRViewStore } from '@/store/useHRViewStore';
 import { useAuthStore } from '@/store/useAuthStore';
+import { UserRole } from '@/types';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area } from 'recharts';
 import { TrendingUp, Filter, Loader2, Activity, Database, Cloud, BarChart2 } from 'lucide-react';
 import ProFeatureLock from '@/components/shared/ProFeatureLock';
@@ -17,6 +18,8 @@ export default function AnalyticsPage() {
     const { hrViewMode } = useHRViewStore();
     const { user } = useAuthStore();
     const router = useRouter();
+    // Chỉ HR Owner đang ở chế độ Owner mới xem phân tích toàn công ty (HR Member luôn bị chặn).
+    const isMemberView = user?.role !== UserRole.HR_OWNER || hrViewMode === 'MEMBER';
     // LƯU Ý: CẤM XÓA VĨNH VIỄN ĐOẠN KIỂM TRA GÓI
     const { subscription, isLoading: isCreditsLoading } = useCredits();
 
@@ -41,7 +44,7 @@ export default function AnalyticsPage() {
     const [skillsViewMode, setSkillsViewMode] = useState<'cloud' | 'bar'>('cloud');
 
     useEffect(() => {
-        if (!user?.company_id || hrViewMode === 'MEMBER' || isCreditsLoading) return;
+        if (!user?.company_id || isMemberView || isCreditsLoading) return;
 
         const fetchAnalytics = async () => {
             try {
@@ -59,9 +62,9 @@ export default function AnalyticsPage() {
         } else {
             setIsLoading(false);
         }
-    }, [user?.company_id, hrViewMode, isPro, isCreditsLoading, days]);
+    }, [user?.company_id, isMemberView, isPro, isCreditsLoading, days]);
 
-    if (hrViewMode === 'MEMBER') {
+    if (isMemberView) {
         return (
             <div className="flex flex-col items-center justify-center h-[70vh] text-center">
                 <div className="w-16 h-16 bg-error-50 dark:bg-error-500/10 text-error-500 rounded-2xl flex items-center justify-center mb-4">
@@ -253,7 +256,6 @@ export default function AnalyticsPage() {
                                 <h3 className="font-bold text-text text-lg">Hiệu quả Nguồn Ứng viên (ROI)</h3>
                                 <p className="text-sm font-medium text-text-muted mt-1">Kênh mang lại nhiều CV trúng tuyển nhất</p>
                             </div>
-                            {sourceData[0]?.is_mock && <span className="px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</span>}
                         </div>
                         <div className="h-72 w-full mt-auto">
                             {sourceData.length > 0 ? (<ResponsiveContainer width="100%" height="100%">
@@ -276,7 +278,6 @@ export default function AnalyticsPage() {
                                 <h3 className="font-bold text-text text-lg">Tốc độ Tuyển dụng</h3>
                                 <p className="text-sm font-medium text-text-muted mt-1">Thời gian trung bình (ngày)</p>
                             </div>
-                            {timeToHireData[0]?.is_mock && <span className="px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</span>}
                         </div>
                         <div className="h-72 w-full mt-auto">
                             {timeToHireData.length > 0 ? (<ResponsiveContainer width="100%" height="100%">
@@ -304,7 +305,6 @@ export default function AnalyticsPage() {
                                 <h3 className="font-bold text-text text-lg">Phân tích Tiêu chí Tử thần</h3>
                                 <p className="text-sm font-medium text-text-muted mt-1">Các yêu cầu bắt buộc khiến ứng viên rớt nhiều nhất</p>
                             </div>
-                            {knockoutData[0]?.is_mock && <span className="px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</span>}
                         </div>
                         <div className="h-72 w-full mt-auto">
                             {knockoutData.length > 0 ? (<ResponsiveContainer width="100%" height="100%">

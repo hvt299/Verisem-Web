@@ -1,21 +1,28 @@
 import { useState, useEffect, useCallback } from 'react';
 import { candidateService } from './candidate.service';
 import { jobService } from '@/features/job/job.service';
-import { CV, Job, JobStatus } from '@/types';
+import { PoolCandidate, Job, JobStatus } from '@/types';
 import toast from 'react-hot-toast';
 import { useCredits } from '@/hooks/useCredits';
 
+/** Thông báo lỗi `detail` mà backend trả về, nếu có. */
+const apiDetail = (error: unknown): string | undefined => {
+    const detail = (error as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
+    return typeof detail === 'string' ? detail : undefined;
+};
+
 export function useTalentPool() {
     const { checkCredits, invalidateCredits } = useCredits();
-    const [candidates, setCandidates] = useState<CV[]>([]);
+    const [candidates, setCandidates] = useState<PoolCandidate[]>([]);
     const [jobs, setJobs] = useState<Job[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isUploading, setIsUploading] = useState(false);
     const [isMapping, setIsMapping] = useState(false);
     const [uploadProgress, setUploadProgress] = useState({ current: 0, total: 0 });
 
-    const fetchData = useCallback(async () => {
-        setIsLoading(true);
+    /** silent: tải lại mà không thay cả trang bằng vòng xoay (sau khi xóa) */
+    const fetchData = useCallback(async (silent: boolean = false) => {
+        if (!silent) setIsLoading(true);
         try {
             const [cvData, jobData] = await Promise.all([
                 candidateService.getCandidatePool(),
@@ -78,9 +85,34 @@ export function useTalentPool() {
         try {
             await candidateService.deleteCV(cvId);
             toast.success("Đã xóa vĩnh viễn CV!");
-            setCandidates(prev => prev.filter(cv => cv.id !== cvId));
+            await fetchData(true);
         } catch (error) {
-            toast.error("Lỗi khi xóa CV");
+            toast.error(apiDetail(error) || "Lỗi khi xóa CV");
+        }
+    };
+
+    const MAX_BULK_DELETE = 100;
+
+    /** Trả về danh sách id đã xóa (rỗng nếu người dùng hủy hoặc lỗi). */
+    const bulkDeleteCVs = async (cvIds: string[]): Promise<string[]> => {
+        if (cvIds.length === 0) return [];
+        if (cvIds.length > MAX_BULK_DELETE) {
+            toast.error(`Mỗi lần chỉ xóa được tối đa ${MAX_BULK_DELETE} CV.`);
+            return [];
+        }
+        if (!confirm(`Xóa vĩnh viễn ${cvIds.length} CV đã chọn? Ứng viên tương ứng cũng sẽ bị gỡ khỏi các chiến dịch.`)) return [];
+        try {
+            const res = await candidateService.bulkDeleteCVs(cvIds);
+            if (res.deleted_ids.length > 0) await fetchData(true);
+            if (res.deleted_ids.length > 0) toast.success(`Đã xóa ${res.deleted_ids.length} CV.`);
+            if (res.skipped.length > 0) {
+                const reasons = Array.from(new Set(res.skipped.map(s => s.reason))).join(' · ');
+                toast.error(`Bỏ qua ${res.skipped.length} CV: ${reasons}`, { duration: 6000 });
+            }
+            return res.deleted_ids;
+        } catch (error) {
+            toast.error(apiDetail(error) || "Lỗi khi xóa CV hàng loạt");
+            return [];
         }
     };
 
@@ -134,8 +166,22 @@ export function useTalentPool() {
         }
     };
 
+    /** Gắn nhãn/ghi chú cho một người; trả về true nếu thành công. */
+    const savePoolLabels = async (row: PoolCandidate, tags: string[], note: string | null) => {
+        try {
+            const res = await candidateService.setPoolLabels(row.pool_key, tags, note);
+            setCandidates(prev => prev.map(c => c.pool_key === row.pool_key ? { ...c, tags: res.tags, pool_note: note } : c));
+            toast.success("Đã cập nhật nhãn");
+            return true;
+        } catch (error) {
+            toast.error(apiDetail(error) || "Lỗi khi lưu nhãn");
+            return false;
+        }
+    };
+
     return {
         candidates,
+        savePoolLabels,
         jobs,
         isLoading,
         isUploading,
@@ -143,8 +189,9 @@ export function useTalentPool() {
         isMapping,
         uploadFiles,
         deleteCV,
+        bulkDeleteCVs,
         mapCvToJob,
         mapMultipleCvsToJob,
-        refetch: fetchData
+        refetch: () => fetchData()
     };
 }

@@ -22,4 +22,10 @@ export const AUDIT_ACTION_CONFIG: Record<string, { label: string; colorClass: st
 
     [AuditAction.PASSWORD_RESET]: { label: 'Reset Mật khẩu', colorClass: 'text-blue-600 bg-blue-50 dark:bg-blue-500/10' },
     [AuditAction.LOGIN_FAILED]: { label: 'Đăng nhập Thất bại', colorClass: 'text-error-600 bg-error-50 dark:bg-error-500/10' },
+
+    // Báo cáo vi phạm và đánh giá công ty (P3, 06/12); mã do backend ghi, chưa có trong enum FE
+    job_suspended: { label: 'Khóa tin tuyển dụng', colorClass: 'text-error-600 bg-error-50 dark:bg-error-500/10' },
+    report_resolved: { label: 'Xử lý báo cáo vi phạm', colorClass: 'text-success-600 bg-success-50 dark:bg-success-500/10' },
+    report_rejected: { label: 'Bác bỏ báo cáo vi phạm', colorClass: 'text-slate-600 bg-slate-50 dark:bg-slate-500/10' },
+    review_hidden: { label: 'Ẩn đánh giá công ty', colorClass: 'text-warning-600 bg-warning-50 dark:bg-warning-500/10' },
 };

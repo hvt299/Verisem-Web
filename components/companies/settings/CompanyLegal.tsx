@@ -17,7 +17,7 @@ export default function CompanyLegal({ company, setCompany }: { company: any, se
         formData.append('file', file);
 
         try {
-            const res = await companyService.uploadFile(formData);
+            const res = await companyService.uploadFile(formData, true);
             setCompany((prev: any) => ({ ...prev, license_file_url: res.file_url || res.url }));
             toast.success('Tải giấy phép lên thành công!');
         } catch (error) {

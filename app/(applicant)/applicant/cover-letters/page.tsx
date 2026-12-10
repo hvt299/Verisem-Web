@@ -8,8 +8,11 @@ import CandidateSkillsModal from '@/components/candidates/CandidateSkillsModal';
 import { useCoverLetterLibrary } from '@/features/application/useApplication';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
+import { useTranslation } from '@/store/useLanguageStore';
 
 export default function CoverLetterLibraryPage() {
+    const { t, language } = useTranslation();
+    const locale = language === 'EN' ? 'en-US' : 'vi-VN';
     const { coverLetters, isLoading, isUploading, uploadProgress, uploadFiles, deleteCoverLetter, addCoverLetterUrl } = useCoverLetterLibrary();
 
     // Lấy thông tin sức chứa Thư giới thiệu theo gói
@@ -36,7 +39,7 @@ export default function CoverLetterLibraryPage() {
 
     const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         if (isQuotaExceeded) {
-            toast.error(`Đã đạt giới hạn lưu trữ (${maxCvUploads} CV). Vui lòng xóa Thư giới thiệu cũ hoặc nâng cấp gói!`);
+            toast.error(t('applicant.cover_letters.quota_toast', { max: maxCvUploads }));
             e.target.value = '';
             return;
         }
@@ -46,13 +49,13 @@ export default function CoverLetterLibraryPage() {
 
     const handleAddUrl = async () => {
         if (isQuotaExceeded) {
-            toast.error(`Đã đạt giới hạn lưu trữ (${maxCvUploads} CV). Vui lòng xóa Thư giới thiệu cũ hoặc nâng cấp gói!`);
+            toast.error(t('applicant.cover_letters.quota_toast', { max: maxCvUploads }));
             return;
         }
         if (!urlInput) return;
         
         // Add URL
-        await addCoverLetterUrl(urlInput, urlName || 'Thư giới thiệu của tôi (Từ URL)');
+        await addCoverLetterUrl(urlInput, urlName || t('applicant.cover_letters.default_url_name'));
         setUrlInput('');
         setUrlName('');
     };
@@ -76,8 +79,8 @@ export default function CoverLetterLibraryPage() {
             {/* Tiêu đề & Thống kê */}
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex-1">
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Thư viện Thư giới thiệu của tôi</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Quản lý các bản Thư giới thiệu của bạn. Tải lên và đính kèm dễ dàng khi ứng tuyển để ghi điểm với nhà tuyển dụng.</p>
+                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">{t('applicant.cover_letters.title')}</h1>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t('applicant.cover_letters.subtitle')}</p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 shrink-0">
@@ -86,9 +89,9 @@ export default function CoverLetterLibraryPage() {
                             <Activity className="w-5 h-5" />
                         </div>
                         <div>
-                            <p className="text-[10px] font-bold text-info-600 dark:text-info-500 uppercase tracking-wider mb-0.5">Sức chứa Thư viện</p>
+                            <p className="text-[10px] font-bold text-info-600 dark:text-info-500 uppercase tracking-wider mb-0.5">{t('applicant.cv_library.capacity')}</p>
                             <p className="text-sm font-black text-info-700 dark:text-info-100">
-                                <span className={isQuotaExceeded ? "text-error-600 dark:text-error-500" : ""}>{coverLetters.length}</span> / {maxCvUploads} tài liệu
+                                <span className={isQuotaExceeded ? "text-error-600 dark:text-error-500" : ""}>{coverLetters.length}</span> / {t('applicant.cover_letters.docs', { max: maxCvUploads })}
                             </p>
                         </div>
                     </div>
@@ -102,7 +105,7 @@ export default function CoverLetterLibraryPage() {
                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
                         <input
                             type="text"
-                            placeholder="Tìm kiếm theo Tên hiển thị hoặc Tên file gốc..."
+                            placeholder={t('applicant.cv_library.search')}
                             className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-slate-700 dark:text-white text-sm font-medium focus:border-primary-500 transition-colors shadow-sm"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
@@ -121,8 +124,8 @@ export default function CoverLetterLibraryPage() {
                             <div className="absolute inset-0 border-4 border-primary-600 rounded-full border-t-transparent animate-spin"></div>
                         </div>
                         <div>
-                            <h3 className="font-bold text-slate-800 dark:text-white text-lg">Đang tải lên...</h3>
-                            <p className="text-sm text-primary-600 font-medium mt-1">Tiến độ: {uploadProgress.current} / {uploadProgress.total} file</p>
+                            <h3 className="font-bold text-slate-800 dark:text-white text-lg">{t('applicant.cover_letters.uploading')}</h3>
+                            <p className="text-sm text-primary-600 font-medium mt-1">{t('applicant.cv_library.progress', { current: uploadProgress.current, total: uploadProgress.total })}</p>
                         </div>
                     </div>
                 ) : isQuotaExceeded ? (
@@ -130,16 +133,16 @@ export default function CoverLetterLibraryPage() {
                         <div className="w-16 h-16 bg-white dark:bg-slate-800 rounded-2xl flex items-center justify-center shadow-sm">
                             <AlertTriangle className="w-8 h-8 text-error-500" />
                         </div>
-                        <h3 className="font-bold text-slate-800 dark:text-white text-lg mt-2">Đã đạt giới hạn sức chứa ({maxCvUploads} CV)</h3>
-                        <p className="text-error-500 text-sm font-medium">Vui lòng xóa bớt Thư giới thiệu cũ hoặc nâng cấp gói cước để tải thêm.</p>
+                        <h3 className="font-bold text-slate-800 dark:text-white text-lg mt-2">{t('applicant.cover_letters.quota_title', { max: maxCvUploads })}</h3>
+                        <p className="text-error-500 text-sm font-medium">{t('applicant.cover_letters.quota_desc')}</p>
                     </div>
                 ) : (
                     <div className="flex flex-col items-center justify-center space-y-3 pointer-events-none relative z-0">
                         <div className="w-16 h-16 bg-white dark:bg-slate-800 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300">
                             <UploadCloud className="w-8 h-8 text-primary-500" />
                         </div>
-                        <h3 className="font-bold text-slate-800 dark:text-white text-lg mt-2">Kéo thả hoặc bấm để thêm Thư giới thiệu (Nhiều file cùng lúc)</h3>
-                        <p className="text-slate-500 text-sm font-medium"> Hỗ trợ .PDF, .DOCX (Max 5MB)</p>
+                        <h3 className="font-bold text-slate-800 dark:text-white text-lg mt-2">{t('applicant.cover_letters.drop_title')}</h3>
+                        <p className="text-slate-500 text-sm font-medium">{t('applicant.cover_letters.drop_desc')}</p>
                     </div>
                 )}
             </div>
@@ -148,13 +151,13 @@ export default function CoverLetterLibraryPage() {
             {!isQuotaExceeded && (
                 <div className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row gap-4 items-center">
                     <div className="flex-1 w-full">
-                        <input type="text" value={urlInput} onChange={e => setUrlInput(e.target.value)} placeholder="Nhập URL Thư giới thiệu (VD: Google Drive, Notion...)" className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-medium focus:border-primary-500 transition-colors shadow-sm" disabled={isUploading} />
+                        <input type="text" value={urlInput} onChange={e => setUrlInput(e.target.value)} placeholder={t('applicant.cover_letters.url_placeholder')} className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-medium focus:border-primary-500 transition-colors shadow-sm" disabled={isUploading} />
                     </div>
                     <div className="w-full md:w-1/3">
-                        <input type="text" value={urlName} onChange={e => setUrlName(e.target.value)} placeholder="Tên hiển thị" className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-medium focus:border-primary-500 transition-colors shadow-sm" disabled={isUploading} />
+                        <input type="text" value={urlName} onChange={e => setUrlName(e.target.value)} placeholder={t('applicant.cv_library.name_placeholder')} className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-medium focus:border-primary-500 transition-colors shadow-sm" disabled={isUploading} />
                     </div>
                     <button onClick={handleAddUrl} disabled={!urlInput.trim() || isUploading} className="w-full md:w-auto px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl disabled:opacity-50 transition-colors shrink-0 shadow-sm">
-                        Thêm từ URL
+                        {t('applicant.cv_library.add_url')}
                     </button>
                 </div>
             )}
@@ -163,14 +166,14 @@ export default function CoverLetterLibraryPage() {
             {coverLetters.length > 0 && (
                 <>
                     <div className="text-sm font-medium text-slate-500 px-2">
-                        Đã tìm thấy <span className="text-primary-600 font-bold">{filtered.length}</span> kết quả
+                        {t('applicant.common.found_before')}<span className="text-primary-600 font-bold">{filtered.length}</span>{t('applicant.common.found_after')}
                     </div>
                     {paginatedCoverLetters.length > 0 ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                             {paginatedCoverLetters.map(cl => {
                                 const cInfo = cl.candidate_info || {};
                                 const skills = cl.extracted_skills || [];
-                                const displayName = cl.display_name || cl.filename || 'Thư giới thiệu chưa xác định';
+                                const displayName = cl.display_name || cl.filename || t('applicant.cover_letters.unnamed');
 
                                 return (
                                     <div key={cl.id} className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col hover:shadow-md hover:border-primary-300 dark:hover:border-primary-700 transition-all group h-full">
@@ -187,7 +190,7 @@ export default function CoverLetterLibraryPage() {
                                                 <p className="text-xs text-slate-500 font-medium truncate mt-0.5" title={cl.filename}>{cl.filename}</p>
                                                 <p className="text-[11px] font-bold text-slate-400 flex items-center gap-1.5 mt-2">
                                                     <Clock className="w-3.5 h-3.5" />
-                                                    {cl.created_at ? new Date(cl.created_at).toLocaleDateString('vi-VN') : (cl.created_at ? new Date(cl.created_at).toLocaleDateString('vi-VN') : 'Không xác định')}
+                                                    {cl.created_at ? new Date(cl.created_at).toLocaleDateString(locale) : t('applicant.common.unknown')}
                                                 </p>
                                             </div>
                                         </div>
@@ -198,12 +201,12 @@ export default function CoverLetterLibraryPage() {
                                                 onClick={() => setPreviewDocument({ url: cl.file_url || '', filename: displayName })}
                                                 className="flex items-center gap-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                                             >
-                                                <Eye className="w-4 h-4" /> Xem chi tiết
+                                                <Eye className="w-4 h-4" /> {t('applicant.common.view_details')}
                                             </button>
                                             <button
                                                 onClick={() => deleteCoverLetter(cl.id, displayName)}
                                                 className="p-2 text-slate-400 hover:text-error-600 hover:bg-error-50 dark:hover:bg-error-900/20 rounded-xl transition-colors"
-                                                title="Xóa Thư giới thiệu"
+                                                title={t('applicant.cover_letters.delete')}
                                             >
                                                 <Trash2 className="w-4.5 h-4.5" />
                                             </button>
@@ -214,14 +217,14 @@ export default function CoverLetterLibraryPage() {
                             })}
                         </div>
                     ) : (
-                        <div className="text-center py-16 text-slate-400 text-sm font-medium">Không có Thư giới thiệu nào khớp với từ khóa "{searchTerm}".</div>
+                        <div className="text-center py-16 text-slate-400 text-sm font-medium">{t('applicant.cover_letters.no_match', { term: searchTerm })}</div>
                     )}
 
                     {/* UI PHÂN TRANG */}
                     {totalPages > 1 && (
                         <div className="flex items-center justify-between pt-8 border-t border-slate-200 dark:border-slate-800 mt-8">
                             <p className="text-sm font-medium text-slate-500">
-                                Hiển thị <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> kết quả
+                                {t('applicant.common.showing')} <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> {t('applicant.common.to')} <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> {t('applicant.common.results')}
                             </p>
                             <div className="flex items-center gap-2">
                                 <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
@@ -246,8 +249,8 @@ export default function CoverLetterLibraryPage() {
             {coverLetters.length === 0 && !isUploading && !isLoading && (
                 <div className="text-center py-24 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 shadow-sm">
                     <FileText className="w-16 h-16 text-slate-300 dark:text-slate-700 mx-auto mb-4" />
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">Chưa có Thư giới thiệu nào</h3>
-                    <p className="text-slate-500 font-medium">Hãy tải lên ít nhất một bản CV để gửi kèm khi ứng tuyển.</p>
+                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">{t('applicant.cover_letters.empty_title')}</h3>
+                    <p className="text-slate-500 font-medium">{t('applicant.cover_letters.empty_desc')}</p>
                 </div>
             )}
 

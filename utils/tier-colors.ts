@@ -1,3 +1,4 @@
+import { localized } from '@/lib/i18n-label';
 export const getTierBadgeConfig = (tierLevel: number) => {
     switch (tierLevel) {
         case 0: // Free / Cơ bản
@@ -39,29 +40,26 @@ export const getTierBadgeConfig = (tierLevel: number) => {
 };
 
 export const JOB_BADGE_CONFIG = {
-    active: {
+    active: localized({
         bg: "bg-emerald-100 dark:bg-emerald-500/10",
         text: "text-emerald-700 dark:text-emerald-400",
         border: "border-emerald-200 dark:border-emerald-500/20",
-        dot: "bg-emerald-500 animate-pulse",
-        label: "Đang mở",
-    },
+        dot: "bg-emerald-500 animate-pulse"
+    }, 'common.options.job_badge.active', "Đang mở"),
 
-    closed: {
+    closed: localized({
         bg: "bg-rose-100 dark:bg-rose-500/10",
         text: "text-rose-700 dark:text-rose-400",
         border: "border-rose-200 dark:border-rose-500/20",
-        dot: "bg-rose-500",
-        label: "Đã đóng",
-    },
+        dot: "bg-rose-500"
+    }, 'common.options.job_badge.closed', "Đã đóng"),
 
-    expired: {
+    expired: localized({
         bg: "bg-amber-100 dark:bg-amber-500/10",
         text: "text-amber-700 dark:text-amber-400",
         border: "border-amber-200 dark:border-amber-500/20",
-        dot: "bg-amber-500",
-        label: "Hết hạn",
-    },
+        dot: "bg-amber-500"
+    }, 'common.options.job_badge.expired', "Hết hạn"),
 
     hot: {
         bg: "bg-orange-50 dark:bg-orange-500/10",

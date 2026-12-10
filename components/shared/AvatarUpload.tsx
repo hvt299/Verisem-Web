@@ -5,6 +5,7 @@ import { Camera, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { companyService } from '@/features/company/company.service';
 import Image from 'next/image';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface AvatarUploadProps {
     value?: string;
@@ -22,6 +23,7 @@ const SIZE_MAP = {
 };
 
 export default function AvatarUpload({ value, onChange, size = 'xl', className = '', fallbackName }: AvatarUploadProps) {
+    const { t } = useTranslation();
     const [isUploading, setIsUploading] = useState(false);
 
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -30,13 +32,13 @@ export default function AvatarUpload({ value, onChange, size = 'xl', className =
 
         const extension = file.name.split('.').pop()?.toLowerCase();
         if (!['jpg', 'jpeg', 'png', 'webp'].includes(extension || '')) {
-            toast.error('Vui lòng chọn ảnh định dạng JPG, PNG hoặc WEBP.');
+            toast.error(t('applicant.avatar.bad_type'));
             e.target.value = '';
             return;
         }
 
         if (file.size > 5 * 1024 * 1024) {
-            toast.error('Dung lượng ảnh tối đa là 5MB.');
+            toast.error(t('applicant.avatar.too_large'));
             e.target.value = '';
             return;
         }
@@ -50,10 +52,10 @@ export default function AvatarUpload({ value, onChange, size = 'xl', className =
             const url = res.file_url || res.url;
             if (url) {
                 onChange(url);
-                toast.success('Cập nhật ảnh đại diện thành công.');
+                toast.success(t('applicant.avatar.updated'));
             }
         } catch (error) {
-            toast.error('Lỗi khi tải ảnh lên');
+            toast.error(t('applicant.avatar.upload_error'));
         } finally {
             setIsUploading(false);
             e.target.value = '';
@@ -86,7 +88,7 @@ export default function AvatarUpload({ value, onChange, size = 'xl', className =
                 ) : (
                     <>
                         <Camera className="w-1/3 h-1/3 text-white mb-1" />
-                        <span className="text-[10px] text-white font-medium">Thay đổi</span>
+                        <span className="text-[10px] text-white font-medium">{t('applicant.avatar.change')}</span>
                     </>
                 )}
                 <input

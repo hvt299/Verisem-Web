@@ -79,3 +79,28 @@ export interface ApplicantProfile {
     created_at: string;
     updated_at?: string;
 }
+/** Một dòng trong Kho hồ sơ (P3 nhóm 3, phương án A mở rộng): một người, từ 1 hoặc 2 nguồn. */
+export type PoolSource = 'hr_upload' | 'applied';
+
+export interface PoolApplication {
+    application_id: string;
+    job_id: string;
+    job_title: string;
+    status: string;
+    applied_at?: string;
+}
+
+export interface PoolCandidate extends Omit<CV, 'owner_user_id' | 'is_primary' | 'parsing_status'> {
+    /** Khóa của người trong kho, dùng để gắn nhãn. */
+    pool_key: string;
+    /** CV do HR tải lên (nếu có), dùng để xóa khỏi kho. */
+    hr_cv_id: string | null;
+    applicant_user_id: string | null;
+    uploaded_by_user_id?: string | null;
+    sources: PoolSource[];
+    applications: PoolApplication[];
+    tags: string[];
+    pool_note: string | null;
+    /** Mọi đơn ứng tuyển của người này đều đã rút. */
+    is_withdrawn: boolean;
+}

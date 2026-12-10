@@ -1,6 +1,8 @@
 'use client';
 
+import { createContext, useContext } from 'react';
 import { create } from 'zustand';
+import { LANGUAGE_COOKIE, type LanguageCode } from '@/lib/language';
 
 import viCommon from '../locales/vi/common.json';
 import enCommon from '../locales/en/common.json';
@@ -16,8 +18,12 @@ import viDashboard from '../locales/vi/dashboard.json';
 import enDashboard from '../locales/en/dashboard.json';
 import viPublicPages from '../locales/vi/public_pages.json';
 import enPublicPages from '../locales/en/public_pages.json';
+import viApplicant from '../locales/vi/applicant.json';
+import enApplicant from '../locales/en/applicant.json';
+import viBilling from '../locales/vi/billing.json';
+import enBilling from '../locales/en/billing.json';
 
-export type LanguageCode = 'VI' | 'EN';
+export type { LanguageCode };
 
 const dictionaries: Record<LanguageCode, Record<string, any>> = {
     VI: {
@@ -28,6 +34,8 @@ const dictionaries: Record<LanguageCode, Record<string, any>> = {
         auth: viAuth,
         dashboard: viDashboard,
         public_pages: viPublicPages,
+        applicant: viApplicant,
+        billing: viBilling,
     },
     EN: {
         common: enCommon,
@@ -37,89 +45,91 @@ const dictionaries: Record<LanguageCode, Record<string, any>> = {
         auth: enAuth,
         dashboard: enDashboard,
         public_pages: enPublicPages,
+        applicant: enApplicant,
+        billing: enBilling,
     },
 };
+
+type Translate = (path: string, params?: Record<string, string | number>, fallback?: string) => string;
 
 interface LanguageState {
     language: LanguageCode;
     setLanguage: (lang: LanguageCode) => void;
-    t: (path: string, params?: Record<string, string | number>, fallback?: string) => string;
+    t: Translate;
 }
 
-const getInitialLanguage = (): LanguageCode => {
-    if (typeof window !== 'undefined') {
-        const stored = localStorage.getItem('verisem_locale') as LanguageCode;
-        if (stored === 'VI' || stored === 'EN') return stored;
+const lookup = (lang: LanguageCode, keys: string[]): unknown => {
+    let current: unknown = dictionaries[lang];
+    for (const k of keys) {
+        if (current && typeof current === 'object' && k in current) current = (current as Record<string, unknown>)[k];
+        else return undefined;
     }
-    return 'VI';
+    return current;
 };
 
-export const useLanguageStore = create<LanguageState>((set, get) => ({
-    language: typeof window !== 'undefined' ? getInitialLanguage() : 'VI',
+/** Pure lookup: `lang` first, then Vietnamese, then `fallback` (or the key itself); `{name}` params are interpolated. */
+export function translate(lang: LanguageCode, path: string, params?: Record<string, string | number>, fallback?: string): string {
+    const keys = path.split('.');
+    let current = lookup(lang, keys);
+    if (current === undefined && lang !== 'VI') current = lookup('VI', keys);
+    if (typeof current !== 'string') return fallback !== undefined ? fallback : path;
+    if (!params) return current;
+    return Object.entries(params).reduce(
+        (acc, [paramKey, val]) => acc.replace(new RegExp(`\{${paramKey}\}`, 'g'), String(val)),
+        current
+    );
+}
+
+// One stable function per language: `t` changes identity exactly when the language changes,
+// so React Compiler memoization (and hook dependency arrays) pick up the new language.
+const translators: Record<LanguageCode, Translate> = {
+    VI: (path, params, fallback) => translate('VI', path, params, fallback),
+    EN: (path, params, fallback) => translate('EN', path, params, fallback),
+};
+
+/**
+ * Language of the current request, provided by the root layout (read from the NEXT_LOCALE cookie).
+ * The zustand store is a module singleton shared by all requests on the server, so server rendering
+ * reads the language from this context instead of the store.
+ */
+export const RequestLanguageContext = createContext<LanguageCode | null>(null);
+
+// Starts as 'VI' everywhere; on the client <Providers> sets it to the server's language before the first
+// render, so the HTML from the server and the first client render match (no hydration error).
+export const useLanguageStore = create<LanguageState>((set) => ({
+    language: 'VI',
 
     setLanguage: (lang: LanguageCode) => {
         if (typeof window !== 'undefined') {
             try {
                 localStorage.setItem('verisem_locale', lang);
-                document.cookie = `NEXT_LOCALE=${lang.toLowerCase()}; path=/; max-age=31536000; SameSite=Lax`;
+                document.cookie = `${LANGUAGE_COOKIE}=${lang.toLowerCase()}; path=/; max-age=31536000; SameSite=Lax`;
             } catch (e) {
                 console.warn('Could not persist language choice', e);
             }
         }
-        set({ language: lang });
+        set({ language: lang, t: translators[lang] });
     },
 
-    t: (path: string, params?: Record<string, string | number>, fallback?: string): string => {
-        const currentLang = get().language;
-        const dict = dictionaries[currentLang] || dictionaries.VI;
-
-        const keys = path.split('.');
-        let current: any = dict;
-
-        for (const k of keys) {
-            if (current && typeof current === 'object' && k in current) {
-                current = current[k];
-            } else {
-                current = undefined;
-                break;
-            }
-        }
-
-        // If not found in current language, fallback to VI
-        if (current === undefined && currentLang !== 'VI') {
-            let viDict: any = dictionaries.VI;
-            for (const k of keys) {
-                if (viDict && typeof viDict === 'object' && k in viDict) {
-                    viDict = viDict[k];
-                } else {
-                    viDict = undefined;
-                    break;
-                }
-            }
-            current = viDict;
-        }
-
-        if (typeof current !== 'string') {
-            return fallback !== undefined ? fallback : path;
-        }
-
-        if (params) {
-            return Object.entries(params).reduce((acc, [paramKey, val]) => {
-                return acc.replace(new RegExp(`\\{${paramKey}\\}`, 'g'), String(val));
-            }, current);
-        }
-
-        return current;
-    },
+    t: translators.VI,
 }));
+
+/** Called once by <Providers> on the client, before anything else renders. */
+export function initLanguage(lang: LanguageCode) {
+    if (useLanguageStore.getState().language !== lang) {
+        useLanguageStore.setState({ language: lang, t: translators[lang] });
+    }
+}
 
 /**
  * Convenient React hook to consume language & translations
  */
 export function useTranslation() {
-    const language = useLanguageStore((state) => state.language);
+    const requestLanguage = useContext(RequestLanguageContext);
+    const storeLanguage = useLanguageStore((state) => state.language);
     const setLanguage = useLanguageStore((state) => state.setLanguage);
-    const t = useLanguageStore((state) => state.t);
+    const language = typeof window === 'undefined' && requestLanguage ? requestLanguage : storeLanguage;
+    const t = translators[language];
 
     return {
         language,

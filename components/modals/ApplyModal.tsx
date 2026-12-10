@@ -10,6 +10,7 @@ import { ROUTES } from '@/constants/routes';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface ApplyModalProps {
     jobId: string;
@@ -18,6 +19,7 @@ interface ApplyModalProps {
 }
 
 export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps) {
+    const { t } = useTranslation();
     const [cvList, setCvList] = useState<any[]>([]);
     const [isLoadingCvs, setIsLoadingCvs] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -80,8 +82,8 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
     }, []);
 
     const handleSubmit = async () => {
-        if (!selectedCvId) return toast.error('Vui lòng chọn CV từ thư viện để ứng tuyển!');
-        if (!agreeRules) return toast.error('Vui lòng xác nhận đồng ý với cam kết bảo mật!');
+        if (!selectedCvId) return toast.error(t('applicant.apply.select_cv_error'));
+        if (!agreeRules) return toast.error(t('applicant.apply.agree_error'));
 
         setIsSubmitting(true);
         try {
@@ -89,10 +91,10 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                 cv_document_id: selectedCvId,
                 cover_letter_id: selectedClId || undefined
             });
-            toast.success(res.message || 'Hồ sơ của bạn đã được gửi thành công!');
+            toast.success(res.message || t('applicant.apply.success'));
             onClose();
         } catch (err: any) {
-            toast.error(err.response?.data?.detail || 'Có lỗi xảy ra khi nộp hồ sơ. Vui lòng thử lại!');
+            toast.error(err.response?.data?.detail || t('applicant.apply.error'));
         } finally {
             setIsSubmitting(false);
         }
@@ -114,7 +116,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                     <div className="flex-1 pr-4">
                         <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
                             <Send className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                            Ứng tuyển vị trí
+                            {t('applicant.apply.title')}
                         </h2>
                         <p className="text-sm font-bold text-blue-600 dark:text-blue-400 mt-1 line-clamp-2">{jobTitle}</p>
                     </div>
@@ -123,9 +125,9 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                         <div className="flex items-center gap-2 px-3 py-1.5 bg-info-50 dark:bg-info-500/10 border border-info-100 dark:border-info-500/20 rounded-lg">
                             <Activity className="w-4 h-4 text-info-600 dark:text-info-400" />
                             <div className="flex flex-col">
-                                <span className="text-[9px] font-bold text-info-600 dark:text-info-500 uppercase tracking-wider">Hôm nay</span>
+                                <span className="text-[9px] font-bold text-info-600 dark:text-info-500 uppercase tracking-wider">{t('applicant.apply.today')}</span>
                                 <span className={`text-xs font-black ${isQuotaExceeded ? 'text-error-600 dark:text-error-400' : 'text-info-700 dark:text-info-300'}`}>
-                                    {isLoadingApps ? '...' : todayAppliesCount} / {maxAppliesPerDay} lượt
+                                    {isLoadingApps ? '...' : todayAppliesCount} / {t('applicant.apply.turns', { max: maxAppliesPerDay })}
                                 </span>
                             </div>
                         </div>
@@ -147,12 +149,12 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                     <div className="space-y-3">
                         <label className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
                             <FileText className="w-4 h-4 text-slate-500" />
-                            1. Chọn CV ứng tuyển <span className="text-rose-500">*</span>
+                            {t('applicant.apply.step_cv')} <span className="text-rose-500">*</span>
                         </label>
 
                         {isLoadingCvs ? (
                             <div className="flex items-center gap-3 p-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-sm text-slate-500">
-                                <Loader2 className="w-4 h-4 animate-spin" /> Đang tải thư viện CV...
+                                <Loader2 className="w-4 h-4 animate-spin" /> {t('applicant.apply.loading_cvs')}
                             </div>
                         ) : cvList.length > 0 ? (
                             <div className="relative">
@@ -161,7 +163,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                                     onChange={e => setSelectedCvId(e.target.value)}
                                     className="w-full pl-4 pr-10 py-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-semibold text-slate-700 dark:text-slate-200 appearance-none cursor-pointer"
                                 >
-                                    <option value="" disabled>Vui lòng chọn CV đã tải lên</option>
+                                    <option value="" disabled>{t('applicant.apply.select_cv')}</option>
                                     {cvList.map(cv => (
                                         <option key={cv.id} value={cv.id}>{cv.display_name || cv.filename}</option>
                                     ))}
@@ -173,9 +175,9 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                         ) : (
                             <div className="p-4 border border-dashed border-rose-200 dark:border-rose-900/50 rounded-xl bg-rose-50/50 dark:bg-rose-500/10 flex flex-col items-center justify-center text-center gap-2">
                                 <UploadCloud className="w-6 h-6 text-rose-400" />
-                                <p className="text-sm font-medium text-rose-600 dark:text-rose-400">Bạn chưa có CV nào trong hệ thống.</p>
+                                <p className="text-sm font-medium text-rose-600 dark:text-rose-400">{t('applicant.apply.no_cv')}</p>
                                 <a href={ROUTES.APPLICANT_CV_LIBRARY} target="_blank" className="text-xs font-bold text-blue-600 hover:underline">
-                                    Mở Thư viện CV để tải lên
+                                    {t('applicant.apply.open_cv_library')}
                                 </a>
                             </div>
                         )}
@@ -186,9 +188,9 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                         <label className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
                             <span className="flex items-center gap-2">
                                 <FileText className="w-4 h-4 text-slate-500" />
-                                2. Thư giới thiệu (Tùy chọn)
+                                {t('applicant.apply.step_cl')}
                             </span>
-                            <span className="text-[11px] font-medium text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Khuyên dùng</span>
+                            <span className="text-[11px] font-medium text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">{t('applicant.apply.recommended')}</span>
                         </label>
                         
                         {clList.length > 0 ? (
@@ -198,7 +200,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                                     onChange={e => setSelectedClId(e.target.value)}
                                     className="w-full pl-4 pr-10 py-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-semibold text-slate-700 dark:text-slate-200 appearance-none cursor-pointer"
                                 >
-                                    <option value="">Không đính kèm Thư giới thiệu</option>
+                                    <option value="">{t('applicant.apply.no_cl_option')}</option>
                                     {clList.map(cl => (
                                         <option key={cl.id} value={cl.id}>{cl.display_name || cl.filename}</option>
                                     ))}
@@ -209,9 +211,9 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                             </div>
                         ) : (
                             <div className="p-4 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 flex flex-col items-center justify-center text-center gap-2">
-                                <p className="text-sm font-medium text-slate-600 dark:text-slate-400">Bạn chưa có Thư giới thiệu nào.</p>
+                                <p className="text-sm font-medium text-slate-600 dark:text-slate-400">{t('applicant.apply.no_cl')}</p>
                                 <a href={ROUTES.APPLICANT_CV_LIBRARY.replace('cv-library', 'cover-letters')} target="_blank" className="text-xs font-bold text-blue-600 hover:underline">
-                                    Mở Thư viện để tải lên
+                                    {t('applicant.apply.open_cl_library')}
                                 </a>
                             </div>
                         )}
@@ -230,9 +232,10 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                             <label htmlFor="agree-rules" className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed cursor-pointer select-none">
                                 <strong className="text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                                     <ShieldCheck className="w-3.5 h-3.5 text-amber-600 dark:text-amber-500" />
-                                    3. Cam kết & Cảnh báo an toàn
+                                    {t('applicant.apply.step_terms')}
                                 </strong>
-                                Tôi đồng ý cho phép nền tảng sử dụng <b>AI để phân tích và chấm điểm</b> CV. Đồng thời, tôi đã đọc và hiểu cảnh báo về các hành vi <b>lừa đảo tuyển dụng</b> (yêu cầu nạp tiền, tải app, nộp phí giữ chỗ...). Hệ thống sẽ không chịu trách nhiệm cho các giao dịch tài chính phát sinh ngoài nền tảng.
+                                {t('applicant.apply.terms_1')}<b>{t('applicant.apply.terms_ai')}</b>{t('applicant.apply.terms_2')}<b>{t('applicant.apply.terms_scam')}</b>{t('applicant.apply.terms_3')}
+                                <span className="block mt-1.5">{t('applicant.apply.terms_pool')}</span>
                             </label>
                         </div>
                     </div>
@@ -245,7 +248,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                     {isQuotaExceeded ? (
                         <div className="flex items-center gap-2 text-error-600 dark:text-error-500 text-xs font-bold animate-in fade-in flex-1">
                             <AlertTriangle className="w-4 h-4 shrink-0" />
-                            <span>Đã hết lượt trong ngày. <Link href={ROUTES.APPLICANT_BILLING} onClick={onClose} className="underline hover:text-error-700 dark:hover:text-error-400">Nâng cấp gói</Link></span>
+                            <span>{t('applicant.apply.out_of_turns')} <Link href={ROUTES.APPLICANT_BILLING} onClick={onClose} className="underline hover:text-error-700 dark:hover:text-error-400">{t('applicant.apply.upgrade')}</Link></span>
                         </div>
                     ) : (
                         <div className="flex-1"></div>
@@ -257,7 +260,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                             disabled={isSubmitting}
                             className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-xl transition-colors hidden sm:block"
                         >
-                            Hủy bỏ
+                            {t('applicant.apply.cancel')}
                         </button>
                         <button
                             onClick={handleSubmit}
@@ -265,9 +268,9 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                             className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 disabled:text-slate-500 text-white font-bold rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md shadow-blue-500/20 disabled:shadow-none w-full sm:w-auto"
                         >
                             {isSubmitting ? (
-                                <><Loader2 className="w-4 h-4 animate-spin" /> Đang nộp...</>
+                                <><Loader2 className="w-4 h-4 animate-spin" /> {t('applicant.apply.submitting')}</>
                             ) : (
-                                <><Send className="w-4 h-4" /> Xác nhận ứng tuyển</>
+                                <><Send className="w-4 h-4" /> {t('applicant.apply.submit')}</>
                             )}
                         </button>
                     </div>

@@ -14,8 +14,8 @@ import { UserRole } from '@/types';
 import AssignJobModal from '@/components/jobs/AssignJobModal';
 import { UserPlus } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
-import { useSubscription } from '@/hooks/useSubscription';
-import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
+import { jobService } from '@/features/job/job.service';
+import { useDepartments } from '@/features/company/useDepartments';
 import { getJobBadgeConfig, JOB_BADGE_CONFIG } from '@/utils/tier-colors';
 
 function JobCardItem({ job, deleteJob, isSelected, onToggleSelect, user, onOpenAssign }: { job: any, deleteJob: (id: string) => void, isSelected: boolean, onToggleSelect: (id: string) => void, user: any, onOpenAssign: (id: string, currentIds: string[]) => void }) {
@@ -138,20 +138,21 @@ export default function JobsListPage() {
         window.location.reload();
     };
 
-    // Lấy thông tin gói cước của HR để tính toán số lượng Job đang mở / Tối đa
-    const { data: myPlanRes } = useSubscription();
-    const { data: plansRes } = useSubscriptionPlans('hr');
-    const currentPlanCode = myPlanRes?.data?.current_plan_code || 'hr_free';
-    const currentPlan = plansRes?.data?.find((p: any) => p.plan_code === currentPlanCode);
-    const maxActiveJobs = currentPlan?.features?.max_active_jobs || 1;
-
-    // Đếm số lượng Job đang ở trạng thái OPEN
-    const activeJobsCount = jobs.filter(job => job.status === 'open' && (!job.deadline || new Date(job.deadline).getTime() > new Date().getTime())).length;
+    // Số chiến dịch đang mở của cả công ty / giới hạn gói (cùng cách đếm với backend khi tạo job)
+    const [quota, setQuota] = useState<{ active_jobs: number; max_active_jobs: number } | null>(null);
+    useEffect(() => {
+        jobService.getActiveJobQuota().then(setQuota).catch(() => setQuota(null));
+    }, [jobs.length]);
+    const maxActiveJobs = quota?.max_active_jobs ?? 1;
+    const activeJobsCount = quota?.active_jobs ?? 0;
+    const isMember = user?.role === UserRole.HR_MEMBER;
 
     const [searchTerm, setSearchTerm] = useState('');
     const [filterLevel, setFilterLevel] = useState('');
     const [filterType, setFilterType] = useState('');
     const [filterMode, setFilterMode] = useState('');
+    const [filterDept, setFilterDept] = useState('');
+    const { departments } = useDepartments();
 
     const [selectedJobIds, setSelectedJobIds] = useState<string[]>([]);
 
@@ -163,12 +164,13 @@ export default function JobsListPage() {
         const matchLevel = filterLevel === '' || job.job_level === filterLevel;
         const matchType = filterType === '' || job.employment_type === filterType;
         const matchMode = filterMode === '' || job.work_mode === filterMode;
-        return matchSearch && matchLevel && matchType && matchMode;
+        const matchDept = filterDept === '' || (filterDept === 'none' ? !job.department_id : job.department_id === filterDept);
+        return matchSearch && matchLevel && matchType && matchMode && matchDept;
     });
 
     useEffect(() => {
         setCurrentPage(1);
-    }, [searchTerm, filterLevel, filterType, filterMode]);
+    }, [searchTerm, filterLevel, filterType, filterMode, filterDept]);
 
     const paginatedJobs = filteredJobs.slice((currentPage - 1) * pageSize, currentPage * pageSize);
     const totalPages = Math.ceil(filteredJobs.length / pageSize);
@@ -203,7 +205,11 @@ export default function JobsListPage() {
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex-1">
                     <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Chiến dịch Tuyển dụng</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Quản lý các Job Description và phễu ứng viên của doanh nghiệp.</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        {isMember
+                            ? 'Các chiến dịch bạn được giao. Chiến dịch khác của công ty do HR Owner phân công.'
+                            : 'Quản lý các Job Description và phễu ứng viên của doanh nghiệp.'}
+                    </p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 shrink-0">
@@ -213,7 +219,7 @@ export default function JobsListPage() {
                             <Activity className="w-5 h-5" />
                         </div>
                         <div>
-                            <p className="text-[10px] font-bold text-info-600 dark:text-info-500 uppercase tracking-wider mb-0.5">Chiến dịch đang mở</p>
+                            <p className="text-[10px] font-bold text-info-600 dark:text-info-500 uppercase tracking-wider mb-0.5">Chiến dịch đang mở (cả công ty)</p>
                             <p className="text-sm font-black text-info-700 dark:text-info-100">
                                 <span className={activeJobsCount >= maxActiveJobs ? "text-error-600 dark:text-error-500" : ""}>{activeJobsCount}</span> / {maxActiveJobs} chiến dịch
                             </p>
@@ -292,6 +298,20 @@ export default function JobsListPage() {
                             {WORK_MODES.map(mode => <option key={mode.value} value={mode.value}>{mode.label}</option>)}
                         </select>
                     </div>
+                    {departments.length > 0 && (
+                        <div className="relative min-w-35 flex-1">
+                            <Users className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                            <select
+                                className="w-full pl-9 pr-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm font-bold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-primary-500 shadow-sm"
+                                value={filterDept}
+                                onChange={(e) => setFilterDept(e.target.value)}
+                            >
+                                <option value="">Tất cả Phòng ban</option>
+                                {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+                                <option value="none">Chưa xếp phòng</option>
+                            </select>
+                        </div>
+                    )}
                 </div>
             </div>
 

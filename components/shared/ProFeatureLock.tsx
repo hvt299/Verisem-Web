@@ -7,6 +7,7 @@ import { UserRole } from '@/types';
 import { cn } from '@/utils/utils';
 import { getTierBadgeConfig } from '@/utils/tier-colors';
 import { ROUTES } from '@/constants/routes';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface ProFeatureLockProps {
     title?: string;
@@ -16,12 +17,13 @@ interface ProFeatureLockProps {
 }
 
 export default function ProFeatureLock({
-    title = "Tính năng khóa",
-    description = "Nâng cấp gói cước để mở khóa sức mạnh AI, tối ưu hóa trải nghiệm và hiệu suất của bạn.",
+    title,
+    description,
     requiredTierName = "PRO",
     requiredTierLevel = 2
 }: ProFeatureLockProps) {
     const { user } = useAuthStore();
+    const { t } = useTranslation();
 
     const isHR =
         user?.role === UserRole.HR_OWNER ||
@@ -68,7 +70,7 @@ export default function ProFeatureLock({
                 </div>
 
                 <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2 flex items-center justify-center gap-2">
-                    {title}
+                    {title ?? t('common.ui.pro_lock.title')}
 
                     <span
                         className={cn(
@@ -83,7 +85,7 @@ export default function ProFeatureLock({
                 </h3>
 
                 <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">
-                    {description}
+                    {description ?? t('common.ui.pro_lock.description')}
                 </p>
 
                 <Link
@@ -94,7 +96,7 @@ export default function ProFeatureLock({
                     )}
                 >
                     <Sparkles className="w-4 h-4" />
-                    Nâng cấp để Mở khóa
+                    {t('common.ui.pro_lock.button')}
                     <ArrowRight className="w-4 h-4" />
                 </Link>
 

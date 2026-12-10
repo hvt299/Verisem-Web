@@ -11,6 +11,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { applicationService } from '@/features/application/application.service';
 import toast from 'react-hot-toast';
 import { useTranslation } from '@/store/useLanguageStore';
+import { currentLocale } from '@/lib/i18n-label';
 
 interface CompanyCardProps {
     company: Company;
@@ -276,7 +277,7 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                                 <div className="flex items-center gap-1">
                                     <Eye className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                                     <span>
-                                        {(company.view_count || 0).toLocaleString('vi-VN')}{' '}
+                                        {(company.view_count || 0).toLocaleString(currentLocale())}{' '}
                                         {t('jobs.details.views') ? ` ${t('jobs.details.views').toLowerCase()}` : ' lượt xem'}
                                     </span>
                                 </div>
