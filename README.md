@@ -1,317 +1,220 @@
 <div align="center">
 
-  <h1>Verisem - Next-Gen AI Recruitment & Talent Assessment Portal</h1>
-  <h3>Cổng Thông Tin Tuyển Dụng Thông Minh, Bảng Quản Trị Phễu Ứng Viên & Không Gian Khảo Thí Năng Lực Thời Gian Thực</h3>
+  <h1>Verisem - Web Portal</h1>
+  <h3>Giao diện tuyển dụng cho ứng viên, nhà tuyển dụng và quản trị viên</h3>
 
   <p>
-    Nền tảng giao diện người dùng thế hệ mới, tối ưu hóa toàn diện trải nghiệm tuyển dụng cho 3 phân hệ độc lập: 
-    <strong>Doanh nghiệp Tuyển dụng (HR Enterprise)</strong>, <strong>Ứng viên Tìm việc (Job Seeker)</strong> và <strong>Quản trị Hệ thống (Admin Console)</strong>. 
-    Tích hợp bảng Kanban quản lý phễu ứng viên kéo thả, không gian tự đánh giá hồ sơ (Self-Score Sandbox), 
-    trực quan hóa báo cáo kiểm định tính toàn vẹn hồ sơ (Document Integrity Verification UI) và studio biên tập JD chuẩn hóa.
+    Ứng dụng Next.js (App Router) của Verisem: bảng tin việc làm công khai, không gian ứng viên với thư viện CV
+    và tự chấm điểm, không gian HR với bảng xếp hạng ứng viên có giải thích, Kanban theo quy trình tuyển dụng,
+    cảnh báo gian lận tài liệu và săn ứng viên, cùng trang quản trị hệ thống. Hỗ trợ tiếng Việt và tiếng Anh.
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Next.js-16.4.6-black?logo=next.js&logoColor=white" alt="Next.js">
-    <img src="https://img.shields.io/badge/React-19.3.1-61DAFB?logo=react&logoColor=black" alt="React 19">
-    <img src="https://img.shields.io/badge/TailwindCSS-v4.3.3-38bdf8?logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4">
-    <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
-    <img src="https://img.shields.io/badge/TanStack_Query-v5-FF4154?logo=reactquery&logoColor=white" alt="TanStack Query">
-    <img src="https://img.shields.io/badge/Zustand-v5.0-brown?logo=react&logoColor=white" alt="Zustand">
-    <img src="https://img.shields.io/badge/status-Active_Development-success" alt="Status">
+    <img src="https://img.shields.io/badge/Next.js-16.4-black?logo=next.js&logoColor=white" alt="Next.js">
+    <img src="https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black" alt="React 19">
+    <img src="https://img.shields.io/badge/TailwindCSS-4.3-38bdf8?logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4">
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+    <img src="https://img.shields.io/badge/TanStack_Query-5-FF4154?logo=reactquery&logoColor=white" alt="TanStack Query">
+    <img src="https://img.shields.io/badge/Zustand-5-brown" alt="Zustand">
   </p>
 
 </div>
 
 <br />
 
-# FRONTEND WEB PORTAL & TALENT PIPELINE DASHBOARD
-
-Đây là kho lưu trữ chứa mã nguồn **Frontend** của hệ thống **Verisem (Version 3.0)** — Đồ án tốt nghiệp ngành Công nghệ Thông tin. Ứng dụng được xây dựng theo kiến trúc **Next.js App Router** hiện đại, đáp ứng các tiêu chuẩn công thái học trong trải nghiệm người dùng (UX/UI), đảm bảo tính phản hồi tức thì và tương thích tối ưu trên mọi kích thước màn hình.
+Kho mã nguồn **frontend** của **Verisem**, đồ án tốt nghiệp ngành Công nghệ Thông tin. Mọi dữ liệu, phân quyền và điểm số đến từ API ở kho [Verisem-Backend](https://github.com/hvt299/Verisem-Backend); web chỉ hiển thị và không tự quyết định quyền truy cập.
 
 ---
 
 ## Mục lục
 
-- [1. Công nghệ & Thư viện Cốt lõi](#1-công-nghệ--thư-viện-cốt-lõi)
-  - [Khung Giao diện & Nền tảng Ứng dụng](#khung-giao-diện--nền-tảng-ứng-dụng)
-  - [Thiết kế Giao diện, Hoạt họa & Kiểu chữ](#thiết-kế-giao-diện-hoạt-họa--kiểu-chữ)
-  - [Quản lý Trạng thái & Đồng bộ Dữ liệu Máy chủ](#quản-lý-trạng-thái--đồng-bộ-dữ-liệu-máy-chủ)
-  - [Trực quan hóa Dữ liệu & Tương tác Nâng cao](#trực-quan-hóa-dữ-liệu--tương-tác-nâng-cao)
-- [2. Tính năng Giao diện & Kiến trúc Trải nghiệm Người dùng](#2-tính-năng-giao-diện--kiến-trúc-trải-nghiệm-người-dùng)
-  - [2.1. Cổng Thông tin Công cộng & Bảng tin Tuyển dụng (`/public`)](#21-cổng-thông-tin-công-cộng--bảng-tin-tuyển-dụng-public)
-  - [2.2. Không gian Ứng viên & Hộp cát Đánh giá Năng lực (`/applicant`)](#22-không-gian-ứng-viên--hộp-cát-đánh-giá-năng-lực-applicant)
-  - [2.3. Bảng Quản trị Tuyển dụng Doanh nghiệp (`/hr`)](#23-bảng-quản-trị-tuyển-dụng-doanh-nghiệp-hr)
-  - [2.4. Trung tâm Quản trị Hệ thống & Cấu hình Động (`/admin`)](#24-trung-tâm-quản-trị-hệ-thống--cấu-hình-động-admin)
-- [3. Demo Giao diện Người dùng](#3-demo-giao-diện-người-dùng)
-- [4. Hướng dẫn Cài đặt & Khởi chạy](#4-hướng-dẫn-cài-đặt--khởi-chạy)
-- [5. Cấu trúc Thư mục Dự án](#5-cấu-trúc-thư-mục-dự-án)
-- [6. Kết nối Backend API Service](#6-kết-nối-backend-api-service)
-- [7. Tác giả](#7-tác-giả)
+- [1. Công nghệ sử dụng](#1-công-nghệ-sử-dụng)
+- [2. Kiến trúc](#2-kiến-trúc)
+- [3. Chức năng theo nhóm người dùng](#3-chức-năng-theo-nhóm-người-dùng)
+- [4. Ảnh minh họa](#4-ảnh-minh-họa)
+- [5. Cài đặt và khởi chạy](#5-cài-đặt-và-khởi-chạy)
+- [6. Cấu trúc thư mục](#6-cấu-trúc-thư-mục)
+- [7. Kết nối backend](#7-kết-nối-backend)
+- [8. Tác giả](#8-tác-giả)
 
 ---
 
-## 1. Công nghệ & Thư viện Cốt lõi
+## 1. Công nghệ sử dụng
 
-Hệ thống được phát triển trên nền tảng công nghệ Front-end hiện đại nhất trong hệ sinh thái React:
+Phiên bản lấy từ `package.json` (bản cài đặt hiện tại: Next.js 16.4.6, React 19.3.1, Tailwind CSS 4.3.3).
 
-### Khung Giao diện & Nền tảng Ứng dụng
-
-| Công nghệ / Thư viện | Phiên bản | Vai trò Kỹ thuật |
-| :--- | :--- | :--- |
-| **[Next.js](https://nextjs.org/)** | `16.4.6` | Khung ứng dụng React App Router, Server Components và trình biên dịch Turbopack |
-| **[React](https://react.dev/)** | `19.3.1` | Thư viện UI cốt lõi phiên bản React 19 tích hợp `babel-plugin-react-compiler` |
-| **[TypeScript](https://www.typescriptlang.org/)** | `^5.0.0` | Đảm bảo tính an toàn kiểu dữ liệu (Type Safety) trên toàn bộ dự án |
-| **[OpenAPI TypeScript](https://openapi-ts.dev/)** | `^7.13.0` | Tự động biên dịch kiểu dữ liệu tĩnh `api-schema.ts` từ tài liệu Swagger OpenAPI của Backend |
-
----
-
-### Thiết kế Giao diện, Hoạt họa & Kiểu chữ
-
-| Công nghệ / Thư viện | Phiên bản | Vai trò Kỹ thuật |
-| :--- | :--- | :--- |
-| **[Tailwind CSS](https://tailwindcss.com/)** | `^4.3.3` | Framework CSS Utility-first thế hệ v4 với kiến trúc CSS-first qua `@tailwindcss/postcss` |
-| **[Framer Motion](https://www.framer.com/motion/)** | `^12.43.0` | Xử lý chuyển động mượt mà cho các thành phần điều hướng, modal và hiệu ứng hiển thị |
-| **[Lucide React](https://lucide.dev/)** | `^1.61.0` | Bộ biểu tượng SVG đồng bộ, sắc nét và có khả năng tùy biến cao |
-| **[next-themes](https://github.com/pacocoursey/next-themes)** | `^0.4.6` | Hỗ trợ chuyển đổi giao diện Sáng / Tối (Light & Dark Mode) mượt mà |
-| **[clsx & tailwind-merge](https://github.com/lukeed/clsx)** | `^2.1.1 / ^3.7.0` | Xử lý ghép nối class Tailwind có điều kiện và tránh xung đột thuộc tính |
+| Nhóm | Thư viện | Phiên bản | Vai trò |
+| :--- | :--- | :--- | :--- |
+| Nền tảng | Next.js, React, TypeScript | `^16.4.3`, `^19.3.1`, `^5` | App Router, React Compiler (`babel-plugin-react-compiler`), kiểu tĩnh |
+| Kiểu API | openapi-typescript | `^7.13.0` | Sinh `types/api-schema.ts` từ OpenAPI của backend |
+| Giao diện | Tailwind CSS, next-themes, Framer Motion, Lucide React, clsx + tailwind-merge | `^4.3.3`, `^0.4.6`, `^12.43.0`, `^1.61.0`, `^2.1.1` / `^3.7.0` | Giao diện, chế độ sáng/tối, hiệu ứng, biểu tượng |
+| Trạng thái | TanStack React Query, Zustand, Axios | `^5.104.5`, `^5.0.16`, `^1.20.0` | Dữ liệu từ server, trạng thái phía client, HTTP client (cookie, xử lý lỗi tập trung) |
+| Tương tác | @dnd-kit/core, Recharts, CKEditor 5, react-select, react-hot-toast | `^6.3.1`, `^3.10.1`, `^48.5.2`, `^5.10.2`, `^2.6.0` | Kanban kéo thả, biểu đồ, soạn JD, chọn nhiều, thông báo |
+| Đăng nhập, chống bot | @react-oauth/google, @marsidev/react-turnstile | `^0.13.4`, `^1.6.1` | Đăng nhập Google, Cloudflare Turnstile (LinkedIn qua trang callback `/linkedin`) |
 
 ---
 
-### Quản lý Trạng thái & Đồng bộ Dữ liệu Máy chủ
+## 2. Kiến trúc
 
-| Công nghệ / Thư viện | Phiên bản | Vai trò Kỹ thuật |
-| :--- | :--- | :--- |
-| **[TanStack React Query](https://tanstack.com/query/latest)** | `^5.104.5` | Quản lý trạng thái bất đồng bộ từ máy chủ (Server State), lưu đệm và cập nhật dữ liệu tự động |
-| **[Zustand](https://zustand.docs.pmnd.rs/)** | `^5.0.16` | Quản lý trạng thái Client tập trung (`useAuthStore`, `useHRViewStore`, `useUIStore`) |
-| **[Axios](https://axios-http.com/)** | `^1.20.0` | Tầng giao tiếp HTTP Client có cài đặt Interceptors tự động đính kèm Token và xử lý lỗi |
+* **59 trang** chia thành 5 route group theo đối tượng, mỗi nhóm có layout và thanh điều hướng riêng:
 
----
+  | Route group | Đối tượng | Số trang | Ví dụ |
+  | :--- | :--- | :---: | :--- |
+  | `(public)` | Khách | 13 | Trang chủ, bảng tin việc làm và chi tiết, công ty và chi tiết, blog, bảng giá, giới thiệu, hỗ trợ, điều khoản, quyền riêng tư |
+  | `(auth)` | Khách | 5 | Đăng nhập, đăng ký, xác thực email, quên và đặt lại mật khẩu |
+  | `(applicant)` | Ứng viên | 10 | Tổng quan, thư viện CV, thư giới thiệu, đơn đã nộp, việc và công ty đã lưu, tự chấm điểm, gói cước, hồ sơ, thông báo |
+  | `(hr)` | HR Owner, HR Member | 12 | Tổng quan, danh sách chiến dịch, tạo/sửa JD, chi tiết job (xếp hạng và Kanban), kho hồ sơ, săn ứng viên, ứng viên săn được, thống kê, gói cước, cài đặt |
+  | `(admin)` | Quản trị viên | 18 | Tổng quan, công ty (KYC), tin tuyển dụng, CV, thư giới thiệu, kỹ năng, địa giới, gói cước, cấu hình hệ thống, blog, ticket, báo cáo vi phạm, nhật ký, thông báo |
 
-### Trực quan hóa Dữ liệu & Tương tác Nâng cao
-
-| Công nghệ / Thư viện | Phiên bản | Vai trò Kỹ thuật |
-| :--- | :--- | :--- |
-| **[@dnd-kit/core](https://dndkit.com/)** | `^6.3.1` | Bộ công cụ kéo thả hiệu năng cao phục vụ Bảng quản trị phễu ứng viên Kanban |
-| **[Recharts](https://recharts.org/)** | `^3.10.1` | Trực quan hóa dữ liệu: Biểu đồ Radar đối sánh kỹ năng ứng viên, biểu đồ theo dõi tuyển dụng |
-| **[CKEditor 5](https://ckeditor.com/ckeditor-5/)** | `^48.5.2` | Trình soạn thảo văn bản phong phú (Rich-Text Editor) chuyên biệt cho mô tả công việc JD |
-| **[@marsidev/react-turnstile](https://github.com/marsidev/react-turnstile)** | `^1.6.1` | Tích hợp tiện ích bảo vệ chống phần mềm tự động của Cloudflare Turnstile |
-| **[@react-oauth/google](https://github.com/MomenSherif/react-oauth)** | `^0.13.4` | Tích hợp giải pháp đăng nhập một chạm với tài khoản Google |
-| **[Canvas Confetti](https://github.com/catdad/canvas-confetti)** | `^1.9.4` | Hiệu ứng chúc mừng tương tác khi ứng viên nhận được kết quả tuyển dụng hoặc doanh nghiệp nâng cấp gói |
+  Ngoài ra có trang callback `/linkedin` cho đăng nhập LinkedIn.
+* **`proxy.ts`** (middleware của Next.js 16) chuyển tiếp `/api/v1/*` tới backend và chuyển hướng người dùng về khu vực của vai trò mình; mọi quyết định phân quyền vẫn được backend kiểm tra lại.
+* **`features/`**: 10 module theo nghiệp vụ (admin, application, auth, blog, candidate, company, interview, job, subscription, system), mỗi module gồm hàm gọi API và hook React Query.
+* **`components/`**: thành phần giao diện nhóm theo nghiệp vụ trên một thư viện dùng chung (`ui/`, `shared/`, `layout/`); **`store/`**: 4 store Zustand (`useAuthStore`, `useHRViewStore`, `useLanguageStore`, `useUIStore`).
+* **Đa ngôn ngữ:** chuỗi giao diện nằm trong `locales/vi` và `locales/en`; đổi ngôn ngữ có hiệu lực ngay, ngôn ngữ được lưu trong cookie `NEXT_LOCALE` để server render đúng.
 
 ---
 
-## 2. Tính năng Giao diện & Kiến trúc Trải nghiệm Người dùng
+## 3. Chức năng theo nhóm người dùng
 
-Ứng dụng phân chia kiến trúc giao diện theo mô hình Route Groups độc lập:
+### 3.1. Khách (`(public)`)
 
-### 2.1. Cổng Thông tin Công cộng & Bảng tin Tuyển dụng (`/public`)
-* **Trang chủ Khám phá (Landing Page - `/`):**
-  Bố cục hiện đại theo phong cách **Bento Grid**, tích hợp các khối thông tin tương tác giới thiệu quy trình sàng lọc hồ sơ tự động, số liệu thống kê thời gian thực của hệ thống và đánh giá từ phía doanh nghiệp.
-* **Bộ lọc Việc làm Đa chiều (Faceted Search - `/jobs`):**
-  Hỗ trợ tìm kiếm tức thời theo nhiều tiêu chí kết hợp: Lĩnh vực ngành nghề, Địa bàn địa lý 3 cấp hành chính Việt Nam (Tỉnh/Thành phố, Quận/Huyện, Phường/Xã), Mức lương, Cấp bậc kinh nghiệm và Hình thức làm việc (*Trực tiếp, Bán trực tiếp, Từ xa*).
-* **Trang Chi tiết Vị trí Tuyển dụng (`/jobs/[id]`):**
-  Hiển thị đầy đủ mô tả công việc, chính sách đãi ngộ, văn hóa công ty và danh sách **Tiêu chí Sàng lọc Tiên quyết (Knock-out Criteria)** giúp ứng viên nắm bắt rõ điều kiện bắt buộc trước khi nộp đơn.
-* **Bảng Tính toán Gói Thuê bao Tương tác (`/pricing`):**
-  Cho phép doanh nghiệp lựa chọn các gói dịch vụ (*FREE, PRO, ENTERPRISE*), tính toán hạn mức Quota phân tích hồ sơ và quét mã thanh toán VietQR động thuận tiện.
+* **Trang chủ:** việc làm nổi bật và mới nhất (có phân trang), công ty tiêu biểu, quy trình, thống kê, câu hỏi thường gặp.
+* **Bảng tin việc làm** (`/jobs`): tìm kiếm và lọc phía server theo từ khóa, ngành, cấp bậc, kinh nghiệm, kỹ năng, hình thức làm việc, loại hợp đồng, địa giới 3 cấp (tỉnh/thành, quận/huyện, phường/xã), mức lương, công ty; sắp xếp và phân trang.
+* **Chi tiết việc làm:** mô tả, yêu cầu (kỹ năng, ngôn ngữ, chứng chỉ, đánh dấu yêu cầu knock-out), việc liên quan, nút ứng tuyển và báo cáo vi phạm.
+* **Trang công ty:** thông tin, các việc đang mở và đánh giá trải nghiệm tuyển dụng của ứng viên đã đi tới vòng phỏng vấn (ẩn danh, 1–5 sao, chủ công ty được phản hồi).
+* **Bảng giá:** các gói cho ứng viên và doanh nghiệp, thanh toán bằng mã VietQR (xác nhận tự động qua SePay).
 
----
+### 3.2. Ứng viên (`(applicant)`)
 
-### 2.2. Không gian Ứng viên & Hộp cát Đánh giá Năng lực (`/applicant`)
-* **Kho Lưu trữ Hồ sơ Cá nhân (CV Library):**
-  Hỗ trợ ứng viên lưu trữ song song nhiều bản CV khác nhau, tự động trích xuất thông tin học vấn, kỹ năng cốt lõi và số năm kinh nghiệm để hoàn thiện hồ sơ tìm việc.
-* **Hộp Cát Tự Đánh Giá Hồ Sơ (AI Self-Score Sandbox - `/applicant/self-score`):**
-  * Cho phép ứng viên kéo thả tệp CV bất kỳ và đối chiếu thử với một tin tuyển dụng mục tiêu trên hệ thống.
-  * **Biểu đồ Radar Năng lực Đa chiều (Recharts):** Trực quan hóa 4 trụ cột: Kỹ năng chuyên môn, Kinh nghiệm làm việc, Trình độ học vấn và Khả năng diễn đạt ngôn ngữ.
-  * **Cảnh báo Kiểm định Cấu trúc Hồ sơ:** Nhắc nhở ứng viên nếu phát hiện các lỗi bố cục nghiêm trọng như văn bản trùng màu nền, cỡ chữ siêu nhỏ hoặc nhồi nhét từ khóa bất thường.
-  * **Phân tích Khoảng trống Năng lực (Skill Gap Analysis):** Chỉ rõ các kỹ năng mà nhà tuyển dụng yêu cầu nhưng hồ sơ chưa thể hiện, giúp ứng viên chủ động bồi dưỡng kiến thức.
-* **Trình Sinh Thư Ứng Tuyển Tự Động (AI Cover Letter Generator):**
-  Trợ lý Gemini hỗ trợ tạo lập thư ứng tuyển cá nhân hóa dựa trên sự kết nối giữa kinh nghiệm thực tế của ứng viên và yêu cầu từ phía công ty.
-* **Bảng Theo Dõi Tiến Trình Ứng Tuyển (My Applications Tracker):**
-  Cập nhật trạng thái xử lý hồ sơ minh bạch theo thời gian thực (*Đã nộp $\to$ Đang xem xét $\to$ Mời phỏng vấn $\to$ Đề nghị nhận việc $\to$ Tiếp nhận chính thức*).
+* **Thư viện CV và thư giới thiệu:** tải PDF/DOCX hoặc thêm qua link; backend phân tích CV một lần khi tải lên. File được xem qua link có hạn do backend cấp: PDF hiển thị ngay trong trình duyệt, Word qua Google Docs Viewer.
+* **Ứng tuyển:** chọn CV trong thư viện, kèm thư giới thiệu; theo dõi trạng thái đơn và lịch phỏng vấn, rút đơn.
+* **Tự chấm điểm** (`/applicant/self-score`): chọn một việc làm và một CV, xem điểm tổng và xếp hạng, 4 điểm thành phần, các khoản phạt, danh sách kỹ năng còn thiếu (có đánh dấu knock-out) và cảnh báo nếu CV bị phát hiện nội dung ẩn; **AI Mentor** gợi ý viết lại từng đoạn CV (trừ credit, tùy gói).
+* **Tổng quan:** độ hoàn thiện hồ sơ, việc làm gợi ý theo kỹ năng trong CV, đơn gần đây, biểu đồ.
+* Việc và công ty đã lưu, thông báo, hồ sơ cá nhân, tùy chọn "cho nhà tuyển dụng tìm thấy tôi", gói cước.
 
----
+### 3.3. Nhà tuyển dụng (`(hr)`)
 
-### 2.3. Bảng Quản trị Tuyển dụng Doanh nghiệp (`/hr`)
-* **Bảng Quản lý Phễu Tuyển dụng Kéo Thả (Kanban Recruitment Pipeline):**
-  Sử dụng thư viện `@dnd-kit`, cho phép chuyên viên nhân sự dễ dàng di chuyển hồ sơ ứng viên giữa các giai đoạn tuyển dụng. Hệ thống tự động kích hoạt thông báo email đến ứng viên khi trạng thái hồ sơ thay đổi.
-* **Bộ Sàng Lọc & Xếp Hạng Loạt Hồ Sơ (AI Batch CV Screening):**
-  * Tải lên đồng thời nhiều tệp hồ sơ dạng `.pdf` hoặc `.docx`.
-  * Hệ thống tự động chấm điểm và phân loại ứng viên theo thứ hạng: **Tier S (Xuất sắc)**, **Tier A (Rất phù hợp)**, **Tier B (Đạt yêu cầu)** và **Tier C (Không phù hợp)**.
-  * **Huy hiệu Năng lực & Cảnh báo:** Đánh dấu tự động các hồ sơ vượt kỳ vọng kinh nghiệm, kỹ năng chuyên sâu hoặc cảnh báo vi phạm tiêu chuẩn tài liệu.
-  * **Trích dẫn Câu văn Minh chứng (Sentence Attribution):** Hiển thị Top-3 câu văn then chốt nhất trong CV chứng minh mức độ tương thích với JD.
-* **Công cụ Săn Ứng viên Theo Ngữ nghĩa (Reverse Matching):**
-  Tìm kiếm chủ động trong kho dữ liệu tài năng mở thông qua các truy vấn ngôn ngữ tự nhiên, hệ thống tự động tính toán khoảng cách ngữ nghĩa véc-tơ để gợi ý hồ sơ phù hợp.
-* **Studio Soạn Thảo Mô Tả Công Việc (JD Studio):**
-  Tích hợp CKEditor 5 hỗ trợ định dạng chuyên nghiệp, bảng thiết lập điều kiện **Knock-out (Loại trực tiếp)** và thanh điều chỉnh trọng số đánh giá linh hoạt theo từng vị trí tuyển dụng.
-* **Bộ Công Cụ Phỏng Vấn Chuyên Sâu (AI Interview Kit):**
-  Cung cấp danh sách 4 câu hỏi phỏng vấn kỹ thuật hóc búa được sinh tự động từ điểm mù của ứng viên, kèm lý do chất vấn và gợi ý thang điểm đánh giá (Rubric) ngay trong buổi phỏng vấn.
+* **Tạo và sửa chiến dịch:** wizard nhiều bước, soạn JD bằng CKEditor, kỹ năng bắt buộc/ưu tiên kèm số năm và cờ knock-out, ngôn ngữ, chứng chỉ, trọng số chấm điểm riêng cho job (nếu gói cho phép).
+* **Chi tiết job:** bảng xếp hạng ứng viên theo điểm (điểm tổng, xếp hạng, huy hiệu, kỹ năng khớp/thiếu, cảnh báo gian lận); cửa sổ chi tiết điểm theo từng tiêu chí và từng kỹ năng; **Kanban** kéo thả theo đúng quy trình tuyển dụng (bước sai bị từ chối, từ chối phải có lý do); lên lịch các vòng phỏng vấn kèm email mời; câu hỏi phỏng vấn do AI sinh; xuất CSV.
+* **Kho hồ sơ:** CV do công ty tải lên và ứng viên đã nộp đơn, gộp theo người, gắn nhãn và ghi chú, ghép vào job (một hoặc nhiều CV).
+* **Săn ứng viên:** chấm các ứng viên đồng ý được tìm thấy theo một job, ẩn email/số điện thoại, mời ứng tuyển; kết quả được lưu theo job.
+* **Phân quyền:** HR Owner quản lý thành viên, phòng ban, gói cước và thấy toàn bộ job; HR Member chỉ thấy và thao tác trên job được giao, có trang tổng quan với lịch phỏng vấn của mình.
+
+### 3.4. Quản trị viên (`(admin)`)
+
+* Duyệt hồ sơ pháp nhân (KYC) của doanh nghiệp; quản lý người dùng, tin tuyển dụng, CV và thư giới thiệu.
+* **Cấu hình hệ thống:** ma trận trọng số theo ngành ($w_{\text{skill}}, w_{\text{nlp}}, w_{\text{exp}}, w_{\text{edu}}$ và hệ số $\alpha$), chi phí credit, cấu hình thanh toán; thay đổi có hiệu lực ngay ở backend.
+* Từ điển kỹ năng (tên chuẩn và alias), địa giới hành chính, gói cước, blog, ticket hỗ trợ, báo cáo vi phạm (khóa tin, ẩn đánh giá), nhật ký kiểm toán, thống kê.
 
 ---
 
-### 2.4. Trung tâm Quản trị Hệ thống & Cấu hình Động (`/admin`)
-* **Bảng Cấu hình Động Tham số Hệ thống (System Dynamic Configurator):**
-  Trực quan hóa và cho phép Quản trị viên điều chỉnh ma trận trọng số ($\mathcal{W}_{\text{skill}}, \mathcal{W}_{\text{nlp}}, \mathcal{W}_{\text{exp}}, \mathcal{W}_{\text{edu}}$ và hệ số lai $\alpha$) theo từng lĩnh vực nghề nghiệp, cập nhật trực tiếp vào cơ sở dữ liệu và đồng bộ vào Redis Cache mà không cần can thiệp mã nguồn.
-* **Quy trình Xác thực Pháp nhân Doanh nghiệp (KYC Verification):**
-  Kiểm duyệt giấy phép kinh doanh, mã số thuế và thông tin đại diện pháp luật của các công ty mới đăng ký trước khi cấp quyền đăng tin tuyển dụng.
-* **Quản trị Danh mục Phân cấp Kỹ năng (Skill Taxonomy Management):**
-  Quản lý danh mục hàng nghìn kỹ năng chuẩn (Canonical Names) và các biến thể đồng nghĩa (Aliases), hỗ trợ chuẩn hóa dữ liệu tìm kiếm.
-* **Nhật Ký Kiểm Toán Toàn Vẹn Hệ Thống (90-Day Audit Trail Viewer):**
-  Theo dõi lịch sử truy cập, các thao tác nhạy cảm và cảnh báo an ninh với cơ chế lọc chi tiết theo thời gian và đối tượng tác động.
+## 4. Ảnh minh họa
+
+Ảnh chụp trong `public/demo/`.
+
+### Trang chủ
+![Trang chủ](public/demo/landing.png)
+
+### Tự chấm điểm của ứng viên
+![Tự chấm điểm](public/demo/applicant-self-score.png)
+
+### Kanban tuyển dụng
+![Kanban tuyển dụng](public/demo/hr-kanban.png)
+
+### Chi tiết điểm và cảnh báo gian lận
+![Chi tiết điểm và cảnh báo gian lận](public/demo/cv-integrity-report.png)
+
+### Tổng quan quản trị
+![Tổng quan quản trị](public/demo/admin-dashboard.png)
 
 ---
 
-## 3. Demo Giao diện Người dùng
+## 5. Cài đặt và khởi chạy
 
-### 1. Trang Chủ Khám Phá Tuyển Dụng (Landing Page)
-![Trang Chủ Khám Phá Tuyển Dụng](public/demo/landing.png)
+### Yêu cầu
 
-### 2. Hộp Cát Đánh Giá Năng Lực Ứng Viên (Applicant Self-Score Sandbox)
-![Hộp Cát Đánh Giá Năng Lực Ứng Viên](public/demo/applicant-self-score.png)
+* Node.js 20 trở lên (CI dùng Node.js 22), npm.
+* Backend Verisem đang chạy (mặc định `http://localhost:8000`).
 
-### 3. Bảng Quản Trị Phễu Tuyển Dụng Kéo Thả (HR Kanban Pipeline)
-![Bảng Quản Trị Phễu Tuyển Dụng Kéo Thả](public/demo/hr-kanban.png)
-
-### 4. Báo Cáo Kiểm Định Tính Toàn Vẹn Hồ Sơ & Đối Sánh AI (CV Integrity Report)
-![Báo Cáo Kiểm Định Tính Toàn Vẹn Hồ Sơ](public/demo/cv-integrity-report.png)
-
-### 5. Bảng Điều Khiển & Phân Tích Hệ Thống (Admin Analytics Dashboard)
-![Bảng Điều Khiển & Phân Tích Hệ Thống](public/demo/admin-dashboard.png)
-
----
-
-## 4. Hướng dẫn Cài đặt & Khởi chạy
-
-### Yêu cầu Hệ thống
-* **Node.js:** Phiên bản `>= 20.0.0` (Khuyến nghị **Node.js 20.x** hoặc **22.x LTS**).
-* **Trình quản lý gói:** `npm` (>= 9), `yarn`, `pnpm` hoặc `bun`.
-* **Backend Service:** Máy chủ **Verisem API Core** đang chạy tại cổng `8000`.
-
-### Quy trình Cài đặt
+### Cài đặt
 
 ```bash
-# 1. Tải mã nguồn Frontend về máy cục bộ
-git clone https://github.com/hvt299/CV-Ranking-Web.git
-cd CV-Ranking-Web
-
-# 2. Cài đặt toàn bộ thư viện phụ thuộc
+git clone https://github.com/hvt299/Verisem-Web.git
+cd Verisem-Web
 npm install
+cp .env.example .env.local      # rồi điền các giá trị
 ```
 
-### Cấu hình Biến Môi trường (.env.local)
-
-Tạo tệp `.env.local` tại thư mục gốc của dự án:
+### Biến môi trường (`.env.local`)
 
 ```env
-# Địa chỉ máy chủ Backend API (chỉ phía server, không có /api/v1); proxy.ts chuyển /api/v1/* tới đây
+# Chỉ phía server (proxy.ts đọc, không gửi xuống trình duyệt). Không kèm /api/v1.
 BACKEND_ORIGIN=http://localhost:8000
-# Trùng PROXY_SHARED_SECRET của backend (để API giới hạn tần suất theo IP thật của trình duyệt)
+# Trùng PROXY_SHARED_SECRET của backend, để API giới hạn tần suất theo IP thật của trình duyệt
 PROXY_SHARED_SECRET=
 
-# Google OAuth 2.0 Client ID
-NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id_here.apps.googleusercontent.com
-
-# Cloudflare Turnstile Site Key
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=your_cloudflare_turnstile_site_key_here
+# Các biến NEXT_PUBLIC_* được đóng gói vào mã chạy trên trình duyệt: không đặt bí mật ở đây
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=
+NEXT_PUBLIC_LINKEDIN_CLIENT_ID=
+NEXT_PUBLIC_CLOUDFLARE_SITE_KEY=
+NEXT_PUBLIC_ENABLE_PAYMENT_SIMULATION=
 ```
 
-### Các Lệnh Thực thi
+### Lệnh
 
 ```bash
-# 1. Tự động đồng bộ kiểu dữ liệu TypeScript từ tài liệu OpenAPI Backend
-npm run generate-types
-
-# 2. Khởi chạy môi trường phát triển (Dev Server tại port 3000 với Turbopack)
-npm run dev
-
-# 3. Biên dịch bản phát hành sản phẩm (Production Build)
-npm run build
-
-# 4. Khởi chạy bản production đã biên dịch
-npm run start
-
-# 5. Kiểm tra lỗi cú pháp và quy chuẩn mã nguồn (ESLint)
-npm run lint
+npm run dev              # môi trường phát triển, http://localhost:3000
+npm run build            # bản production
+npm run start            # chạy bản production đã build
+npm run lint             # ESLint
+npm run generate-types   # sinh lại types/api-schema.ts (cần backend chạy ở 127.0.0.1:8000)
+npx tsc --noEmit         # kiểm tra kiểu, giống bước CI
 ```
 
-Sau khi khởi chạy thành công, truy cập ứng dụng trên trình duyệt tại địa chỉ:
-```text
-http://localhost:3000
-```
+**Triển khai:** Vercel build mỗi commit và xuất bản nhánh `main`; đặt `BACKEND_ORIGIN` và `PROXY_SHARED_SECRET` trong biến môi trường của Vercel. Workflow `.github/workflows/ci.yaml` chạy `tsc --noEmit` cho mỗi push/PR vào `main` và `dev`.
 
 ---
 
-## 5. Cấu trúc Thư mục Dự án
+## 6. Cấu trúc thư mục
 
 ```text
 Verisem-Web/
-├── app/                           # Cấu trúc Next.js App Router phân theo Route Groups
-│   ├── (admin)/admin/             # Phân hệ Quản trị Hệ thống
-│   │   ├── analytics/             # Báo cáo phân tích toàn hệ thống
-│   │   ├── audit-logs/            # Nhật ký kiểm toán an ninh
-│   │   ├── companies/             # Kiểm duyệt pháp nhân doanh nghiệp KYC
-│   │   ├── skills/                # Quản lý danh mục kỹ năng chuẩn
-│   │   ├── system-settings/       # Cấu hình ma trận trọng số đánh giá theo ngành
-│   │   └── dashboard/             # Bảng điều khiển quản trị tổng quan
-│   ├── (applicant)/applicant/     # Phân hệ Dành riêng cho Ứng viên
-│   │   ├── cv-library/            # Quản lý kho hồ sơ cá nhân
-│   │   ├── self-score/            # Không gian tự đánh giá hồ sơ với JD
-│   │   ├── cover-letters/         # Trình tạo thư xin việc tự động bằng AI
-│   │   ├── my-applications/       # Theo dõi trạng thái hồ sơ đã nộp
-│   │   └── profile/               # Hồ sơ năng lực và thông tin liên hệ
-│   ├── (hr)/hr/                   # Phân hệ Dành cho Doanh nghiệp Tuyển dụng
-│   │   ├── candidates/            # Quản lý danh sách ứng viên và báo cáo kiểm định
-│   │   ├── dashboard/             # Bảng quản lý phễu tuyển dụng Kanban kéo thả
-│   │   ├── interviews/            # Bộ câu hỏi phỏng vấn AI và lên lịch họp
-│   │   ├── jobs/                  # Studio tạo và biên tập JD kèm tiêu chí Knock-out
-│   │   └── analytics/             # Báo cáo hiệu suất tuyển dụng
-│   ├── (public)/                  # Các trang thông tin công khai
-│   │   ├── jobs/                  # Bảng tin tuyển dụng và bộ lọc đa tiêu chí
-│   │   ├── companies/             # Danh bạ doanh nghiệp đã xác thực KYC
-│   │   ├── pricing/               # Bảng giá dịch vụ và thanh toán VietQR
-│   │   └── page.tsx               # Trang chủ chính của hệ sinh thái Verisem
-│   ├── (auth)/                    # Luồng xác thực tài khoản
-│   │   ├── login/                 # Đăng nhập mật khẩu và Google OAuth
-│   │   ├── register/              # Đăng ký tài khoản Doanh nghiệp / Ứng viên
-│   │   └── reset-password/        # Khôi phục mật khẩu bảo mật qua OTP
-│   ├── globals.css                # CSS Variables và thiết lập màu sắc giao diện
-│   └── layout.tsx                 # Root Layout cấu hình Font, Providers và Modals
-├── components/                    # Tầng các thành phần giao diện tái sử dụng
-│   ├── ui/                        # Các nguyên tử giao diện (Buttons, Inputs, Badges)
-│   ├── charts/                    # Biểu đồ Recharts Radar và thống kê tuyển dụng
-│   └── kanban/                    # Bảng quản lý phễu ứng viên kéo thả (@dnd-kit)
-├── store/                         # Quản lý trạng thái Client (Zustand Stores)
-│   ├── useAuthStore.ts            # Quản lý phiên đăng nhập và quyền hạn người dùng
-│   ├── useHRViewStore.ts          # Lưu trữ tùy chọn hiển thị bảng tuyển dụng
-│   ├── useLanguageStore.ts        # Quản lý ngôn ngữ hiển thị
-│   └── useUIStore.ts              # Trạng thái mở/đóng Modal, Drawer và Sidebar
-├── types/                         # Định nghĩa kiểu dữ liệu tĩnh TypeScript
-│   ├── api-schema.ts              # Kiểu dữ liệu đồng bộ tự động từ Backend OpenAPI
-│   ├── candidate.ts               # Định nghĩa thực thể ứng viên và kết quả chấm điểm
-│   └── job.ts                     # Định nghĩa tin tuyển dụng và tiêu chí sàng lọc
-├── utils/                         # Các hàm tiện ích bổ trợ
-│   ├── format.ts                  # Định dạng tiền tệ VND, thời gian và chuỗi
-│   ├── score.ts                   # Xử lý màu sắc và chuẩn hóa thang điểm hiển thị
-│   └── tier-colors.ts             # Định nghĩa bảng màu cho các thứ hạng Tier S/A/B/C
-├── public/                        # Tài nguyên tệp tĩnh
-│   ├── demo/                      # Tệp ảnh chụp màn hình minh họa giao diện
-│   └── images/                    # Đồ họa minh họa và hình nền
-├── package.json                   # Danh mục thư viện và scripts dự án
-└── tsconfig.json                  # Cấu hình kiểm tra kiểu dữ liệu TypeScript
+├── app/                    # App Router
+│   ├── (public)/           # 13 trang công khai
+│   ├── (auth)/             # 5 trang xác thực
+│   ├── (applicant)/applicant/   # 10 trang của ứng viên
+│   ├── (hr)/hr/            # 12 trang của nhà tuyển dụng
+│   ├── (admin)/admin/      # 18 trang quản trị
+│   ├── linkedin/           # callback đăng nhập LinkedIn
+│   ├── layout.tsx, providers.tsx   # layout gốc, React Query, theme, ngôn ngữ
+│   └── error.tsx, not-found.tsx, loading.tsx
+├── components/             # Giao diện theo nghiệp vụ: admin, auth, billing, blog, candidates (Kanban, kho hồ sơ),
+│                           #   companies, hr, jobs (form chiến dịch, chi tiết job), landing, layout, modals, shared, ui
+├── features/               # 10 module nghiệp vụ: *.service.ts (gọi API) và hook React Query
+├── store/                  # 4 store Zustand
+├── lib/                    # api-client (Axios), api-base, query-client, ngôn ngữ
+├── hooks/                  # Hook dùng chung (credit, gói cước, trọng số ngành, ...)
+├── locales/{vi,en}/        # Chuỗi giao diện tiếng Việt / tiếng Anh
+├── constants/, types/, utils/   # Hằng số, kiểu (gồm api-schema.ts sinh từ OpenAPI), tiện ích
+├── public/                 # Ảnh tĩnh và ảnh minh họa (demo/)
+└── proxy.ts                # Chuyển tiếp /api/v1 tới backend, chuyển hướng theo vai trò
 ```
 
 ---
 
-## 6. Kết nối Backend API Service
+## 7. Kết nối backend
 
-Trình duyệt gọi API tại `/api/v1/*` trên chính domain của web; `proxy.ts` chuyển tiếp tới **Verisem API Core** (`BACKEND_ORIGIN`, mặc định `http://localhost:8000`):
+Trình duyệt chỉ gọi `/api/v1/*` trên chính domain của web; `proxy.ts` chuyển tiếp tới backend (`BACKEND_ORIGIN`):
+
 * Phiên đăng nhập là cookie `token` httpOnly do API đặt. JavaScript không đọc được token; web không tự lưu token và không gửi header `Authorization`.
 * Proxy gửi kèm IP thật của trình duyệt và `PROXY_SHARED_SECRET`, để API giới hạn tần suất theo từng người dùng.
+* File riêng tư (CV, thư giới thiệu, giấy phép) đến từ API dưới dạng link `/api/v1/files/view?token=...` hết hạn sau 60 phút; tải lại trang để nhận link mới.
 
 ---
 
-## 7. Tác giả
+## 8. Tác giả
 
-Đề tài Đồ án Tốt nghiệp được nghiên cứu và hiện thực hóa bởi:
+Đồ án tốt nghiệp được nghiên cứu và phát triển bởi:
 
 * **Hứa Viết Thái** — Mã sinh viên: `22IT262`  
   Email: [huavietthai299@gmail.com](mailto:huavietthai299@gmail.com) | GitHub: [https://github.com/hvt299](https://github.com/hvt299)
