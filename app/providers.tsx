@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Fragment, Suspense, useEffect, useState } from 'react';
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -10,9 +10,24 @@ import GlobalUrlListener from '@/components/shared/GlobalUrlListener';
 import ApplyModalGate from '@/components/modals/ApplyModalGate';
 import { Toaster, ToastBar, toast } from 'react-hot-toast';
 import { X } from 'lucide-react';
+import { initLanguage, LanguageCode, RequestLanguageContext, useLanguageStore } from '@/store/useLanguageStore';
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ children, initialLanguage }: { children: React.ReactNode; initialLanguage: LanguageCode }) {
+    // The server rendered the page in `initialLanguage` (NEXT_LOCALE cookie). Put the client store in the
+    // same language before anything renders, so hydration matches. The initializer runs once, on mount.
+    useState(() => {
+        if (typeof window !== 'undefined') initLanguage(initialLanguage);
+        return null;
+    });
+    const storeLanguage = useLanguageStore((state) => state.language);
+    const language = typeof window === 'undefined' ? initialLanguage : storeLanguage;
+
+    useEffect(() => {
+        document.documentElement.lang = language.toLowerCase();
+    }, [language]);
+
     return (
+        <RequestLanguageContext.Provider value={initialLanguage}>
         <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || ''}>
             <QueryClientProvider client={queryClient}>
                 <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
@@ -21,9 +36,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
                         <GlobalUrlListener />
                     </Suspense>
 
-                    {children}
+                    {/* Remount the UI when the language changes. With the React Compiler, translated text
+                        (t(...), option labels, dates) is memoized against inputs that do not change with
+                        the language, so a plain re-render would keep part of the page in the old language.
+                        Query cache, theme and auth live outside this subtree and are kept. */}
+                    <Fragment key={language}>
+                        {children}
 
-                    <ApplyModalGate />
+                        <ApplyModalGate />
+                    </Fragment>
 
                     {/* Toaster tích hợp Nút X, giới hạn 1.5 giây và kéo giãn chiều rộng */}
                     <Toaster
@@ -58,5 +79,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
                 {/* <ReactQueryDevtools initialIsOpen={false} /> */}
             </QueryClientProvider>
         </GoogleOAuthProvider>
+        </RequestLanguageContext.Provider>
     );
 }

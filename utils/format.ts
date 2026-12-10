@@ -1,4 +1,5 @@
 import { SalaryRange } from '@/types';
+import { tr, currentLocale } from '@/lib/i18n-label';
 
 export const parseCurrency = (val: string): number => {
     const number = val.replace(/\D/g, '');
@@ -57,18 +58,18 @@ export const formatSalaryRange = (salary?: SalaryRange, lang: 'VI' | 'EN' = 'VI'
 };
 
 export const formatDate = (dateString?: string | Date): string => {
-    if (!dateString) return 'Chưa cập nhật';
+    if (!dateString) return tr('common.format.not_updated');
 
     const date = new Date(dateString);
     return Number.isNaN(date.getTime())
-        ? 'Ngày không hợp lệ'
-        : date.toLocaleDateString('vi-VN');
+        ? tr('common.format.invalid_date')
+        : date.toLocaleDateString(currentLocale());
 };
 
 export const formatDateTimeGMT7 = (
     dateString?: string | Date
 ): string => {
-    if (!dateString) return 'Chưa cập nhật';
+    if (!dateString) return tr('common.format.not_updated');
 
     const value =
         dateString instanceof Date
@@ -80,10 +81,10 @@ export const formatDateTimeGMT7 = (
             );
 
     if (Number.isNaN(value.getTime())) {
-        return 'Ngày không hợp lệ';
+        return tr('common.format.invalid_date');
     }
 
-    return new Intl.DateTimeFormat('vi-VN', {
+    return new Intl.DateTimeFormat(currentLocale(), {
         timeZone: 'Asia/Ho_Chi_Minh',
         day: '2-digit',
         month: '2-digit',
@@ -96,7 +97,7 @@ export const formatDateTimeGMT7 = (
 };
 
 export const formatOverviewDate = (date: Date): string =>
-    date.toLocaleDateString('vi-VN', {
+    date.toLocaleDateString(currentLocale(), {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
@@ -115,12 +116,12 @@ export const getPasswordStrength = (pass: string) => {
     if (/[^A-Za-z0-9]/.test(pass)) score++;
 
     if (score <= 1)
-        return { score, color: 'bg-error-500', label: 'Yếu' };
+        return { score, color: 'bg-error-500', label: tr('common.format.password_weak') };
 
     if (score === 2)
-        return { score, color: 'bg-warning-500', label: 'Trung bình' };
+        return { score, color: 'bg-warning-500', label: tr('common.format.password_medium') };
 
-    return { score, color: 'bg-success-500', label: 'Mạnh' };
+    return { score, color: 'bg-success-500', label: tr('common.format.password_strong') };
 };
 
 export const getDeadlineCountdown = (deadline?: string | Date, lang: 'VI' | 'EN' = 'VI'): string => {
@@ -135,7 +136,7 @@ export const getDeadlineCountdown = (deadline?: string | Date, lang: 'VI' | 'EN'
 };
 
 export const formatSubscriptionDate = (date?: string) => {
-    if (!date) return 'Vĩnh viễn';
+    if (!date) return tr('common.format.forever');
 
-    return new Date(date).toLocaleDateString('vi-VN');
+    return new Date(date).toLocaleDateString(currentLocale());
 };

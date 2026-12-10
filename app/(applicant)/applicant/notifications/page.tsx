@@ -7,8 +7,11 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { Notification, NotificationReadStatus, ApplicationStatus, NotificationType, UserRole } from '@/types';
 import { applicationService } from '@/features/application/application.service';
 import { NOTIFICATION_CONFIG, APPLICATION_STATUS_CONFIG } from "@/constants/application.constants";
+import { useTranslation } from '@/store/useLanguageStore';
+import { currentLocale } from '@/lib/i18n-label';
 
 export default function NotificationsPage() {
+    const { t } = useTranslation();
     const { user, isAuthenticated, loading } = useAuthStore();
     const [notifications, setNotifications] = useState<Notification[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -26,9 +29,9 @@ export default function NotificationsPage() {
         }
         applicationService.getMyNotifications()
             .then(data => setNotifications(data))
-            .catch(() => toast.error('Không thể tải thông báo'))
+            .catch(() => toast.error(t('applicant.notifications.load_error')))
             .finally(() => setIsLoading(false));
-    }, [isAuthenticated, isApplicant]);
+    }, [isAuthenticated, isApplicant, t]);
 
     useEffect(() => {
         setCurrentPage(1);
@@ -39,7 +42,7 @@ export default function NotificationsPage() {
             await applicationService.markNotificationAsRead(id);
             setNotifications(prev => prev.map(n => n.id === id ? { ...n, status: NotificationReadStatus.READ } : n));
         } catch {
-            toast.error('Lỗi cập nhật trạng thái');
+            toast.error(t('applicant.notifications.update_error'));
         }
     };
 
@@ -47,9 +50,9 @@ export default function NotificationsPage() {
         try {
             await applicationService.markAllNotificationsAsRead();
             setNotifications(prev => prev.map(n => ({ ...n, status: NotificationReadStatus.READ })));
-            toast.success('Đã đọc tất cả');
+            toast.success(t('applicant.notifications.all_read'));
         } catch {
-            toast.error('Lỗi cập nhật trạng thái');
+            toast.error(t('applicant.notifications.update_error'));
         }
     };
 
@@ -57,9 +60,9 @@ export default function NotificationsPage() {
         try {
             await applicationService.deleteNotification(id);
             setNotifications(prev => prev.filter(n => n.id !== id));
-            toast.success('Đã xóa thông báo');
+            toast.success(t('common.notifications.deleted'));
         } catch {
-            toast.error('Lỗi khi xóa');
+            toast.error(t('common.notifications.delete_error'));
         }
     };
 
@@ -80,18 +83,18 @@ export default function NotificationsPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div>
                     <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight flex items-center gap-3">
-                        Quản lý Thông báo
+                        {t('applicant.notifications.title')}
                         {unreadCount > 0 && (
                             <span className="bg-error-500 text-white text-xs px-2.5 py-0.5 rounded-full shadow-sm animate-pulse">
-                                {unreadCount} chưa đọc
+                                {t('applicant.notifications.unread', { count: unreadCount })}
                             </span>
                         )}
                     </h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Cập nhật nhanh nhất trạng thái hồ sơ và lời mời từ doanh nghiệp.</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t('applicant.notifications.subtitle')}</p>
                 </div>
                 {unreadCount > 0 && (
                     <button onClick={markAllAsRead} className="px-5 py-2.5 bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors shrink-0">
-                        <CheckCircle2 className="w-4 h-4" /> Đánh dấu đã đọc tất cả
+                        <CheckCircle2 className="w-4 h-4" /> {t('applicant.notifications.mark_all')}
                     </button>
                 )}
             </div>
@@ -102,7 +105,7 @@ export default function NotificationsPage() {
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
                     <input
                         type="text"
-                        placeholder="Tìm kiếm thông báo theo tiêu đề hoặc tên công việc..."
+                        placeholder={t('applicant.notifications.search')}
                         className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-slate-700 dark:text-white text-sm font-medium focus:border-primary-500 transition-colors shadow-sm"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
@@ -136,11 +139,11 @@ export default function NotificationsPage() {
                                                 )}
                                                 {notification.application_status_snapshot && (
                                                     <span className={`text-[11px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1.5 ${APPLICATION_STATUS_CONFIG[notification.application_status_snapshot as ApplicationStatus]?.color || 'bg-slate-100 text-slate-600'}`}>
-                                                        <RefreshCw className="w-3.5 h-3.5 animate-spin-slow" /> {APPLICATION_STATUS_CONFIG[notification.application_status_snapshot as ApplicationStatus]?.label}
+                                                        <RefreshCw className="w-3.5 h-3.5 animate-spin-slow" /> {t(`common.application_status.${notification.application_status_snapshot}`, undefined, APPLICATION_STATUS_CONFIG[notification.application_status_snapshot as ApplicationStatus]?.label)}
                                                     </span>
                                                 )}
                                                 <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1.5">
-                                                    <Clock className="w-3.5 h-3.5" /> {new Date(notification.created_at).toLocaleString('vi-VN')}
+                                                    <Clock className="w-3.5 h-3.5" /> {new Date(notification.created_at).toLocaleString(currentLocale())}
                                                 </span>
                                             </div>
                                         </div>
@@ -148,7 +151,7 @@ export default function NotificationsPage() {
                                     <div className="flex items-center gap-2 pl-14 md:pl-0">
                                         {notification.status === NotificationReadStatus.UNREAD && (
                                             <button onClick={() => markAsRead(notification.id)} className="px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary-500 hover:text-primary-600 rounded-lg text-xs font-bold transition-all shadow-sm">
-                                                Đánh dấu đã đọc
+                                                {t('common.notifications.mark_read')}
                                             </button>
                                         )}
                                         <button onClick={() => deleteNotification(notification.id)} className="p-2 text-slate-400 hover:text-error-600 hover:bg-error-50 dark:hover:bg-error-500/10 rounded-lg transition-colors">
@@ -164,7 +167,7 @@ export default function NotificationsPage() {
                 {filtered.length === 0 && (
                     <div className="text-center py-20">
                         <Bell className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                        <p className="text-slate-500 font-medium">Không tìm thấy thông báo nào.</p>
+                        <p className="text-slate-500 font-medium">{t('applicant.notifications.empty')}</p>
                     </div>
                 )}
 
@@ -172,7 +175,7 @@ export default function NotificationsPage() {
                 {totalPages > 1 && (
                     <div className="flex items-center justify-between p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20">
                         <p className="text-sm font-medium text-slate-500">
-                            Hiển thị <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> kết quả
+                            {t('applicant.common.showing')} <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> {t('applicant.common.to')} <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> {t('applicant.common.results')}
                         </p>
                         <div className="flex items-center gap-2">
                             <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm"><ChevronLeft className="w-5 h-5" /></button>

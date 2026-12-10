@@ -2,6 +2,7 @@
 
 import { CheckCircle2, Zap, Loader2, Sparkles, Crown } from 'lucide-react';
 import { cn } from '@/utils/utils';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface PlanCardProps {
     plan: any;
@@ -13,6 +14,8 @@ interface PlanCardProps {
 }
 
 export default function PlanCard({ plan, isCurrentPlan, isProcessing, onSubscribe, customButtonText, isDowngrade }: PlanCardProps) {
+    const { t, language } = useTranslation();
+    const locale = language === 'EN' ? 'en-US' : 'vi-VN';
     const tierLevel = plan.tier_level || 0;
     const isElevated = tierLevel >= 2;
     const isTopup = plan.plan_type ? plan.plan_type === 'topup' : plan.billing_cycle_days === 0 && plan.current_price > 0;
@@ -61,11 +64,11 @@ export default function PlanCard({ plan, isCurrentPlan, isProcessing, onSubscrib
             {/* Top Badges */}
             {isCurrentPlan ? (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1 rounded-full flex items-center gap-1.5 shadow-md whitespace-nowrap z-10">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> GÓI HIỆN TẠI
+                    <CheckCircle2 className="w-3.5 h-3.5" /> {t('billing.plan_card.current_badge')}
                 </div>
             ) : isDowngrade ? (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-slate-200/90 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full border border-slate-300/80 dark:border-slate-700 shadow-2xs whitespace-nowrap z-10">
-                    Không thể hạ cấp
+                    {t('billing.plan_card.cannot_downgrade')}
                 </div>
             ) : plan.badge ? (
                 <div className={cn(
@@ -95,19 +98,19 @@ export default function PlanCard({ plan, isCurrentPlan, isProcessing, onSubscrib
             <div className="mb-5 min-h-20 flex flex-col justify-end border-b border-slate-100 dark:border-slate-800/80 pb-5">
                 {plan.original_price > plan.current_price && (
                     <p className="text-sm text-slate-400 dark:text-slate-500 line-through mb-1 font-medium">
-                        {plan.original_price.toLocaleString('vi-VN')} VNĐ
+                        {plan.original_price.toLocaleString(locale)} {t('billing.currency')}
                     </p>
                 )}
                 <div className="flex items-baseline gap-1">
                     <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none tracking-tight">
-                        {plan.current_price === 0 ? 'Miễn phí' : plan.current_price.toLocaleString('vi-VN')}
+                        {plan.current_price === 0 ? t('billing.plan_card.free') : plan.current_price.toLocaleString(locale)}
                     </span>
                     {plan.current_price > 0 && (
-                        <span className="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400">VNĐ</span>
+                        <span className="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400">{t('billing.currency')}</span>
                     )}
                 </div>
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">
-                    {isTopup ? 'Nạp một lần dùng trọn đời' : plan.billing_cycle_days === 0 ? 'Sử dụng vĩnh viễn' : plan.billing_cycle_days === 365 ? 'Thanh toán theo năm' : 'Thanh toán theo tháng'}
+                    {isTopup ? t('billing.plan_card.topup_cycle') : plan.billing_cycle_days === 0 ? t('billing.plan_card.forever') : plan.billing_cycle_days === 365 ? t('billing.plan_card.yearly') : t('billing.plan_card.monthly')}
                 </p>
             </div>
 
@@ -132,11 +135,11 @@ export default function PlanCard({ plan, isCurrentPlan, isProcessing, onSubscrib
                         : getButtonClasses()
                 )}
             >
-                {isCurrentPlan ? 'Đang sử dụng' : isProcessing ? (
-                    <><Loader2 className="w-4 h-4 animate-spin" /> Đang xử lý...</>
+                {isCurrentPlan ? t('billing.plan_card.in_use') : isProcessing ? (
+                    <><Loader2 className="w-4 h-4 animate-spin" /> {t('billing.plan_card.processing')}</>
                 ) : isDowngrade ? (
-                    'Không thể hạ cấp'
-                ) : customButtonText || 'Chọn gói này'}
+                    t('billing.plan_card.cannot_downgrade')
+                ) : customButtonText || t('billing.plan_card.choose')}
             </button>
         </div>
     );

@@ -1,6 +1,7 @@
 'use client';
 
 import { X, ShieldAlert } from 'lucide-react';
+import { useTranslation } from '@/store/useLanguageStore';
 
 export interface DowngradeBlockedInfo {
     code: 'PLAN_DOWNGRADE_BLOCKED';
@@ -19,9 +20,10 @@ export const isDowngradeBlocked = (detail: any): detail is DowngradeBlockedInfo 
     detail?.code === 'PLAN_DOWNGRADE_BLOCKED';
 
 export default function DowngradeBlockedModal({ info, onClose }: DowngradeBlockedModalProps) {
+    const { t, language } = useTranslation();
     if (!info) return null;
 
-    const periodEnd = info.current_period_end ? new Date(info.current_period_end).toLocaleDateString('vi-VN') : null;
+    const periodEnd = info.current_period_end ? new Date(info.current_period_end).toLocaleDateString(language === 'EN' ? 'en-US' : 'vi-VN') : null;
 
     return (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-200 flex items-center justify-center p-4 animate-in fade-in" onClick={onClose}>
@@ -41,26 +43,26 @@ export default function DowngradeBlockedModal({ info, onClose }: DowngradeBlocke
                     <div className="w-16 h-16 rounded-2xl bg-amber-50 dark:bg-amber-500/10 text-amber-500 flex items-center justify-center mb-5 border border-amber-200 dark:border-amber-800/50">
                         <ShieldAlert className="w-8 h-8" />
                     </div>
-                    <h3 className="text-xl font-black text-slate-800 dark:text-white mb-2">Chưa thể hạ cấp gói</h3>
+                    <h3 className="text-xl font-black text-slate-800 dark:text-white mb-2">{t('billing.downgrade.title')}</h3>
                     <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
-                        Gói hiện tại vẫn còn hạn sử dụng. Vui lòng chờ gói cũ hết hạn để mua gói này.
+                        {t('billing.downgrade.desc')}
                     </p>
 
                     {(info.current_plan || info.target_plan) && (
                         <div className="w-full mt-6 bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 text-left">
                             {info.current_plan && (
                                 <div className="flex justify-between items-center gap-4">
-                                    <span className="text-sm text-slate-500 font-medium">Gói hiện tại</span>
+                                    <span className="text-sm text-slate-500 font-medium">{t('billing.downgrade.current')}</span>
                                     <span className="text-sm font-bold text-slate-800 dark:text-white text-right">{info.current_plan}</span>
                                 </div>
                             )}
                             <div className="flex justify-between items-center gap-4">
-                                <span className="text-sm text-slate-500 font-medium">Hết hạn</span>
-                                <span className="text-sm font-bold text-slate-800 dark:text-white">{periodEnd || 'Vĩnh viễn'}</span>
+                                <span className="text-sm text-slate-500 font-medium">{t('billing.downgrade.expires')}</span>
+                                <span className="text-sm font-bold text-slate-800 dark:text-white">{periodEnd || t('billing.downgrade.forever')}</span>
                             </div>
                             {info.target_plan && (
                                 <div className="flex justify-between items-center gap-4">
-                                    <span className="text-sm text-slate-500 font-medium">Gói muốn mua</span>
+                                    <span className="text-sm text-slate-500 font-medium">{t('billing.downgrade.target')}</span>
                                     <span className="text-sm font-bold text-slate-800 dark:text-white text-right">{info.target_plan}</span>
                                 </div>
                             )}
@@ -71,7 +73,7 @@ export default function DowngradeBlockedModal({ info, onClose }: DowngradeBlocke
                         onClick={onClose}
                         className="w-full mt-6 py-3 rounded-xl font-bold text-sm text-white bg-primary-600 hover:bg-primary-700 transition-colors"
                     >
-                        Đã hiểu
+                        {t('billing.downgrade.ok')}
                     </button>
                 </div>
             </div>

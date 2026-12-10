@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { useParams, useRouter, notFound } from 'next/navigation';
-import { Building2, MapPin, Users, Star, Eye, Globe, FileText, CheckCircle2, Briefcase, ChevronLeft, Loader2, XCircle, Share2, ShieldCheck, Map, Zap, DollarSign, Calendar, Heart, Image as ImageIcon } from 'lucide-react';
+import { Building2, MapPin, Users, Star, Eye, Globe, FileText, CheckCircle2, Briefcase, ChevronLeft, Loader2, XCircle, Share2, ShieldCheck, Map, Zap, DollarSign, Calendar, Heart, Image as ImageIcon, Flag } from 'lucide-react';
+import ReportModal from '@/components/modals/ReportModal';
+import CompanyReviews from '@/components/companies/CompanyReviews';
 import toast from 'react-hot-toast';
 import PublicHeader from '@/components/layout/PublicHeader';
 import PublicFooter from '@/components/layout/PublicFooter';
@@ -15,6 +17,7 @@ import { COMPANY_SIZES } from '@/constants/company.constants';
 import { ROUTES } from '@/constants/routes';
 import { applicationService } from '@/features/application/application.service';
 import { useTranslation } from '@/store/useLanguageStore';
+import { currentLocale } from '@/lib/i18n-label';
 
 export default function PublicCompanyDetailPage() {
     const params = useParams();
@@ -22,7 +25,9 @@ export default function PublicCompanyDetailPage() {
     const { isAuthenticated, user, savedCompanyIds, toggleSavedCompany } = useAuthStore();
     const { t } = useTranslation();
     const [company, setCompany] = useState<Company | null>(null);
+    const [isReportOpen, setIsReportOpen] = useState(false);
     const [companyJobs, setCompanyJobs] = useState<Job[]>([]);
+    const [companyJobsTotal, setCompanyJobsTotal] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
     const [isScrolled, setIsScrolled] = useState(false);
 
@@ -78,9 +83,14 @@ export default function PublicCompanyDetailPage() {
         if (!params.id) return;
         const fetchData = async () => {
             try {
-                const [compRes, jobsRes] = await Promise.all([apiClient.get(`/companies/public/${params.id}`), jobService.getPublicJobs()]);
+                // The sidebar shows the first 3 open jobs; the total comes from the server.
+                const [compRes, jobsRes] = await Promise.all([
+                    apiClient.get(`/companies/public/${params.id}`),
+                    jobService.getPublicJobs({ company_id: String(params.id), status: 'open', page_size: 3 }),
+                ]);
                 setCompany(compRes.data);
-                setCompanyJobs(jobsRes.filter((job: Job) => String(job.company_id) === String(params.id)));
+                setCompanyJobs(jobsRes.items);
+                setCompanyJobsTotal(jobsRes.total);
             } catch (error) {
                 console.error('Failed to fetch company:', error);
             } finally {
@@ -164,7 +174,7 @@ export default function PublicCompanyDetailPage() {
                                         </span>
                                         <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-black text-slate-600 dark:text-slate-300">
                                             <Eye className="w-4 h-4" />
-                                            {(company.view_count || 0).toLocaleString('vi-VN')} {t('jobs.details.views')?.toLowerCase() || 'lượt xem'}
+                                            {(company.view_count || 0).toLocaleString(currentLocale())} {t('jobs.details.views')?.toLowerCase() || 'lượt xem'}
                                         </span>
                                     </div>
                                 </div>
@@ -178,6 +188,10 @@ export default function PublicCompanyDetailPage() {
                                 <button onClick={handleShare} className="flex-1 lg:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3.5 rounded-xl font-black bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 transition-all whitespace-nowrap">
                                     <Share2 className="w-4 h-4" />
                                     {t('common.actions.share') || 'Chia sẻ'}
+                                </button>
+                                <button onClick={() => setIsReportOpen(true)} title={t('common.report.button', undefined, 'Báo cáo vi phạm')} aria-label={t('common.report.button', undefined, 'Báo cáo vi phạm')}
+                                    className="shrink-0 flex items-center justify-center px-3.5 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-rose-500 hover:border-rose-200 transition-colors">
+                                    <Flag className="w-4 h-4" />
                                 </button>
                             </div>
                         </div>
@@ -277,6 +291,9 @@ export default function PublicCompanyDetailPage() {
                                 </div>
                             </div>
                         </section>
+
+                        <CompanyReviews companyId={company.id}
+                            onSummary={(s) => setCompany(c => c ? { ...c, avg_rating: s.avg_rating, review_count: s.review_count } : c)} />
                     </div>
 
                     <aside className="lg:sticky lg:top-28 space-y-7 h-fit">
@@ -356,7 +373,7 @@ export default function PublicCompanyDetailPage() {
                                         </div>
                                         <div>
                                             <p className="mb-0.5 text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">{t('companies.detail.member_since', undefined, 'Ngày gia nhập')}</p>
-                                            <p className="text-sm font-black text-slate-700 dark:text-slate-200">{new Date(company.created_at).toLocaleDateString('vi-VN')}</p>
+                                            <p className="text-sm font-black text-slate-700 dark:text-slate-200">{new Date(company.created_at).toLocaleDateString(currentLocale())}</p>
                                         </div>
                                     </div>
                                 )}
@@ -392,14 +409,14 @@ export default function PublicCompanyDetailPage() {
                                     <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
                                         <Zap className="w-4 h-4" />
                                     </span>
-                                    <h3 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">{t('companies.detail.open_jobs', { count: companyJobs.length }) || 'Đang tuyển'}</h3>
+                                    <h3 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">{t('companies.detail.open_jobs', { count: companyJobsTotal }) || 'Đang tuyển'}</h3>
                                 </div>
-                                <span className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-black text-slate-500 dark:text-slate-400">{companyJobs.length}</span>
+                                <span className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-black text-slate-500 dark:text-slate-400">{companyJobsTotal}</span>
                             </div>
 
                             {companyJobs.length > 0 ? (
                                 <div className="space-y-3">
-                                    {companyJobs.slice(0, 3).map((job) => (
+                                    {companyJobs.map((job) => (
                                         <div key={job.id} onClick={() => router.push(ROUTES.PUBLIC_JOB_DETAIL(job.id))} className="cursor-pointer group p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-sm transition-all">
                                             <h4 className="mb-2 line-clamp-2 text-sm font-black leading-snug text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{job.title}</h4>
                                             <div className="flex flex-col gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">
@@ -414,8 +431,8 @@ export default function PublicCompanyDetailPage() {
                                             </div>
                                         </div>
                                     ))}
-                                    {companyJobs.length > 3 && (
-                                        <button className="w-full py-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-500/10 text-blue-600 dark:text-blue-400 font-black text-xs transition-colors">{t('common.actions.view_more') || 'Xem tất cả'} ({companyJobs.length})</button>
+                                    {companyJobsTotal > companyJobs.length && (
+                                        <button onClick={() => router.push(`${ROUTES.PUBLIC_JOBS}?company=${encodeURIComponent(company?.name || '')}`)} className="w-full py-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-500/10 text-blue-600 dark:text-blue-400 font-black text-xs transition-colors">{t('common.actions.view_more') || 'Xem tất cả'} ({companyJobsTotal})</button>
                                     )}
                                 </div>
                             ) : (
@@ -431,6 +448,7 @@ export default function PublicCompanyDetailPage() {
                 </div>
             </main>
 
+            {isReportOpen && company && <ReportModal targetType="company" targetId={company.id} targetName={company.name} onClose={() => setIsReportOpen(false)} />}
             <PublicFooter />
         </div>
     );

@@ -10,6 +10,8 @@ import { APPLICATION_STATUS_CONFIG } from "@/constants/application.constants";
 import CandidateListView from './CandidateListView';
 import CandidateKanban from '@/components/candidates/CandidateKanban';
 import JobDetailModals from './JobDetailModals';
+import RejectReasonModal from '@/components/candidates/RejectReasonModal';
+import InterviewRoundsModal from '@/components/candidates/InterviewRoundsModal';
 
 interface TabCandidatesProps {
     candidates: any[];
@@ -32,6 +34,9 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle }: T
     const [emailModalData, setEmailModalData] = useState<any>(null);
     const [isGeneratingInterview, setIsGeneratingInterview] = useState<string | null>(null);
     const [interviewQuestions, setInterviewQuestions] = useState<{ appId: string, questions: any[] } | null>(null);
+    const [rejectData, setRejectData] = useState<{ appId: string, name: string } | null>(null);
+    const [roundsFor, setRoundsFor] = useState<{ id: string, status?: string, name: string } | null>(null);
+    const candidateName = (cv: any) => cv?.cv_snapshot?.display_name || cv?.cv_snapshot?.filename || cv?.filename || 'Ứng viên';
 
     const filteredCandidates = candidates.filter(cv => {
         const snapshot = cv.cv_snapshot || {};
@@ -59,15 +64,20 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle }: T
 
     const handleStatusChange = async (appId: string, newStatus: string, candidateInfo?: any) => {
         if (newStatus === ApplicationStatus.INTERVIEW) {
-            setEmailModalData({ appId, newStatus, ...candidateInfo });
+            setEmailModalData({ appId, newStatus, ...candidateInfo, filename: candidateName(candidateInfo) });
+            return;
+        }
+        if (newStatus === ApplicationStatus.REJECTED) {
+            setRejectData({ appId, name: candidateName(candidateInfo) });
             return;
         }
         await executeStatusUpdate(appId, newStatus);
     };
 
-    const executeStatusUpdate = async (appId: string, newStatus: string, emailData?: any) => {
+    const executeStatusUpdate = async (appId: string, newStatus: string, emailData?: any, rejectionReason?: string) => {
         try {
             const payload: any = { status: newStatus };
+            if (rejectionReason) payload.rejection_reason = rejectionReason;
             if (emailData) {
                 payload.send_email = emailData.send_email || false;
                 if (emailData.interview_schedule) payload.interview_schedule = emailData.interview_schedule;
@@ -76,6 +86,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle }: T
             toast.success("Cập nhật trạng thái thành công");
             setCandidates((prev: any[]) => prev.map(cv => cv.id === appId ? { ...cv, status: newStatus } : cv));
             setEmailModalData(null);
+            setRejectData(null);
         } catch (error: any) {
             toast.error(error.response?.data?.detail || "Lỗi khi cập nhật trạng thái");
         }
@@ -219,11 +230,16 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle }: T
                 </div>
             ) : (
                 <div className="w-full">
-                    <CandidateListView candidates={filteredCandidates} expandedInsights={expandedInsights} isGeneratingInterview={isGeneratingInterview} onStatusChange={handleStatusChange} onToggleView={handleToggleView} onViewCV={handleViewCV} onAddNote={(id) => { setEditingNote({ id }); setNoteInput(''); }} onRemoveFromJob={handleRemoveFromJob} onToggleInsightExpand={(id) => setExpandedInsights(prev => ({ ...prev, [id]: !prev[id] }))} onViewSkills={setSelectedCandidateForSkills} onGenerateQuestions={handleGenerateInterviewQuestions} />
+                    <CandidateListView candidates={filteredCandidates} expandedInsights={expandedInsights} isGeneratingInterview={isGeneratingInterview} onStatusChange={handleStatusChange} onToggleView={handleToggleView} onViewCV={handleViewCV} onAddNote={(id) => { setEditingNote({ id }); setNoteInput(''); }} onRemoveFromJob={handleRemoveFromJob} onToggleInsightExpand={(id) => setExpandedInsights(prev => ({ ...prev, [id]: !prev[id] }))} onViewSkills={setSelectedCandidateForSkills} onGenerateQuestions={handleGenerateInterviewQuestions} onOpenRounds={(cv) => setRoundsFor({ id: cv.id, status: cv.status, name: candidateName(cv) })} />
                 </div>
             )}
 
             <JobDetailModals editingNote={editingNote} setEditingNote={setEditingNote} noteInput={noteInput} setNoteInput={setNoteInput} handleSaveNote={handleSaveNote} interviewQuestions={interviewQuestions} setInterviewQuestions={setInterviewQuestions} emailModalData={emailModalData} setEmailModalData={setEmailModalData} executeStatusUpdate={executeStatusUpdate} selectedCandidateForSkills={selectedCandidateForSkills} setSelectedCandidateForSkills={setSelectedCandidateForSkills} previewFile={previewFile} setPreviewFile={setPreviewFile} candidates={candidates} jobTitle={jobTitle} handleStatusChange={handleStatusChange} />
+            {rejectData && (
+                <RejectReasonModal candidateName={rejectData.name} onClose={() => setRejectData(null)}
+                    onConfirm={(reason) => executeStatusUpdate(rejectData.appId, ApplicationStatus.REJECTED, undefined, reason)} />
+            )}
+            {roundsFor && <InterviewRoundsModal application={roundsFor} onClose={() => setRoundsFor(null)} />}
         </div>
     );
 }

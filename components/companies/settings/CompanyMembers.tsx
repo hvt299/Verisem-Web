@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { UserRole } from '@/types';
 import { companyService } from '@/features/company/company.service';
 import { cn } from '@/utils/utils';
+import { useDepartments } from '@/features/company/useDepartments';
 
 export default function CompanyMembers({ user, companyId }: { user: any; companyId: string }) {
     const [members, setMembers] = useState<any[]>([]);
@@ -16,6 +17,23 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
     // Search & Filter state
     const [search, setSearch] = useState('');
     const [roleFilter, setRoleFilter] = useState('All');
+    const [deptFilter, setDeptFilter] = useState('All');
+    const { departments, nameOf, refetch: refetchDepartments } = useDepartments();
+    const isOwnerUser = user.role === UserRole.HR_OWNER;
+
+    const handleChangeDepartment = async (memberId: string, departmentId: string) => {
+        setLoadingAction(`dept-${memberId}`);
+        try {
+            await companyService.setMemberDepartment(memberId, departmentId || null);
+            setMembers(prev => prev.map(m => m.id === memberId ? { ...m, department_id: departmentId || null } : m));
+            refetchDepartments();
+            toast.success('Đã cập nhật phòng ban');
+        } catch (e: any) {
+            toast.error(e.response?.data?.detail || 'Lỗi khi cập nhật phòng ban');
+        } finally {
+            setLoadingAction(null);
+        }
+    };
 
     // Phân trang
     const [currentPage, setCurrentPage] = useState(1);
@@ -45,7 +63,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
     // Reset về trang 1 khi gõ tìm kiếm hoặc đổi filter
     useEffect(() => {
         setCurrentPage(1);
-    }, [search, roleFilter]);
+    }, [search, roleFilter, deptFilter]);
 
     const handleInviteMember = async () => {
         if (!inviteEmail.trim()) return toast.error('Vui lòng nhập Email');
@@ -101,7 +119,8 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
             (Boolean(m.email) && m.email.toLowerCase().includes(query)) ||
             (Boolean(m.full_name) && m.full_name.toLowerCase().includes(query));
         const matchRole = roleFilter === 'All' || m.role === roleFilter;
-        return Boolean(matchSearch && matchRole);
+        const matchDept = deptFilter === 'All' || (deptFilter === 'none' ? !m.department_id : m.department_id === deptFilter);
+        return Boolean(matchSearch && matchRole && matchDept);
     });
 
     // Tính toán Paginated Data
@@ -178,6 +197,20 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                         </option>
                     </select>
                 </div>
+                {departments.length > 0 && (
+                    <div className="relative min-w-48 shrink-0">
+                        <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                        <select
+                            className="w-full pl-10 pr-8 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-bold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer shadow-sm"
+                            value={deptFilter}
+                            onChange={(e) => setDeptFilter(e.target.value)}
+                        >
+                            <option value="All">Mọi phòng ban</option>
+                            {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+                            <option value="none">Chưa xếp phòng</option>
+                        </select>
+                    </div>
+                )}
             </div>
 
             {/* SỐ LƯỢNG KẾT QUẢ TÌM THẤY */}
@@ -195,6 +228,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                             <tr>
                                 <th className="p-5 pl-6">Thành viên</th>
                                 <th className="p-5">Quyền hạn</th>
+                                <th className="p-5">Phòng ban</th>
                                 <th className="p-5">Trạng thái</th>
                                 {user.role === UserRole.HR_OWNER && <th className="p-5 text-right pr-6">Thao tác</th>}
                             </tr>
@@ -237,6 +271,21 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                                             >
                                                 {isOwner ? 'HR Owner' : 'HR Member'}
                                             </span>
+                                        </td>
+                                        <td className="p-5">
+                                            {isOwnerUser && departments.length > 0 ? (
+                                                <select
+                                                    value={m.department_id || ''}
+                                                    disabled={loadingAction === `dept-${m.id}`}
+                                                    onChange={(e) => handleChangeDepartment(m.id, e.target.value)}
+                                                    className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 outline-none cursor-pointer disabled:opacity-50"
+                                                >
+                                                    <option value="">Chưa xếp phòng</option>
+                                                    {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+                                                </select>
+                                            ) : (
+                                                <span className="text-xs font-bold text-slate-500">{nameOf(m.department_id) || 'Chưa xếp phòng'}</span>
+                                            )}
                                         </td>
                                         <td className="p-5">
                                             <span

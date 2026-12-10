@@ -14,6 +14,7 @@ import CompanyCulture from './CompanyCulture';
 import CompanyGallery from './CompanyGallery';
 import CompanyLegal from './CompanyLegal';
 import CompanyMembers from './CompanyMembers';
+import CompanyDepartments from './CompanyDepartments';
 
 export default function CompanySettingsSection({ user }: { user: any }) {
     const [activeTab, setActiveTab] = useState('info');
@@ -61,7 +62,12 @@ export default function CompanySettingsSection({ user }: { user: any }) {
             setCompany((prev: any) => ({
                 ...prev, ...payload, status: res.new_company_status || prev.status, updated_at: new Date().toISOString()
             }));
-            toast.success("Đã cập nhật thông tin công ty thành công!");
+            if (company.status === 'verified' && res.new_company_status === 'pending_verification') {
+                // Đổi tên, mã số thuế hoặc giấy phép sau khi đã xác thực cần Admin duyệt lại (BUG-25)
+                toast("Đã lưu. Thông tin pháp lý thay đổi nên công ty chờ Admin duyệt lại; trong thời gian này tin tuyển dụng tạm ẩn.", { icon: '⏳', duration: 6000 });
+            } else {
+                toast.success("Đã cập nhật thông tin công ty thành công!");
+            }
         } catch (e: any) {
             toast.error(e.response?.data?.detail || "Lỗi khi lưu thông tin");
         } finally {
@@ -87,6 +93,12 @@ export default function CompanySettingsSection({ user }: { user: any }) {
                     className={`px-5 py-2 font-bold text-sm rounded-xl transition-colors ${activeTab === 'members' ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                 >
                     Đội ngũ & Phân quyền
+                </button>
+                <button
+                    onClick={() => setActiveTab('departments')}
+                    className={`px-5 py-2 font-bold text-sm rounded-xl transition-colors ${activeTab === 'departments' ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+                >
+                    Phòng ban
                 </button>
             </div>
 
@@ -123,6 +135,9 @@ export default function CompanySettingsSection({ user }: { user: any }) {
             {activeTab === 'members' && (
                 <CompanyMembers user={user} companyId={company.id} />
             )}
+
+            {/* TAB PHÒNG BAN */}
+            {activeTab === 'departments' && <CompanyDepartments />}
         </div>
     );
 }

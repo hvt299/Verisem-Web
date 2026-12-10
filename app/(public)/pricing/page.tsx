@@ -11,6 +11,7 @@ import toast from 'react-hot-toast';
 import PublicHeader from '@/components/layout/PublicHeader';
 import PublicFooter from '@/components/layout/PublicFooter';
 import { useAuthStore } from '@/store/useAuthStore';
+import { UserRole } from '@/types';
 import { useTranslation } from '@/store/useLanguageStore';
 import { subscriptionService } from '@/features/subscription/subscription.service';
 import { useSubscription } from '@/hooks/useSubscription';
@@ -54,6 +55,10 @@ export default function PricingPage() {
     const handleSubscribe = async (plan: any) => {
         if (!isAuthenticated) {
             router.push(ROUTES.REGISTER);
+            return;
+        }
+        if (user?.role === UserRole.HR_MEMBER) {
+            toast.error(t('public_pages.pricing.member_cannot_buy', undefined, 'Chỉ HR Owner mới được mua gói cước cho công ty.'));
             return;
         }
 

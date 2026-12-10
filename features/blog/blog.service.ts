@@ -1,4 +1,5 @@
 import apiClient from '@/lib/api-client';
+import { tr, currentLocale } from '@/lib/i18n-label';
 
 export type BlogCategory =
     | 'interview'
@@ -42,7 +43,7 @@ export interface BlogPost {
     updated_at?: string;
 }
 
-export const BLOG_CATEGORY_LABELS: Record<BlogCategory, string> = {
+const BLOG_CATEGORY_VI: Record<BlogCategory, string> = {
     interview: 'Phỏng vấn',
     cv_writing: 'Viết CV',
     career_path: 'Định hướng',
@@ -50,6 +51,17 @@ export const BLOG_CATEGORY_LABELS: Record<BlogCategory, string> = {
     ai_tech: 'AI & Công nghệ',
     market_insights: 'Thị trường',
 };
+
+// Each label is read from public_pages.blog.categories.* at access time so it follows the UI language.
+export const BLOG_CATEGORY_LABELS = Object.defineProperties(
+    {} as Record<BlogCategory, string>,
+    Object.fromEntries(
+        Object.entries(BLOG_CATEGORY_VI).map(([key, vi]) => [
+            key,
+            { get: () => tr(`public_pages.blog.categories.${key}`, undefined, vi), enumerable: true },
+        ])
+    )
+);
 
 // Màu sắc & Gradient tối giản, tinh tế, đồng bộ chuẩn mực cho ảnh mặc định
 export const BLOG_CATEGORY_STYLES: Record<BlogCategory, { gradient: string; badge: string; border: string; accent: string }> = {
@@ -123,7 +135,7 @@ export function getBlogExcerpt(html: string, maxLength: number = 180): string {
 
 export function formatBlogDate(iso: string): string {
     const date = new Date(iso);
-    return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('vi-VN', {
+    return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString(currentLocale(), {
         day: '2-digit',
         month: '2-digit',
         year: 'numeric'
@@ -134,7 +146,15 @@ export function formatBlogDate(iso: string): string {
 export function getSmartBlogTags(post: BlogPost): string[] {
     if (post.tags && post.tags.length > 0) return post.tags;
 
-    const tagsMap: Record<string, string[]> = {
+    const en = currentLocale() === 'en-US';
+    const tagsMap: Record<string, string[]> = en ? {
+        cv_writing: ['ATS CV', 'CV writing', 'Profile optimization', 'CV template'],
+        interview: ['STAR interview', 'Salary negotiation', 'Interview experience', 'Tough questions'],
+        career_path: ['Career direction', 'Soft skills', 'Promotion', 'Career change'],
+        hr_corner: ['Modern recruiting', 'HR Tech', 'Talent retention', 'Company culture'],
+        ai_tech: ['Artificial intelligence', 'NLP CV matching', 'Recruitment automation'],
+        market_insights: ['Labor market', 'Hiring trends', 'Salary report'],
+    } : {
         cv_writing: ['CV ATS', 'Kỹ năng viết CV', 'Tối ưu hồ sơ', 'Template CV'],
         interview: ['Phỏng vấn STAR', 'Thương lượng lương', 'Kinh nghiệm phỏng vấn', 'Trả lời câu hỏi khó'],
         career_path: ['Định hướng nghề nghiệp', 'Kỹ năng mềm', 'Thăng tiến', 'Chuyển ngành'],
@@ -145,33 +165,33 @@ export function getSmartBlogTags(post: BlogPost): string[] {
 
     const specific: string[] = [];
     const lowerTitle = post.title.toLowerCase();
-    if (lowerTitle.includes('ats')) specific.push('Chuẩn ATS');
-    if (lowerTitle.includes('lương')) specific.push('Mức lương');
-    if (lowerTitle.includes('star')) specific.push('Mô hình STAR');
-    if (lowerTitle.includes('ai')) specific.push('AI Tuyển dụng');
+    if (lowerTitle.includes('ats')) specific.push(en ? 'ATS standard' : 'Chuẩn ATS');
+    if (lowerTitle.includes('lương')) specific.push(en ? 'Salary' : 'Mức lương');
+    if (lowerTitle.includes('star')) specific.push(en ? 'STAR method' : 'Mô hình STAR');
+    if (lowerTitle.includes('ai')) specific.push(en ? 'AI recruiting' : 'AI Tuyển dụng');
     if (lowerTitle.includes('onboarding')) specific.push('Onboarding');
     if (lowerTitle.includes('sinh viên')) specific.push('Fresher');
 
-    const base = tagsMap[post.category] || ['Cẩm nang'];
+    const base = tagsMap[post.category] || [en ? 'Handbook' : 'Cẩm nang'];
     return Array.from(new Set([...specific, ...base])).slice(0, 4);
 }
 
 /** Fallback thông minh: Tác giả chuyên sâu */
 export function getSmartBlogAuthor(post: BlogPost): BlogAuthor {
     const roleMap: Record<string, string> = {
-        cv_writing: 'Chuyên gia Đánh giá Hồ sơ & ATS',
-        interview: 'Cố vấn Nhân sự & Phỏng vấn Cấp cao',
-        career_path: 'Chuyên gia Tư vấn Lộ trình Sự nghiệp',
-        hr_corner: 'Chuyên gia Chiến lược Tuyển dụng',
-        ai_tech: 'Kỹ sư Thuật toán NLP & AI',
-        market_insights: 'Nhà phân tích Thị trường Lao động',
+        cv_writing: tr('public_pages.blog.fallback.roles.cv_writing', undefined, 'Chuyên gia Đánh giá Hồ sơ & ATS'),
+        interview: tr('public_pages.blog.fallback.roles.interview', undefined, 'Cố vấn Nhân sự & Phỏng vấn Cấp cao'),
+        career_path: tr('public_pages.blog.fallback.roles.career_path', undefined, 'Chuyên gia Tư vấn Lộ trình Sự nghiệp'),
+        hr_corner: tr('public_pages.blog.fallback.roles.hr_corner', undefined, 'Chuyên gia Chiến lược Tuyển dụng'),
+        ai_tech: tr('public_pages.blog.fallback.roles.ai_tech', undefined, 'Kỹ sư Thuật toán NLP & AI'),
+        market_insights: tr('public_pages.blog.fallback.roles.market_insights', undefined, 'Nhà phân tích Thị trường Lao động'),
     };
 
     return {
-        name: post.author_name || 'Ban Biên Tập Verisem',
+        name: post.author_name || tr('public_pages.blog.fallback.author_name', undefined, 'Ban Biên Tập Verisem'),
         avatar_url: post.author_avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(post.author_name || 'Verisem Editorial')}&background=0284c7&color=fff&bold=true`,
-        role: post.author_role || roleMap[post.category] || 'Ban Biên Tập Chuyên môn',
-        bio: post.author_bio || 'Đội ngũ cố vấn và chuyên gia của Verisem, chuyên nghiên cứu phương pháp tối ưu hóa tuyển dụng và kết nối nhân tài ứng dụng công nghệ AI.',
+        role: post.author_role || roleMap[post.category] || tr('public_pages.blog.fallback.author_role', undefined, 'Ban Biên Tập Chuyên môn'),
+        bio: post.author_bio || tr('public_pages.blog.fallback.author_bio', undefined, 'Đội ngũ cố vấn và chuyên gia của Verisem, chuyên nghiên cứu phương pháp tối ưu hóa tuyển dụng và kết nối nhân tài ứng dụng công nghệ AI.'),
     };
 }
 
@@ -193,9 +213,9 @@ export function getSmartKeyTakeaways(post: BlogPost): string[] {
     }
 
     return [
-        'Nắm vững bản chất yêu cầu tuyển dụng và chuẩn hóa từ khóa tương thích.',
-        'Định lượng các kết quả công việc để chứng minh năng lực thực tế.',
-        'Tận dụng công nghệ AI và công cụ so khớp để gia tăng cơ hội thành công.',
+        tr('public_pages.blog.fallback.takeaway_1', undefined, 'Nắm vững bản chất yêu cầu tuyển dụng và chuẩn hóa từ khóa tương thích.'),
+        tr('public_pages.blog.fallback.takeaway_2', undefined, 'Định lượng các kết quả công việc để chứng minh năng lực thực tế.'),
+        tr('public_pages.blog.fallback.takeaway_3', undefined, 'Tận dụng công nghệ AI và công cụ so khớp để gia tăng cơ hội thành công.'),
     ];
 }
 

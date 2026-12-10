@@ -3,6 +3,7 @@
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import { ClassicEditor, Essentials, Paragraph, Bold, Italic, Underline, Heading, Link, List, Alignment, Indent, IndentBlock, RemoveFormat, PasteFromOffice, Autoformat, Undo, type EditorConfig } from 'ckeditor5';
 import 'ckeditor5/ckeditor5.css';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface RichTextEditorProps {
     value: string;
@@ -11,6 +12,7 @@ interface RichTextEditorProps {
 }
 
 export default function RichTextEditor({ value, onChange, placeholder }: RichTextEditorProps) {
+    const { t } = useTranslation();
     const config: EditorConfig = {
         licenseKey: 'GPL',
         plugins: [Essentials, Paragraph, Heading, Bold, Italic, Underline, Link, List, Alignment, Indent, IndentBlock, RemoveFormat, PasteFromOffice, Autoformat, Undo],
@@ -20,12 +22,12 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
         },
         heading: {
             options: [
-                { model: 'paragraph', title: 'Đoạn văn', class: 'ck-heading_paragraph' },
-                { model: 'heading2', view: 'h2', title: 'Tiêu đề 2', class: 'ck-heading_heading2' },
-                { model: 'heading3', view: 'h3', title: 'Tiêu đề 3', class: 'ck-heading_heading3' }
+                { model: 'paragraph', title: t('common.editor.paragraph'), class: 'ck-heading_paragraph' },
+                { model: 'heading2', view: 'h2', title: t('common.editor.heading2'), class: 'ck-heading_heading2' },
+                { model: 'heading3', view: 'h3', title: t('common.editor.heading3'), class: 'ck-heading_heading3' }
             ]
         },
-        placeholder: placeholder ?? 'Nhập nội dung...'
+        placeholder: placeholder ?? t('common.editor.placeholder')
     };
 
     return (

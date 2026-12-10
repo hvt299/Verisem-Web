@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useTranslation } from '@/store/useLanguageStore';
 
 export default function LinkedInCallbackPage() {
+    const { t } = useTranslation();
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         const code = params.get('code');
@@ -20,7 +22,7 @@ export default function LinkedInCallbackPage() {
 
     return (
         <div className="min-h-screen flex items-center justify-center text-slate-500 text-sm">
-            Đang xử lý đăng nhập LinkedIn...
+            {t('common.system.linkedin_processing')}
         </div>
     );
 }

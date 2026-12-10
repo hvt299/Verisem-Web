@@ -5,6 +5,12 @@ import { Activity, Users, BarChart2, PieChart as PieIcon, Database, Radio } from
 import { ApplicationStatus } from '@/types/common';
 import { APPLICATION_STATUS_CONFIG } from '@/constants/application.constants';
 
+/** Nhãn trục ngắn gọn: tên job, tên nhân sự dài làm tràn biểu đồ. Tooltip vẫn hiện tên đầy đủ. */
+const shortLabel = (value: string, max = 12) => {
+    const text = String(value ?? '');
+    return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+};
+
 export default function OwnerAnalytics({ charts }: { charts: any }) {
     if (!charts) return null;
 
@@ -47,11 +53,10 @@ export default function OwnerAnalytics({ charts }: { charts: any }) {
                     <div className="relative flex-1 min-h-67.5 w-full p-4">
                         {hasTeamWorkloadData ? (
                             <>
-                                {team_workload[0]?.is_mock && <div className="absolute top-0 right-4 z-10 px-2 py-1 bg-warning-100 text-warning-700 text-[10px] font-bold rounded">Mock Data</div>}
                                 <ResponsiveContainer width="100%" height="100%">
                                     <BarChart data={team_workload} margin={{ top: 10, right: 8, left: -20, bottom: 4 }}>
                                         <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="var(--color-border)" opacity={0.5} />
-                                        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11, fontWeight: 600 }} dy={10} />
+                                        <XAxis dataKey="name" interval={0} tickFormatter={(v: string) => shortLabel(v)} axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11, fontWeight: 600 }} dy={10} />
                                         <YAxis axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11, fontWeight: 600 }} />
                                         <RechartsTooltip cursor={{ fill: 'var(--color-surface-hover)', opacity: 0.5 }} contentStyle={{ borderRadius: '10px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', color: 'var(--color-text)', fontWeight: 'bold' }}  itemStyle={{ color: "var(--color-text)", fontWeight: "bold" }} />
                                         <Bar dataKey="cv_count" name="Số CV đang xử lý" radius={[5, 5, 0, 0]} barSize={26}>
@@ -77,7 +82,7 @@ export default function OwnerAnalytics({ charts }: { charts: any }) {
                                 <BarChart data={top_jobs} margin={{ top: 10, right: 8, left: -20, bottom: 4 }}>
                                     <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="var(--color-border)" opacity={0.5} />
 
-                                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11, fontWeight: 600 }} dy={10} />
+                                    <XAxis dataKey="name" interval={0} tickFormatter={(v: string) => shortLabel(v)} axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11, fontWeight: 600 }} dy={10} />
 
                                     <YAxis axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11, fontWeight: 600 }} />
 
@@ -125,7 +130,7 @@ export default function OwnerAnalytics({ charts }: { charts: any }) {
 
                                 <XAxis type="number" allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11, fontWeight: 600 }} />
 
-                                <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text)', fontSize: 11, fontWeight: 700 }} width={125} />
+                                <YAxis dataKey="name" type="category" tickFormatter={(v: string) => shortLabel(v, 18)} axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text)', fontSize: 11, fontWeight: 700 }} width={125} />
 
                                 <RechartsTooltip cursor={{ fill: 'var(--color-surface-hover)', opacity: 0.5 }} contentStyle={{ borderRadius: '10px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', color: 'var(--color-text)', fontWeight: 'bold' }} formatter={(value: any, _name: any, props: any) => [`${value} ứng viên`, props?.payload?.name || 'Ứng viên']} itemStyle={{ color: 'var(--color-text)', fontWeight: 'bold' }} />
 

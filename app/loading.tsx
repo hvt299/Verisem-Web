@@ -1,6 +1,10 @@
+'use client';
+
 import { Hexagon } from 'lucide-react';
+import { useTranslation } from '@/store/useLanguageStore';
 
 export default function GlobalLoading() {
+    const { t } = useTranslation();
     return (
         <div className="fixed inset-0 z-9999 flex flex-col items-center justify-center bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md transition-colors">
             <div className="relative flex flex-col items-center">
@@ -18,7 +22,7 @@ export default function GlobalLoading() {
                     VERI<span className="text-primary-600">SEM</span>
                 </h2>
                 <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-2 animate-pulse">
-                    Đang tải dữ liệu, vui lòng đợi...
+                    {t('common.system.loading')}
                 </p>
             </div>
         </div>

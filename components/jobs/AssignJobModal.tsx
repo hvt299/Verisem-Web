@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { X, Loader2, Search, CheckCircle2, User } from 'lucide-react';
 import { companyService } from '@/features/company/company.service';
 import { jobService } from '@/features/job/job.service';
+import { useDepartments } from '@/features/company/useDepartments';
 import toast from 'react-hot-toast';
 import { UserRole } from '@/types';
 
@@ -25,6 +26,8 @@ export default function AssignJobModal({
     const [isSaving, setIsSaving] = useState(false);
     const [selectedIds, setSelectedIds] = useState<string[]>(initialAssignedIds);
     const [searchTerm, setSearchTerm] = useState('');
+    const [filterDept, setFilterDept] = useState('');
+    const { departments, nameOf } = useDepartments(isOpen);
 
     useEffect(() => {
         if (isOpen) {
@@ -69,9 +72,10 @@ export default function AssignJobModal({
 
     if (!isOpen) return null;
 
-    const filteredMembers = members.filter(m => 
-        m.full_name?.toLowerCase().includes(searchTerm.toLowerCase()) || 
-        m.email?.toLowerCase().includes(searchTerm.toLowerCase())
+    const filteredMembers = members.filter(m =>
+        (m.full_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            m.email?.toLowerCase().includes(searchTerm.toLowerCase())) &&
+        (filterDept === '' || (filterDept === 'none' ? !m.department_id : m.department_id === filterDept))
     );
 
     return (
@@ -98,6 +102,14 @@ export default function AssignJobModal({
                             className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm outline-none focus:border-primary-500 transition-colors"
                         />
                     </div>
+                    {departments.length > 0 && (
+                        <select value={filterDept} onChange={e => setFilterDept(e.target.value)} aria-label="Lọc theo phòng ban"
+                            className="w-full -mt-3 mb-6 px-3 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 outline-none focus:border-primary-500">
+                            <option value="">Tất cả phòng ban</option>
+                            {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+                            <option value="none">Chưa xếp phòng</option>
+                        </select>
+                    )}
 
                     <div className="max-h-[300px] overflow-y-auto space-y-2 pr-2 custom-scrollbar">
                         {isLoading ? (
@@ -120,7 +132,7 @@ export default function AssignJobModal({
                                     )}
                                     <div className="flex-1 min-w-0">
                                         <p className="font-bold text-sm text-slate-800 dark:text-white truncate">{m.full_name}</p>
-                                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">{m.email}</p>
+                                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">{m.email}{nameOf(m.department_id) ? ` · ${nameOf(m.department_id)}` : ''}</p>
                                     </div>
                                     <div className="shrink-0 text-xs font-bold px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded-md text-slate-500 mr-2">
                                         {m.role === UserRole.HR_OWNER ? 'Owner' : 'Member'}

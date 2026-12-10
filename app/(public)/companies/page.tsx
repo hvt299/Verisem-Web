@@ -11,10 +11,9 @@ import { useTranslation } from '@/store/useLanguageStore';
 import CompanyCard from '@/components/companies/CompanyCard';
 import CompanySearchBar from '@/components/companies/CompanySearchBar';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Company, Job } from '@/types';
+import { Company } from '@/types';
 import apiClient from '@/lib/api-client';
 import { systemService } from '@/features/system/system.service';
-import { jobService } from '@/features/job/job.service';
 import Image from 'next/image';
 
 export default function PublicCompaniesPage() {
@@ -99,39 +98,15 @@ export default function PublicCompaniesPage() {
     useEffect(() => {
         const fetchInitialData = async () => {
             try {
-                const [compRes, locRes, jobs] = await Promise.all([
+                // active_jobs_count comes from the API (open jobs not past their deadline);
+                // the page no longer downloads every job to count them (P3-1d).
+                const [compRes, locRes] = await Promise.all([
                     apiClient.get('/companies/public/list'),
                     systemService.getLocations(),
-                    jobService.getPublicJobs().catch(() => [] as Job[])
                 ]);
 
-                // Map số lượng công việc đang mở (active)
-                const activeJobCounts = new Map<string, number>();
-                const now = new Date();
-                for (const j of jobs) {
-                    const isClosedOrExpired =
-                        j.status === 'expired' ||
-                        j.status === 'closed' ||
-                        (j.deadline && new Date(j.deadline) < now);
-                    if (!isClosedOrExpired && (j.status === 'open' || !j.status)) {
-                        const cId = String(j.company_id || '');
-                        if (cId) {
-                            activeJobCounts.set(cId, (activeJobCounts.get(cId) || 0) + 1);
-                        }
-                    }
-                }
-
                 const rawData = Array.isArray(compRes.data) ? compRes.data : compRes.data?.items || [];
-                const data = rawData.map((c: Company) => {
-                    const cId = String(c.id || '');
-                    const countFromJobs = activeJobCounts.get(cId);
-                    return {
-                        ...c,
-                        active_jobs_count: countFromJobs !== undefined
-                            ? countFromJobs
-                            : (c.active_jobs_count ?? 0)
-                    };
-                });
+                const data = rawData.map((c: Company) => ({ ...c, active_jobs_count: c.active_jobs_count ?? 0 }));
                 setCompanies(data);
 
                 // Cập nhật lấy danh sách ngành nghề từ mảng industries
@@ -161,8 +136,16 @@ export default function PublicCompaniesPage() {
         }
 
         // Cập nhật logic lọc theo mảng industries
-        if (filters.industry) result = result.filter(c => c.industries && c.industries.includes(filters.industry));
-        if (filters.size) result = result.filter(c => c.size === filters.size);
+        // Header links may pass several values ("51-200,201-1000"), so both filters accept a list.
+        const anyOf = (value: string) => value.split(',').map(v => v.trim()).filter(Boolean);
+        if (filters.industry) {
+            const industries = anyOf(filters.industry);
+            result = result.filter(c => (c.industries || []).some((i: string) => industries.includes(i)));
+        }
+        if (filters.size) {
+            const sizes = anyOf(filters.size);
+            result = result.filter(c => sizes.includes(c.size || ''));
+        }
 
         const hasLocationFilter = filters.provinceCodes.length > 0 || filters.districtCodes.length > 0 || filters.wardCodes.length > 0 || filters.foreignLocation;
         if (hasLocationFilter) {

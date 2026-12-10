@@ -105,9 +105,9 @@
       "ecommerce": "Thương mại điện tử & Retail",
       "consulting_hr": "Dịch vụ tư vấn & Nhân sự",
       "education": "Giáo dục & Đào tạo",
-      "large_corp": "Tập đoàn lớn (> 500 nhân sự)",
-      "medium_corp": "Doanh nghiệp vừa (100 - 499)",
-      "startup": "Startup năng động (< 100)",
+      "large_corp": "Tập đoàn lớn (> 1000 nhân sự)",
+      "medium_corp": "Doanh nghiệp vừa (201 - 1000)",
+      "startup": "Startup & doanh nghiệp nhỏ (≤ 200)",
       "companies_hn": "Doanh nghiệp tại Hà Nội",
       "companies_hcm": "Doanh nghiệp tại TP. HCM",
       "companies_dn": "Doanh nghiệp tại Đà Nẵng",
@@ -132,6 +132,22 @@
       "close_menu": "Đóng menu",
       "select_language": "Chọn ngôn ngữ",
       "toggle_theme": "Chuyển đổi giao diện"
+    },
+    "home": "Trang chủ Verisem",
+    "select_language": "Chọn ngôn ngữ",
+    "toggle_theme": "Chuyển đổi giao diện",
+    "switch_to_dark": "Chuyển sang chế độ Tối",
+    "switch_to_light": "Chuyển sang chế độ Sáng",
+    "app": {
+      "no_plan": "Chưa có gói",
+      "open_menu": "Mở menu",
+      "search": "Tìm kiếm...",
+      "no_expiry": "Vĩnh viễn",
+      "account_settings": "Thiết lập thông tin",
+      "system_settings": "Cấu hình hệ thống",
+      "audit_logs": "Lịch sử hoạt động",
+      "support": "Hỗ trợ người dùng",
+      "billing": "Quản lý gói cước"
     }
   },
   "footer": {
@@ -156,7 +172,7 @@
     "strategic_partner": "Đối tác chiến lược",
     "verisem_offer": "Ưu đãi Verisem",
     "for_hr": "Dành cho HR",
-    "pro_title": "Nâng cấp Verisem Pro – Trải nghiệm AI Mentor Chấm điểm CV Không Giới Hạn",
+    "pro_title": "Nâng cấp Verisem – AI Mentor gợi ý sửa CV, chấm điểm độ khớp đến 100 lần mỗi ngày",
     "pro_desc": "Tối ưu hồ sơ năng lực theo chuẩn ATS quốc tế và nhận diện lỗ hổng kỹ năng trong 3 giây.",
     "explore_now": "Khám phá ngay",
     "hr_service_title": "Dịch vụ Tuyển dụng Doanh nghiệp",
@@ -166,5 +182,259 @@
     "cv_scoring_title": "Chấm điểm mức độ tương thích CV",
     "cv_scoring_desc": "Ứng dụng công nghệ AI ATS để phân tích sự phù hợp giữa hồ sơ của bạn và vị trí này.",
     "cv_scoring_cta": "Đánh giá CV ngay"
+  },
+  "ui": {
+    "apply_position": "Vị trí ứng tuyển",
+    "checking_session": "Đang xác thực phiên đăng nhập...",
+    "pro_lock": {
+      "title": "Tính năng khóa",
+      "description": "Nâng cấp gói cước để mở khóa sức mạnh AI, tối ưu hóa trải nghiệm và hiệu suất của bạn.",
+      "button": "Nâng cấp để Mở khóa"
+    },
+    "scroll_top": "Lên đầu trang",
+    "support": "Hỗ trợ"
+  },
+  "sidebar": {
+    "applicant": {
+      "dashboard": "Tổng quan",
+      "cv_library": "Thư viện CV",
+      "cover_letters": "Thư giới thiệu",
+      "applications": "Việc làm đã nộp",
+      "saved_jobs": "Việc làm đã lưu",
+      "saved_companies": "Công ty đã lưu",
+      "self_score": "Tự đánh giá AI"
+    },
+    "settings": "Cài đặt",
+    "help": "Trợ giúp",
+    "home": "Về trang chủ",
+    "expand": "Mở rộng sidebar",
+    "collapse": "Thu gọn sidebar",
+    "workspace": {
+      "admin": "Quản trị hệ thống",
+      "applicant": "Không gian Ứng viên",
+      "owner": "Quản lý Doanh nghiệp",
+      "member": "Chuyên viên Tuyển dụng"
+    }
+  },
+  "notifications": {
+    "all_read_done": "Đã đánh dấu tất cả thông báo là đã đọc",
+    "mark_error": "Không thể đánh dấu thông báo",
+    "deleted": "Đã xóa thông báo",
+    "delete_error": "Không thể xóa thông báo",
+    "title": "Thông báo",
+    "unread": "{count} thông báo chưa đọc",
+    "all_read": "Tất cả thông báo đã đọc",
+    "mark_all": "Đánh dấu tất cả",
+    "close": "Đóng thông báo",
+    "empty": "Chưa có thông báo nào",
+    "empty_hint": "Các thông báo mới sẽ xuất hiện tại đây",
+    "status": "Trạng thái: {status}",
+    "mark_read": "Đánh dấu đã đọc",
+    "delete": "Xóa thông báo",
+    "view_all": "Xem tất cả thông báo"
+  },
+  "application_status": {
+    "new": "Mới nộp",
+    "reviewing": "Đang xem xét",
+    "interview": "Phỏng vấn",
+    "offered": "Đề nghị (Offer)",
+    "hired": "Trúng tuyển",
+    "rejected": "Từ chối",
+    "withdrawn": "Đã rút hồ sơ",
+    "expired": "Hết hạn"
+  },
+  "options": {
+    "industries": {
+      "sales": "Kinh doanh/Bán hàng",
+      "marketing": "Marketing/PR/Quảng cáo",
+      "customer_service": "Chăm sóc khách hàng/Vận hành",
+      "hr_admin_legal": "Nhân sự/Hành chính/Pháp chế",
+      "it": "Công nghệ Thông tin",
+      "labor": "Lao động phổ thông",
+      "finance": "Tài chính/Ngân hàng/Bảo hiểm",
+      "realestate": "Bất động sản",
+      "construction": "Xây dựng",
+      "accounting": "Kế toán/Kiểm toán/Thuế",
+      "manufacturing": "Sản xuất",
+      "education": "Giáo dục/Đào tạo",
+      "retail_lifestyle": "Bán lẻ/Dịch vụ đời sống",
+      "media_publishing": "Phim/Truyền hình/Báo chí/Xuất bản",
+      "electronics_telecom": "Điện/Điện tử/Viễn thông",
+      "logistics": "Logistics/Thu mua/Kho/Vận tải",
+      "consulting": "Tư vấn chuyên môn",
+      "healthcare": "Dược/Y tế/Sức khoẻ/Công nghệ sinh học",
+      "design": "Thiết kế",
+      "hospitality": "Nhà hàng/Khách sạn/Du lịch",
+      "energy_agriculture": "Năng lượng/Môi trường/Nông nghiệp",
+      "driver": "Tài xế",
+      "translation": "Biên phiên dịch",
+      "law": "Luật",
+      "other": "Nhóm nghề khác"
+    },
+    "job_levels": {
+      "Intern": "Thực tập sinh (Intern)",
+      "Fresher": "Mới tốt nghiệp (Fresher)",
+      "Junior": "Nhân viên (Junior)",
+      "Middle": "Chuyên viên (Middle)",
+      "Senior": "Chuyên viên cao cấp (Senior)",
+      "Lead": "Trưởng nhóm (Lead)",
+      "Manager": "Quản lý (Manager)",
+      "Director": "Giám đốc (Director)",
+      "Executive": "Điều hành cấp cao (C-Level)"
+    },
+    "employment_types": {
+      "Full-time": "Toàn thời gian (Full-time)",
+      "Part-time": "Bán thời gian (Part-time)",
+      "Contract": "Hợp đồng (Contract)",
+      "Freelance": "Tự do (Freelance)",
+      "Internship": "Thực tập (Internship)",
+      "Temporary": "Thời vụ (Temporary)"
+    },
+    "work_modes": {
+      "Office": "Làm tại văn phòng",
+      "Hybrid": "Kết hợp (Hybrid)",
+      "Remote": "Làm từ xa (Remote)"
+    },
+    "salary_ranges": {
+      "all": "Tất cả mức lương",
+      "negotiable": "Thỏa thuận",
+      "under_10m": "Dưới 10 triệu",
+      "10_15m": "10 - 15 triệu",
+      "15_20m": "15 - 20 triệu",
+      "20_30m": "20 - 30 triệu",
+      "30_50m": "30 - 50 triệu",
+      "50_70m": "50 - 70 triệu",
+      "70_100m": "70 - 100 triệu",
+      "over_100m": "Trên 100 triệu"
+    },
+    "experience_ranges": {
+      "all": "Tất cả kinh nghiệm",
+      "none": "Không yêu cầu",
+      "intern": "Thực tập sinh (Intern)",
+      "fresher": "Mới tốt nghiệp (Fresher)",
+      "under_1": "Dưới 1 năm",
+      "1_2": "1 - 2 năm",
+      "2_3": "2 - 3 năm",
+      "3_5": "3 - 5 năm",
+      "5_7": "5 - 7 năm",
+      "over_7": "Trên 7 năm"
+    },
+    "education": {
+      "none": "Không yêu cầu tối thiểu",
+      "vocational": "Trung cấp trở lên",
+      "college": "Cao đẳng trở lên",
+      "bachelor": "Cử nhân / Đại học trở lên",
+      "master": "Thạc sĩ trở lên"
+    },
+    "gender": {
+      "any": "Không yêu cầu",
+      "male": "Nam",
+      "female": "Nữ"
+    },
+    "industry_groups": {
+      "business": "Khối Kinh doanh & Vận hành",
+      "tech": "Khối Kỹ thuật & Công nghệ",
+      "professional": "Khối Chuyên môn & Khác"
+    },
+    "company_sizes": {
+      "s1_50": "1-50 nhân sự",
+      "s51_200": "51-200 nhân sự",
+      "s201_1000": "201-1000 nhân sự",
+      "s1000_plus": "Hơn 1000 nhân sự"
+    },
+    "company_status": {
+      "verified": "Đã xác minh",
+      "pending": "Đang chờ duyệt",
+      "rejected": "Bị từ chối",
+      "suspended": "Tạm khóa",
+      "unknown": "Không xác định"
+    },
+    "job_badge": {
+      "active": "Đang mở",
+      "closed": "Đã đóng",
+      "expired": "Hết hạn"
+    }
+  },
+  "system": {
+    "not_found_title": "Không tìm thấy trang",
+    "not_found_desc": "Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc tạm thời không thể truy cập. Hệ thống Verisem không thể định tuyến yêu cầu này.",
+    "explore_jobs": "Khám phá việc làm",
+    "back_home": "Về trang chủ",
+    "error_title": "Oops! Đã xảy ra sự cố.",
+    "error_desc": "Hệ thống không thể xử lý yêu cầu của bạn lúc này. Chúng tôi đã ghi nhận sự cố và sẽ khắc phục sớm nhất có thể.",
+    "error_log": "Log chi tiết",
+    "error_internal": "Lỗi ứng dụng nội bộ (Internal Application Error)",
+    "loading": "Đang tải dữ liệu, vui lòng đợi...",
+    "linkedin_processing": "Đang xử lý đăng nhập LinkedIn..."
+  },
+  "format": {
+    "not_updated": "Chưa cập nhật",
+    "invalid_date": "Ngày không hợp lệ",
+    "password_weak": "Yếu",
+    "password_medium": "Trung bình",
+    "password_strong": "Mạnh",
+    "forever": "Vĩnh viễn"
+  },
+  "score": {
+    "fit": "Phù hợp",
+    "fair": "Tạm ổn",
+    "not_met": "Chưa đạt",
+    "job_hopping": "Nhảy việc quá nhiều",
+    "career_gap": "Khoảng trống sự nghiệp dài ({months} tháng)",
+    "missing_required": "Thiếu yêu cầu bắt buộc ({skills})",
+    "below_criteria": "Chưa đạt tiêu chí hệ thống",
+    "fraud": {
+      "keyword_stuffing": "Nhồi nhét từ khóa",
+      "white_text": "Chèn chữ tàng hình (màu trắng)",
+      "hidden_flag": "Cố tình ẩn chữ (Hidden text)",
+      "outside_page": "Chèn chữ ngoài lề trang",
+      "low_contrast": "Chữ cùng màu nền (khó nhìn thấy)",
+      "prompt_injection": "Chèn lệnh điều khiển AI chấm điểm",
+      "zero_width": "Chèn ký tự vô hình (zero-width)",
+      "tiny_font": "Dùng font chữ siêu nhỏ",
+      "detected": "Có dấu hiệu gian lận CV"
+    }
+  },
+  "api_errors": {
+    "session_expired": "Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.",
+    "forbidden": "Từ chối truy cập: Bạn không có quyền thực hiện thao tác này.",
+    "payment_required": "Tài khoản không đủ Credit hoặc yêu cầu nâng cấp gói cước.",
+    "too_many_requests": "Bạn thao tác quá nhanh. Vui lòng đợi một lát.",
+    "server_error": "Lỗi máy chủ nội bộ. Vui lòng thử lại sau.",
+    "network_error": "Không thể kết nối đến máy chủ. Kiểm tra đường truyền mạng."
+  },
+  "credits": {
+    "this_feature": "Tính năng này",
+    "insufficient": "{action} yêu cầu {cost} Credit AI. Số dư hiện tại không đủ, vui lòng nạp thêm!"
+  },
+  "editor": {
+    "paragraph": "Đoạn văn",
+    "heading2": "Tiêu đề 2",
+    "heading3": "Tiêu đề 3",
+    "placeholder": "Nhập nội dung..."
+  },
+  "report": {
+    "button": "Báo cáo vi phạm",
+    "title_job": "Báo cáo tin tuyển dụng",
+    "title_company": "Báo cáo công ty",
+    "intro": "Báo cáo sẽ được Quản trị viên xem xét. Thông tin của bạn không được chia sẻ cho nhà tuyển dụng.",
+    "reason": "Lý do",
+    "description": "Mô tả chi tiết",
+    "description_placeholder": "Mô tả điều bạn thấy không đúng (tối thiểu 10 ký tự)",
+    "email": "Email nhận phản hồi",
+    "submit": "Gửi báo cáo",
+    "cancel": "Hủy",
+    "success": "Đã gửi báo cáo. Cảm ơn bạn!",
+    "error": "Không gửi được báo cáo",
+    "too_short": "Mô tả cần ít nhất 10 ký tự",
+    "email_required": "Vui lòng nhập email",
+    "reasons": {
+      "scam": "Lừa đảo / thu phí ứng viên",
+      "fake": "Thông tin sai sự thật",
+      "spam": "Spam / đăng trùng lặp",
+      "offensive": "Nội dung phản cảm, phân biệt đối xử",
+      "other": "Khác"
+    },
+    "title_review": "Báo cáo đánh giá"
   }
 }

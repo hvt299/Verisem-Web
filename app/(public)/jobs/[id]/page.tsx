@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { jobService } from '@/features/job/job.service';
 import apiClient from '@/lib/api-client';
 import { Job, Company } from '@/types';
-import { Building2, MapPin, Briefcase, ChevronLeft, UploadCloud, Loader2, DollarSign, Clock, GraduationCap, CheckCircle2, Star, FileText, Zap, Flame, CalendarDays, Users, Share2, Timer, UserCheck, XCircle, Heart, Globe, ExternalLink, Send, Eye, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Building2, MapPin, Briefcase, ChevronLeft, UploadCloud, Loader2, DollarSign, Clock, GraduationCap, CheckCircle2, Star, FileText, Zap, Flame, CalendarDays, Users, Share2, Timer, UserCheck, XCircle, Heart, Globe, ExternalLink, Send, Eye, Sparkles, ArrowUpRight, Flag } from 'lucide-react';
+import ReportModal from '@/components/modals/ReportModal';
 import toast from 'react-hot-toast';
 import PublicHeader from '@/components/layout/PublicHeader';
 import PublicFooter from '@/components/layout/PublicFooter';
@@ -20,6 +21,7 @@ import { COMPANY_SIZES } from '@/constants/company.constants';
 import { ROUTES } from '@/constants/routes';
 import { applicationService } from '@/features/application/application.service';
 import { useTranslation } from '@/store/useLanguageStore';
+import { currentLocale } from '@/lib/i18n-label';
 
 export default function PublicJobDetailPage() {
     const params = useParams();
@@ -30,6 +32,7 @@ export default function PublicJobDetailPage() {
 
     const [job, setJob] = useState<Job | null>(null);
     const [company, setCompany] = useState<Company | null>(null);
+    const [isReportOpen, setIsReportOpen] = useState(false);
     const [relatedJobs, setRelatedJobs] = useState<Job[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isScrolled, setIsScrolled] = useState(false);
@@ -49,16 +52,14 @@ export default function PublicJobDetailPage() {
                 setIsLoading(false);
 
                 if (jobData.company_id) {
-                    apiClient.get(`/companies/public/${jobData.company_id}`)
+                    apiClient.get(`/companies/public/${jobData.company_id}`, { params: { track: false } }) // not a company page view
                         .then((res) => setCompany(res.data))
                         .catch(() => console.warn('Không thể tải thông tin công ty'));
                 }
 
-                jobService.getPublicJobs()
-                    .then((allJobs) => {
-                        const related = allJobs.filter((j: Job) => j.id !== jobData.id && (j.company_id === jobData.company_id || j.industry === jobData.industry)).slice(0, 4);
-                        setRelatedJobs(related);
-                    })
+                // Same company or same industry, without this job (filtered on the server).
+                jobService.getPublicJobs({ related_to: jobData.id, page_size: 4 })
+                    .then((res) => setRelatedJobs(res.items))
                     .catch(() => console.warn('Không thể tải việc làm liên quan'));
             })
             .catch((error: any) => {
@@ -180,12 +181,12 @@ export default function PublicJobDetailPage() {
 
                                     <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 px-3 py-1.5 rounded-full border border-primary-100 dark:border-primary-500/20">
                                         <CalendarDays className="w-3.5 h-3.5" />
-                                        {t('jobs.details.posted_at', { date: new Date(job.created_at || Date.now()).toLocaleDateString('vi-VN') }) || `Đăng ngày ${new Date(job.created_at || Date.now()).toLocaleDateString('vi-VN')}`}
+                                        {t('jobs.details.posted_at', { date: new Date(job.created_at || Date.now()).toLocaleDateString(currentLocale()) }) || `Đăng ngày ${new Date(job.created_at || Date.now()).toLocaleDateString(currentLocale())}`}
                                     </span>
 
                                     <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700">
                                         <Eye className="w-3.5 h-3.5" />
-                                        {viewCount.toLocaleString('vi-VN')} {t('jobs.details.views')?.toLowerCase() || 'lượt xem'}
+                                        {viewCount.toLocaleString(currentLocale())} {t('jobs.details.views')?.toLowerCase() || 'lượt xem'}
                                     </span>
                                 </div>
 
@@ -249,6 +250,11 @@ export default function PublicJobDetailPage() {
                                     {getDeadlineCountdown(job.deadline)}
                                 </span>
                             )}
+
+                            <button type="button" onClick={() => setIsReportOpen(true)} className="ml-auto inline-flex items-center gap-1.5 text-slate-400 hover:text-rose-500 transition-colors">
+                                <Flag className="w-3.5 h-3.5" />
+                                {t('common.report.button', undefined, 'Báo cáo vi phạm')}
+                            </button>
                         </div>
                     </div>
                 </section>
@@ -455,7 +461,7 @@ export default function PublicJobDetailPage() {
                                 <InfoRow icon={<GraduationCap />} label={t('jobs.details.education') || 'Học vấn'} value={job.education?.min_level || (t('jobs.details.experience_none') || 'Không yêu cầu')} />
                                 <InfoRow icon={<Users />} label={t('jobs.details.headcount') || 'Số lượng tuyển'} value={job.headcount ? `${job.headcount} ${t('common.roles.applicant')?.toLowerCase() || 'người'}` : (t('jobs.details.deadline_unlimited') || 'Không giới hạn')} />
                                 <InfoRow icon={<UserCheck />} label={t('jobs.details.gender') || 'Giới tính'} value={job.gender_requirement || (t('jobs.details.experience_none') || 'Không yêu cầu')} />
-                                <InfoRow icon={<Timer />} label={t('jobs.details.probation') || 'Thử việc'} value={job.probation_period || 'Theo quy định'} />
+                                <InfoRow icon={<Timer />} label={t('jobs.details.probation') || 'Thử việc'} value={job.probation_period || t('jobs.details.probation_default')} />
 
                                 <div className="flex justify-between items-start gap-4 py-3.5 text-sm">
                                     <span className="text-slate-500 flex items-center gap-2 shrink-0">
@@ -465,7 +471,7 @@ export default function PublicJobDetailPage() {
 
                                     <div className="text-right">
                                         <div className={`font-bold ${isExpired ? 'text-rose-500' : 'text-slate-800 dark:text-slate-200'}`}>
-                                            {job.deadline ? new Date(job.deadline).toLocaleDateString('vi-VN') : (t('jobs.details.deadline_unlimited') || 'Không thời hạn')}
+                                            {job.deadline ? new Date(job.deadline).toLocaleDateString(currentLocale()) : (t('jobs.details.deadline_unlimited') || 'Không thời hạn')}
                                         </div>
 
                                         {!isExpired && job.deadline && (
@@ -481,7 +487,7 @@ export default function PublicJobDetailPage() {
                                         <Eye className="w-4 h-4" />
                                         {t('jobs.details.views') || 'Lượt xem'}
                                     </span>
-                                    <span className="font-black text-slate-800 dark:text-slate-200">{viewCount.toLocaleString('vi-VN')}</span>
+                                    <span className="font-black text-slate-800 dark:text-slate-200">{viewCount.toLocaleString(currentLocale())}</span>
                                 </div>
                             </div>
                         </div>
@@ -529,6 +535,7 @@ export default function PublicJobDetailPage() {
             </div>
 
             <div className="lg:hidden h-24 bg-slate-50 dark:bg-slate-950" />
+            {isReportOpen && <ReportModal targetType="job" targetId={job.id} targetName={job.title} onClose={() => setIsReportOpen(false)} />}
             <PublicFooter />
         </div>
     );

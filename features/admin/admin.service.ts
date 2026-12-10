@@ -62,7 +62,7 @@ export const adminService = {
         return response.data;
     },
     async updateSystemSettings(data: any) {
-        const response = await apiClient.patch('/admin/system-settings', data);
+        const response = await apiClient.put('/admin/system/settings', data);
         return response.data;
     },
     async getAdminDashboardMetrics(days?: number) {

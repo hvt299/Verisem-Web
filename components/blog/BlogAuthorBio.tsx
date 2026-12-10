@@ -2,12 +2,14 @@
 
 import { ShieldCheck, Mail, Globe, Award } from 'lucide-react';
 import { BlogAuthor } from '@/features/blog/blog.service';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface BlogAuthorBioProps {
     author: BlogAuthor;
 }
 
 export default function BlogAuthorBio({ author }: BlogAuthorBioProps) {
+    const { t } = useTranslation();
     return (
         <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 sm:p-7 shadow-xs backdrop-blur-md font-sans">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -19,7 +21,7 @@ export default function BlogAuthorBio({ author }: BlogAuthorBioProps) {
                     />
                     <span
                         className="absolute -bottom-1.5 -right-1.5 p-1 rounded-full bg-blue-600 text-white shadow-xs"
-                        title="Tác giả được xác thực"
+                        title={t('public_pages.blog.fallback.verified_author')}
                     >
                         <ShieldCheck className="w-3.5 h-3.5" />
                     </span>

@@ -2,54 +2,26 @@
 
 import {
     Mail, Phone, GraduationCap, Briefcase, FolderOutput, Eye, FileText,
-    Trash2, AlertTriangle, MoreVertical, GitCommitHorizontal, Globe, Check, Heart
+    Trash2, AlertTriangle, MoreVertical, GitCommitHorizontal, Globe, Check, Tag
 } from 'lucide-react';
-import { CV } from '@/types';
+import { CV, PoolCandidate } from '@/types';
 import { useState, useRef, useEffect } from 'react';
-import apiClient from '@/lib/api-client';
-import toast from 'react-hot-toast';
-import { useAuthStore } from '@/store/useAuthStore';
+import PoolRowMeta from './PoolRowMeta';
 
 interface CandidateGridViewProps {
-    candidates: CV[];
+    candidates: PoolCandidate[];
     selectedIds: string[];
     onToggleSelect: (id: string) => void;
     onMapToJob: (cvId: string) => void;
     onViewSkills: (cv: CV) => void;
+    onEditLabels: (row: PoolCandidate) => void;
     onPreviewCV: (url: string, name: string) => void;
     onDeleteCV: (cvId: string, filename: string) => void;
 }
 
-export default function CandidateGridView({ candidates, selectedIds, onToggleSelect, onMapToJob, onViewSkills, onPreviewCV, onDeleteCV }: CandidateGridViewProps) {
-    const { savedProfileIds, toggleSavedProfile } = useAuthStore();
-    
+export default function CandidateGridView({ candidates, selectedIds, onToggleSelect, onMapToJob, onViewSkills, onEditLabels, onPreviewCV, onDeleteCV }: CandidateGridViewProps) {
     const [openMenuId, setOpenMenuId] = useState<string | null>(null);
     const menuRef = useRef<HTMLDivElement>(null);
-
-    const handleBookmark = async (cv: CV) => {
-        const applicantId = cv.owner_user_id || cv.id;
-        const isSaved = savedProfileIds.includes(applicantId);
-        
-        // Optimistic update
-        toggleSavedProfile(applicantId);
-        
-        try {
-            if (isSaved) {
-                await apiClient.delete(`/cv/talent-pool/bookmark/${applicantId}`);
-                toast.success('Đã bỏ lưu hồ sơ');
-            } else {
-                await apiClient.post('/cv/talent-pool/bookmark', {
-                    applicant_user_id: applicantId,
-                    notes: `Đã lưu từ CV ${cv.filename}`
-                });
-                toast.success('Đã lưu hồ sơ vào Talent Pool thành công');
-            }
-        } catch (error: any) {
-            // Revert on error
-            toggleSavedProfile(applicantId);
-            toast.error(error?.response?.data?.detail || 'Có lỗi xảy ra khi lưu hồ sơ');
-        }
-    };
 
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
@@ -75,7 +47,7 @@ export default function CandidateGridView({ candidates, selectedIds, onToggleSel
                 const isSelected = selectedIds.includes(cv.id);
 
                 return (
-                    <div key={cv.id} className={`bg-white dark:bg-slate-900 rounded-3xl border shadow-sm hover:shadow-xl hover:shadow-primary-500/10 transition-all flex flex-col relative group overflow-hidden ${isSelected ? 'border-primary-500 ring-1 ring-primary-500' : 'border-slate-200 dark:border-slate-800 hover:border-primary-400'}`}>
+                    <div key={cv.pool_key} className={`bg-white dark:bg-slate-900 rounded-3xl border shadow-sm hover:shadow-xl hover:shadow-primary-500/10 transition-all flex flex-col relative group overflow-hidden ${isSelected ? 'border-primary-500 ring-1 ring-primary-500' : 'border-slate-200 dark:border-slate-800 hover:border-primary-400'}`}>
 
                         {/* Status & Options (Top bar) */}
                         <div className="p-4 pb-0 flex justify-between items-start z-10">
@@ -101,16 +73,20 @@ export default function CandidateGridView({ candidates, selectedIds, onToggleSel
                                                 <Eye className="w-4 h-4" /> Xem CV gốc
                                             </button>
                                         )}
-                                        <button onClick={() => { onViewSkills(cv); setOpenMenuId(null); }} className="w-full flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                        <button onClick={() => { onViewSkills(cv as unknown as CV); setOpenMenuId(null); }} className="w-full flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                                             <FileText className="w-4 h-4" /> Chi tiết Phân tích
                                         </button>
-                                        <button onClick={() => { handleBookmark(cv); setOpenMenuId(null); }} className={`w-full flex items-center gap-2 px-4 py-2 text-xs font-bold transition-colors ${savedProfileIds.includes(cv.owner_user_id || cv.id) ? 'text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
-                                            <Heart className={`w-4 h-4 ${savedProfileIds.includes(cv.owner_user_id || cv.id) ? 'fill-rose-500 text-rose-500' : 'text-slate-500'}`} /> {savedProfileIds.includes(cv.owner_user_id || cv.id) ? 'Đã lưu' : 'Lưu hồ sơ'}
+                                        <button onClick={() => { onEditLabels(cv); setOpenMenuId(null); }} className="w-full flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                            <Tag className="w-4 h-4 text-slate-500" /> Gắn nhãn / ghi chú
                                         </button>
-                                        <div className="h-px bg-slate-100 dark:bg-slate-800 my-1"></div>
-                                        <button onClick={() => { onDeleteCV(cv.id, cv.filename); setOpenMenuId(null); }} className="w-full flex items-center gap-2 px-4 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors">
-                                            <Trash2 className="w-4 h-4" /> Xóa vĩnh viễn
-                                        </button>
+                                        {cv.hr_cv_id && (
+                                            <>
+                                                <div className="h-px bg-slate-100 dark:bg-slate-800 my-1"></div>
+                                                <button onClick={() => { onDeleteCV(cv.hr_cv_id!, cv.filename); setOpenMenuId(null); }} className="w-full flex items-center gap-2 px-4 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors">
+                                                    <Trash2 className="w-4 h-4" /> {cv.sources.length > 1 ? 'Xóa bản HR tải lên' : 'Xóa vĩnh viễn'}
+                                                </button>
+                                            </>
+                                        )}
                                     </div>
                                 )}
                             </div>
@@ -130,6 +106,7 @@ export default function CandidateGridView({ candidates, selectedIds, onToggleSel
                             </div>
 
                             <h3 className="font-bold text-lg text-slate-800 dark:text-white line-clamp-1 w-full" title={cleanName}>{cleanName}</h3>
+                            <div className="mt-2 w-full"><PoolRowMeta row={cv} compact /></div>
 
                             {/* Liên hệ & Social */}
                             <div className="flex justify-center items-center gap-2 mt-2">
@@ -178,7 +155,7 @@ export default function CandidateGridView({ candidates, selectedIds, onToggleSel
                                     </span>
                                 ))}
                                 {skills.length > 4 && (
-                                    <span onClick={() => onViewSkills(cv)} className="px-2 py-1 bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 rounded-md text-[10px] font-bold border border-primary-200 dark:border-primary-500/20 cursor-pointer hover:bg-primary-100 transition-colors shadow-sm">
+                                    <span onClick={() => onViewSkills(cv as unknown as CV)} className="px-2 py-1 bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 rounded-md text-[10px] font-bold border border-primary-200 dark:border-primary-500/20 cursor-pointer hover:bg-primary-100 transition-colors shadow-sm">
                                         +{skills.length - 4}
                                     </span>
                                 )}

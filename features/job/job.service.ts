@@ -1,6 +1,42 @@
 import apiClient from '@/lib/api-client';
 import { Job, JobPayload } from '@/types';
 
+export type PublicJobsSort = 'newest' | 'oldest' | 'salary_high' | 'salary_low';
+
+export interface PublicJobsQuery {
+    page?: number;
+    page_size?: number;
+    q?: string;
+    status?: 'open' | 'closed' | 'expired';
+    industry?: string;
+    job_level?: string;
+    work_mode?: string;
+    employment_type?: string;
+    company_id?: string;
+    company?: string;
+    provinces?: string;
+    districts?: string;
+    wards?: string;
+    foreign?: string;
+    is_hot?: boolean;
+    /** 'negotiable' or 'min-max' in VND; '50000000-' has no upper bound. */
+    salary?: string;
+    /** 'none', 'intern', 'fresher' or 'min-max' years. */
+    experience?: string;
+    skills?: string;
+    /** Job id: jobs of the same company or industry, without that job. */
+    related_to?: string;
+    sort?: PublicJobsSort;
+}
+
+export interface PublicJobsPage {
+    items: Job[];
+    total: number;
+    page: number;
+    page_size: number;
+    total_pages: number;
+}
+
 export const jobService = {
     async assignJob(jobId: string, hrUserIds: string[]): Promise<{ status: string; message: string }> {
         const response = await apiClient.put(`/jobs/${jobId}/assign`, { hr_user_ids: hrUserIds });
@@ -8,7 +44,16 @@ export const jobService = {
     },
 
     /**
-     * Lấy danh sách tất cả chiến dịch tuyển dụng
+     * Số chiến dịch đang mở của cả công ty và giới hạn của gói (HR Member chỉ thấy job được giao
+     * nên không đếm được từ danh sách)
+     */
+    async getActiveJobQuota(): Promise<{ active_jobs: number; max_active_jobs: number }> {
+        const response = await apiClient.get('/jobs/quota/active');
+        return response.data;
+    },
+
+    /**
+     * Lấy danh sách chiến dịch: Owner thấy cả công ty, Member chỉ thấy job được giao
      */
     async getJobs(): Promise<Job[]> {
         const response = await apiClient.get<Job[]>('/jobs');
@@ -61,14 +106,15 @@ export const jobService = {
     },
 
     /**
-     * [PUBLIC] Lấy danh sách việc làm cho Khách vãng lai
+     * [PUBLIC] One page of public jobs. Filtering, sorting and paging run on the server
+     * (P3-1d); list-type filters are comma-separated, as in the /jobs page URL.
      */
-    async getPublicJobs(params?: { page?: number; page_size?: number; q?: string }): Promise<Job[]> {
-        const response = await apiClient.get<any>('/jobs/public/list', { params });
-        if (Array.isArray(response.data)) {
-            return response.data;
-        }
-        return response.data?.items || [];
+    async getPublicJobs(params: PublicJobsQuery = {}): Promise<PublicJobsPage> {
+        const clean = Object.fromEntries(
+            Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== '')
+        );
+        const response = await apiClient.get<PublicJobsPage>('/jobs/public/list', { params: clean });
+        return response.data;
     },
 
     /**

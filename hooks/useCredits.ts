@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useSubscription } from '@/hooks/useSubscription';
 import toast from 'react-hot-toast';
+import { tr } from '@/lib/i18n-label';
 
 export function useCredits() {
     const queryClient = useQueryClient();
@@ -11,14 +12,14 @@ export function useCredits() {
     const subscription = rawData?.data ?? rawData;
 
     // Trạm kiểm soát Client-side: Chặn bấm nút nếu không đủ tiền
-    const checkCredits = (cost: number, actionName: string = "Tính năng này") => {
+    const checkCredits = (cost: number, actionName: string = tr('common.credits.this_feature')) => {
         if (!subscription) return false;
 
         // Bỏ qua check cho Admin
         if (subscription.entity_type === 'admin') return true;
 
         if ((subscription.credits_remaining ?? 0) < cost) {
-            toast.error(`${actionName} yêu cầu ${cost} Credit AI. Số dư hiện tại không đủ, vui lòng nạp thêm!`, { duration: 4000 });
+            toast.error(tr('common.credits.insufficient', { action: actionName, cost }), { duration: 4000 });
             return false;
         }
         return true;

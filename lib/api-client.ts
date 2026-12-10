@@ -1,33 +1,24 @@
 import axios from 'axios';
-import Cookies from 'js-cookie';
 import toast from 'react-hot-toast';
-import { clearAllAuthData } from './auth-utils';
+import { clearAllAuthData, clearServerSession } from './auth-utils';
 import { ROUTES } from '../constants/routes';
+import { API_BASE_URL } from './api-base';
+import { tr } from './i18n-label';
 
+// SEC-03: same-origin calls through the Next.js proxy (proxy.ts). The session is the
+// backend's httpOnly cookie, sent by the browser automatically; no token is kept in JS.
 const apiClient = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1',
+    baseURL: API_BASE_URL,
     withCredentials: true,
     headers: {
         'Content-Type': 'application/json',
     },
 });
 
-// Request Interceptor: Tự động đính kèm token
-apiClient.interceptors.request.use(
-    (config) => {
-        const token = Cookies.get('token');
-        if (token && config.headers) {
-            config.headers.Authorization = `Bearer ${token}`;
-        }
-        return config;
-    },
-    (error) => Promise.reject(error)
-);
-
 // Response Interceptor: Xử lý lỗi toàn cục (Global Error Handling)
 apiClient.interceptors.response.use(
     (response) => response,
-    (error) => {
+    async (error) => {
         // Bỏ qua nếu là request từ Server Side (Next.js)
         if (typeof window === 'undefined') return Promise.reject(error);
 
@@ -40,31 +31,37 @@ apiClient.interceptors.response.use(
             : (Array.isArray(errorDetail) ? errorDetail[0]?.msg : null);
 
         if (status === 401) {
+            const url: string = error.config?.url || '';
+            const isLoginAttempt = ['/auth/login', '/auth/google', '/auth/linkedin'].some(p => url.includes(p));
             clearAllAuthData();
+            // A rejected session cookie (expired, revoked, issued before SEC-04) is httpOnly, so
+            // only the API can delete it. Without this, proxy.ts would keep sending the user
+            // from /login back to the dashboard.
+            if (!isLoginAttempt) await clearServerSession();
             // Bỏ qua chuyển hướng nếu đang kiểm tra phiên (/auth/me) hoặc người dùng đang ở các trang công khai (public)
-            const isAuthCheck = error.config?.url?.includes('/auth/me');
+            const isAuthCheck = url.includes('/auth/me');
             const pathname = window.location.pathname;
             const isProtectedPage = pathname.startsWith('/admin') || pathname.startsWith('/hr') || pathname.startsWith('/applicant');
 
             if (!isAuthCheck && isProtectedPage && !pathname.includes(ROUTES.LOGIN)) {
-                toast.error('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.');
+                toast.error(tr('common.api_errors.session_expired'));
                 window.location.href = ROUTES.LOGIN;
             }
         }
         else if (status === 403) {
-            toast.error(errorMessage || 'Từ chối truy cập: Bạn không có quyền thực hiện thao tác này.');
+            toast.error(errorMessage || tr('common.api_errors.forbidden'));
         }
         else if (status === 402) {
-            toast.error(errorMessage || 'Tài khoản không đủ Credit hoặc yêu cầu nâng cấp gói cước.');
+            toast.error(errorMessage || tr('common.api_errors.payment_required'));
         }
         else if (status === 429) {
-            toast.error('Bạn thao tác quá nhanh. Vui lòng đợi một lát.');
+            toast.error(tr('common.api_errors.too_many_requests'));
         }
         else if (status >= 500) {
-            toast.error('Lỗi máy chủ nội bộ. Vui lòng thử lại sau.');
+            toast.error(tr('common.api_errors.server_error'));
         }
         else if (!error.response) {
-            toast.error('Không thể kết nối đến máy chủ. Kiểm tra đường truyền mạng.');
+            toast.error(tr('common.api_errors.network_error'));
         }
 
         return Promise.reject(error);

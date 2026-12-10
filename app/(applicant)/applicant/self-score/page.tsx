@@ -1,23 +1,25 @@
 'use client';
 
 import { useState } from 'react';
-import { Bot, FileText, Briefcase, AlertTriangle, CheckCircle2, XCircle, ChevronDown, Award, Sparkles, Target, Zap, GraduationCap, Activity } from 'lucide-react';
-import toast from 'react-hot-toast';
+import { Bot, FileText, Briefcase, AlertTriangle, CheckCircle2, XCircle, ChevronDown, Award, Sparkles, Target, Zap, GraduationCap, Activity, ArrowDown, Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import toast from 'react-hot-toast';
 import { applicationService } from '@/features/application/application.service';
 import { useExploreJobs } from '@/features/application/useApplication';
-import { getScoreTheme, getPenaltyReasons } from '@/utils/score';
-import { useCredits } from '@/hooks/useCredits';
+import { getScoreTheme, getPenaltyReasons, hasRiskWarning } from '@/utils/score';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
+import { useCredits } from '@/hooks/useCredits';
 import ProFeatureLock from '@/components/shared/ProFeatureLock';
 import { ROUTES } from '@/constants/routes';
+import { AiMentorReview } from '@/types';
+import { useTranslation } from '@/store/useLanguageStore';
+
+const AI_MENTOR_COST = 1; // action_costs.APPLICANT_AI_CV_REVIEW
 
 export default function SelfScorePage() {
+    const { t } = useTranslation();
     const { jobs, cvLibrary: cvs, isLoading: isLoadingData } = useExploreJobs();
-    // Thay isPro bằng cờ feature và lấy thêm các hàm check/trừ credit
-    const { canUseAiCvReview, checkCredits, invalidateCredits } = useCredits();
-
     // Lấy thông tin gói cước để hiển thị chính xác hạn mức
     const { data: myPlanRes } = useSubscription();
     const { data: plansRes } = useSubscriptionPlans('applicant');
@@ -25,7 +27,8 @@ export default function SelfScorePage() {
     const currentPlan = plansRes?.data?.find((p: any) => p.plan_code === currentPlanCode);
     const maxScoresPerDay = currentPlan?.features?.max_self_scores_per_day || 3;
 
-    // Tìm gói cước linh hoạt để mở khóa AI Mentor (Không fix cứng tên gói)
+    // AI Mentor: mở theo cờ gói can_use_ai_cv_review, mỗi lần gọi mới trừ credit
+    const { canUseAiCvReview, checkCredits, invalidateCredits } = useCredits();
     const unlockPlan = plansRes?.data?.find((p: any) => p.features?.can_use_ai_cv_review);
     const unlockPlanName = unlockPlan?.name ? unlockPlan.name.replace('App ', '') : 'Plus';
 
@@ -33,24 +36,53 @@ export default function SelfScorePage() {
     const [selectedCv, setSelectedCv] = useState('');
     const [isScoring, setIsScoring] = useState(false);
     const [result, setResult] = useState<any>(null);
+    const [fraudAnalysis, setFraudAnalysis] = useState<any>(null);
+    // Cặp Job + CV của lần chấm gần nhất: AI Mentor phân tích đúng cặp này dù người dùng đổi lựa chọn sau đó
+    const [scoredPair, setScoredPair] = useState<{ jobId: string; cvId: string } | null>(null);
+    const [mentor, setMentor] = useState<AiMentorReview | null>(null);
+    const [isMentorLoading, setIsMentorLoading] = useState(false);
+
+    const handleMentor = async () => {
+        if (!scoredPair || isMentorLoading) return;
+        if (mentor === null && !checkCredits(AI_MENTOR_COST, 'AI Mentor')) return;
+        setIsMentorLoading(true);
+        try {
+            const res = await applicationService.aiMentor(scoredPair.jobId, scoredPair.cvId);
+            setMentor(res.data);
+            if (res.credits_charged > 0) {
+                invalidateCredits();
+                toast.success(t('applicant.self_score.mentor_done', { credits: res.credits_charged }));
+            } else {
+                toast.success(t('applicant.self_score.mentor_reopened'));
+            }
+        } catch (error: any) {
+            toast.error(error.response?.data?.detail || t('applicant.self_score.mentor_busy'));
+        } finally {
+            setIsMentorLoading(false);
+        }
+    };
 
     const handleScore = async () => {
         if (!selectedJob || !selectedCv) {
-            toast.error('Vui lòng chọn cả Job và CV!');
+            toast.error(t('applicant.self_score.select_both'));
             return;
         }
 
         setIsScoring(true);
         setResult(null);
+        setFraudAnalysis(null);
+        setMentor(null);
+        setScoredPair({ jobId: selectedJob, cvId: selectedCv });
         try {
-            const aiScore = await applicationService.selfScore(selectedJob, selectedCv);
+            const { ai_score: aiScore, fraud_analysis } = await applicationService.selfScore(selectedJob, selectedCv);
             setTimeout(() => {
                 setResult(aiScore);
+                setFraudAnalysis(fraud_analysis);
                 setIsScoring(false);
-                toast.success('Phân tích hoàn tất!');
+                toast.success(t('applicant.self_score.done'));
             }, 1500);
         } catch (error: any) {
-            toast.error(error.response?.data?.detail || 'Lỗi khi chấm điểm. Vui lòng thử lại sau.');
+            toast.error(error.response?.data?.detail || t('applicant.self_score.score_error'));
             setIsScoring(false);
         }
     };
@@ -76,17 +108,17 @@ export default function SelfScorePage() {
             {/* Header & Hạn mức (Quota) */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm mb-10">
                 <div className="flex-1">
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Tự đánh giá năng lực</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Sử dụng trí tuệ nhân tạo để đối chiếu CV của bạn với JD. Phân tích điểm mạnh, yếu và khả năng trúng tuyển.</p>
+                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">{t('applicant.self_score.title')}</h1>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t('applicant.self_score.subtitle')}</p>
                 </div>
                 <div className="shrink-0 bg-info-50 dark:bg-info-500/10 border border-info-100 dark:border-info-500/20 p-3 rounded-2xl flex items-center gap-4 transition-colors">
                     <div className="w-10 h-10 bg-info-100 dark:bg-info-500/20 text-info-600 dark:text-info-500 flex items-center justify-center rounded-xl">
                         <Activity className="w-5 h-5" />
                     </div>
                     <div>
-                        <p className="text-[10px] font-bold text-info-600 dark:text-info-500 uppercase tracking-wider mb-0.5">Hạn mức theo gói</p>
+                        <p className="text-[10px] font-bold text-info-600 dark:text-info-500 uppercase tracking-wider mb-0.5">{t('applicant.self_score.quota_label')}</p>
                         <p className="text-sm font-black text-info-700 dark:text-info-100">
-                            {maxScoresPerDay} lượt / ngày <span className="text-[10px] font-bold text-info-600 dark:text-info-500 ml-1 uppercase">(Reset 00:00)</span>
+                            {t('applicant.self_score.per_day', { count: maxScoresPerDay })} <span className="text-[10px] font-bold text-info-600 dark:text-info-500 ml-1 uppercase">(Reset 00:00)</span>
                         </p>
                     </div>
                 </div>
@@ -100,14 +132,14 @@ export default function SelfScorePage() {
                     <div className="space-y-6 flex-1 flex flex-col">
                         <div className="space-y-3">
                             <label className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-                                <Briefcase className="w-4 h-4 text-primary-500" /> 1. Chọn vị trí muốn ứng tuyển
+                                <Briefcase className="w-4 h-4 text-primary-500" /> {t('applicant.self_score.step_job')}
                             </label>
                             <div className="relative">
                                 <select
                                     value={selectedJob} onChange={e => setSelectedJob(e.target.value)}
                                     className="w-full pl-4 pr-10 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 text-sm font-semibold text-slate-700 dark:text-slate-200 appearance-none cursor-pointer transition-all"
                                 >
-                                    <option value="" disabled>Vui lòng chọn vị trí</option>
+                                    <option value="" disabled>{t('applicant.self_score.select_job')}</option>
                                     {jobs.map(j => (
                                         <option key={j.id} value={j.id}>{j.title} ({j.company_name})</option>
                                     ))}
@@ -120,14 +152,14 @@ export default function SelfScorePage() {
 
                         <div className="space-y-3">
                             <label className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-                                <FileText className="w-4 h-4 text-primary-500" /> 2. Chọn CV từ Thư viện
+                                <FileText className="w-4 h-4 text-primary-500" /> {t('applicant.self_score.step_cv')}
                             </label>
                             <div className="relative">
                                 <select
                                     value={selectedCv} onChange={e => setSelectedCv(e.target.value)}
                                     className="w-full pl-4 pr-10 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 text-sm font-semibold text-slate-700 dark:text-slate-200 appearance-none cursor-pointer transition-all"
                                 >
-                                    <option value="" disabled>Vui lòng chọn CV</option>
+                                    <option value="" disabled>{t('applicant.self_score.select_cv')}</option>
                                     {cvs.map(c => (
                                         <option key={c.id} value={c.id}>{c.display_name || c.filename}</option>
                                     ))}
@@ -147,11 +179,10 @@ export default function SelfScorePage() {
 
                                     <div>
                                         <p className="text-sm font-black text-slate-800 dark:text-white mb-1">
-                                            AI sẽ đánh giá những gì?
+                                            {t('applicant.self_score.what_title')}
                                         </p>
                                         <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                                            Độ khớp kỹ năng, kinh nghiệm, học vấn, mức độ phù hợp ngữ nghĩa
-                                            và các dấu hiệu bất thường trong CV.
+                                            {t('applicant.self_score.what_desc')}
                                         </p>
                                     </div>
                                 </div>
@@ -159,10 +190,10 @@ export default function SelfScorePage() {
 
                             <div className="flex items-center justify-between px-1">
                                 <span className="text-xs font-semibold text-slate-400">
-                                    Còn lại hôm nay
+                                    {t('applicant.self_score.left_today')}
                                 </span>
                                 <span className="text-xs font-black text-primary-600 dark:text-primary-400">
-                                    {maxScoresPerDay} lượt
+                                    {t('applicant.self_score.turns', { count: maxScoresPerDay })}
                                 </span>
                             </div>
 
@@ -174,12 +205,12 @@ export default function SelfScorePage() {
                                 {isScoring ? (
                                     <>
                                         <div className="animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full" />
-                                        Đang phân tích...
+                                        {t('applicant.self_score.analyzing')}
                                     </>
                                 ) : (
                                     <>
                                         <Sparkles className="w-5 h-5" />
-                                        Bắt đầu phân tích AI
+                                        {t('applicant.self_score.start')}
                                     </>
                                 )}
                             </button>
@@ -195,8 +226,8 @@ export default function SelfScorePage() {
                                 <div className="absolute inset-0 bg-primary-500/10 blur-xl rounded-full"></div>
                                 <Bot className="w-full h-full text-slate-300 dark:text-slate-700 relative z-10" strokeWidth={1} />
                             </div>
-                            <h3 className="text-xl font-bold text-slate-700 dark:text-slate-200 mb-2">Chưa có dữ liệu phân tích</h3>
-                            <p className="text-slate-500 font-medium max-w-sm mx-auto">Hãy chọn việc làm và CV ở cột bên trái, sau đó nhấn "Bắt đầu phân tích" để AI thực hiện công việc của mình.</p>
+                            <h3 className="text-xl font-bold text-slate-700 dark:text-slate-200 mb-2">{t('applicant.self_score.empty_title')}</h3>
+                            <p className="text-slate-500 font-medium max-w-sm mx-auto">{t('applicant.self_score.empty_desc')}</p>
                         </div>
                     )}
 
@@ -220,8 +251,8 @@ export default function SelfScorePage() {
                                 </div>
                             </div>
 
-                            <h3 className="text-xl font-bold text-slate-800 dark:text-white mt-10 mb-2">Đang phân tích dữ liệu...</h3>
-                            <p className="text-slate-500 font-medium">AI đang trích xuất ngữ nghĩa và đối chiếu kỹ năng.</p>
+                            <h3 className="text-xl font-bold text-slate-800 dark:text-white mt-10 mb-2">{t('applicant.self_score.scanning_title')}</h3>
+                            <p className="text-slate-500 font-medium">{t('applicant.self_score.scanning_desc')}</p>
                         </div>
                     )}
 
@@ -235,7 +266,7 @@ export default function SelfScorePage() {
 
                                 <div className="flex items-center gap-2 mb-8 justify-center pb-6 border-b border-slate-100 dark:border-slate-800">
                                     <Award className={`w-6 h-6 ${theme.ring}`} />
-                                    <h3 className="text-2xl font-black text-slate-900 dark:text-white">Báo Cáo Phân Tích</h3>
+                                    <h3 className="text-2xl font-black text-slate-900 dark:text-white">{t('applicant.self_score.report_title')}</h3>
                                 </div>
 
                                 {/* Khối Gauge & Các chỉ số */}
@@ -261,10 +292,10 @@ export default function SelfScorePage() {
                                     </div>
 
                                     <div className="w-full max-w-sm space-y-3">
-                                        <ScoreRow icon={Target} label="Kỹ năng chuyên môn" score={breakdown.skills_score} colorClass="text-info-600 bg-info-100" />
-                                        <ScoreRow icon={Zap} label="Độ khớp Ngữ nghĩa (AI)" score={breakdown.nlp_score} colorClass="text-primary-600 bg-primary-100" />
-                                        <ScoreRow icon={Briefcase} label="Kinh nghiệm làm việc" score={breakdown.experience_score} colorClass="text-warning-600 bg-warning-100" />
-                                        <ScoreRow icon={GraduationCap} label="Trình độ Học vấn" score={breakdown.education_score} colorClass="text-success-600 bg-success-100" />
+                                        <ScoreRow icon={Target} label={t('applicant.self_score.row_skills')} score={breakdown.skills_score} colorClass="text-info-600 bg-info-100" />
+                                        <ScoreRow icon={Zap} label={t('applicant.self_score.row_semantic')} score={breakdown.nlp_score} colorClass="text-primary-600 bg-primary-100" />
+                                        <ScoreRow icon={Briefcase} label={t('applicant.self_score.row_experience')} score={breakdown.experience_score} colorClass="text-warning-600 bg-warning-100" />
+                                        <ScoreRow icon={GraduationCap} label={t('applicant.self_score.row_education')} score={breakdown.education_score} colorClass="text-success-600 bg-success-100" />
                                     </div>
                                 </div>
 
@@ -273,7 +304,7 @@ export default function SelfScorePage() {
                                     <div className="flex items-center gap-2 mb-4 border-b border-slate-100 dark:border-slate-800 pb-2">
                                         <Target className="w-5 h-5 text-primary-500" />
                                         <h4 className="text-base font-black uppercase tracking-wider text-slate-800 dark:text-white">
-                                            Đối chiếu với JD (Yêu cầu công việc)
+                                            {t('applicant.self_score.jd_compare')}
                                         </h4>
                                     </div>
                                     
@@ -290,18 +321,18 @@ export default function SelfScorePage() {
                                                                 <span className="font-bold text-base text-slate-800 dark:text-white">{s.skill}</span>
                                                                 {s.is_knockout && (
                                                                     <span className="px-2 py-0.5 rounded text-[10px] uppercase font-black bg-error-100 text-error-700 dark:bg-error-500/20 dark:text-error-400">
-                                                                        Bắt buộc
+                                                                        {t('applicant.self_score.required')}
                                                                     </span>
                                                                 )}
                                                                 {!s.matched && (
                                                                     <span className="px-2 py-0.5 rounded text-[10px] uppercase font-black bg-error-100 text-error-700 dark:bg-error-500/20 dark:text-error-400">
-                                                                        Chưa có
+                                                                        {t('applicant.self_score.missing')}
                                                                     </span>
                                                                 )}
                                                             </div>
                                                             {s.years_experience > 0 && (
                                                                 <p className="text-sm font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
-                                                                    Phát hiện KN: {s.years_experience} năm
+                                                                    {t('applicant.self_score.detected_years', { years: s.years_experience })}
                                                                 </p>
                                                             )}
                                                         </div>
@@ -309,7 +340,7 @@ export default function SelfScorePage() {
                                                     
                                                     {s.matched && s.confidence > 0 && (
                                                         <div className="shrink-0 text-right sm:text-center px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-sm">
-                                                            <p className="text-[10px] font-bold text-slate-400 uppercase">Độ tin cậy</p>
+                                                            <p className="text-[10px] font-bold text-slate-400 uppercase">{t('applicant.self_score.confidence')}</p>
                                                             <p className="text-sm font-black text-success-600 dark:text-success-400">{Math.round(s.confidence * 100)}%</p>
                                                         </div>
                                                     )}
@@ -318,77 +349,89 @@ export default function SelfScorePage() {
                                         </div>
                                     ) : (
                                         <div className="rounded-2xl border border-dashed border-slate-200 dark:border-slate-700 py-12 text-center text-sm font-medium text-slate-500 bg-slate-50 dark:bg-slate-800/50">
-                                            Chưa có đánh giá kỹ năng cho JD này.
+                                            {t('applicant.self_score.no_skills')}
                                         </div>
                                     )}
                                 </div>
 
                                 {/* Cảnh báo Penalty (Luôn hiển thị) */}
-                                {(breakdown.penalty_score > 0 || (breakdown.fraud_analysis?.reasons && breakdown.fraud_analysis.reasons.length > 0)) && (
+                                {hasRiskWarning({ fraud_analysis: fraudAnalysis }, breakdown) && (
                                     <div className="p-4 bg-error-50 dark:bg-error-900/20 border border-error-200 dark:border-error-800/50 rounded-2xl flex items-start gap-3">
                                         <AlertTriangle className="w-5 h-5 text-error-500 shrink-0 mt-0.5" />
                                         <div>
                                             <p className="text-sm font-bold text-error-700 dark:text-error-400 mb-1">
-                                                Cảnh báo rủi ro: Bị trừ {breakdown.penalty_score} điểm.
+                                                {t('applicant.self_score.risk_warning', { points: breakdown.penalty_score })}
                                             </p>
                                             <p className="text-xs font-medium text-error-600 dark:text-error-500 leading-relaxed">
-                                                {getPenaltyReasons({}, breakdown, result) || 'Hệ thống phát hiện dấu hiệu bất thường trong CV của bạn (vd: Font chữ ẩn, màu nền trùng lặp).'}
+                                                {getPenaltyReasons({ fraud_analysis: fraudAnalysis }, breakdown, result) || t('applicant.self_score.risk_default')}
                                             </p>
                                         </div>
                                     </div>
                                 )}
 
-                                {/* Khu vực AI Mentor (Mồi nhử bị làm mờ nếu không có cờ canUseAiCvReview) */}
+                                {/* AI Mentor: gợi ý viết lại câu văn trong CV theo JD */}
                                 <div className="relative mt-8">
                                     {!canUseAiCvReview && (
                                         <ProFeatureLock
-                                            title="Mở khóa AI Mentor"
-                                            description={`Biết điểm yếu là chưa đủ. Nâng cấp gói ${unlockPlanName} để AI hướng dẫn bạn cách viết lại từng câu chữ, chèn keyword chuẩn ATS và tăng 80% tỷ lệ trúng tuyển.`}
+                                            title={t('applicant.self_score.mentor_lock_title')}
+                                            description={t('applicant.self_score.mentor_lock_desc', { plan: unlockPlanName, cost: AI_MENTOR_COST })}
                                             requiredTierName={unlockPlanName}
                                             requiredTierLevel={unlockPlan?.tier_level || 1}
                                         />
                                     )}
 
-                                    <div className={`bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 ${!canUseAiCvReview ? 'filter blur-[6px] pointer-events-none select-none opacity-40' : ''}`}>
-                                        <div className="flex items-center justify-between mb-4">
+                                    <div className={`bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 ${!canUseAiCvReview ? 'filter blur-[6px] pointer-events-none select-none opacity-40 min-h-60' : ''}`}>
+                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                                             <h4 className="text-lg font-black flex items-center gap-2 text-primary-600 dark:text-primary-400">
-                                                <Bot className="w-6 h-6" /> AI Mentor: Hướng dẫn khắc phục chi tiết
+                                                <Bot className="w-6 h-6" /> {t('applicant.self_score.mentor_title')}
                                             </h4>
-                                            {/* Nút chuẩn bị cho luồng API thực tế (Trừ Credit) */}
-                                            {canUseAiCvReview && (
+                                            {canUseAiCvReview && !mentor && (
                                                 <button
-                                                    onClick={() => {
-                                                        // Tạm thời mô phỏng check credit, giả sử cost = 1
-                                                        if (checkCredits(1, 'AI Mentor - Sửa lỗi CV')) {
-                                                            toast.success('Hợp lệ! Chức năng gọi API AI Mentor đang được tích hợp.');
-                                                            // Sau này gọi API xong nhớ gọi: invalidateCredits();
-                                                        }
-                                                    }}
-                                                    className="px-4 py-1.5 text-xs font-bold text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
+                                                    onClick={handleMentor}
+                                                    disabled={isMentorLoading || !scoredPair}
+                                                    className="px-4 py-1.5 text-xs font-bold text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-60 rounded-lg shadow-sm flex items-center gap-1.5 transition-colors w-fit"
                                                 >
-                                                    <Sparkles className="w-3.5 h-3.5" /> Nhận phân tích chuyên sâu (1 Credit)
+                                                    {isMentorLoading
+                                                        ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> {t('applicant.self_score.analyzing')}</>
+                                                        : <><Sparkles className="w-3.5 h-3.5" /> {t('applicant.self_score.mentor_get', { cost: AI_MENTOR_COST })}</>}
                                                 </button>
                                             )}
                                         </div>
 
-                                        <div className="space-y-4">
-                                            <div className="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
-                                                <p className="font-bold text-sm text-slate-800 dark:text-white mb-2 flex items-center gap-2">
-                                                    <Sparkles className="w-4 h-4 text-amber-500" /> Tối ưu hóa Mô tả kinh nghiệm
-                                                </p>
-                                                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                                    Thay vì viết chung chung, hãy sử dụng cấu trúc [Hành động] + [Kết quả] + [Công cụ]. Ví dụ: "Sử dụng ReactJS để tối ưu hóa hiệu suất ứng dụng, giảm 30% thời gian tải trang."
-                                                </p>
+                                        {!mentor ? (
+                                            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                                {t('applicant.self_score.mentor_intro')}
+                                            </p>
+                                        ) : (
+                                            <div className="space-y-4">
+                                                {mentor.summary && (
+                                                    <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{mentor.summary}</p>
+                                                )}
+
+                                                {mentor.missing_skills?.length > 0 && (
+                                                    <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+                                                        <span className="font-bold">{t('applicant.self_score.mentor_missing')}</span> {mentor.missing_skills.join(', ')}.
+                                                        {' '}{t('applicant.self_score.mentor_missing_note')}
+                                                    </div>
+                                                )}
+
+                                                {mentor.suggestions.map((s, idx) => (
+                                                    <div key={idx} className="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                                                        <p className="text-sm text-slate-500 dark:text-slate-400 line-through decoration-red-400/70">{s.original}</p>
+                                                        <ArrowDown className="w-4 h-4 text-slate-400" />
+                                                        <p className="text-sm font-semibold text-success-700 dark:text-success-400">{s.rewrite}</p>
+                                                        {s.issue && <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{t('applicant.self_score.why', { issue: s.issue })}</p>}
+                                                        {s.jd_keywords?.length > 0 && (
+                                                            <div className="flex flex-wrap gap-1.5 pt-1">
+                                                                {s.jd_keywords.map(k => (
+                                                                    <span key={k} className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300">{k}</span>
+                                                                ))}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                ))}
                                             </div>
-                                            <div className="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
-                                                <p className="font-bold text-sm text-slate-800 dark:text-white mb-2 flex items-center gap-2">
-                                                    <Sparkles className="w-4 h-4 text-amber-500" /> Bổ sung Keyword chuẩn ATS
-                                                </p>
-                                                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                                    Hệ thống nhận thấy bạn đang thiếu các keyword quan trọng mà JD yêu cầu. Khuyến nghị chèn thêm các từ khóa: <strong className="text-slate-800 dark:text-white">Microservices, Docker, CI/CD</strong> vào phần kỹ năng chuyên môn.
-                                                </p>
-                                            </div>
-                                        </div>
+                                        )}
                                     </div>
                                 </div>
                             </div>
@@ -397,20 +440,19 @@ export default function SelfScorePage() {
                 </div>
             </div>
 
-            {/* BANNER MỒI NHỬ GLOBAL (Chỉ hiển thị khi người dùng không có cờ canUseAiCvReview, xuất hiện kể cả khi chưa chấm điểm) */}
+            {/* Lời mời nâng cấp cho gói chưa mở AI Mentor (hiện cả khi chưa chấm điểm) */}
             {!canUseAiCvReview && (
-                <div className="mt-8 bg-white dark:bg-slate-900 rounded-3xl p-8 border border-primary-200 dark:border-primary-800/50 shadow-sm hover:shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 transition-colors">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+                <div className="mt-8 bg-white dark:bg-slate-900 rounded-3xl p-8 border border-primary-200 dark:border-primary-800/50 shadow-sm relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 transition-colors">
                     <div className="relative z-10">
                         <h3 className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-2 mb-2">
-                            <Sparkles className="w-6 h-6 text-warning-500" /> Mở khóa AI Mentor: Sửa CV theo thời gian thực
+                            <Sparkles className="w-6 h-6 text-warning-500" /> {t('applicant.self_score.upsell_title')}
                         </h3>
                         <p className="text-slate-600 dark:text-slate-400 text-sm max-w-2xl">
-                            Khám phá tiềm năng trúng tuyển của bạn. Nâng cấp gói <strong className="text-slate-800 dark:text-slate-200">{unlockPlanName}</strong> để AI phân tích chuyên sâu từng câu chữ, gợi ý cách viết lại và chèn keyword chuẩn ATS giúp tăng 80% cơ hội qua vòng hồ sơ.
+                            {t('applicant.self_score.upsell_before')}<strong className="text-slate-800 dark:text-slate-200">{unlockPlanName}</strong>{t('applicant.self_score.upsell_after')}
                         </p>
                     </div>
                     <Link href={ROUTES.APPLICANT_BILLING} className="relative z-10 shrink-0 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl shadow-md shadow-primary-500/20 transition-all">
-                        Nâng cấp ngay
+                        {t('applicant.self_score.upgrade_now')}
                     </Link>
                 </div>
             )}

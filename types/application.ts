@@ -137,3 +137,17 @@ export interface Notification {
     created_at: string;
     read_at?: string;
 }
+/** AI Mentor (POST /apply/ai-mentor): rewrite suggestions for CV sentences, for one job. */
+export interface AiMentorSuggestion {
+    original: string;      // sentence quoted verbatim from the CV (checked by the backend)
+    issue: string;
+    rewrite: string;       // "[X]" marks a figure the candidate must fill in
+    jd_keywords: string[];
+}
+
+export interface AiMentorReview {
+    summary: string;
+    suggestions: AiMentorSuggestion[];
+    missing_skills: string[]; // JD skills not found in the CV (computed by code, not by the LLM)
+    created_at?: string;
+}

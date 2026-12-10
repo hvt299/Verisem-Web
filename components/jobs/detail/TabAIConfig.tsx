@@ -4,6 +4,7 @@ import { BrainCircuit, GraduationCap, Zap, CheckCircle2, User, Star, Lock } from
 import { Job } from '@/types';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
+import { useIndustryWeights } from '@/hooks/useIndustryWeights';
 import { getTierBadgeConfig } from '@/utils/tier-colors';
 import Link from 'next/link';
 import { ROUTES } from '@/constants/routes';
@@ -26,13 +27,19 @@ export default function TabAIConfig({ jobInfo }: TabAIConfigProps) {
     const unlockTierConfig = getTierBadgeConfig(unlockPlan?.tier_level || 3);
     const userPlanColor = getTierBadgeConfig(currentPlan?.tier_level || 0);
 
+    const { data: industryWeights } = useIndustryWeights();
+
     if (!jobInfo) return null;
 
+    // Same order as the engine (nlp_engine.score_cv): the job's own weights if it has them,
+    // otherwise the profile of its industry, otherwise "default" (COR-14). `??` keeps a 0 weight.
+    const sw = jobInfo.score_weights;
+    const profile = industryWeights?.[jobInfo.industry?.toLowerCase() || ''] ?? industryWeights?.default ?? [0.4, 0.3, 0.2, 0.1];
     const aiWeights = {
-        skills: Math.round((jobInfo.score_weights?.skills_weight || 0.4) * 100),
-        nlp: Math.round((jobInfo.score_weights?.nlp_weight || 0.3) * 100),
-        experience: Math.round((jobInfo.score_weights?.experience_weight || 0.2) * 100),
-        education: Math.round((jobInfo.score_weights?.education_weight || 0.1) * 100),
+        skills: Math.round((sw?.skills_weight ?? profile[0]) * 100),
+        nlp: Math.round((sw?.nlp_weight ?? profile[1]) * 100),
+        experience: Math.round((sw?.experience_weight ?? profile[2]) * 100),
+        education: Math.round((sw?.education_weight ?? profile[3]) * 100),
     };
 
     return (

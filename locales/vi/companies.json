@@ -105,5 +105,40 @@
     "social_media": "Mạng xã hội"
   },
   "title_prefix": "Khám phá",
-  "title_highlight": "doanh nghiệp hàng đầu"
+  "title_highlight": "doanh nghiệp hàng đầu",
+  "anonymous": "Công ty Ẩn danh",
+  "filters": {
+    "clear_count": "Xóa ({count}) bộ lọc"
+  },
+  "reviews": {
+    "title": "Đánh giá từ ứng viên",
+    "subtitle": "Về trải nghiệm tuyển dụng, chỉ từ ứng viên đã phỏng vấn hoặc nhận kết quả tại công ty",
+    "count": "{count} đánh giá",
+    "none": "Chưa có đánh giá nào.",
+    "verified": "Ứng viên đã xác minh",
+    "verified_hint": "Đã ứng tuyển và đi đến vòng phỏng vấn hoặc nhận kết quả tại công ty này",
+    "anonymous": "Ẩn danh",
+    "rule": "Chỉ ứng viên đã tham gia phỏng vấn hoặc đã nhận kết quả tuyển dụng của công ty mới đánh giá được. Đánh giá luôn hiển thị ẩn danh.",
+    "write": "Viết đánh giá",
+    "edit": "Sửa đánh giá",
+    "delete": "Xóa",
+    "delete_confirm": "Xóa đánh giá của bạn?",
+    "your_review": "Đánh giá của bạn",
+    "rating": "Số sao",
+    "comment_placeholder": "Chia sẻ về quy trình: lịch hẹn, cách phỏng vấn, thời gian phản hồi... (không bắt buộc)",
+    "save": "Gửi đánh giá",
+    "cancel": "Hủy",
+    "saved": "Đã lưu đánh giá",
+    "deleted": "Đã xóa đánh giá",
+    "error": "Không lưu được đánh giá",
+    "pick_rating": "Vui lòng chọn số sao",
+    "reply_label": "Phản hồi từ công ty",
+    "reply": "Trả lời",
+    "reply_placeholder": "Phản hồi công khai của công ty",
+    "reply_save": "Lưu phản hồi",
+    "reply_saved": "Đã lưu phản hồi",
+    "show_more": "Xem thêm đánh giá",
+    "edited": "đã sửa",
+    "report": "Báo cáo đánh giá"
+  }
 }

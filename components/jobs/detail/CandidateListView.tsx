@@ -1,9 +1,10 @@
 'use client';
 
-import { Mail, Phone, Clock, Lightbulb, AlertTriangle, Sparkles, MailOpen, Eye, FileText, Trash2 } from 'lucide-react';
-import { ApplicationStatus } from '@/types';
-import { APPLICATION_STATUS_CONFIG } from "@/constants/application.constants";
-import { getPenaltyReasons, getScoreTheme, getSubScoreClass } from '@/utils/score';
+import { Mail, Phone, Clock, Lightbulb, AlertTriangle, Sparkles, MailOpen, Eye, FileText, Trash2, CalendarClock } from 'lucide-react';
+import { ApplicationStatus, UserRole } from '@/types';
+import { APPLICATION_STATUS_CONFIG, nextStatuses } from "@/constants/application.constants";
+import { useAuthStore } from '@/store/useAuthStore';
+import { getPenaltyReasons, getScoreTheme, getSubScoreClass, hasRiskWarning } from '@/utils/score';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { getTierBadgeConfig } from '@/utils/tier-colors';
 
@@ -12,6 +13,7 @@ interface CandidateListViewProps {
     expandedInsights: Record<string, boolean>;
     isGeneratingInterview: string | null;
     onStatusChange: (id: string, status: string, cv: any) => void;
+    onOpenRounds: (cv: any) => void;
     onToggleView: (cv: any) => void;
     onViewCV: (cv: any) => void;
     onAddNote: (id: string) => void;
@@ -21,7 +23,8 @@ interface CandidateListViewProps {
     onGenerateQuestions: (cv: any) => void;
 }
 
-export default function CandidateListView({ candidates, expandedInsights, isGeneratingInterview, onStatusChange, onToggleView, onViewCV, onAddNote, onRemoveFromJob, onToggleInsightExpand, onViewSkills, onGenerateQuestions }: CandidateListViewProps) {
+export default function CandidateListView({ candidates, expandedInsights, isGeneratingInterview, onStatusChange, onToggleView, onViewCV, onAddNote, onRemoveFromJob, onToggleInsightExpand, onViewSkills, onGenerateQuestions, onOpenRounds }: CandidateListViewProps) {
+    const isOwner = useAuthStore(s => s.user?.role) === UserRole.HR_OWNER;
     const { data: plansRes } = useSubscriptionPlans('hr');
     const unlockInterviewPlan = plansRes?.data?.find((p: any) => p.tier_level >= 2);
     const unlockInterviewPlanName = unlockInterviewPlan?.name || 'Pro';
@@ -123,7 +126,7 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                         </div>
                                     )}
 
-                                    {(breakdown.penalty_score > 0 || (breakdown.fraud_analysis?.reasons && breakdown.fraud_analysis.reasons.length > 0)) && (
+                                    {hasRiskWarning(cInfo, breakdown) && (
                                         <div className="bg-rose-50 dark:bg-rose-900/20 p-2.5 rounded-lg border border-rose-100 dark:border-rose-800 flex items-start gap-2 mt-2">
                                             <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                                             <p className="text-[10px] text-rose-600 dark:text-rose-400 leading-relaxed">
@@ -151,7 +154,7 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                             {/* CỘT 3: ACTIONS & STATUS */}
                             <div className="xl:col-span-2 flex flex-row xl:flex-col justify-between items-center xl:items-end border-t xl:border-t-0 xl:border-l border-slate-100 dark:border-slate-700 pt-4 xl:pt-0 xl:pl-6 h-full w-full">
                                 <select className={`w-1/2 xl:w-full text-xs font-bold px-3 py-2 rounded-xl outline-none cursor-pointer text-center transition-colors ${APPLICATION_STATUS_CONFIG[cv.status as ApplicationStatus]?.color || 'bg-slate-100 text-slate-700'}`} value={cv.status || ApplicationStatus.NEW} onChange={(e) => onStatusChange(cv.id, e.target.value, cv)}>
-                                    {Object.values(APPLICATION_STATUS_CONFIG).map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+                                    {Object.values(APPLICATION_STATUS_CONFIG).filter(s => s.id === (cv.status || ApplicationStatus.NEW) || nextStatuses(cv.status, isOwner).includes(s.id)).map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
                                 </select>
 
                                 <div className="flex items-center gap-1 mt-0 xl:mt-auto">
@@ -161,6 +164,10 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
 
                                     <button onClick={() => onViewCV(cv)} className="p-2 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/30 rounded-lg transition-colors" title="Mở xem CV gốc">
                                         <Eye className="w-4 h-4" />
+                                    </button>
+
+                                    <button onClick={() => onOpenRounds(cv)} className="p-2 text-slate-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-500/10 rounded-lg transition-colors" title="Lịch phỏng vấn">
+                                        <CalendarClock className="w-4 h-4" />
                                     </button>
 
                                     <button onClick={() => onAddNote(cv.id)} className="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-500/10 rounded-lg transition-colors relative" title="Ghi chú nội bộ">

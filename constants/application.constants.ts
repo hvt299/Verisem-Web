@@ -106,3 +106,28 @@ export const NOTIFICATION_CONFIG: Record<string, any> = {
         color: 'text-warning-600 bg-warning-50 dark:text-warning-400 dark:bg-warning-500/10',
     },
 };
+
+/**
+ * Chuyển trạng thái hợp lệ (P3 nhóm 3, khớp app/services/application_workflow.py ở backend).
+ * Trúng tuyển, Từ chối, Đã rút là trạng thái kết thúc: chỉ Owner mở lại được, và chỉ về "Đang xem xét".
+ * "Đã rút" chỉ ứng viên tự đặt.
+ */
+export const STATUS_TRANSITIONS: Record<string, string[]> = {
+    [ApplicationStatus.NEW]: [ApplicationStatus.REVIEWING, ApplicationStatus.INTERVIEW, ApplicationStatus.REJECTED],
+    [ApplicationStatus.REVIEWING]: [ApplicationStatus.INTERVIEW, ApplicationStatus.OFFERED, ApplicationStatus.REJECTED],
+    [ApplicationStatus.INTERVIEW]: [ApplicationStatus.REVIEWING, ApplicationStatus.OFFERED, ApplicationStatus.HIRED, ApplicationStatus.REJECTED],
+    [ApplicationStatus.OFFERED]: [ApplicationStatus.HIRED, ApplicationStatus.REJECTED],
+    [ApplicationStatus.EXPIRED]: [ApplicationStatus.REVIEWING, ApplicationStatus.REJECTED],
+    [ApplicationStatus.HIRED]: [],
+    [ApplicationStatus.REJECTED]: [],
+    [ApplicationStatus.WITHDRAWN]: [],
+};
+
+const FINAL_STATUSES: string[] = [ApplicationStatus.HIRED, ApplicationStatus.REJECTED, ApplicationStatus.WITHDRAWN];
+
+export function nextStatuses(current: string | undefined, isOwner: boolean): string[] {
+    const from = current || ApplicationStatus.NEW;
+    const next = [...(STATUS_TRANSITIONS[from] || [])];
+    if (isOwner && FINAL_STATUSES.includes(from)) next.push(ApplicationStatus.REVIEWING);
+    return next;
+}

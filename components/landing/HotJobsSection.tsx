@@ -1,18 +1,16 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion, Variants } from 'framer-motion';
 import { Flame, ChevronRight, ChevronLeft, MapPin, Building2, DollarSign } from 'lucide-react';
 import { Job } from '@/types';
+import { PublicJobsSort } from '@/features/job/job.service';
+import { usePublicJobsPage } from '@/features/job/usePublicJobsPage';
 import { formatSalaryRange } from '@/utils/format';
 import { ROUTES } from '@/constants/routes';
 import { JOB_BADGE_CONFIG } from '@/utils/tier-colors';
 import { useTranslation } from '@/store/useLanguageStore';
-
-interface HotJobsSectionProps {
-    jobs: Job[];
-}
 
 type SortOption = 'default' | 'salary_desc' | 'latest';
 
@@ -101,31 +99,26 @@ export const HotJobItem = ({
     );
 };
 
-export default function HotJobsSection({ jobs }: HotJobsSectionProps) {
+const SERVER_SORT: Record<SortOption, PublicJobsSort> = {
+    default: 'newest',
+    latest: 'newest',
+    salary_desc: 'salary_high',
+};
+
+/** Hot jobs, 6 per page, paged on the server (P3-1d). */
+export default function HotJobsSection() {
     const { t } = useTranslation();
-    const [currentPage, setCurrentPage] = useState(1);
     const [sortBy, setSortBy] = useState<SortOption>('default');
     const itemsPerPage = 6;
 
-    const allHotJobs = useMemo(() => jobs.filter(job => job.is_hot), [jobs]);
+    const { jobs: currentJobs, total, totalPages: serverPages, page, setPage } =
+        usePublicJobsPage({ is_hot: true, sort: SERVER_SORT[sortBy] }, itemsPerPage);
+    const totalPages = Math.max(1, serverPages);
+    const safeCurrentPage = page;
+    const setCurrentPage = (update: (p: number) => number) => setPage(update(page));
 
-    const sortedHotJobs = useMemo(() => {
-        const result = [...allHotJobs];
-
-        if (sortBy === 'salary_desc') {
-            result.sort((a, b) => Number(b.salary?.max_salary ?? 0) - Number(a.salary?.max_salary ?? 0));
-        } else if (sortBy === 'latest') {
-            result.sort((a, b) => new Date(b.updated_at || b.created_at || 0).getTime() - new Date(a.updated_at || a.created_at || 0).getTime());
-        }
-
-        return result;
-    }, [allHotJobs, sortBy]);
-
-    const totalPages = Math.max(1, Math.ceil(sortedHotJobs.length / itemsPerPage));
-    const safeCurrentPage = Math.min(currentPage, totalPages);
-    const currentJobs = sortedHotJobs.slice((safeCurrentPage - 1) * itemsPerPage, safeCurrentPage * itemsPerPage);
-
-    if (allHotJobs.length === 0) return null;
+    // Hidden until the first page arrives, and when there is nothing to show.
+    if (total === 0) return null;
 
     return (
         <section className="border-b border-slate-200 bg-background pt-12 pb-12 sm:pt-14 sm:pb-14 md:pt-16 md:pb-16 lg:pt-16 lg:pb-16 font-sans transition-colors dark:border-slate-800 dark:bg-slate-950">
@@ -211,7 +204,7 @@ export default function HotJobsSection({ jobs }: HotJobsSectionProps) {
                             </div>
 
                             <Link
-                                href={`${ROUTES.PUBLIC_JOBS}?is_hot=true`}
+                                href={`${ROUTES.PUBLIC_JOBS}?jobType=hot`}
                                 className="flex shrink-0 items-center gap-1 text-sm font-bold text-orange-600 transition-colors hover:text-orange-700 dark:text-orange-500 dark:hover:text-orange-400"
                             >
                                 {t('landing.hot_jobs.view_all', undefined, 'Xem tất cả')}
@@ -228,10 +221,7 @@ export default function HotJobsSection({ jobs }: HotJobsSectionProps) {
 
                                 <select
                                     value={sortBy}
-                                    onChange={e => {
-                                        setSortBy(e.target.value as SortOption);
-                                        setCurrentPage(1);
-                                    }}
+                                    onChange={e => setSortBy(e.target.value as SortOption)}
                                     className="h-9 cursor-pointer rounded-lg border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-orange-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                                 >
                                     <option value="default">{t('landing.hot_jobs.sort_default', undefined, 'Mặc định')}</option>
@@ -241,7 +231,7 @@ export default function HotJobsSection({ jobs }: HotJobsSectionProps) {
                             </div>
 
                             <span className="shrink-0 text-sm font-medium text-slate-400">
-                                {t('landing.hot_jobs.jobs_count', { count: sortedHotJobs.length }, `${sortedHotJobs.length} việc làm`)}
+                                {t('landing.hot_jobs.jobs_count', { count: total }, `${total} việc làm`)}
                             </span>
                         </div>
                     </div>

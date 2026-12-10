@@ -94,6 +94,9 @@ export interface Job {
     company_name?: string;
     company_logo?: string;
     status: JobStatus;
+    /** HR-only (HRJobResponse): Member assignment and department label. */
+    assigned_hr_ids?: string[];
+    department_id?: string | null;
 
     is_hot?: boolean;
     is_hot_until?: string;
@@ -143,6 +146,7 @@ export interface Job {
 export interface JobPayload {
     title: string;
     company_id?: string;
+    department_id?: string | null;
 
     is_hot?: boolean;
     is_hot_until?: string;
@@ -182,6 +186,7 @@ export interface JobPayload {
 
 export interface JobFormData {
     title: string;
+    department_id?: string | null;
     industry: string;
     job_level: string;
     employment_type: string;
