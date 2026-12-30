@@ -10,7 +10,8 @@ import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { TURNSTILE_SITE_KEY } from '@/constants/turnstile';
 import { useAuthFlow } from '@/features/auth/useAuthFlow';
 import AuthSocialButtons from '@/components/auth/AuthSocialButtons';
-import SocialRoleModal, { type SocialConsent } from '@/components/auth/SocialRoleModal';
+import SocialRoleModal from '@/components/auth/SocialRoleModal';
+import type { SignupConsent } from '@/components/auth/ConsentCheckboxes';
 import { UserRole } from '@/types';
 import { HrInfoState } from '@/components/auth/HrEnterpriseForm';
 import { ROUTES } from '@/constants/routes';
@@ -51,7 +52,7 @@ export default function LoginPage() {
         provider: 'google' | 'linkedin',
         roleToSubmit?: UserRole.HR_OWNER | UserRole.HR_MEMBER | UserRole.APPLICANT,
         companyData?: HrInfoState,
-        consent?: SocialConsent
+        consent?: SignupConsent
     ) => {
         const payload: any = provider === 'google'
             ? { access_token: accessToken }

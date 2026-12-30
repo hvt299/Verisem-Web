@@ -1,27 +1,21 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { FileText, CheckSquare, Layers, UserCheck, Shield, AlertTriangle, ChevronRight, CreditCard } from 'lucide-react';
+import { AlertTriangle, Ban, Building2, CheckSquare, ChevronRight, Cpu, CreditCard, FileText, Layers, Shield, UserCheck, UserX } from 'lucide-react';
 import Image from 'next/image';
 
 import PublicHeader from '@/components/layout/PublicHeader';
 import PublicFooter from '@/components/layout/PublicFooter';
+import LegalSections, { legalSections } from '@/components/legal/LegalSections';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
 
-const getSections = (t: (path: string, params?: any, fallback?: string) => string) => [
-    { id: 'acceptance', title: t('public_pages.terms.s1.title', undefined, '1. Chấp nhận Điều khoản'), icon: CheckSquare },
-    { id: 'services', title: t('public_pages.terms.s2.title', undefined, '2. Mô tả Dịch vụ & Công nghệ'), icon: Layers },
-    { id: 'responsibilities', title: t('public_pages.terms.s3.title', undefined, '3. Trách nhiệm Người dùng'), icon: UserCheck },
-    { id: 'billing', title: t('public_pages.terms.s4.title', undefined, '4. Gói cước & Credit AI'), icon: CreditCard },
-    { id: 'ip', title: t('public_pages.terms.s5.title', undefined, '5. Sở hữu Trí tuệ'), icon: Shield },
-    { id: 'liability', title: t('public_pages.terms.s6.title', undefined, '6. Giới hạn Trách nhiệm'), icon: AlertTriangle },
-];
+const ICONS = { acceptance: CheckSquare, services: Layers, responsibilities: UserCheck, employers: Building2, prohibited: Ban, billing: CreditCard, ai: Cpu, ip: Shield, termination: UserX, liability: AlertTriangle };
 
 export default function TermsPage() {
     const { isAuthenticated, user } = useAuthStore();
-    const { t } = useTranslation();
-    const SECTIONS = getSections(t);
+    const { t, language } = useTranslation();
+    const SECTIONS = legalSections('terms', language);
     const [isScrolled, setIsScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState(SECTIONS[0].id);
 
@@ -116,7 +110,7 @@ export default function TermsPage() {
                         <h3 className="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">{t('public_pages.terms.toc_title', undefined, 'Mục lục tài liệu')}</h3>
                         <nav className="space-y-1">
                             {SECTIONS.map((section) => {
-                                const Icon = section.icon;
+                                const Icon = ICONS[section.id as keyof typeof ICONS];
                                 const isActive = activeSection === section.id;
                                 return (
                                     <button
@@ -128,7 +122,7 @@ export default function TermsPage() {
                                             }`}
                                     >
                                         <div className="flex items-center gap-3">
-                                            <Icon className={`w-4 h-4 ${isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}`} />
+                                            <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}`} />
                                             <span>{section.title}</span>
                                         </div>
                                         {isActive && <ChevronRight className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
@@ -142,98 +136,7 @@ export default function TermsPage() {
                 {/* Nội dung chi tiết */}
                 <div className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 md:p-12 shadow-xs space-y-16 text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
 
-                    <section id="acceptance" className="scroll-mt-32">
-                        <div className="flex items-center gap-3 mb-5">
-                            <div className="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-xl border border-blue-100 dark:border-blue-900/50"><CheckSquare className="w-5 h-5" /></div>
-                            <h2 className="text-2xl font-black text-slate-900 dark:text-white">{t('public_pages.terms.s1.title', undefined, '1. Chấp nhận Điều khoản')}</h2>
-                        </div>
-                        <div className="space-y-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-                            <p>{t('public_pages.terms.s1.p1', undefined, 'Bằng việc đăng ký tài khoản, truy cập và sử dụng bất kỳ tính năng nào của hệ thống Verisem, bạn xác nhận đã đọc, hiểu rõ và đồng ý chịu sự ràng buộc bởi các Điều khoản dịch vụ này.')}</p>
-                            <p>{t('public_pages.terms.s1.p2', undefined, 'Nếu bạn không đồng ý với bất kỳ nội dung nào trong bản điều khoản, vui lòng ngưng sử dụng dịch vụ và liên hệ với chúng tôi nếu cần giải đáp.')}</p>
-                        </div>
-                    </section>
-
-                    <hr className="border-slate-100 dark:border-slate-800" />
-
-                    <section id="services" className="scroll-mt-32">
-                        <div className="flex items-center gap-3 mb-5">
-                            <div className="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-xl border border-blue-100 dark:border-blue-900/50"><Layers className="w-5 h-5" /></div>
-                            <h2 className="text-2xl font-black text-slate-900 dark:text-white">{t('public_pages.terms.s2.title', undefined, '2. Mô tả Dịch vụ & Công nghệ')}</h2>
-                        </div>
-                        <div className="space-y-4 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-                            <p>{t('public_pages.terms.s2.intro', undefined, 'Verisem cung cấp nền tảng hỗ trợ tuyển dụng ứng dụng xử lý ngôn ngữ tự nhiên (NLP) và thuật toán toán học so khớp vector (Cosine Similarity). Hệ thống phục vụ 2 nhóm người dùng chính:')}</p>
-                            <div className="bg-slate-50 dark:bg-slate-800/40 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-4">
-                                <div className="flex items-start gap-3">
-                                    <div className="w-2 h-2 rounded-full bg-blue-500 mt-2 shrink-0" />
-                                    <p><strong className="text-slate-900 dark:text-white font-bold">{t('public_pages.terms.s2.applicant_label', undefined, 'Đối với Ứng viên:')}</strong> {t('public_pages.terms.s2.applicant_desc', undefined, 'Cung cấp không gian quản lý thư viện CV cá nhân, tìm kiếm việc làm theo địa phương (tỉnh/huyện chuẩn), và tính năng tự chấm điểm thử (Self-Scoring) để nhận diện các kỹ năng đã khớp hoặc còn thiếu so với JD công việc cụ thể.')}</p>
-                                </div>
-                                <div className="flex items-start gap-3">
-                                    <div className="w-2 h-2 rounded-full bg-blue-500 mt-2 shrink-0" />
-                                    <p><strong className="text-slate-900 dark:text-white font-bold">{t('public_pages.terms.s2.employer_label', undefined, 'Đối với Doanh nghiệp:')}</strong> {t('public_pages.terms.s2.employer_desc', undefined, 'Cung cấp giao diện đăng tin tuyển dụng, tiếp nhận hồ sơ ứng tuyển, sắp xếp ứng viên theo pipeline tuyển dụng và hiển thị điểm số tương đồng ngữ nghĩa phục vụ việc sàng lọc hồ sơ ban đầu nhanh chóng.')}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <hr className="border-slate-100 dark:border-slate-800" />
-
-                    <section id="responsibilities" className="scroll-mt-32">
-                        <div className="flex items-center gap-3 mb-5">
-                            <div className="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-xl border border-blue-100 dark:border-blue-900/50"><UserCheck className="w-5 h-5" /></div>
-                            <h2 className="text-2xl font-black text-slate-900 dark:text-white">{t('public_pages.terms.s3.title', undefined, '3. Trách nhiệm của Người dùng')}</h2>
-                        </div>
-                        <div className="space-y-4 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-                            <div>
-                                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1.5">{t('public_pages.terms.s3.sub1_title', undefined, '3.1. Tính trung thực của thông tin')}</h3>
-                                <p>{t('public_pages.terms.s3.sub1_desc', undefined, 'Ứng viên cam kết mọi thông tin trong CV (kinh nghiệm, kỹ năng, văn bằng) là chính xác và trung thực. Doanh nghiệp cam kết các tin đăng tuyển dụng phản ánh đúng nhu cầu tuyển dụng thực tế, không chứa nội dung lừa đảo hoặc vi phạm quy định pháp luật lao động.')}</p>
-                            </div>
-                            <div>
-                                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1.5">{t('public_pages.terms.s3.sub2_title', undefined, '3.2. Bảo mật thông tin đăng nhập')}</h3>
-                                <p>{t('public_pages.terms.s3.sub2_desc', undefined, 'Người dùng chịu trách nhiệm bảo vệ mật khẩu và phiên đăng nhập của mình. Không chia sẻ tài khoản cho bên thứ ba trái phép.')}</p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <hr className="border-slate-100 dark:border-slate-800" />
-
-                    <section id="billing" className="scroll-mt-32">
-                        <div className="flex items-center gap-3 mb-5">
-                            <div className="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-xl border border-blue-100 dark:border-blue-900/50"><CreditCard className="w-5 h-5" /></div>
-                            <h2 className="text-2xl font-black text-slate-900 dark:text-white">{t('public_pages.terms.s4.title', undefined, '4. Gói cước, Hạn ngạch & Thanh toán')}</h2>
-                        </div>
-                        <div className="space-y-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-                            <p>{t('public_pages.terms.s4.p1', undefined, 'Hệ thống cung cấp các gói dịch vụ theo chu kỳ (Tháng / Năm) và các gói nạp lẻ Credit AI. Thanh toán được thực hiện qua hình thức chuyển khoản quét mã VietQR tự động qua SePay.')}</p>
-                            <p>{t('public_pages.terms.s4.p2', undefined, 'Khi gói cước hiện tại của người dùng vẫn còn thời hạn sử dụng, hệ thống áp dụng cơ chế bảo vệ quyền lợi: người dùng có thể nâng cấp lên gói cao hơn hoặc nạp thêm Credit, nhưng không thể hạ cấp xuống gói có cấp bậc thấp hơn cho đến khi gói cũ hết hiệu lực.')}</p>
-                        </div>
-                    </section>
-
-                    <hr className="border-slate-100 dark:border-slate-800" />
-
-                    <section id="ip" className="scroll-mt-32">
-                        <div className="flex items-center gap-3 mb-5">
-                            <div className="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-xl border border-blue-100 dark:border-blue-900/50"><Shield className="w-5 h-5" /></div>
-                            <h2 className="text-2xl font-black text-slate-900 dark:text-white">{t('public_pages.terms.s5.title', undefined, '5. Quyền Sở hữu Trí tuệ')}</h2>
-                        </div>
-                        <div className="space-y-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-                            <p>{t('public_pages.terms.s5.p1', undefined, 'Người dùng giữ toàn quyền sở hữu đối với nội dung hồ sơ và CV cá nhân tải lên hệ thống. Verisem được người dùng cấp quyền đọc và phân tích văn bản phục vụ mục đích trích xuất kỹ năng và tính toán điểm phù hợp.')}</p>
-                            <p>{t('public_pages.terms.s5.p2', undefined, 'Mã nguồn, thuật toán chấm điểm, bộ từ điển chuẩn hóa ngành nghề, thiết kế giao diện và thương hiệu Verisem thuộc quyền sở hữu của đơn vị phát triển nền tảng.')}</p>
-                        </div>
-                    </section>
-
-                    <hr className="border-slate-100 dark:border-slate-800" />
-
-                    <section id="liability" className="scroll-mt-32">
-                        <div className="flex items-center gap-3 mb-5">
-                            <div className="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-xl border border-blue-100 dark:border-blue-900/50"><AlertTriangle className="w-5 h-5" /></div>
-                            <h2 className="text-2xl font-black text-slate-900 dark:text-white">{t('public_pages.terms.s6.title', undefined, '6. Giới hạn Trách nhiệm')}</h2>
-                        </div>
-                        <div className="space-y-4 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-                            <div className="p-5 border-l-4 border-blue-500 bg-blue-50/80 dark:bg-blue-950/30 text-slate-700 dark:text-slate-300 rounded-r-2xl text-sm leading-relaxed">
-                                <strong className="text-blue-600 dark:text-blue-400 font-bold block mb-1">{t('public_pages.terms.s6.note_title', undefined, 'Tính chất tham khảo của Điểm số AI:')}</strong>
-                                {t('public_pages.terms.s6.note_desc', undefined, 'Điểm số tương thích do thuật toán Verisem đưa ra là chỉ số toán học ước lượng dựa trên dữ liệu văn bản đối soát. Chỉ số này mang tính chất hỗ trợ sàng lọc ban đầu, không mang tính khẳng định tuyệt đối về năng lực chuyên môn hay kết quả trúng tuyển thực tế. Quyết định tuyển dụng cuối cùng thuộc về các vòng phỏng vấn chuyên môn giữa Doanh nghiệp và Ứng viên.')}
-                            </div>
-                        </div>
-                    </section>
+                    <LegalSections sections={SECTIONS} icons={ICONS} />
 
                 </div>
             </main>

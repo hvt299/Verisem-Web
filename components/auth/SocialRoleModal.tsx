@@ -1,21 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { User, Briefcase, Users } from 'lucide-react';
 import { UserRole } from '@/types';
 import HrEnterpriseForm, {
     HrInfoState,
     DEFAULT_HR_INFO,
 } from './HrEnterpriseForm';
+import ConsentCheckboxes, { NO_CONSENT, consentForRole, hasRequiredConsent, type SignupConsent } from './ConsentCheckboxes';
 import toast from 'react-hot-toast';
 import { useTranslation } from '@/store/useLanguageStore';
-
-export interface SocialConsent {
-    terms_accepted: boolean;
-    /** Only asked of (and sent for) HR owners. */
-    marketing_consent?: boolean;
-}
 
 interface SocialRoleModalProps {
     isOpen: boolean;
@@ -25,7 +19,7 @@ interface SocialRoleModalProps {
     onSubmit: (
         role: UserRole.HR_OWNER | UserRole.HR_MEMBER | UserRole.APPLICANT,
         hrInfo: HrInfoState,
-        consent: SocialConsent
+        consent: SignupConsent
     ) => void;
 }
 
@@ -39,8 +33,7 @@ export default function SocialRoleModal({
     const { t } = useTranslation();
     const [selectedRole, setSelectedRole] = useState<UserRole.HR_OWNER | UserRole.HR_MEMBER | UserRole.APPLICANT>(initialRole);
     const [hrInfo, setHrInfo] = useState<HrInfoState>(DEFAULT_HR_INFO);
-    const [agreeTerms, setAgreeTerms] = useState(false);
-    const [agreeConsulting, setAgreeConsulting] = useState(false);
+    const [consent, setConsent] = useState<SignupConsent>(NO_CONSENT);
 
     useEffect(() => {
         if (isOpen) setSelectedRole(initialRole);
@@ -53,7 +46,7 @@ export default function SocialRoleModal({
     const isHrMember = selectedRole === UserRole.HR_MEMBER;
 
     const handleSubmit = () => {
-        if (!agreeTerms) return toast.error(t('auth.social_role.terms_required'));
+        if (!hasRequiredConsent(consent, selectedRole)) return toast.error(t('auth.consent.required'));
         
         if (selectedRole === UserRole.HR_OWNER && (
             !hrInfo.companyName.trim() || !hrInfo.taxCode.trim() || hrInfo.industries.length === 0 || !hrInfo.size
@@ -61,10 +54,7 @@ export default function SocialRoleModal({
             return toast.error(t('auth.social_role.company_required'));
         }
 
-        onSubmit(selectedRole, hrInfo, {
-            terms_accepted: agreeTerms,
-            ...(selectedRole === UserRole.HR_OWNER && { marketing_consent: agreeConsulting }),
-        });
+        onSubmit(selectedRole, hrInfo, consentForRole(consent, selectedRole));
     };
 
     return (
@@ -115,29 +105,9 @@ export default function SocialRoleModal({
                     </div>
                 )}
 
-                <div className="space-y-3">
-                    <label className="flex items-start gap-3 cursor-pointer group bg-background p-4 rounded-card border border-border">
-                        <div className="relative flex items-start mt-0.5">
-                            <input type="checkbox" checked={agreeTerms} onChange={e => setAgreeTerms(e.target.checked)} className="peer w-4 h-4 rounded border-border-hover text-primary-600 focus:ring-primary-500 cursor-pointer transition-all" />
-                        </div>
-                        <div className="text-sm text-text leading-relaxed font-medium">
-                            {t('auth.register.agree_terms_prefix', undefined, 'Tôi đã đọc và đồng ý với')} <Link href="/terms" className="text-primary-600 font-semibold hover:underline">{t('auth.register.terms_link', undefined, 'Điều khoản dịch vụ')}</Link> {t('auth.register.and', undefined, 'và')} <Link href="/privacy" className="text-primary-600 font-semibold hover:underline">{t('auth.register.privacy_link', undefined, 'Chính sách Quyền riêng tư')}</Link> {t('auth.register.agree_terms_suffix', undefined, 'của hệ thống.')}
-                            <p className="text-xs text-error-600 dark:text-error-400 mt-1.5 italic font-medium">
-                                * {t('auth.social_role.terms_note')}
-                            </p>
-                        </div>
-                    </label>
-
-                    {selectedRole === UserRole.HR_OWNER && (
-                        <label className="flex items-start gap-3 cursor-pointer group bg-background p-4 rounded-card border border-border">
-                            <div className="relative flex items-start mt-0.5">
-                                <input type="checkbox" checked={agreeConsulting} onChange={e => setAgreeConsulting(e.target.checked)} className="peer w-4 h-4 rounded border-border-hover text-primary-600 focus:ring-primary-500 cursor-pointer transition-all" />
-                            </div>
-                            <div className="text-sm text-text leading-relaxed font-medium">
-                                {t('auth.social_role.consulting_consent')}
-                            </div>
-                        </label>
-                    )}
+                <div className="bg-background p-4 rounded-card border border-border">
+                    <ConsentCheckboxes role={selectedRole} value={consent} onChange={setConsent} />
+                    <p className="text-xs text-text-muted mt-3">{t('auth.social_role.terms_note')}</p>
                 </div>
 
                 <button

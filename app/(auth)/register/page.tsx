@@ -10,7 +10,8 @@ import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { TURNSTILE_SITE_KEY } from '@/constants/turnstile';
 import { useAuthFlow } from '@/features/auth/useAuthFlow';
 import AuthSocialButtons from '@/components/auth/AuthSocialButtons';
-import SocialRoleModal, { type SocialConsent } from '@/components/auth/SocialRoleModal';
+import SocialRoleModal from '@/components/auth/SocialRoleModal';
+import ConsentCheckboxes, { NO_CONSENT, consentForRole, hasRequiredConsent, type SignupConsent } from '@/components/auth/ConsentCheckboxes';
 import { UserRole } from '@/types';
 import HrEnterpriseForm, { HrInfoState, DEFAULT_HR_INFO } from '@/components/auth/HrEnterpriseForm';
 import { ROUTES } from '@/constants/routes';
@@ -36,8 +37,7 @@ export default function RegisterPage() {
 
     const [error, setError] = useState('');
     const [inviteToken, setInviteToken] = useState<string | null>(null);
-    const [agreeTerms, setAgreeTerms] = useState(false);
-    const [agreeConsulting, setAgreeConsulting] = useState(false);
+    const [consent, setConsent] = useState<SignupConsent>(NO_CONSENT);
 
     const [showRoleModal, setShowRoleModal] = useState(false);
     const [tempSocialToken, setTempSocialToken] = useState('');
@@ -58,7 +58,7 @@ export default function RegisterPage() {
         e.preventDefault();
         setError('');
 
-        if (!agreeTerms) return setError(t('auth.register.err_agree_terms', undefined, 'Vui lòng đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư!'));
+        if (!hasRequiredConsent(consent, role)) return setError(t('auth.consent.required'));
         if (password !== confirmPassword) return setError(t('auth.register.err_password_mismatch', undefined, 'Mật khẩu xác nhận không khớp!'));
         if (!turnstileToken) return setError(t('auth.turnstile.required', undefined, 'Vui lòng hoàn thành xác minh Cloudflare trước khi tiếp tục.'));
         if (passStrength.score < 2) return setError(t('auth.register.err_password_weak', undefined, 'Mật khẩu quá yếu! Yêu cầu chữ hoa, số và ký tự đặc biệt.'));
@@ -71,8 +71,7 @@ export default function RegisterPage() {
             full_name: fullName, email, password, role,
             cf_turnstile_response: turnstileToken,
             invite_token: inviteToken,
-            terms_accepted: agreeTerms,
-            ...(role === UserRole.HR_OWNER && { marketing_consent: agreeConsulting }),
+            ...consentForRole(consent, role),
             ...(role === UserRole.HR_OWNER && !inviteToken && {
                 company_name: hrInfo.companyName,
                 tax_code: hrInfo.taxCode,
@@ -98,7 +97,7 @@ export default function RegisterPage() {
         provider: 'google' | 'linkedin',
         roleToSubmit?: UserRole.HR_OWNER | UserRole.HR_MEMBER | UserRole.APPLICANT,
         companyData?: HrInfoState,
-        consent?: SocialConsent
+        consent?: SignupConsent
     ) => {
         const payload: any = provider === 'google'
             ? { access_token: accessToken }
@@ -251,26 +250,8 @@ export default function RegisterPage() {
                 )}
 
                 {/* TERMS & OPTIONAL CONSULTING */}
-                <div className="mb-5 space-y-3">
-                    <label className="flex items-start gap-3 cursor-pointer group w-full">
-                        <div className="relative flex items-start mt-0.5">
-                            <input type="checkbox" checked={agreeTerms} onChange={e => setAgreeTerms(e.target.checked)} className="peer w-4 h-4 rounded border-border-hover text-primary-600 focus:ring-primary-500 cursor-pointer transition-all" />
-                        </div>
-                        <div className="text-sm text-text leading-relaxed">
-                            {t('auth.register.agree_terms_prefix', undefined, 'Tôi đã đọc và đồng ý với')} <Link href="/terms" className="text-primary-600 font-semibold hover:underline">{t('auth.register.terms_link', undefined, 'Điều khoản dịch vụ')}</Link> {t('auth.register.and', undefined, 'và')} <Link href="/privacy" className="text-primary-600 font-semibold hover:underline">{t('auth.register.privacy_link', undefined, 'Chính sách Quyền riêng tư')}</Link> {t('auth.register.agree_terms_suffix', undefined, 'của hệ thống.')}
-                        </div>
-                    </label>
-
-                    {role === UserRole.HR_OWNER && (
-                        <label className="flex items-start gap-3 cursor-pointer group w-full">
-                            <div className="relative flex items-start mt-0.5">
-                                <input type="checkbox" checked={agreeConsulting} onChange={e => setAgreeConsulting(e.target.checked)} className="peer w-4 h-4 rounded border-border-hover text-primary-600 focus:ring-primary-500 cursor-pointer transition-all" />
-                            </div>
-                            <div className="text-sm text-text leading-relaxed">
-                                {t('auth.register.agree_consulting', undefined, 'Tôi đồng ý nhận thông tin tư vấn để được hỗ trợ đăng tin nhanh và tối ưu hiệu quả tin đăng (Tùy chọn).')}
-                            </div>
-                        </label>
-                    )}
+                <div className="mb-5">
+                    <ConsentCheckboxes role={role} value={consent} onChange={(value) => { setConsent(value); setError(''); }} />
                 </div>
 
                 {/* TURNSTILE */}

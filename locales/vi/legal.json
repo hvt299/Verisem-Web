@@ -1,0 +1,514 @@
+{
+  "privacy": [
+    {
+      "id": "controller",
+      "title": "1. Bên kiểm soát dữ liệu và liên hệ",
+      "blocks": [
+        {
+          "type": "note",
+          "title": "Phiên bản đồ án",
+          "text": "Verisem hiện là sản phẩm đồ án tốt nghiệp, chưa vận hành thương mại. Tên đơn vị và email dưới đây là thông tin mẫu và sẽ được thay bằng thông tin thật trước khi vận hành chính thức. Vui lòng không tải lên dữ liệu nhạy cảm."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Bên kiểm soát:",
+              "text": "Nhóm phát triển Verisem (thông tin mẫu)"
+            },
+            {
+              "label": "Email về dữ liệu cá nhân:",
+              "text": "privacy@verisem.example (địa chỉ mẫu, chưa nhận thư)"
+            },
+            {
+              "label": "Kênh đang hoạt động:",
+              "text": "biểu mẫu tại trang Hỗ trợ."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Với tài khoản và thư viện CV của ứng viên, Verisem là bên kiểm soát dữ liệu. Với hồ sơ ứng viên nộp cho doanh nghiệp hoặc do doanh nghiệp tự tải lên, doanh nghiệp quyết định mục đích tuyển dụng và Verisem xử lý dữ liệu thay cho doanh nghiệp."
+        }
+      ]
+    },
+    {
+      "id": "collection",
+      "title": "2. Dữ liệu được thu thập",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Tài khoản:",
+              "text": "họ tên, email, số điện thoại (nếu nhập), ảnh đại diện, mật khẩu đã băm, vai trò và các lựa chọn đồng ý khi đăng ký."
+            },
+            {
+              "label": "Hồ sơ ứng viên:",
+              "text": "tệp CV và thư giới thiệu, nội dung trích xuất (học vấn, kinh nghiệm, kỹ năng, ngoại ngữ, chứng chỉ), nơi ở, mức lương mong muốn."
+            },
+            {
+              "label": "Dữ liệu do hệ thống tạo ra:",
+              "text": "điểm phù hợp, kỹ năng khớp hoặc thiếu, cảnh báo bất thường trong tệp CV, câu hỏi phỏng vấn gợi ý."
+            },
+            {
+              "label": "Quá trình tuyển dụng:",
+              "text": "đơn ứng tuyển, trạng thái, lịch phỏng vấn, ghi chú của nhà tuyển dụng, đánh giá công ty, báo cáo vi phạm."
+            },
+            {
+              "label": "Doanh nghiệp:",
+              "text": "tên công ty, mã số thuế, giấy phép kinh doanh, tin tuyển dụng, đơn hàng và giao dịch chuyển khoản."
+            },
+            {
+              "label": "Kỹ thuật:",
+              "text": "địa chỉ IP dùng để giới hạn tần suất truy cập và chống dò mật khẩu, nhật ký thao tác quản trị."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "CV thường chứa thông tin không cần cho tuyển dụng. Bạn không nên ghi số giấy tờ tùy thân, tình trạng sức khỏe, tôn giáo, tình trạng hôn nhân hoặc tài khoản ngân hàng vào CV."
+        }
+      ]
+    },
+    {
+      "id": "purposes",
+      "title": "3. Mục đích xử lý và sự đồng ý",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khi đăng ký, mỗi mục đích có một ô đồng ý riêng, không được tích sẵn. Hệ thống lưu lựa chọn, thời điểm và phiên bản văn bản."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Cung cấp dịch vụ:",
+              "text": "tạo tài khoản, lưu CV, nộp đơn, chấm điểm phù hợp, gửi thông báo và email về tài khoản. Bắt buộc để sử dụng Verisem."
+            },
+            {
+              "label": "Phân tích CV bằng AI ở nước ngoài:",
+              "text": "gửi nội dung CV tới các dịch vụ nêu ở mục 5. Bắt buộc với ứng viên vì việc chấm điểm và trích xuất dựa trên các dịch vụ này."
+            },
+            {
+              "label": "Cho nhà tuyển dụng tìm thấy bạn:",
+              "text": "tùy chọn, mặc định tắt, bật hoặc tắt trong hồ sơ cá nhân."
+            },
+            {
+              "label": "Nhận thông tin tư vấn:",
+              "text": "tùy chọn, chỉ hỏi tài khoản doanh nghiệp."
+            },
+            {
+              "label": "An toàn hệ thống:",
+              "text": "chống truy cập trái phép và gian lận."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automated",
+      "title": "4. AI và xử lý tự động",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hệ thống tự động trích xuất thông tin CV, tính điểm phù hợp với tin tuyển dụng và kiểm tra dấu hiệu bất thường trong tệp (ví dụ chữ ẩn, nhồi nhét từ khóa). Nhà tuyển dụng nhìn thấy điểm và cảnh báo này."
+        },
+        {
+          "type": "text",
+          "text": "Điểm và cảnh báo có thể sai. Verisem không tự động loại ứng viên; nhà tuyển dụng là người quyết định. Bạn có thể yêu cầu giải thích hoặc xem xét lại kết quả qua trang Hỗ trợ."
+        }
+      ]
+    },
+    {
+      "id": "processors",
+      "title": "5. Dịch vụ bên ngoài và chuyển dữ liệu ra nước ngoài",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Verisem dùng các dịch vụ dưới đây. Máy chủ của họ có thể đặt ngoài Việt Nam, nên dữ liệu của bạn có thể được chuyển ra nước ngoài."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Google Gemini:",
+              "text": "trích xuất thông tin CV, gợi ý câu hỏi phỏng vấn, tư vấn cải thiện CV."
+            },
+            {
+              "label": "Google Colab và ngrok:",
+              "text": "chạy mô hình BGE-M3 để so sánh nội dung CV với tin tuyển dụng."
+            },
+            {
+              "label": "Google Docs Viewer:",
+              "text": "chỉ khi xem trực tuyến CV dạng Word; dịch vụ nhận tệp gốc, chưa che, qua liên kết hết hạn sau 60 phút."
+            },
+            {
+              "label": "Cloudinary và MongoDB Atlas:",
+              "text": "lưu tệp và cơ sở dữ liệu."
+            },
+            {
+              "label": "Render, Vercel và Upstash:",
+              "text": "vận hành máy chủ, trang web và tác vụ nền."
+            },
+            {
+              "label": "Brevo, SePay và Cloudflare Turnstile:",
+              "text": "gửi email, đối soát chuyển khoản, chống bot."
+            },
+            {
+              "label": "Google, LinkedIn và UI Avatars:",
+              "text": "đăng nhập bằng tài khoản có sẵn; tạo ảnh đại diện mặc định từ họ tên."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Trước khi gửi nội dung CV tới Gemini và mô hình BGE-M3, hệ thống tự động che email, số điện thoại và liên kết nhận diện được. Họ tên và phần còn lại vẫn được gửi. Việc nhận diện tự động có thể bỏ sót."
+        },
+        {
+          "type": "text",
+          "text": "Verisem không bán dữ liệu cá nhân của bạn."
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "6. Nhà tuyển dụng thấy những gì",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Khi bạn ứng tuyển:",
+              "text": "doanh nghiệp đó nhận tệp CV, thông tin liên hệ, điểm và cảnh báo; doanh nghiệp có thể xét hồ sơ cho vị trí khác của họ."
+            },
+            {
+              "label": "Khi bạn bật tìm kiếm:",
+              "text": "nhà tuyển dụng thấy họ tên, tiêu đề hồ sơ, nơi ở, mức lương mong muốn, số năm kinh nghiệm, học vấn, kỹ năng và điểm; không thấy tệp CV, email và số điện thoại cho đến khi bạn ứng tuyển."
+            },
+            {
+              "label": "CV do doanh nghiệp tải lên:",
+              "text": "doanh nghiệp có trách nhiệm thông báo và có sự đồng ý của người có CV."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Verisem có thể cung cấp dữ liệu cho cơ quan nhà nước có thẩm quyền khi pháp luật yêu cầu."
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "7. Thời hạn lưu trữ và xóa",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "CV trong thư viện:",
+              "text": "lưu đến khi bạn xóa. CV chưa từng nộp được xóa cả tệp. CV đã nộp được gỡ khỏi thư viện, nhưng bản đã nộp vẫn được giữ cho doanh nghiệp."
+            },
+            {
+              "label": "Đơn không được tuyển:",
+              "text": "phiên bản hiện tại chưa tự động xóa. Bạn có thể yêu cầu xóa qua trang Hỗ trợ."
+            },
+            {
+              "label": "Khi tài khoản ứng viên bị xóa:",
+              "text": "tệp CV và nội dung trích xuất bị xóa, tên và thông tin liên hệ trong các đơn được ẩn, đơn đang mở được rút."
+            },
+            {
+              "label": "Nhật ký thao tác:",
+              "text": "tự động xóa sau 90 ngày."
+            },
+            {
+              "label": "Giao dịch và bản sao lưu:",
+              "text": "giữ để đối soát và khôi phục hệ thống; chưa có thời hạn xóa cố định."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "8. Bảo mật và xử lý sự cố",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Mật khẩu:",
+              "text": "băm một chiều bằng bcrypt."
+            },
+            {
+              "label": "Truy cập:",
+              "text": "phân quyền theo vai trò, công ty và tin tuyển dụng được giao; phiên đăng nhập dùng cookie mà mã JavaScript không đọc được."
+            },
+            {
+              "label": "Tệp CV:",
+              "text": "lưu ở chế độ riêng tư, mở bằng liên kết hết hạn sau 60 phút. Trong thời gian đó, người có liên kết đều mở được."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Khi phát hiện sự cố ảnh hưởng đến dữ liệu cá nhân, chúng tôi sẽ khắc phục, thông báo cho người bị ảnh hưởng và báo cáo cơ quan có thẩm quyền theo quy định của pháp luật. Không hệ thống nào an toàn tuyệt đối."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "9. Quyền của bạn",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, bạn có quyền được biết, đồng ý hoặc rút lại sự đồng ý, xem, chỉnh sửa, yêu cầu cung cấp, xóa, hạn chế xử lý, phản đối xử lý dữ liệu, khiếu nại và yêu cầu bồi thường."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Tự thực hiện:",
+              "text": "sửa hồ sơ, xóa CV, rút đơn ứng tuyển, bật hoặc tắt chế độ cho nhà tuyển dụng tìm thấy."
+            },
+            {
+              "label": "Gửi yêu cầu:",
+              "text": "xóa tài khoản, nhận bản sao dữ liệu, rút lại sự đồng ý hoặc xem xét lại kết quả AI qua trang Hỗ trợ. Chúng tôi có thể cần xác minh bạn là chủ tài khoản."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Rút lại sự đồng ý không ảnh hưởng đến việc xử lý trước đó. Nếu bạn rút sự đồng ý bắt buộc, chúng tôi không thể tiếp tục cung cấp phần dịch vụ liên quan."
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "title": "10. Cookie, độ tuổi và thay đổi chính sách",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Cookie:",
+              "text": "chỉ dùng cookie đăng nhập, cookie ngôn ngữ và bộ nhớ trình duyệt cho tùy chọn hiển thị. Cloudflare Turnstile có thể dùng dữ liệu trình duyệt để chống bot. Verisem không dùng cookie quảng cáo."
+            },
+            {
+              "label": "Độ tuổi:",
+              "text": "dịch vụ dành cho người từ đủ 15 tuổi."
+            },
+            {
+              "label": "Thay đổi:",
+              "text": "mỗi lần sửa, ngày phiên bản ở đầu trang được cập nhật. Thay đổi quan trọng về mục đích xử lý sẽ cần sự đồng ý mới."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "acceptance",
+      "title": "1. Chấp nhận Điều khoản",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khi tạo tài khoản, bạn xác nhận đã đọc và đồng ý với Điều khoản này. Cách xử lý dữ liệu cá nhân được nêu ở Chính sách Quyền riêng tư và có ô đồng ý riêng."
+        },
+        {
+          "type": "note",
+          "title": "Phiên bản đồ án",
+          "text": "Đơn vị cung cấp: Nhóm phát triển Verisem (thông tin mẫu). Verisem chưa vận hành thương mại; thông tin pháp lý của đơn vị sẽ được bổ sung trước khi vận hành chính thức."
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "2. Mô tả dịch vụ và công nghệ",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Verisem là nền tảng hỗ trợ tuyển dụng, không phải bên sử dụng lao động và không cam kết kết quả tuyển dụng."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Ứng viên:",
+              "text": "quản lý CV, tìm việc, ứng tuyển, tự chấm điểm và nhận gợi ý cải thiện CV."
+            },
+            {
+              "label": "Doanh nghiệp:",
+              "text": "đăng tin, nhận và xếp hạng hồ sơ, tìm ứng viên đã bật chế độ tìm kiếm, quản lý phỏng vấn."
+            },
+            {
+              "label": "Công nghệ:",
+              "text": "xử lý ngôn ngữ tự nhiên, so khớp ngữ nghĩa, mô hình ngôn ngữ lớn (Google Gemini) và kiểm tra bất thường trong tệp CV."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsibilities",
+      "title": "3. Trách nhiệm của người dùng",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Thông tin trung thực:",
+              "text": "CV, hồ sơ và tin tuyển dụng phải đúng sự thật và không gây nhầm lẫn."
+            },
+            {
+              "label": "Tài khoản:",
+              "text": "giữ bí mật mật khẩu, không dùng chung tài khoản và báo ngay khi nghi ngờ bị truy cập trái phép."
+            },
+            {
+              "label": "Quyền với nội dung:",
+              "text": "chỉ tải lên nội dung bạn có quyền sử dụng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "employers",
+      "title": "4. Nghĩa vụ của nhà tuyển dụng",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Mục đích:",
+              "text": "chỉ dùng dữ liệu ứng viên cho tuyển dụng; không bán, không chia sẻ trái phép."
+            },
+            {
+              "label": "CV tự tải lên:",
+              "text": "phải thông báo cho người có CV và có sự đồng ý của họ, kể cả việc phân tích bằng AI ở nước ngoài, trước khi tải lên Verisem."
+            },
+            {
+              "label": "Ứng viên không được tuyển:",
+              "text": "xóa dữ liệu theo quy định của pháp luật, trừ khi có thỏa thuận khác với ứng viên."
+            },
+            {
+              "label": "Đối xử công bằng:",
+              "text": "không phân biệt đối xử trái pháp luật và không dùng điểm AI làm căn cứ duy nhất để loại ứng viên."
+            },
+            {
+              "label": "Không thu phí ứng viên:",
+              "text": "không yêu cầu ứng viên trả chi phí tuyển dụng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prohibited",
+      "title": "5. Hành vi bị cấm",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "text": "Đăng tin giả, lừa đảo, nội dung xâm phạm an ninh quốc gia hoặc vi phạm pháp luật."
+            },
+            {
+              "text": "Chèn chữ ẩn hoặc câu lệnh vào CV để tác động đến điểm AI."
+            },
+            {
+              "text": "Thu thập dữ liệu hàng loạt, truy cập trái phép, phát tán mã độc hoặc làm gián đoạn hệ thống."
+            },
+            {
+              "text": "Đánh giá công ty sai sự thật, xúc phạm hoặc tiết lộ dữ liệu cá nhân của người khác."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Bạn có thể dùng chức năng Báo cáo hoặc trang Hỗ trợ để thông báo vi phạm. Nội dung vi phạm có thể bị ẩn hoặc gỡ."
+        }
+      ]
+    },
+    {
+      "id": "billing",
+      "title": "6. Gói cước, credit và hoàn tiền",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Verisem có gói theo chu kỳ và credit AI. Giá và quyền lợi hiển thị trước khi thanh toán. Thanh toán bằng chuyển khoản VietQR, đối soát qua SePay. Ứng viên không cần trả phí để ứng tuyển."
+        },
+        {
+          "type": "text",
+          "text": "Khi gói hiện tại còn hạn, bạn có thể nâng cấp hoặc mua thêm credit nhưng chưa thể hạ xuống gói thấp hơn."
+        },
+        {
+          "type": "text",
+          "text": "Yêu cầu hoàn tiền do chuyển nhầm, chuyển trùng hoặc dịch vụ không được cung cấp được xem xét từng trường hợp qua trang Hỗ trợ. Hệ thống chưa hoàn tiền tự động. Các quyền của người tiêu dùng theo pháp luật vẫn được giữ nguyên."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "7. Điểm số và gợi ý của AI",
+      "blocks": [
+        {
+          "type": "note",
+          "title": "Tính chất tham khảo",
+          "text": "Điểm phù hợp, cảnh báo và gợi ý là ước lượng từ dữ liệu văn bản và có thể sai. Chúng không khẳng định năng lực hay kết quả trúng tuyển. Nhà tuyển dụng phải tự xem xét hồ sơ trước khi quyết định."
+        },
+        {
+          "type": "text",
+          "text": "Ứng viên có thể yêu cầu giải thích hoặc xem xét lại điểm và cảnh báo qua trang Hỗ trợ."
+        }
+      ]
+    },
+    {
+      "id": "ip",
+      "title": "8. Sở hữu trí tuệ",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bạn giữ quyền đối với CV và nội dung của mình, và cho phép Verisem lưu trữ, phân tích, hiển thị nội dung đó trong phạm vi cần thiết để cung cấp dịch vụ."
+        },
+        {
+          "type": "text",
+          "text": "Mã nguồn, thiết kế và thương hiệu Verisem thuộc về nhóm phát triển, trừ các thành phần của bên thứ ba."
+        }
+      ]
+    },
+    {
+      "id": "termination",
+      "title": "9. Tạm khóa và chấm dứt",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Verisem có thể ẩn nội dung hoặc khóa tài khoản vi phạm Điều khoản hoặc pháp luật. Bạn có thể khiếu nại qua trang Hỗ trợ."
+        },
+        {
+          "type": "text",
+          "text": "Bạn có thể ngừng sử dụng và yêu cầu xóa tài khoản bất cứ lúc nào. Việc xử lý dữ liệu khi đó được nêu ở mục 7 của Chính sách Quyền riêng tư. Chủ tài khoản doanh nghiệp còn thành viên phải chuyển quyền trước khi xóa."
+        }
+      ]
+    },
+    {
+      "id": "liability",
+      "title": "10. Trách nhiệm, tranh chấp và thay đổi",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dịch vụ có thể gián đoạn khi bảo trì hoặc khi dịch vụ bên ngoài gặp sự cố. Verisem không chịu trách nhiệm về quyết định tuyển dụng hoặc thông tin do người dùng cung cấp. Điều này không loại trừ trách nhiệm mà pháp luật không cho phép loại trừ."
+        },
+        {
+          "type": "text",
+          "text": "Điều khoản này áp dụng pháp luật Việt Nam. Các bên ưu tiên thương lượng; nếu không đạt được, tranh chấp được giải quyết tại tòa án có thẩm quyền tại Việt Nam."
+        },
+        {
+          "type": "text",
+          "text": "Khi Điều khoản thay đổi, ngày phiên bản ở đầu trang được cập nhật."
+        }
+      ]
+    }
+  ]
+}
