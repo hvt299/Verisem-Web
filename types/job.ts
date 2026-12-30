@@ -97,6 +97,8 @@ export interface Job {
     /** HR-only (HRJobResponse): Member assignment and department label. */
     assigned_hr_ids?: string[];
     department_id?: string | null;
+    /** HR-only: locked by an administrator, HR cannot reopen it. */
+    is_suspended?: boolean | null;
 
     is_hot?: boolean;
     is_hot_until?: string;

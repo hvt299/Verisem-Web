@@ -63,8 +63,8 @@ export default function AdminSupportTicketsPage() {
 
             fetchTickets();
             setSelectedTicket(null);
-        } catch (error) {
-            toast.error('Cập nhật yêu cầu thất bại.');
+        } catch (error: any) {
+            toast.error(typeof error.response?.data?.detail === 'string' ? error.response.data.detail : 'Cập nhật yêu cầu thất bại.');
         } finally {
             setIsResolving(false);
         }
@@ -79,11 +79,11 @@ export default function AdminSupportTicketsPage() {
 
     const getStatusBadge = (status: string) => {
         switch (status) {
-            case 'OPEN': return <span className="px-2.5 py-1 text-xs font-bold bg-error-100 text-error-700 rounded-md">Mới</span>;
-            case 'IN_PROGRESS': return <span className="px-2.5 py-1 text-xs font-bold bg-primary-100 text-primary-700 rounded-md">Đang xử lý</span>;
-            case 'WAITING_FOR_USER': return <span className="px-2.5 py-1 text-xs font-bold bg-warning-100 text-warning-700 rounded-md">Chờ KH phản hồi</span>;
-            case 'RESOLVED': return <span className="px-2.5 py-1 text-xs font-bold bg-success-100 text-success-700 rounded-md">Đã giải quyết</span>;
-            case 'CLOSED': return <span className="px-2.5 py-1 text-xs font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300 rounded-md">Đã đóng</span>;
+            case 'open': return <span className="px-2.5 py-1 text-xs font-bold bg-error-100 text-error-700 rounded-md">Mới</span>;
+            case 'in_progress': return <span className="px-2.5 py-1 text-xs font-bold bg-primary-100 text-primary-700 rounded-md">Đang xử lý</span>;
+            case 'waiting_for_user': return <span className="px-2.5 py-1 text-xs font-bold bg-warning-100 text-warning-700 rounded-md">Chờ KH phản hồi</span>;
+            case 'resolved': return <span className="px-2.5 py-1 text-xs font-bold bg-success-100 text-success-700 rounded-md">Đã giải quyết</span>;
+            case 'closed': return <span className="px-2.5 py-1 text-xs font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300 rounded-md">Đã đóng</span>;
             default: return <span className="px-2.5 py-1 text-xs font-bold bg-slate-100 text-slate-700 rounded-md">{status}</span>;
         }
     };
@@ -165,11 +165,11 @@ export default function AdminSupportTicketsPage() {
                             onChange={(e) => setStatusFilter(e.target.value)}
                         >
                             <option value="All">Tất cả trạng thái</option>
-                            <option value="OPEN">Mới</option>
-                            <option value="IN_PROGRESS">Đang xử lý</option>
-                            <option value="WAITING_FOR_USER">Chờ phản hồi</option>
-                            <option value="RESOLVED">Đã giải quyết</option>
-                            <option value="CLOSED">Đã đóng</option>
+                            <option value="open">Mới</option>
+                            <option value="in_progress">Đang xử lý</option>
+                            <option value="waiting_for_user">Chờ phản hồi</option>
+                            <option value="resolved">Đã giải quyết</option>
+                            <option value="closed">Đã đóng</option>
                         </select>
                     </div>
                 </div>
@@ -350,11 +350,11 @@ export default function AdminSupportTicketsPage() {
                                         onChange={(e) => setUpdateStatus(e.target.value)}
                                         className="w-full p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold outline-none focus:border-primary-500 shadow-sm cursor-pointer"
                                     >
-                                        <option value="OPEN">Mới (Open)</option>
-                                        <option value="IN_PROGRESS">Đang xử lý (In Progress)</option>
-                                        <option value="WAITING_FOR_USER">Chờ KH phản hồi (Waiting for User)</option>
-                                        <option value="RESOLVED">Đã giải quyết (Resolved)</option>
-                                        <option value="CLOSED">Đã đóng (Closed)</option>
+                                        <option value="open">Mới (Open)</option>
+                                        <option value="in_progress">Đang xử lý (In Progress)</option>
+                                        <option value="waiting_for_user">Chờ KH phản hồi (Waiting for User)</option>
+                                        <option value="resolved">Đã giải quyết (Resolved)</option>
+                                        <option value="closed">Đã đóng (Closed)</option>
                                     </select>
                                 </div>
                             </div>

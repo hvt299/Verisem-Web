@@ -243,7 +243,10 @@
     "withdraw_done": "Application withdrawn",
     "withdraw_error": "Could not withdraw the application, please try again",
     "interview_at": "Interview {round}: {time}",
-    "interview_join": "Interview join link"
+    "interview_join": "Interview join link",
+    "viewed_on": "The employer viewed your CV on {date}",
+    "viewed": "The employer viewed your CV",
+    "not_viewed": "The employer has not viewed your CV yet"
   },
   "dashboard": {
     "loading": "Loading your overview...",

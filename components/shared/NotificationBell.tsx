@@ -2,7 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { Bell, X, Clock, Briefcase, Eye, RefreshCw, ChevronDown, CheckCheck } from 'lucide-react';
+import Link from 'next/link';
 import toast from 'react-hot-toast';
+import { notificationPath, useOpenNotification } from '@/hooks/useOpenNotification';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Notification, NotificationReadStatus, ApplicationStatus, UserRole, NotificationType } from '@/types';
 import { applicationService } from '@/features/application/application.service';
@@ -79,6 +81,8 @@ export default function NotificationBell() {
             document.removeEventListener('mousedown', handleClickOutside);
         };
     }, []);
+
+    const openNotification = useOpenNotification((id) => markAsRead(id));
 
     const unreadCount = notifications.filter((n) => n.status === NotificationReadStatus.UNREAD).length;
 
@@ -198,7 +202,7 @@ export default function NotificationBell() {
                                     const isUnread = notification.status === NotificationReadStatus.UNREAD;
 
                                     return (
-                                        <div key={notification.id} className={cn('cursor-pointer border-l-4 p-4 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800/50', isUnread ? 'border-l-blue-500 bg-blue-50/50 dark:bg-blue-500/5' : 'border-l-transparent')}>
+                                        <div key={notification.id} onClick={(e) => { if (openNotification(notification)(e)) setIsOpen(false); }} className={cn(notificationPath(notification) && 'cursor-pointer', 'border-l-4 p-4 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800/50', isUnread ? 'border-l-blue-500 bg-blue-50/50 dark:bg-blue-500/5' : 'border-l-transparent')}>
                                             <div className="flex items-start gap-3">
                                                 <div className={cn('shrink-0 rounded-lg p-2', colorClass)}>
                                                     <IconComponent className="h-4 w-4" />
@@ -208,7 +212,7 @@ export default function NotificationBell() {
                                                     <div className="flex items-start justify-between gap-2">
                                                         <div className="min-w-0 flex-1">
                                                             <h4 className="text-sm font-semibold text-slate-800 dark:text-white">
-                                                                {notification.title}
+                                                                {notificationPath(notification) ? <Link href={notificationPath(notification)!} className="hover:text-primary-600 dark:hover:text-primary-400">{notification.title}</Link> : notification.title}
                                                             </h4>
 
                                                             {notification.job_title_snapshot && (

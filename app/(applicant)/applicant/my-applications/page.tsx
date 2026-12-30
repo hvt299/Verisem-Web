@@ -155,6 +155,17 @@ export default function MyApplicationsPage() {
                                                 CV: {cvSnapshot.display_name || cvSnapshot.filename || t('applicant.common.unknown')}
                                             </span>
                                         </div>
+                                        {/* When HR first opened the CV; "not yet" only while nothing else happened */}
+                                        {(app.viewed_at || app.is_viewed || (app.status || 'new') === 'new') && (
+                                            <div className="flex items-center gap-2.5 text-sm">
+                                                <Eye className="w-4 h-4 text-slate-400 shrink-0" />
+                                                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                                                    {app.viewed_at
+                                                        ? t('applicant.my_applications.viewed_on', { date: new Date(app.viewed_at).toLocaleDateString(language === 'EN' ? 'en-US' : 'vi-VN') })
+                                                        : t(app.is_viewed ? 'applicant.my_applications.viewed' : 'applicant.my_applications.not_viewed')}
+                                                </span>
+                                            </div>
+                                        )}
                                         {(app.interviews || []).filter((r: any) => r.status === 'scheduled').map((r: any) => (
                                             <div key={r.id} className="pt-3 border-t border-slate-200 dark:border-slate-700 text-sm space-y-1">
                                                 <p className="flex items-center gap-2.5 font-bold text-purple-700 dark:text-purple-300">

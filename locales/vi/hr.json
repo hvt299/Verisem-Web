@@ -16,9 +16,10 @@
     "analyzing": "Đang phân tích...",
     "view_questions": "Xem lại bộ câu hỏi phỏng vấn bằng AI",
     "generate_questions": "Sinh câu hỏi phỏng vấn bằng AI (2 Credits)",
-    "mark_unread": "Đánh dấu chưa xem",
+    "mark_unread": "Đánh dấu chưa xem (ứng viên vẫn thấy ngày bạn xem lần đầu)",
     "mark_read": "Đánh dấu đã xem",
     "open_cv": "Mở xem CV gốc",
+    "open_letter": "Xem thư giới thiệu",
     "interviews": "Lịch phỏng vấn",
     "notes": "Ghi chú nội bộ",
     "remove": "Gỡ khỏi Job"

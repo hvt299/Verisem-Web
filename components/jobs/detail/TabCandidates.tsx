@@ -13,6 +13,9 @@ import JobDetailModals from './JobDetailModals';
 import RejectReasonModal from '@/components/candidates/RejectReasonModal';
 import InterviewRoundsModal from '@/components/candidates/InterviewRoundsModal';
 
+/** Cards drawn at once in the list view; "Xem thêm" draws the next ones. */
+const LIST_STEP = 50;
+
 interface TabCandidatesProps {
     candidates: any[];
     setCandidates: (val: any) => void;
@@ -26,6 +29,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle }: T
     const [statusFilter, setStatusFilter] = useState('All');
     const [suitabilityFilter, setSuitabilityFilter] = useState('All');
     const [sortBy, setSortBy] = useState('score_high');
+    const [visibleCount, setVisibleCount] = useState(LIST_STEP);
     const [expandedInsights, setExpandedInsights] = useState<Record<string, boolean>>({});
     const [editingNote, setEditingNote] = useState<{ id: string } | null>(null);
     const [noteInput, setNoteInput] = useState('');
@@ -118,6 +122,10 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle }: T
         }
     };
 
+    const handleViewLetter = (cv: any) => {
+        setPreviewFile({ url: cv.cover_letter.file_url, name: cv.cover_letter.name, appId: '' });
+    };
+
     const handleRemoveFromJob = async (appId: string, filename: string) => {
         if (!confirm(`Gỡ CV ${filename} khỏi chiến dịch này?`)) return;
         try {
@@ -125,7 +133,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle }: T
             toast.success("Đã gỡ CV khỏi chiến dịch!");
             setCandidates((prev: any[]) => prev.filter(cv => cv.id !== appId));
         } catch (error: any) {
-            toast.error("Lỗi khi gỡ CV");
+            toast.error(error.response?.data?.detail || "Lỗi khi gỡ CV");
         }
     };
 
@@ -230,7 +238,12 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle }: T
                 </div>
             ) : (
                 <div className="w-full">
-                    <CandidateListView candidates={filteredCandidates} expandedInsights={expandedInsights} isGeneratingInterview={isGeneratingInterview} onStatusChange={handleStatusChange} onToggleView={handleToggleView} onViewCV={handleViewCV} onAddNote={(id) => { setEditingNote({ id }); setNoteInput(''); }} onRemoveFromJob={handleRemoveFromJob} onToggleInsightExpand={(id) => setExpandedInsights(prev => ({ ...prev, [id]: !prev[id] }))} onViewSkills={setSelectedCandidateForSkills} onGenerateQuestions={handleGenerateInterviewQuestions} onOpenRounds={(cv) => setRoundsFor({ id: cv.id, status: cv.status, name: candidateName(cv) })} />
+                    <CandidateListView candidates={filteredCandidates.slice(0, visibleCount)} expandedInsights={expandedInsights} isGeneratingInterview={isGeneratingInterview} onStatusChange={handleStatusChange} onToggleView={handleToggleView} onViewCV={handleViewCV} onViewLetter={handleViewLetter} onAddNote={(id) => { setEditingNote({ id }); setNoteInput(''); }} onRemoveFromJob={handleRemoveFromJob} onToggleInsightExpand={(id) => setExpandedInsights(prev => ({ ...prev, [id]: !prev[id] }))} onViewSkills={setSelectedCandidateForSkills} onGenerateQuestions={handleGenerateInterviewQuestions} onOpenRounds={(cv) => setRoundsFor({ id: cv.id, status: cv.status, name: candidateName(cv) })} />
+                    {filteredCandidates.length > visibleCount && (
+                        <button onClick={() => setVisibleCount(n => n + LIST_STEP)} className="mt-4 w-full rounded-xl border border-slate-200 bg-white py-3 text-sm font-bold text-primary-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-primary-400 dark:hover:bg-slate-800">
+                            Xem thêm ({filteredCandidates.length - visibleCount} ứng viên)
+                        </button>
+                    )}
                 </div>
             )}
 

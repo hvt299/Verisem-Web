@@ -243,7 +243,10 @@
     "withdraw_done": "Đã rút hồ sơ",
     "withdraw_error": "Không rút được hồ sơ, vui lòng thử lại",
     "interview_at": "Phỏng vấn {round}: {time}",
-    "interview_join": "Link tham gia phỏng vấn"
+    "interview_join": "Link tham gia phỏng vấn",
+    "viewed_on": "Nhà tuyển dụng đã xem CV ngày {date}",
+    "viewed": "Nhà tuyển dụng đã xem CV",
+    "not_viewed": "Nhà tuyển dụng chưa xem CV"
   },
   "dashboard": {
     "loading": "Đang tải dữ liệu tổng quan...",

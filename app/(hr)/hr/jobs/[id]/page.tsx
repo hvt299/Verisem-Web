@@ -15,7 +15,7 @@ export default function JobLeaderboardPage() {
     const params = useParams();
     const jobId = params.id as string;
 
-    const { jobInfo, companyInfo, candidates, setCandidates, isLoading } = useJobRanking(jobId);
+    const { jobInfo, setJobInfo, companyInfo, candidates, setCandidates, isLoading } = useJobRanking(jobId);
 
     const [activeTab, setActiveTab] = useState<'candidates' | 'job_info' | 'ai_config'>('candidates');
 
@@ -31,7 +31,7 @@ export default function JobLeaderboardPage() {
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
 
             {/* PHASE 1: HEADER */}
-            <JobDetailHeader jobInfo={jobInfo} companyInfo={companyInfo} />
+            <JobDetailHeader jobInfo={jobInfo} companyInfo={companyInfo} onStatusChanged={(status) => setJobInfo({ ...jobInfo, status: status as typeof jobInfo.status })} />
 
             {/* VÙNG NỘI DUNG CHÍNH */}
             <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden min-h-125">

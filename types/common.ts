@@ -58,6 +58,7 @@ export enum AuditAction {
     JOB_CREATED = "job_created",
     JOB_UPDATED = "job_updated",
     JOB_DELETED = "job_deleted",
+    CANDIDATES_EXPORTED = "candidates_exported",
     HR_MEMBER_INVITED = "hr_member_invited",
     HR_MEMBER_REMOVED = "hr_member_removed",
     USER_ROLE_UPDATED = "user_role_updated",

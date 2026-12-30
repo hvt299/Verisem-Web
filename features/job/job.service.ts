@@ -85,7 +85,15 @@ export const jobService = {
     },
 
     /**
-     * Xóa chiến dịch tuyển dụng
+     * Đóng tin (ngừng nhận hồ sơ, giữ nguyên ứng viên) hoặc mở lại tin
+     */
+    async setJobStatus(jobId: string, status: 'open' | 'closed'): Promise<{ status: string; job_status: 'open' | 'closed'; message: string }> {
+        const response = await apiClient.patch(`/jobs/${jobId}/status`, { status });
+        return response.data;
+    },
+
+    /**
+     * Xóa chiến dịch tuyển dụng (chỉ tin chưa có hồ sơ; tin đã có hồ sơ trả về 409)
      */
     async deleteJob(jobId: string): Promise<{ status: string; message: string }> {
         const response = await apiClient.delete(`/jobs/${jobId}`);
@@ -93,7 +101,8 @@ export const jobService = {
     },
 
     /**
-     * Lấy danh sách Bảng xếp hạng ứng viên (Ranking/Leaderboard) của Job
+     * Lấy danh sách Bảng xếp hạng ứng viên (Ranking/Leaderboard) của Job.
+     * The server returns at most 200 candidates a page: the next pages are loaded until all are here.
      */
     async getJobRanking(jobId: string): Promise<{
         job_info: Job;
@@ -101,8 +110,14 @@ export const jobService = {
         total_candidates: number;
         leaderboard: any[];
     }> {
-        const response = await apiClient.get(`/jobs/${jobId}/ranking`);
-        return response.data;
+        const PAGE = 200;
+        const { data } = await apiClient.get(`/jobs/${jobId}/ranking`, { params: { skip: 0, limit: PAGE } });
+        const byId = new Map<string, any>(data.leaderboard.map((c: any) => [c.id, c]));
+        for (let skip = PAGE; skip < data.total_candidates; skip += PAGE) {
+            const next = await apiClient.get(`/jobs/${jobId}/ranking`, { params: { skip, limit: PAGE } });
+            next.data.leaderboard.forEach((c: any) => byId.set(c.id, c));
+        }
+        return { ...data, leaderboard: [...byId.values()] };
     },
 
     /**

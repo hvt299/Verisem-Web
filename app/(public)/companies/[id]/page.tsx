@@ -18,12 +18,13 @@ import { ROUTES } from '@/constants/routes';
 import { applicationService } from '@/features/application/application.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
+import { formatSalaryRange } from '@/utils/format';
 
 export default function PublicCompanyDetailPage() {
     const params = useParams();
     const router = useRouter();
     const { isAuthenticated, user, savedCompanyIds, toggleSavedCompany } = useAuthStore();
-    const { t } = useTranslation();
+    const { t, language } = useTranslation();
     const [company, setCompany] = useState<Company | null>(null);
     const [isReportOpen, setIsReportOpen] = useState(false);
     const [companyJobs, setCompanyJobs] = useState<Job[]>([]);
@@ -426,7 +427,7 @@ export default function PublicCompanyDetailPage() {
                                                 </span>
                                                 <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
                                                     <DollarSign className="w-3.5 h-3.5 shrink-0" />
-                                                    {t('jobs.salary.negotiable') || 'Thỏa thuận'}
+                                                    {formatSalaryRange(job.salary, language)}
                                                 </span>
                                             </div>
                                         </div>

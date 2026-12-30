@@ -3,19 +3,21 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Building2, MapPin, Briefcase, Calendar, Edit2, Share2, MoreHorizontal, Flame, Eye, Users, Bookmark, RefreshCw, Download } from 'lucide-react';
+import { ArrowLeft, Building2, MapPin, Briefcase, Calendar, Edit2, Share2, MoreHorizontal, Flame, Eye, Users, Bookmark, RefreshCw, Download, Lock, LockOpen } from 'lucide-react';
 import { Job } from '@/types';
 import apiClient from '@/lib/api-client';
 import toast from 'react-hot-toast';
 import { ROUTES } from '@/constants/routes';
-import { JOB_BADGE_CONFIG, getJobBadgeConfig } from '@/utils/tier-colors';
+import { JOB_BADGE_CONFIG, getJobBadgeConfig, getJobState } from '@/utils/tier-colors';
+import { setJobStatusWithToast } from '@/features/job/useJob';
 
 interface JobDetailHeaderProps {
     jobInfo: Job;
     companyInfo: any;
+    onStatusChanged: (status: 'open' | 'closed') => void;
 }
 
-export default function JobDetailHeader({ jobInfo, companyInfo }: JobDetailHeaderProps) {
+export default function JobDetailHeader({ jobInfo, companyInfo, onStatusChanged }: JobDetailHeaderProps) {
     const router = useRouter();
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -35,11 +37,9 @@ export default function JobDetailHeader({ jobInfo, companyInfo }: JobDetailHeade
         }
     };
 
-    const isClosed = jobInfo.status === 'closed';
-    const isExpired = jobInfo.deadline && new Date(jobInfo.deadline).getTime() < new Date().getTime();
-    const isActive = !isClosed && !isExpired;
-
-    const statusBadge = getJobBadgeConfig(isActive, isClosed);
+    const state = getJobState(jobInfo);
+    const isExpired = state === 'expired';
+    const statusBadge = getJobBadgeConfig(state === 'open', state === 'closed');
     const hotBadge = JOB_BADGE_CONFIG.hot;
 
     const handleShare = async () => {
@@ -56,20 +56,26 @@ export default function JobDetailHeader({ jobInfo, companyInfo }: JobDetailHeade
         }
     };
 
-    // P3 3.5: the CSV export existed in the backend (Pro plan and up) without a button.
-    const handleExport = async () => {
+    const handleChangeStatus = async () => {
+        setIsMenuOpen(false);
+        const newStatus = await setJobStatusWithToast(jobInfo.id, state === 'open' ? 'closed' : 'open');
+        if (newStatus) onStatusChanged(newStatus);
+    };
+
+    // Excel for HR to read and share, CSV for other software (Pro plan and up).
+    const handleExport = async (format: 'xlsx' | 'csv') => {
         if (!jobInfo?.id) return;
         setIsMenuOpen(false);
         try {
-            const res = await apiClient.get(`/jobs/${jobInfo.id}/export`, { params: { format: 'csv' }, responseType: 'blob' });
+            const res = await apiClient.get(`/jobs/${jobInfo.id}/export`, { params: { format }, responseType: 'blob' });
             const url = URL.createObjectURL(res.data as Blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `verisem_${(jobInfo.title || 'job').replace(/[^\p{L}\p{N}]+/gu, '_')}_xep_hang.csv`;
+            a.download = `verisem_${(jobInfo.title || 'job').replace(/[^\p{L}\p{N}]+/gu, '_')}_ung_vien.${format}`;
             a.click();
             URL.revokeObjectURL(url);
         } catch (error: any) {
-            let detail = 'Không xuất được file CSV.';
+            let detail = 'Không xuất được danh sách ứng viên.';
             const data = error?.response?.data;
             if (data instanceof Blob) {
                 try { detail = JSON.parse(await data.text())?.detail || detail; } catch { /* keep default */ }
@@ -123,10 +129,29 @@ export default function JobDetailHeader({ jobInfo, companyInfo }: JobDetailHeade
                                         <span>Chia sẻ công việc</span>
                                     </button>
 
-                                    <button onClick={handleExport} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                    <button onClick={() => handleExport('xlsx')} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                                         <Download className="w-4 h-4 text-emerald-500" />
-                                        <span>Xuất CSV bảng xếp hạng</span>
+                                        <span>Tải file Excel</span>
                                     </button>
+
+                                    <button onClick={() => handleExport('csv')} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                        <Download className="w-4 h-4 text-slate-400" />
+                                        <span>Tải file CSV</span>
+                                    </button>
+
+                                    {jobInfo.is_suspended ? (
+                                        <p className="px-3 py-2.5 text-xs font-medium text-slate-500 dark:text-slate-400">Tin đang bị quản trị viên khóa. Gửi yêu cầu qua trang Hỗ trợ để mở lại.</p>
+                                    ) : isExpired ? (
+                                        <Link href={ROUTES.HR_JOB_EDIT(jobInfo.id)} onClick={() => setIsMenuOpen(false)} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                            <LockOpen className="w-4 h-4 text-slate-400" />
+                                            <span>Gia hạn để mở lại</span>
+                                        </Link>
+                                    ) : (
+                                        <button onClick={handleChangeStatus} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                            {state === 'open' ? <Lock className="w-4 h-4 text-slate-400" /> : <LockOpen className="w-4 h-4 text-slate-400" />}
+                                            <span>{state === 'open' ? 'Đóng tin' : 'Mở lại tin'}</span>
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         )}

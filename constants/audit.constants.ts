@@ -13,6 +13,8 @@ export const AUDIT_ACTION_CONFIG: Record<string, { label: string; colorClass: st
     [AuditAction.JOB_UPDATED]: { label: 'Cập nhật Job/AI', colorClass: 'text-blue-600 bg-blue-50 dark:bg-blue-500/10' },
     [AuditAction.JOB_DELETED]: { label: 'Xóa Job', colorClass: 'text-error-600 bg-error-50 dark:bg-error-500/10' },
 
+    [AuditAction.CANDIDATES_EXPORTED]: { label: 'Xuất danh sách ứng viên', colorClass: 'text-warning-600 bg-warning-50 dark:bg-warning-500/10' },
+
     [AuditAction.HR_MEMBER_INVITED]: { label: 'Mời HR Member', colorClass: 'text-blue-600 bg-blue-50 dark:bg-blue-500/10' },
     [AuditAction.HR_MEMBER_REMOVED]: { label: 'Xóa HR Member', colorClass: 'text-error-600 bg-error-50 dark:bg-error-500/10' },
 

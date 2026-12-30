@@ -1,6 +1,6 @@
 'use client';
 
-import { Mail, Phone, Clock, Lightbulb, AlertTriangle, Sparkles, MailOpen, Eye, FileText, Trash2, CalendarClock } from 'lucide-react';
+import { Mail, Phone, Clock, Lightbulb, AlertTriangle, Sparkles, MailOpen, Eye, FileText, Trash2, CalendarClock, ScrollText } from 'lucide-react';
 import { ApplicationStatus, UserRole } from '@/types';
 import { APPLICATION_STATUS_CONFIG, nextStatuses } from "@/constants/application.constants";
 import { useAuthStore } from '@/store/useAuthStore';
@@ -17,6 +17,7 @@ interface CandidateListViewProps {
     onOpenRounds: (cv: any) => void;
     onToggleView: (cv: any) => void;
     onViewCV: (cv: any) => void;
+    onViewLetter: (cv: any) => void;
     onAddNote: (id: string) => void;
     onRemoveFromJob: (id: string, filename: string) => void;
     onToggleInsightExpand: (id: string) => void;
@@ -24,7 +25,7 @@ interface CandidateListViewProps {
     onGenerateQuestions: (cv: any) => void;
 }
 
-export default function CandidateListView({ candidates, expandedInsights, isGeneratingInterview, onStatusChange, onToggleView, onViewCV, onAddNote, onRemoveFromJob, onToggleInsightExpand, onViewSkills, onGenerateQuestions, onOpenRounds }: CandidateListViewProps) {
+export default function CandidateListView({ candidates, expandedInsights, isGeneratingInterview, onStatusChange, onToggleView, onViewCV, onViewLetter, onAddNote, onRemoveFromJob, onToggleInsightExpand, onViewSkills, onGenerateQuestions, onOpenRounds }: CandidateListViewProps) {
     const { t, language } = useTranslation();
     const isOwner = useAuthStore(s => s.user?.role) === UserRole.HR_OWNER;
     const { data: plansRes } = useSubscriptionPlans('hr');
@@ -159,7 +160,7 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                     {Object.values(APPLICATION_STATUS_CONFIG).filter(s => s.id === (cv.status || ApplicationStatus.NEW) || nextStatuses(cv.status, isOwner).includes(s.id)).map(s => <option key={s.id} value={s.id}>{t(`common.application_status.${s.id}`, undefined, s.label)}</option>)}
                                 </select>
 
-                                <div className="flex items-center gap-1 mt-0 xl:mt-auto">
+                                <div className="flex flex-wrap items-center justify-end gap-1 mt-0 xl:mt-auto">
                                     <button onClick={() => onToggleView(cv)} className={`p-2 rounded-lg transition-colors ${isViewed ? 'text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800' : 'text-primary-500 hover:text-primary-700 hover:bg-primary-50 dark:hover:bg-primary-900/30'}`} title={isViewed ? t('hr.candidate_list.mark_unread') : t('hr.candidate_list.mark_read')}>
                                         {isViewed ? <MailOpen className="w-4 h-4" /> : <Mail className="w-4 h-4" />}
                                     </button>
@@ -167,6 +168,12 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                     <button onClick={() => onViewCV(cv)} className="p-2 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/30 rounded-lg transition-colors" title={t('hr.candidate_list.open_cv')}>
                                         <Eye className="w-4 h-4" />
                                     </button>
+
+                                    {cv.cover_letter && (
+                                        <button onClick={() => onViewLetter(cv)} className="p-2 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/30 rounded-lg transition-colors" title={t('hr.candidate_list.open_letter')} aria-label={t('hr.candidate_list.open_letter')}>
+                                            <ScrollText className="w-4 h-4" />
+                                        </button>
+                                    )}
 
                                     <button onClick={() => onOpenRounds(cv)} className="p-2 text-slate-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-500/10 rounded-lg transition-colors" title={t('hr.candidate_list.interviews')}>
                                         <CalendarClock className="w-4 h-4" />
@@ -177,9 +184,12 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                         {notes.length > 0 && <span className="absolute top-0 right-0 w-2 h-2 bg-amber-500 rounded-full"></span>}
                                     </button>
 
-                                    <button onClick={() => onRemoveFromJob(cv.id, filename)} className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors" title={t('hr.candidate_list.remove')}>
-                                        <Trash2 className="w-4 h-4" />
-                                    </button>
+                                    {/* Someone who applied themselves is rejected, not removed */}
+                                    {cv.source !== 'applicant_apply' && !cv.applicant_user_id && (
+                                        <button onClick={() => onRemoveFromJob(cv.id, filename)} className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors" title={t('hr.candidate_list.remove')}>
+                                            <Trash2 className="w-4 h-4" />
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         </div>

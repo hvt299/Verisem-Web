@@ -5,9 +5,9 @@ import Link from 'next/link';
 import {
     Plus, Search, Edit2, Trash2, Briefcase, Calendar,
     MapPin, Filter, Clock, Users, ArrowUpRight, Flame,
-    CheckSquare, X, ChevronLeft, ChevronRight, Check, Activity
+    CheckSquare, X, ChevronLeft, ChevronRight, Check, Activity, Lock, LockOpen
 } from 'lucide-react';
-import { useJobList, useJobRanking } from '@/features/job/useJob';
+import { useJobList } from '@/features/job/useJob';
 import { JOB_LEVELS, EMPLOYMENT_TYPES, WORK_MODES } from '@/constants/job.constants';
 import { useAuthStore } from '@/store/useAuthStore';
 import { UserRole } from '@/types';
@@ -16,17 +16,14 @@ import { UserPlus } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { jobService } from '@/features/job/job.service';
 import { useDepartments } from '@/features/company/useDepartments';
-import { getJobBadgeConfig, JOB_BADGE_CONFIG } from '@/utils/tier-colors';
+import { getJobBadgeConfig, getJobState, JOB_BADGE_CONFIG } from '@/utils/tier-colors';
 
-function JobCardItem({ job, deleteJob, isSelected, onToggleSelect, user, onOpenAssign }: { job: any, deleteJob: (id: string) => void, isSelected: boolean, onToggleSelect: (id: string) => void, user: any, onOpenAssign: (id: string, currentIds: string[]) => void }) {
-    const { candidates, isLoading: isRankingLoading } = useJobRanking(job.id);
-    const applicantCount = candidates.length;
+function JobCardItem({ job, deleteJob, onChangeStatus, isSelected, onToggleSelect, user, onOpenAssign }: { job: any, deleteJob: (id: string) => void, onChangeStatus: (id: string, status: 'open' | 'closed') => void, isSelected: boolean, onToggleSelect: (id: string) => void, user: any, onOpenAssign: (id: string, currentIds: string[]) => void }) {
+    const applicantCount = job.num_applications || 0;
 
-    const isClosed = job.status === 'closed';
-    const isExpired = job.deadline && new Date(job.deadline).getTime() < new Date().getTime();
-    const isActive = !isClosed && !isExpired;
-
-    const statusBadge = getJobBadgeConfig(isActive, isClosed);
+    const state = getJobState(job);
+    const isExpired = state === 'expired';
+    const statusBadge = getJobBadgeConfig(state === 'open', state === 'closed');
     const hotBadge = JOB_BADGE_CONFIG.hot;
 
     const isOwner = user?.role === UserRole.HR_OWNER;
@@ -71,9 +68,17 @@ function JobCardItem({ job, deleteJob, isSelected, onToggleSelect, user, onOpenA
                             <Link href={ROUTES.HR_JOB_EDIT(job.id)} className="p-1.5 text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-500/10 rounded-lg transition-colors" title="Chỉnh sửa">
                                 <Edit2 className="w-4 h-4" />
                             </Link>
-                            <button onClick={() => deleteJob(job.id)} className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors" title="Xóa chiến dịch">
-                                <Trash2 className="w-4 h-4" />
-                            </button>
+                            {/* An expired job is reopened with a new deadline (edit page) */}
+                            {!job.is_suspended && !isExpired && (
+                                <button onClick={() => onChangeStatus(job.id, state === 'open' ? 'closed' : 'open')} className="p-1.5 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-500/10 rounded-lg transition-colors" title={state === 'open' ? 'Đóng tin' : 'Mở lại tin'} aria-label={state === 'open' ? 'Đóng tin' : 'Mở lại tin'}>
+                                    {state === 'open' ? <Lock className="w-4 h-4" /> : <LockOpen className="w-4 h-4" />}
+                                </button>
+                            )}
+                            {applicantCount === 0 && (
+                                <button onClick={() => deleteJob(job.id)} className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors" title="Xóa chiến dịch">
+                                    <Trash2 className="w-4 h-4" />
+                                </button>
+                            )}
                         </>
                     )}
                     {isOwner && (
@@ -103,11 +108,7 @@ function JobCardItem({ job, deleteJob, isSelected, onToggleSelect, user, onOpenA
                         <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-0.5">Ứng viên</span>
                         <span className="text-sm font-black text-slate-800 dark:text-white flex items-center gap-1">
                             <Users className="w-3.5 h-3.5 text-primary-500" />
-                            {isRankingLoading ? (
-                                <span className="w-3 h-3 border-2 border-primary-500 border-t-transparent rounded-full animate-spin ml-1"></span>
-                            ) : (
-                                applicantCount
-                            )}
+                            {applicantCount}
                         </span>
                     </div>
                     <div className="w-px h-6 bg-slate-200 dark:bg-slate-700" />
@@ -129,7 +130,7 @@ function JobCardItem({ job, deleteJob, isSelected, onToggleSelect, user, onOpenA
 }
 
 export default function JobsListPage() {
-    const { jobs, isLoading, deleteJob } = useJobList();
+    const { jobs, isLoading, deleteJob, deleteJobs, changeStatus } = useJobList();
     const { user } = useAuthStore();
     const [assignModal, setAssignModal] = useState<{isOpen: boolean, jobId: string, currentIds: string[]}>({isOpen: false, jobId: '', currentIds: []});
     
@@ -142,7 +143,7 @@ export default function JobsListPage() {
     const [quota, setQuota] = useState<{ active_jobs: number; max_active_jobs: number } | null>(null);
     useEffect(() => {
         jobService.getActiveJobQuota().then(setQuota).catch(() => setQuota(null));
-    }, [jobs.length]);
+    }, [jobs]);
     const maxActiveJobs = quota?.max_active_jobs ?? 1;
     const activeJobsCount = quota?.active_jobs ?? 0;
     const isMember = user?.role === UserRole.HR_MEMBER;
@@ -185,10 +186,9 @@ export default function JobsListPage() {
     };
 
     const handleBatchDelete = async () => {
-        if (!confirm(`Bạn có chắc chắn muốn xóa ${selectedJobIds.length} chiến dịch này? Toàn bộ CV bên trong cũng sẽ bị xóa!`)) return;
+        if (!confirm(`Xóa ${selectedJobIds.length} chiến dịch đang chọn? Chiến dịch đã có hồ sơ ứng tuyển sẽ được giữ lại.`)) return;
 
-        const deletePromises = selectedJobIds.map(id => deleteJob(id));
-        await Promise.all(deletePromises);
+        await deleteJobs(selectedJobIds);
         setSelectedJobIds([]);
     };
 
@@ -360,6 +360,7 @@ export default function JobsListPage() {
                                 key={job.id}
                                 job={job}
                                 deleteJob={deleteJob}
+                                onChangeStatus={changeStatus}
                                 isSelected={selectedJobIds.includes(job.id)}
                                 onToggleSelect={handleToggleSelect}
                                 user={user}

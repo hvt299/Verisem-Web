@@ -16,9 +16,10 @@
     "analyzing": "Analyzing...",
     "view_questions": "View the AI interview questions",
     "generate_questions": "Generate AI interview questions (2 credits)",
-    "mark_unread": "Mark as not viewed",
+    "mark_unread": "Mark as not viewed (the applicant still sees the date of your first view)",
     "mark_read": "Mark as viewed",
     "open_cv": "Open the original CV",
+    "open_letter": "View the cover letter",
     "interviews": "Interview schedule",
     "notes": "Internal notes",
     "remove": "Remove from this job"

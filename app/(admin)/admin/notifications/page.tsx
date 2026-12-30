@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { Bell, CheckCircle2, Trash2, Clock, Briefcase, ChevronLeft, ChevronRight, Search, RefreshCw } from 'lucide-react';
+import Link from 'next/link';
 import toast from 'react-hot-toast';
+import { notificationPath, useOpenNotification } from '@/hooks/useOpenNotification';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Notification, NotificationReadStatus, ApplicationStatus, NotificationType, UserRole } from '@/types';
 import { applicationService } from '@/features/application/application.service';
@@ -42,6 +44,8 @@ export default function AdminNotificationsPage() {
             toast.error('Lỗi cập nhật trạng thái');
         }
     };
+
+    const openNotification = useOpenNotification(markAsRead);
 
     const markAllAsRead = async () => {
         try {
@@ -118,14 +122,16 @@ export default function AdminNotificationsPage() {
                         const IconComponent = notifConfig.icon;
 
                         return (
-                            <div key={notification.id} className={`p-5 md:p-6 transition-all duration-200 border-l-4 ${notification.status === NotificationReadStatus.UNREAD ? 'bg-primary-50/30 dark:bg-primary-500/5 border-l-primary-500 hover:bg-primary-50 dark:hover:bg-primary-500/10' : 'border-l-transparent hover:bg-slate-50 dark:hover:bg-slate-800/30'}`}>
+                            <div key={notification.id} onClick={openNotification(notification)} className={`p-5 md:p-6 transition-all ${notificationPath(notification) ? 'cursor-pointer' : ''} duration-200 border-l-4 ${notification.status === NotificationReadStatus.UNREAD ? 'bg-primary-50/30 dark:bg-primary-500/5 border-l-primary-500 hover:bg-primary-50 dark:hover:bg-primary-500/10' : 'border-l-transparent hover:bg-slate-50 dark:hover:bg-slate-800/30'}`}>
                                 <div className="flex flex-col md:flex-row gap-4 md:items-center justify-between">
                                     <div className="flex items-start gap-4">
                                         <div className={`p-3 rounded-2xl ${notifConfig.color} shrink-0`}>
                                             <IconComponent className="w-6 h-6" />
                                         </div>
                                         <div>
-                                            <h4 className="font-bold text-slate-800 dark:text-white md:text-lg">{notification.title}</h4>
+                                            <h4 className="font-bold text-slate-800 dark:text-white md:text-lg">
+                                                {notificationPath(notification) ? <Link href={notificationPath(notification)!} className="hover:text-primary-600 dark:hover:text-primary-400">{notification.title}</Link> : notification.title}
+                                            </h4>
                                             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{notification.message}</p>
 
                                             <div className="flex flex-wrap items-center gap-3 mt-3">

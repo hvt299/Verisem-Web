@@ -70,6 +70,13 @@ export const JOB_BADGE_CONFIG = {
     },
 } as const;
 
+/** The state HR sees: the server's status first, then a deadline the hourly check has not handled yet. */
+export const getJobState = (job: { status?: string; deadline?: string }): 'open' | 'closed' | 'expired' => {
+    if (job.status === 'closed') return 'closed';
+    if (job.status === 'expired') return 'expired';
+    return job.deadline && new Date(job.deadline).getTime() < Date.now() ? 'expired' : 'open';
+};
+
 export const getJobBadgeConfig = (
     isActive: boolean,
     isClosed: boolean
