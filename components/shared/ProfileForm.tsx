@@ -9,6 +9,7 @@ import { UserRole } from '@/types';
 import apiClient from '@/lib/api-client';
 import { systemService, LocationUnit } from '@/features/system/system.service';
 import AvatarUpload from '@/components/shared/AvatarUpload';
+import HiddenCompaniesField, { CompanyRef } from '@/components/shared/HiddenCompaniesField';
 import { useTranslation } from '@/store/useLanguageStore';
 
 export default function ProfileForm() {
@@ -106,6 +107,7 @@ export default function ProfileForm() {
         if (updateUser) {
             await updateProfile({
                 ...profile,
+                hidden_from_company_ids: profile.hidden_from_companies?.map((c: CompanyRef) => c.id),
                 avatar: profile.avatar_url || profile.avatar || user?.avatar_url,
                 avatar_url: profile.avatar_url || profile.avatar || user?.avatar_url
             }, updateUser);
@@ -390,6 +392,29 @@ export default function ProfileForm() {
                                 checked={!!profile.is_searchable}
                                 onChange={(e) => setProfile((prev: any) => ({ ...prev, is_searchable: e.target.checked }))}
                                 className="mt-1 w-5 h-5 accent-primary-600 shrink-0 cursor-pointer"
+                            />
+                        </label>
+                    )}
+
+                    {isApplicant && profile.is_searchable && (
+                        <HiddenCompaniesField
+                            value={profile.hidden_from_companies || []}
+                            onChange={(hidden_from_companies) => setProfile((prev: any) => ({ ...prev, hidden_from_companies }))}
+                        />
+                    )}
+
+                    {isApplicant && (
+                        <label className="flex cursor-pointer items-start justify-between gap-4 rounded-lg border border-border bg-surface p-4 text-text">
+                            <span>
+                                <span className="block text-sm font-semibold">{t('contact.alerts.title')}</span>
+                                <span className="mt-1 block text-xs text-text-muted">{t('contact.alerts.hint')}</span>
+                            </span>
+                            <input
+                                type="checkbox"
+                                role="switch"
+                                checked={!!profile.job_alerts}
+                                onChange={(e) => setProfile((prev: any) => ({ ...prev, job_alerts: e.target.checked }))}
+                                className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-primary-600"
                             />
                         </label>
                     )}

@@ -5,13 +5,14 @@ import Link from 'next/link';
 import {
     Plus, Search, Edit2, Trash2, Briefcase, Calendar,
     MapPin, Filter, Clock, Users, ArrowUpRight, Flame,
-    CheckSquare, X, ChevronLeft, ChevronRight, Check, Activity, Lock, LockOpen
+    CheckSquare, X, ChevronLeft, ChevronRight, Check, Activity, Copy, Lock, LockOpen
 } from 'lucide-react';
 import { useJobList } from '@/features/job/useJob';
 import { JOB_LEVELS, EMPLOYMENT_TYPES, WORK_MODES } from '@/constants/job.constants';
 import { useAuthStore } from '@/store/useAuthStore';
 import { UserRole } from '@/types';
 import AssignJobModal from '@/components/jobs/AssignJobModal';
+import CloseJobDialog from '@/components/jobs/CloseJobDialog';
 import { UserPlus } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
@@ -19,7 +20,7 @@ import { jobService } from '@/features/job/job.service';
 import { useDepartments } from '@/features/company/useDepartments';
 import { getJobBadgeConfig, getJobState, JOB_BADGE_CONFIG } from '@/utils/tier-colors';
 
-function JobCardItem({ job, deleteJob, onChangeStatus, isSelected, onToggleSelect, user, onOpenAssign }: { job: any, deleteJob: (id: string) => void, onChangeStatus: (id: string, status: 'open' | 'closed') => void, isSelected: boolean, onToggleSelect: (id: string) => void, user: any, onOpenAssign: (id: string, currentIds: string[]) => void }) {
+function JobCardItem({ job, deleteJob, onReopen, onRequestClose, isSelected, onToggleSelect, user, onOpenAssign }: { job: any, deleteJob: (id: string) => void, onReopen: (id: string) => void, onRequestClose: (job: any) => void, isSelected: boolean, onToggleSelect: (id: string) => void, user: any, onOpenAssign: (id: string, currentIds: string[]) => void }) {
     const { t } = useTranslation();
     const applicantCount = job.num_applications || 0;
 
@@ -70,9 +71,12 @@ function JobCardItem({ job, deleteJob, onChangeStatus, isSelected, onToggleSelec
                             <Link href={ROUTES.HR_JOB_EDIT(job.id)} className="p-1.5 text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-500/10 rounded-lg transition-colors" title="Chỉnh sửa">
                                 <Edit2 className="w-4 h-4" />
                             </Link>
+                            <Link href={ROUTES.HR_JOB_COPY(job.id)} className="p-1.5 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-500/10 rounded-lg transition-colors" title={t('contact.closing.copy')} aria-label={t('contact.closing.copy')}>
+                                <Copy className="w-4 h-4" />
+                            </Link>
                             {/* An expired job is reopened with a new deadline (edit page) */}
                             {!job.is_suspended && !isExpired && (
-                                <button onClick={() => onChangeStatus(job.id, state === 'open' ? 'closed' : 'open')} className="p-1.5 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-500/10 rounded-lg transition-colors" title={state === 'open' ? 'Đóng tin' : 'Mở lại tin'} aria-label={state === 'open' ? 'Đóng tin' : 'Mở lại tin'}>
+                                <button onClick={() => state === 'open' ? onRequestClose(job) : onReopen(job.id)} className="p-1.5 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-500/10 rounded-lg transition-colors" title={state === 'open' ? 'Đóng tin' : 'Mở lại tin'} aria-label={state === 'open' ? 'Đóng tin' : 'Mở lại tin'}>
                                     {state === 'open' ? <Lock className="w-4 h-4" /> : <LockOpen className="w-4 h-4" />}
                                 </button>
                             )}
@@ -138,7 +142,8 @@ function JobCardItem({ job, deleteJob, onChangeStatus, isSelected, onToggleSelec
 }
 
 export default function JobsListPage() {
-    const { jobs, isLoading, deleteJob, deleteJobs, changeStatus } = useJobList();
+    const { jobs, isLoading, deleteJob, deleteJobs, reopenJob, fetchJobs } = useJobList();
+    const [closing, setClosing] = useState<{ id: string; title: string } | null>(null);
     const { user } = useAuthStore();
     const [assignModal, setAssignModal] = useState<{isOpen: boolean, jobId: string, currentIds: string[]}>({isOpen: false, jobId: '', currentIds: []});
     
@@ -209,6 +214,7 @@ export default function JobsListPage() {
                 onClose={() => setAssignModal(prev => ({...prev, isOpen: false}))}
                 onSuccess={handleAssignSuccess}
             />
+            {closing && <CloseJobDialog job={closing} onClose={() => setClosing(null)} onClosed={() => { setClosing(null); fetchJobs(); }} />}
             {/* KHỐI 1: HEADER & ACTIONS */}
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex-1">
@@ -368,7 +374,8 @@ export default function JobsListPage() {
                                 key={job.id}
                                 job={job}
                                 deleteJob={deleteJob}
-                                onChangeStatus={changeStatus}
+                                onReopen={reopenJob}
+                                onRequestClose={setClosing}
                                 isSelected={selectedJobIds.includes(job.id)}
                                 onToggleSelect={handleToggleSelect}
                                 user={user}

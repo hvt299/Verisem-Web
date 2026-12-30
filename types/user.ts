@@ -17,6 +17,9 @@ export interface User {
     phone?: string;
     bio?: string;
 
+    /** Language of the e-mails; null until the web app saved it. */
+    language?: 'vi' | 'en' | null;
+
     is_verified: boolean;
     email_verified_at?: string;
 

@@ -1,5 +1,6 @@
 'use client';
 
+import ScreeningAnswers from '@/components/candidates/ScreeningAnswers';
 import { Mail, Phone, Clock, Lightbulb, AlertTriangle, Sparkles, MailOpen, Eye, FileText, Trash2, CalendarClock, ScrollText, MessageSquare, History, Download, HandCoins } from 'lucide-react';
 import { ApplicationStatus, UserRole } from '@/types';
 import { APPLICATION_STATUS_CONFIG, nextStatuses } from "@/constants/application.constants";
@@ -156,6 +157,8 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                             </p>
                                         </div>
                                     )}
+
+                                    {cv.screening_answers?.length > 0 && <div className="mt-2"><ScreeningAnswers answers={cv.screening_answers} /></div>}
 
                                     <div className="mt-3 flex justify-between items-center">
                                         <button onClick={() => onGenerateQuestions(cv)} disabled={isGeneratingInterview === cv.id} className="flex items-center gap-1.5 text-[11px] font-bold text-primary-600 bg-primary-50 hover:bg-primary-100 dark:bg-primary-900/20 dark:hover:bg-primary-900/40 px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50 shadow-sm">

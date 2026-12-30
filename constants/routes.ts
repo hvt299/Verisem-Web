@@ -34,6 +34,7 @@ export const ROUTES = {
     HR_DASHBOARD: '/hr/dashboard',
     HR_JOBS: '/hr/jobs',
     HR_JOB_CREATE: '/hr/jobs/create',
+    HR_JOB_COPY: (id: string) => `/hr/jobs/create?from=${id}`,
     HR_JOB_EDIT: (id: string) => `/hr/jobs/edit/${id}`,
     HR_JOB_DETAIL: (id: string) => `/hr/jobs/${id}`,
     HR_INTERVIEWS: '/hr/interviews',

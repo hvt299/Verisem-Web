@@ -103,6 +103,8 @@ export interface PoolCandidate extends Omit<CV, 'owner_user_id' | 'is_primary' |
     applications: PoolApplication[];
     tags: string[];
     pool_note: string | null;
+    /** Các file CV trước đó, mới nhất trước. */
+    previous_versions?: { filename?: string | null; file_url?: string | null; uploaded_at?: string | null; replaced_at?: string | null }[];
     /** Mọi đơn ứng tuyển của người này đều đã rút. */
     is_withdrawn: boolean;
 }

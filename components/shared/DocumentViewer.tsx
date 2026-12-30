@@ -1,5 +1,6 @@
 'use client';
 
+import ScreeningAnswers from '@/components/candidates/ScreeningAnswers';
 import { X, FileText, Download, Mail, Phone, Briefcase, Award, Calendar, Lightbulb, AlertTriangle } from 'lucide-react';
 import { ApplicationStatus, UserRole } from '@/types';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -210,6 +211,8 @@ export default function DocumentViewer({ url, filename, candidate, jobTitle, onC
                                 )}
                             </div>
                         </div>
+
+                        <ScreeningAnswers answers={candidate?.screening_answers} />
 
                         {/* 4. CV INSIGHTS */}
                         {candidate?.ai_score?.top_contributing_sentences && candidate.ai_score.top_contributing_sentences.length > 0 && (

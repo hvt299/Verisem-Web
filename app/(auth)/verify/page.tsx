@@ -32,7 +32,7 @@ function VerifyContent() {
 
                 setStatus('success');
                 setMessage(
-                    res.data.message ||
+                    res.message ||
                     t('auth.verify.success_default', undefined, 'Tài khoản của bạn đã được kích hoạt thành công!')
                 );
 

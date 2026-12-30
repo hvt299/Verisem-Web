@@ -290,7 +290,14 @@
   "pool": {
     "consent": "Tôi xác nhận ứng viên đã đồng ý cho công ty lưu và phân tích CV bằng AI",
     "consent_required": "Đánh dấu xác nhận đồng ý của ứng viên trước khi tải CV lên",
-    "export": "Xuất tất cả ứng viên (Excel)"
+    "export": "Xuất tất cả ứng viên (Excel)",
+    "version_title": "Thay bằng bản mới?",
+    "version_subtitle": "Những người này đã có CV trong kho. Bản cũ được giữ trong lịch sử, điểm ở các tin đã chấm không đổi.",
+    "version_new": "Bản mới: {file}",
+    "version_old": "Đang có: {file}, tải lên {date}",
+    "version_keep": "Giữ bản cũ",
+    "version_replace": "Thay {count} CV",
+    "version_previous": "Bản {date}"
   },
   "schedule": {
     "title": "Lịch phỏng vấn",
@@ -392,5 +399,60 @@
       "cancelled_order": "Tiền vào sau khi đơn đã hủy",
       "underpaid": "Chuyển thiếu tiền"
     }
+  },
+  "closing": {
+    "copy": "Tạo tin từ tin này",
+    "title": "Đóng tin",
+    "load_error": "Không tải được thông tin của tin. Hãy thử lại",
+    "error": "Không đóng được tin. Hãy thử lại",
+    "effect": "Ứng viên sẽ không thấy tin và không nộp hồ sơ được nữa. Hồ sơ đã nhận vẫn được giữ, và bạn có thể mở lại tin.",
+    "hired": "Đã tuyển {hired}/{total} người.",
+    "reply": "Báo kết quả cho {count} ứng viên đang chờ",
+    "reply_hint": "Các đơn này chuyển sang Từ chối và ứng viên nhận lời nhắn bên dưới.",
+    "message": "Lời nhắn cho ứng viên",
+    "default_message": "Cảm ơn bạn đã quan tâm tới vị trí {job}. Vị trí này đã dừng tuyển và chúng tôi chưa thể mời bạn vào vòng tiếp theo. Chúc bạn sớm tìm được công việc phù hợp.",
+    "reason": "Tin đã đóng",
+    "in_progress": "Còn {count} ứng viên đang phỏng vấn hoặc đã có đề nghị. Hãy trả lời từng người.",
+    "submit": "Đóng tin",
+    "submit_reply": "Đóng tin và báo {count} ứng viên",
+    "done": "Đã đóng tin. Hồ sơ ứng viên được giữ nguyên",
+    "done_replied": "Đã đóng tin và báo kết quả cho {count} ứng viên",
+    "partly": "Tin đã đóng nhưng mới báo được {done}/{count} ứng viên. Hãy báo những người còn lại từ danh sách ứng viên",
+    "filled": "Đã tuyển đủ {hired}/{total} người, tin vẫn đang nhận hồ sơ."
+  },
+  "gender": {
+    "reason": "Lý do nghề nghiệp của yêu cầu giới tính",
+    "placeholder": "Ví dụ: nhân viên phục vụ khu tắm nữ",
+    "hint": "Ứng viên đọc được lý do này. Giới hạn giới tính khi công việc không bắt buộc có thể bị coi là phân biệt đối xử."
+  },
+  "questions": {
+    "title": "Câu hỏi sàng lọc",
+    "hint": "Tối đa 5 câu, ứng viên trả lời khi nộp hồ sơ. Câu trả lời hiện cạnh CV và không tính vào điểm AI. Không hỏi về hôn nhân, thai sản, sức khỏe hay tôn giáo.",
+    "number": "Câu hỏi {n}",
+    "placeholder": "Ví dụ: Bạn có thể bắt đầu làm việc từ ngày nào?",
+    "remove": "Xóa câu hỏi {n}",
+    "kind": "Kiểu trả lời",
+    "kind_text": "Trả lời bằng chữ",
+    "kind_yes_no": "Có hoặc Không",
+    "required": "Bắt buộc trả lời",
+    "add": "Thêm câu hỏi",
+    "answers": "Trả lời câu hỏi sàng lọc",
+    "apply_title": "Câu hỏi của nhà tuyển dụng",
+    "optional": "không bắt buộc",
+    "choose": "Chọn câu trả lời",
+    "yes": "Có",
+    "no": "Không",
+    "answer_required": "Hãy trả lời câu: {question}"
+  },
+  "hidden": {
+    "title": "Công ty không được thấy tôi",
+    "placeholder": "Nhập tên công ty, ví dụ nơi bạn đang làm",
+    "remove": "Bỏ {name} khỏi danh sách",
+    "none": "Không có công ty này trên Verisem",
+    "hint": "Các công ty này không thấy bạn khi săn ứng viên và không mời bạn được. Nếu bạn tự nộp hồ sơ, họ vẫn nhận bình thường."
+  },
+  "alerts": {
+    "title": "Email việc phù hợp mỗi tuần",
+    "hint": "Mỗi thứ Hai, Verisem gửi các việc mới khớp với kỹ năng trong CV của bạn. Tuần nào không có việc phù hợp thì không gửi."
   }
 }

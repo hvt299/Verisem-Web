@@ -10,6 +10,8 @@ import GlobalUrlListener from '@/components/shared/GlobalUrlListener';
 import ApplyModalGate from '@/components/modals/ApplyModalGate';
 import { Toaster, ToastBar, toast } from 'react-hot-toast';
 import { X } from 'lucide-react';
+import apiClient from '@/lib/api-client';
+import { useAuthStore } from '@/store/useAuthStore';
 import { initLanguage, LanguageCode, RequestLanguageContext, useLanguageStore } from '@/store/useLanguageStore';
 
 export function Providers({ children, initialLanguage }: { children: React.ReactNode; initialLanguage: LanguageCode }) {
@@ -25,6 +27,16 @@ export function Providers({ children, initialLanguage }: { children: React.React
     useEffect(() => {
         document.documentElement.lang = language.toLowerCase();
     }, [language]);
+
+    // The language in use is saved on the account: e-mails are written in it (L9).
+    const user = useAuthStore((state) => state.user);
+    const updateUser = useAuthStore((state) => state.updateUser);
+    useEffect(() => {
+        const code = language === 'EN' ? 'en' : 'vi';
+        if (!user || user.language === code) return;
+        updateUser({ language: code });
+        apiClient.patch('/auth/profile', { language: code }).catch(() => { /* saved at the next change or visit */ });
+    }, [language, user, updateUser]);
 
     return (
         <RequestLanguageContext.Provider value={initialLanguage}>

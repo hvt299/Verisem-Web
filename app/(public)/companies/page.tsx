@@ -12,7 +12,7 @@ import CompanyCard from '@/components/companies/CompanyCard';
 import CompanySearchBar from '@/components/companies/CompanySearchBar';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Company } from '@/types';
-import apiClient from '@/lib/api-client';
+import { companyService } from '@/features/company/company.service';
 import { systemService } from '@/features/system/system.service';
 import Image from 'next/image';
 
@@ -100,13 +100,12 @@ export default function PublicCompaniesPage() {
             try {
                 // active_jobs_count comes from the API (open jobs not past their deadline);
                 // the page no longer downloads every job to count them (P3-1d).
-                const [compRes, locRes] = await Promise.all([
-                    apiClient.get('/companies/public/list'),
+                const [allCompanies, locRes] = await Promise.all([
+                    companyService.getAllPublicCompanies(),
                     systemService.getLocations(),
                 ]);
 
-                const rawData = Array.isArray(compRes.data) ? compRes.data : compRes.data?.items || [];
-                const data = rawData.map((c: Company) => ({ ...c, active_jobs_count: c.active_jobs_count ?? 0 }));
+                const data = allCompanies.map((c: Company) => ({ ...c, active_jobs_count: c.active_jobs_count ?? 0 }));
                 setCompanies(data);
 
                 // Cập nhật lấy danh sách ngành nghề từ mảng industries

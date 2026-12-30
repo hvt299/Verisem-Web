@@ -12,6 +12,9 @@ import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from '@/store/useLanguageStore';
 import { getCvWarning } from '@/utils/score';
+import { jobService } from '@/features/job/job.service';
+import { ScreeningQuestion } from '@/types';
+import { inputClass, labelClass } from '@/components/ui/Dialog';
 
 interface ApplyModalProps {
     jobId: string;
@@ -59,6 +62,13 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
     const [clList, setClList] = useState<any[]>([]);
     const [selectedClId, setSelectedClId] = useState('');
     const [agreeRules, setAgreeRules] = useState(false);
+    // Questions of the employer. `null` while they load: sending without them would be refused.
+    const [questions, setQuestions] = useState<ScreeningQuestion[] | null>(null);
+    const [answers, setAnswers] = useState<Record<string, string>>({});
+
+    useEffect(() => {
+        jobService.getPublicJobById(jobId).then(job => setQuestions(job.screening_questions || [])).catch(() => setQuestions([]));
+    }, [jobId]);
 
     useEffect(() => {
         const fetchCVs = async () => {
@@ -90,11 +100,15 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
         if (!selectedCvId) return toast.error(t('applicant.apply.select_cv_error'));
         if (!agreeRules) return toast.error(t('applicant.apply.agree_error'));
 
+        const missing = questions?.find(q => q.required && !answers[q.question]?.trim());
+        if (missing) return toast.error(t('contact.questions.answer_required', { question: missing.question }));
+
         setIsSubmitting(true);
         try {
             const res = await applicationService.applyForJob(jobId, {
                 cv_document_id: selectedCvId,
-                cover_letter_id: selectedClId || undefined
+                cover_letter_id: selectedClId || undefined,
+                answers: (questions || []).map(q => ({ question: q.question, answer: answers[q.question] || '' }))
             });
             toast.success(res.message || t('applicant.apply.success'));
             onClose();
@@ -229,6 +243,26 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                         )}
                     </div>
 
+                    {!!questions?.length && (
+                        <div className="space-y-4">
+                            <p className="text-sm font-semibold text-text">{t('contact.questions.apply_title')}</p>
+                            {questions.map((q, i) => (
+                                <div key={q.question}>
+                                    <label htmlFor={`question-${i}`} className={labelClass}>{q.question}{q.required ? '' : ` (${t('contact.questions.optional')})`}</label>
+                                    {q.kind === 'yes_no' ? (
+                                        <select id={`question-${i}`} value={answers[q.question] || ''} onChange={e => setAnswers(prev => ({ ...prev, [q.question]: e.target.value }))} className={inputClass}>
+                                            <option value="">{t('contact.questions.choose')}</option>
+                                            <option value="yes">{t('contact.questions.yes')}</option>
+                                            <option value="no">{t('contact.questions.no')}</option>
+                                        </select>
+                                    ) : (
+                                        <input id={`question-${i}`} maxLength={500} value={answers[q.question] || ''} onChange={e => setAnswers(prev => ({ ...prev, [q.question]: e.target.value }))} className={inputClass} />
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
                     {/* Khối 3: Checkbox Cảnh báo */}
                     <div className="bg-amber-50/50 dark:bg-amber-500/10 p-4 rounded-xl border border-amber-200 dark:border-amber-900/30">
                         <div className="flex items-start gap-3">
@@ -274,7 +308,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                         </button>
                         <button
                             onClick={handleSubmit}
-                            disabled={isSubmitting || !selectedCvId || !agreeRules || isQuotaExceeded}
+                            disabled={isSubmitting || !questions || !selectedCvId || !agreeRules || isQuotaExceeded}
                             className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 disabled:text-slate-500 text-white font-bold rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md shadow-blue-500/20 disabled:shadow-none w-full sm:w-auto"
                         >
                             {isSubmitting ? (

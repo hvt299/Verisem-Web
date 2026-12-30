@@ -3,6 +3,7 @@ import apiClient from '@/lib/api-client';
 import { clearAllAuthData } from '@/lib/auth-utils';
 import { User, UserRole } from '@/types';
 import { ROUTES } from '@/constants/routes';
+import { invitePath, takeInvite } from '@/lib/pending-invite';
 
 interface AuthState {
     isAuthenticated: boolean;
@@ -117,6 +118,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
                 } catch (e) {
                     console.error('Error fetching saved items', e);
                 }
+            }
+
+            const invite = takeInvite();
+            if (invite) {
+                router.push(invitePath(invite));
+                return;
             }
 
             switch (fetchedUser.role) {

@@ -466,7 +466,7 @@ export default function PublicJobDetailPage() {
                                 <InfoRow icon={<Timer />} label={t('jobs.details.experience') || 'Kinh nghiệm'} value={job.min_yoe ? (t('jobs.details.experience_min', { years: job.min_yoe }) || `Tối thiểu ${job.min_yoe} năm`) : (t('jobs.details.experience_none') || 'Không yêu cầu')} />
                                 <InfoRow icon={<GraduationCap />} label={t('jobs.details.education') || 'Học vấn'} value={job.education?.min_level || (t('jobs.details.experience_none') || 'Không yêu cầu')} />
                                 <InfoRow icon={<Users />} label={t('jobs.details.headcount') || 'Số lượng tuyển'} value={job.headcount ? `${job.headcount} ${t('common.roles.applicant')?.toLowerCase() || 'người'}` : (t('jobs.details.deadline_unlimited') || 'Không giới hạn')} />
-                                <InfoRow icon={<UserCheck />} label={t('jobs.details.gender') || 'Giới tính'} value={job.gender_requirement || (t('jobs.details.experience_none') || 'Không yêu cầu')} />
+                                <InfoRow icon={<UserCheck />} label={t('jobs.details.gender') || 'Giới tính'} value={job.gender_reason ? `${job.gender_requirement} (${job.gender_reason})` : job.gender_requirement || (t('jobs.details.experience_none') || 'Không yêu cầu')} />
                                 <InfoRow icon={<Timer />} label={t('jobs.details.probation') || 'Thử việc'} value={job.probation_period || t('jobs.details.probation_default')} />
 
                                 <div className="flex justify-between items-start gap-4 py-3.5 text-sm">

@@ -93,6 +93,19 @@ export interface CompanyResponse {
     sample: number;
 }
 
+/** Answered by the applicant when applying; no part in the AI score. */
+export interface ScreeningQuestion {
+    question: string;
+    kind: 'text' | 'yes_no';
+    required: boolean;
+}
+
+export interface ScreeningAnswer {
+    question: string;
+    kind: 'text' | 'yes_no';
+    answer: string;
+}
+
 export interface Job {
     company_response?: CompanyResponse | null;
     id: string;
@@ -125,7 +138,10 @@ export interface Job {
     deadline?: string;
     probation_period?: string;
     gender_requirement?: string;
-    
+    /** Why the work requires this gender; mandatory with 'Nam' or 'Nữ'. */
+    gender_reason?: string | null;
+    screening_questions?: ScreeningQuestion[];
+
     languages?: FilterRequirement[];
     required_certifications?: FilterRequirement[];
 
@@ -175,6 +191,8 @@ export interface JobPayload {
     deadline?: string;
     probation_period?: string;
     gender_requirement?: string;
+    gender_reason?: string | null;
+    screening_questions?: ScreeningQuestion[];
 
     languages?: FilterRequirement[];
     required_certifications?: FilterRequirement[];
@@ -210,6 +228,8 @@ export interface JobFormData {
     deadline: string;
     probation_period: string;
     gender_requirement: string;
+    gender_reason: string;
+    screening_questions: ScreeningQuestion[];
 
     languages: FilterRequirement[];
     required_certifications: FilterRequirement[];

@@ -101,8 +101,14 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
 
         setLoadingAction(`remove-${memberId}`);
         try {
-            await companyService.removeMember(memberId);
+            const left = await companyService.removeMember(memberId);
             toast.success('Đã xóa thành viên khỏi công ty');
+            const jobs: { title: string }[] = left.jobs_without_hr || [];
+            const todo = [
+                jobs.length > 0 && `${jobs.length} tin chưa có người phụ trách: ${jobs.slice(0, 3).map(j => j.title).join(', ')}${jobs.length > 3 ? '...' : ''}`,
+                left.interviews_without_interviewer > 0 && `${left.interviews_without_interviewer} vòng phỏng vấn chưa có người phỏng vấn`,
+            ].filter(Boolean);
+            if (todo.length > 0) toast(`Cần giao lại ${todo.join('; ')}.`, { duration: 8000 });
             loadMembers();
         } catch (e: any) {
             toast.error(e.response?.data?.detail || 'Lỗi khi xóa thành viên');

@@ -6,6 +6,7 @@ import { FileText, Building2, Calendar, Eye, ExternalLink, Briefcase, ChevronRig
 import toast from 'react-hot-toast';
 
 import apiClient from '@/lib/api-client';
+import { applicationService } from '@/features/application/application.service';
 import StatusBadge from '@/components/ui/StatusBadge';
 import DocumentViewer from '@/components/shared/DocumentViewer';
 import OnQueryParam from '@/components/shared/OnQueryParam';
@@ -38,9 +39,7 @@ export default function MyApplicationsPage() {
         if (isApplyModalOpen) return;
         const fetchApplications = async () => {
             try {
-                const res = await apiClient.get('/apply/my-applications');
-                const appData = res.data?.data || res.data || [];
-                setApplications(Array.isArray(appData) ? appData : []);
+                setApplications(await applicationService.getMyApplications());
             } catch (error) {
                 toast.error(t('applicant.my_applications.load_error'));
             } finally {

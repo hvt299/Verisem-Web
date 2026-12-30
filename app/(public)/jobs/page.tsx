@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { PublicJobsQuery, PublicJobsSort } from '@/features/job/job.service';
 import { usePublicJobsPage } from '@/features/job/usePublicJobsPage';
 import { systemService } from '@/features/system/system.service';
-import { Company } from '@/types';
 import JobSearchBar from '@/components/jobs/JobSearchBar';
 import JobCard from '@/components/jobs/JobCard';
 import { Briefcase, Loader2, LayoutGrid, List, XCircle, ChevronLeft, ChevronRight, Flame, Clock3 } from 'lucide-react';
@@ -18,7 +17,7 @@ import { useTranslation } from '@/store/useLanguageStore';
 import { HotJobItem } from '@/components/landing/HotJobsSection';
 import { LatestJobItem } from '@/components/landing/LatestJobsSection';
 import { ROUTES } from '@/constants/routes';
-import apiClient from '@/lib/api-client';
+import { companyService } from '@/features/company/company.service';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import PromoBanner from '@/components/ads/PromoBanner';
@@ -131,11 +130,10 @@ export default function PublicJobsPage() {
     useEffect(() => {
         const fetchInitialData = async () => {
             try {
-                const [companiesData, locationsRes] = await Promise.all([
-                    apiClient.get('/companies/public/list').then(res => res.data),
+                const [companyList, locationsRes] = await Promise.all([
+                    companyService.getAllPublicCompanies(),
                     systemService.getLocations()
                 ]);
-                const companyList: Company[] = Array.isArray(companiesData) ? companiesData : companiesData?.items || [];
                 const companies = [...new Set(companyList.map(c => c.name).filter(Boolean))] as string[];
                 setFilterOptions(prev => ({ ...prev, locations: locationsRes, companies }));
             } catch (error) {

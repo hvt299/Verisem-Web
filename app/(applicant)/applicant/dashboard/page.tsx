@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useMyProfile } from '@/features/application/useApplication';
 import apiClient from '@/lib/api-client';
+import { applicationService } from '@/features/application/application.service';
 
 import ProfileHealthCard from '@/components/candidates/overview/ProfileHealthCard';
 import QuickStatsCards from '@/components/candidates/overview/QuickStatsCards';
@@ -25,9 +26,8 @@ export default function ApplicantOverviewPage() {
     useEffect(() => {
         const fetchDashboardData = async () => {
             try {
-                const [resApps, resMetrics] = await Promise.all([apiClient.get('/apply/my-applications'), apiClient.get('/apply/dashboard/metrics')]);
-                const appData = resApps.data?.data || resApps.data || [];
-                setApplications(Array.isArray(appData) ? appData : []);
+                const [appData, resMetrics] = await Promise.all([applicationService.getMyApplications(), apiClient.get('/apply/dashboard/metrics')]);
+                setApplications(appData);
                 setMetrics(resMetrics.data?.data || null);
             } catch (error) {
                 console.error('Lỗi tải dữ liệu dashboard', error);

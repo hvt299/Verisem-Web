@@ -3,13 +3,13 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Building2, MapPin, Briefcase, Calendar, Edit2, Share2, MoreHorizontal, Flame, Eye, Users, Bookmark, RefreshCw, Download, FolderDown, Lock, LockOpen } from 'lucide-react';
+import { ArrowLeft, Building2, MapPin, Briefcase, Calendar, Copy, Edit2, Share2, MoreHorizontal, Flame, Eye, Users, Bookmark, RefreshCw, Download, FolderDown, Lock, LockOpen } from 'lucide-react';
 import { Job } from '@/types';
 import apiClient from '@/lib/api-client';
 import toast from 'react-hot-toast';
 import { ROUTES } from '@/constants/routes';
 import { JOB_BADGE_CONFIG, getJobBadgeConfig, getJobState } from '@/utils/tier-colors';
-import { setJobStatusWithToast } from '@/features/job/useJob';
+import { reopenJobWithToast } from '@/features/job/useJob';
 import { downloadFile } from '@/utils/download';
 import { downloadCvZip } from '@/features/job/downloadCvs';
 import { useTranslation } from '@/store/useLanguageStore';
@@ -17,10 +17,11 @@ import { useTranslation } from '@/store/useLanguageStore';
 interface JobDetailHeaderProps {
     jobInfo: Job;
     companyInfo: any;
-    onStatusChanged: (status: 'open' | 'closed') => void;
+    onReopened: () => void;
+    onRequestClose: () => void;
 }
 
-export default function JobDetailHeader({ jobInfo, companyInfo, onStatusChanged }: JobDetailHeaderProps) {
+export default function JobDetailHeader({ jobInfo, companyInfo, onReopened, onRequestClose }: JobDetailHeaderProps) {
     const router = useRouter();
     const { t } = useTranslation();
 
@@ -62,8 +63,8 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onStatusChanged 
 
     const handleChangeStatus = async () => {
         setIsMenuOpen(false);
-        const newStatus = await setJobStatusWithToast(jobInfo.id, state === 'open' ? 'closed' : 'open');
-        if (newStatus) onStatusChanged(newStatus);
+        if (state === 'open') onRequestClose();
+        else if (await reopenJobWithToast(jobInfo.id)) onReopened();
     };
 
     // Excel for HR to read and share, CSV for other software (Pro plan and up).
@@ -107,6 +108,11 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onStatusChanged 
                                     <Link href={ROUTES.HR_JOB_EDIT(jobInfo.id)} onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                                         <Edit2 className="w-4 h-4 text-slate-400" />
                                         <span>Chỉnh sửa</span>
+                                    </Link>
+
+                                    <Link href={ROUTES.HR_JOB_COPY(jobInfo.id)} onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                        <Copy className="w-4 h-4 text-slate-400" />
+                                        <span>{t('contact.closing.copy')}</span>
                                     </Link>
 
                                     <button onClick={handleRescore} disabled={isRescoring} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors disabled:opacity-50">

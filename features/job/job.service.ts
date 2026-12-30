@@ -1,4 +1,5 @@
 import apiClient from '@/lib/api-client';
+import { fetchAll } from '@/lib/fetch-all';
 import { Job, JobPayload } from '@/types';
 
 export type PublicJobsSort = 'newest' | 'oldest' | 'salary_high' | 'salary_low';
@@ -37,6 +38,15 @@ export interface PublicJobsPage {
     total_pages: number;
 }
 
+export interface ClosingSummary {
+    headcount: number | null;
+    hired: number;
+    /** Applications still "new" or "reviewing". */
+    waiting_ids: string[];
+    /** Applicants at the interview or offer stage: answered one by one. */
+    in_progress: number;
+}
+
 export const jobService = {
     async assignJob(jobId: string, hrUserIds: string[]): Promise<{ status: string; message: string }> {
         const response = await apiClient.put(`/jobs/${jobId}/assign`, { hr_user_ids: hrUserIds });
@@ -56,8 +66,7 @@ export const jobService = {
      * Lấy danh sách chiến dịch: Owner thấy cả công ty, Member chỉ thấy job được giao
      */
     async getJobs(): Promise<Job[]> {
-        const response = await apiClient.get<Job[]>('/jobs');
-        return response.data;
+        return fetchAll<Job>('/jobs');
     },
 
     /**
@@ -82,6 +91,12 @@ export const jobService = {
     async updateJob(jobId: string, payload: JobPayload): Promise<{ status: string; message: string }> {
         const response = await apiClient.put(`/jobs/${jobId}`, payload);
         return response.data;
+    },
+
+    /** What the "close this job" dialog shows: hired, headcount, and who is still without an answer. */
+    async getClosingSummary(jobId: string): Promise<ClosingSummary> {
+        const response = await apiClient.get(`/jobs/${jobId}/closing`);
+        return response.data.data;
     },
 
     /**

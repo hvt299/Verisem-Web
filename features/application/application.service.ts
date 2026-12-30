@@ -1,4 +1,5 @@
 import apiClient from '@/lib/api-client';
+import { fetchAll } from '@/lib/fetch-all';
 import { Job, CV, Application, Notification, AiMentorReview } from '@/types';
 
 export const applicationService = {
@@ -66,7 +67,7 @@ export const applicationService = {
     /**
      * Nộp hồ sơ ứng tuyển chính thức
      */
-    async applyForJob(jobId: string, payload: { cv_document_id: string, cover_letter_id?: string }): Promise<{ message: string }> {
+    async applyForJob(jobId: string, payload: { cv_document_id: string, cover_letter_id?: string, answers?: { question: string; answer: string }[] }): Promise<{ message: string }> {
         const response = await apiClient.post(`/apply/jobs/${jobId}`, payload);
         return response.data;
     },
@@ -75,8 +76,7 @@ export const applicationService = {
      * Lấy lịch sử nộp hồ sơ của cá nhân
      */
     async getMyApplications(): Promise<Application[]> {
-        const response = await apiClient.get<Application[]>('/apply/my-applications');
-        return response.data;
+        return fetchAll<Application>('/apply/my-applications');
     },
 
     /**

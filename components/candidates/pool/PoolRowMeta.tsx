@@ -1,11 +1,14 @@
 'use client';
 
 import { PoolCandidate } from '@/types';
+import { currentLocale } from '@/lib/i18n-label';
+import { useTranslation } from '@/store/useLanguageStore';
 
 const SOURCE_LABEL: Record<string, string> = { hr_upload: 'HR tải lên', applied: 'Ứng tuyển' };
 
 /** Nhãn nguồn, "2 nguồn", "Đã rút", nhãn của HR và các job ứng viên đã nộp. */
 export default function PoolRowMeta({ row, compact = false }: { row: PoolCandidate; compact?: boolean }) {
+    const { t } = useTranslation();
     const jobs = row.applications || [];
     return (
         <div className={`flex flex-wrap items-center gap-1.5 ${compact ? 'justify-center' : ''}`}>
@@ -29,6 +32,12 @@ export default function PoolRowMeta({ row, compact = false }: { row: PoolCandida
                 <span key={tag} className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary-50 text-primary-600 border border-primary-200 dark:bg-primary-500/10 dark:text-primary-300 dark:border-primary-500/30">
                     {tag}
                 </span>
+            ))}
+            {(row.previous_versions || []).map((v, i) => v.file_url && (
+                <a key={v.file_url} href={v.file_url} target="_blank" rel="noopener noreferrer"
+                    className="text-xs text-text-muted underline underline-offset-2 hover:text-text" title={v.filename || undefined}>
+                    {t('contact.pool.version_previous', { date: v.uploaded_at ? new Date(v.uploaded_at).toLocaleDateString(currentLocale()) : `${i + 1}` })}
+                </a>
             ))}
             {jobs.length > 0 && (
                 <span className="text-[10px] font-medium text-slate-400 truncate max-w-full" title={jobs.map(j => j.job_title).join(', ')}>

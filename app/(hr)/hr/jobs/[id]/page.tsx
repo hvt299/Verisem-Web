@@ -9,14 +9,18 @@ import JobDetailTabs from '@/components/jobs/detail/JobDetailTabs';
 import TabJobInfo from '@/components/jobs/detail/TabJobInfo';
 import TabAIConfig from '@/components/jobs/detail/TabAIConfig';
 import TabCandidates from '@/components/jobs/detail/TabCandidates';
+import CloseJobDialog from '@/components/jobs/CloseJobDialog';
+import { btnSmall } from '@/components/ui/Dialog';
+import { getJobState } from '@/utils/tier-colors';
 
 export default function JobLeaderboardPage() {
     const { t } = useTranslation();
     const params = useParams();
     const jobId = params.id as string;
 
-    const { jobInfo, setJobInfo, companyInfo, candidates, setCandidates, isLoading } = useJobRanking(jobId);
+    const { jobInfo, setJobInfo, companyInfo, candidates, setCandidates, isLoading, refetch } = useJobRanking(jobId);
 
+    const [isClosing, setIsClosing] = useState(false);
     const [activeTab, setActiveTab] = useState<'candidates' | 'job_info' | 'ai_config'>('candidates');
 
     if (isLoading) {
@@ -27,11 +31,28 @@ export default function JobLeaderboardPage() {
         return <div className="text-center py-20 text-slate-500 font-bold">{t('hr.job_not_found')}</div>;
     }
 
+    const hiredCount = candidates.filter(c => c.status === 'hired').length;
+    const isFilled = getJobState(jobInfo) === 'open' && !!jobInfo.headcount && hiredCount >= jobInfo.headcount;
+
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
 
             {/* PHASE 1: HEADER */}
-            <JobDetailHeader jobInfo={jobInfo} companyInfo={companyInfo} onStatusChanged={(status) => setJobInfo({ ...jobInfo, status: status as typeof jobInfo.status })} />
+            <JobDetailHeader
+                jobInfo={jobInfo}
+                companyInfo={companyInfo}
+                onReopened={() => setJobInfo({ ...jobInfo, status: 'open' as typeof jobInfo.status })}
+                onRequestClose={() => setIsClosing(true)}
+            />
+
+            {/* H3: enough people hired, the job still takes applications */}
+            {isFilled && (
+                <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3 text-sm text-text">
+                    <p>{t('contact.closing.filled', { hired: hiredCount, total: jobInfo.headcount || 1 })}</p>
+                    <button type="button" onClick={() => setIsClosing(true)} className={btnSmall}>{t('contact.closing.title')}</button>
+                </div>
+            )}
+            {isClosing && <CloseJobDialog job={jobInfo} onClose={() => setIsClosing(false)} onClosed={() => { setIsClosing(false); refetch(); }} />}
 
             {/* VÙNG NỘI DUNG CHÍNH */}
             <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden min-h-125">

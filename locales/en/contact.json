@@ -290,7 +290,14 @@
   "pool": {
     "consent": "I confirm that the candidate agreed to the company storing the CV and analysing it with AI",
     "consent_required": "Tick the consent box before uploading the CV",
-    "export": "Export all candidates (Excel)"
+    "export": "Export all candidates (Excel)",
+    "version_title": "Replace with the new version?",
+    "version_subtitle": "These people already have a CV in the pool. The old version stays in the history, and existing scores do not change.",
+    "version_new": "New: {file}",
+    "version_old": "Current: {file}, uploaded {date}",
+    "version_keep": "Keep the old ones",
+    "version_replace": "Replace {count}",
+    "version_previous": "Version of {date}"
   },
   "schedule": {
     "title": "Interviews",
@@ -392,5 +399,60 @@
       "cancelled_order": "Paid after the order was cancelled",
       "underpaid": "Amount too low"
     }
+  },
+  "closing": {
+    "copy": "Create a job from this one",
+    "title": "Close job",
+    "load_error": "Could not load the job. Try again",
+    "error": "Could not close the job. Try again",
+    "effect": "Applicants will no longer see the job or apply to it. The applications you have are kept, and you can reopen the job.",
+    "hired": "{hired} of {total} hired.",
+    "reply": "Tell the {count} waiting applicants",
+    "reply_hint": "These applications move to Rejected and the applicants receive the message below.",
+    "message": "Message to the applicants",
+    "default_message": "Thank you for your interest in the {job} position. We have stopped hiring for it and cannot invite you to the next step. We wish you success in finding the right job.",
+    "reason": "Job closed",
+    "in_progress": "{count} applicants are at the interview or offer stage. Answer them one by one.",
+    "submit": "Close job",
+    "submit_reply": "Close job and tell {count} applicants",
+    "done": "Job closed. The applications are kept",
+    "done_replied": "Job closed and {count} applicants told",
+    "partly": "The job is closed but only {done} of {count} applicants were told. Answer the others from the candidate list",
+    "filled": "{hired} of {total} people hired. The job still takes applications."
+  },
+  "gender": {
+    "reason": "Why the work requires this gender",
+    "placeholder": "For example: attendant of the women's bathing area",
+    "hint": "Applicants can read this reason. Limiting a job to one gender when the work does not require it can count as discrimination."
+  },
+  "questions": {
+    "title": "Screening questions",
+    "hint": "Up to 5 questions, answered when applying. The answers appear next to the CV and do not count in the AI score. Do not ask about marriage, pregnancy, health or religion.",
+    "number": "Question {n}",
+    "placeholder": "For example: When can you start?",
+    "remove": "Remove question {n}",
+    "kind": "Answer type",
+    "kind_text": "Text answer",
+    "kind_yes_no": "Yes or No",
+    "required": "Answer required",
+    "add": "Add a question",
+    "answers": "Answers to the screening questions",
+    "apply_title": "Questions from the employer",
+    "optional": "optional",
+    "choose": "Choose an answer",
+    "yes": "Yes",
+    "no": "No",
+    "answer_required": "Answer the question: {question}"
+  },
+  "hidden": {
+    "title": "Companies that must not see me",
+    "placeholder": "Type a company name, such as your current employer",
+    "remove": "Remove {name} from the list",
+    "none": "This company is not on Verisem",
+    "hint": "These companies do not find you in talent discovery and cannot invite you. If you apply to them yourself, they receive the application as usual."
+  },
+  "alerts": {
+    "title": "Weekly job e-mail",
+    "hint": "Every Monday, Verisem sends the new jobs that match the skills in your CV. No e-mail in a week without a match."
   }
 }

@@ -150,7 +150,7 @@ export default function TabAIConfig({ jobInfo }: TabAIConfigProps) {
 
                         <CriteriaRow
                             label="Giới tính"
-                            value={jobInfo.gender_requirement || 'Không yêu cầu'}
+                            value={jobInfo.gender_reason ? `${jobInfo.gender_requirement} (${jobInfo.gender_reason})` : jobInfo.gender_requirement || 'Không yêu cầu'}
                             icon={<User className="w-3.5 h-3.5 text-slate-400" />}
                         />
 

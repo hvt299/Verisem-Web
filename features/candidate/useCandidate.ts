@@ -11,6 +11,13 @@ const apiDetail = (error: unknown): string | undefined => {
     return typeof detail === 'string' ? detail : undefined;
 };
 
+/** A new file of someone already in the pool, waiting for HR's choice. */
+export interface NewCvVersion {
+    id: string;
+    newFile: string;
+    existing: { cv_id?: string; full_name?: string | null; filename?: string | null; created_at?: string | null };
+}
+
 export function useTalentPool() {
     const { checkCredits, invalidateCredits } = useCredits();
     const [candidates, setCandidates] = useState<PoolCandidate[]>([]);
@@ -18,6 +25,7 @@ export function useTalentPool() {
     const [isLoading, setIsLoading] = useState(true);
     const [isUploading, setIsUploading] = useState(false);
     const [isMapping, setIsMapping] = useState(false);
+    const [newVersions, setNewVersions] = useState<NewCvVersion[]>([]);
     const [uploadProgress, setUploadProgress] = useState({ current: 0, total: 0 });
 
     /** silent: tải lại mà không thay cả trang bằng vòng xoay (sau khi xóa) */
@@ -55,7 +63,8 @@ export function useTalentPool() {
 
         setIsUploading(true);
         setUploadProgress({ current: 0, total: validFiles.length });
-        let successCount = 0, failCount = 0;
+        let successCount = 0;
+        const waiting: NewCvVersion[] = [];
 
         for (let i = 0; i < validFiles.length; i++) {
             const formData = new FormData();
@@ -65,20 +74,34 @@ export function useTalentPool() {
 
             try {
                 const data = await candidateService.uploadCV(formData);
-                if (data.is_existing) {
-                    toast.error(`CV ${validFiles[i].name} đã có trong kho!`);
+                if (data.pending_cv_id) {
+                    waiting.push({ id: data.pending_cv_id, newFile: validFiles[i].name, existing: { ...data.existing, cv_id: data.cv_id } });
+                } else if (data.is_existing) {
+                    toast.error(`${validFiles[i].name}: ${data.message}`, { duration: 5000 });
                 } else {
                     successCount++;
                 }
             } catch (error: any) {
-                failCount++;
                 toast.error(`Lỗi ${validFiles[i].name}: ${error.response?.data?.detail || 'Lỗi file'}`);
             }
         }
 
         setIsUploading(false);
+        // Two files of one person: only the last upload is still waiting on the server.
+        setNewVersions(waiting.filter((v, i) => !waiting.slice(i + 1).some(later => later.existing.cv_id === v.existing.cv_id)));
         if (successCount > 0) toast.success(`Đã thêm ${successCount} CV mới vào Kho!`);
         await fetchData();
+    };
+
+    /** `replaceIds`: the new files to use; for the others the pool keeps the CV it has. */
+    const answerNewVersions = async (replaceIds: string[]) => {
+        const results = await Promise.allSettled(
+            newVersions.map(v => candidateService.answerNewVersion(v.id, replaceIds.includes(v.id))));
+        setNewVersions([]);
+        const failed = results.find((r): r is PromiseRejectedResult => r.status === 'rejected');
+        if (failed) toast.error(apiDetail(failed.reason) || 'Có CV chưa thay được. Hãy tải file lên lại.');
+        else if (replaceIds.length > 0) toast.success(`Đã thay ${replaceIds.length} CV bằng bản mới`);
+        await fetchData(true);
     };
 
     const deleteCV = async (cvId: string, filename: string) => {
@@ -189,6 +212,8 @@ export function useTalentPool() {
         uploadProgress,
         isMapping,
         uploadFiles,
+        newVersions,
+        answerNewVersions,
         deleteCV,
         bulkDeleteCVs,
         mapCvToJob,

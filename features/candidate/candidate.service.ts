@@ -55,6 +55,15 @@ export interface HuntedCandidate {
     created_at?: string;
 }
 
+export interface UploadCvResult {
+    message: string;
+    cv_id: string;
+    is_existing: boolean;
+    /** Set when the person already has another CV in the pool: the new file waits for an answer. */
+    pending_cv_id?: string;
+    existing?: { full_name?: string | null; filename?: string | null; created_at?: string | null };
+}
+
 export const candidateService = {
     /**
      * Kho hồ sơ: mỗi dòng là một người, từ CV do HR tải lên và/hoặc đơn ứng tuyển vào job của công ty
@@ -75,10 +84,18 @@ export const candidateService = {
     /**
      * Tải lên một hoặc nhiều CV mới vào kho
      */
-    async uploadCV(formData: FormData): Promise<{ message: string, cv_id: string, is_existing: boolean }> {
+    async uploadCV(formData: FormData): Promise<UploadCvResult> {
         const response = await apiClient.post('/cv/upload', formData, {
             headers: { 'Content-Type': 'multipart/form-data' }
         });
+        return response.data;
+    },
+
+    /**
+     * Trả lời "Thay bằng bản mới?" sau khi tải lên CV của người đã có trong kho
+     */
+    async answerNewVersion(pendingCvId: string, replace: boolean): Promise<{ message: string, cv_id: string }> {
+        const response = await apiClient.post('/cv/pool/new-version', { pending_cv_id: pendingCvId, replace });
         return response.data;
     },
 

@@ -196,7 +196,7 @@
     "saving": "Đang lưu...",
     "save": "Lưu Thay Đổi",
     "searchable": "Cho nhà tuyển dụng tìm thấy tôi",
-    "searchable_hint": "Nhà tuyển dụng dùng Săn ứng viên sẽ thấy tên, tiêu đề, kỹ năng và mức lương mong muốn của bạn (không thấy email, số điện thoại) và có thể mời bạn ứng tuyển. Hệ thống dùng CV chính trong thư viện của bạn."
+    "searchable_hint": "Nhà tuyển dụng dùng Săn ứng viên sẽ thấy tên viết tắt (ví dụ Nguyễn V. A.), tiêu đề, kỹ năng và mức lương mong muốn của bạn, và có thể mời bạn ứng tuyển. Họ chỉ thấy tên đầy đủ, email và số điện thoại khi bạn nộp hồ sơ hoặc đồng ý cho liên hệ. Hệ thống dùng CV chính trong thư viện của bạn."
   },
   "avatar": {
     "bad_type": "Vui lòng chọn ảnh định dạng JPG, PNG hoặc WEBP.",

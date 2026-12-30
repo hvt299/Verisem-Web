@@ -196,7 +196,7 @@
     "saving": "Saving...",
     "save": "Save changes",
     "searchable": "Let employers find me",
-    "searchable_hint": "Employers using talent discovery will see your name, headline, skills and expected salary (not your e-mail or phone) and may invite you to apply. Your primary CV in the library is used."
+    "searchable_hint": "Employers using talent discovery see a shortened name (such as Nguyen V. A.), your headline, skills and expected salary, and can invite you to apply. They see your full name, email and phone number only when you apply or agree to be contacted. The primary CV of your library is used."
   },
   "avatar": {
     "bad_type": "Please choose a JPG, PNG or WEBP image.",

@@ -5,6 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/useAuthStore';
 import { ROUTES } from '@/constants/routes';
 import { tr } from '@/lib/i18n-label';
+import { useLanguageStore } from '@/store/useLanguageStore';
+
+const currentLanguage = () => (useLanguageStore.getState().language === 'EN' ? 'en' : 'vi');
 
 export function useAuthFlow() {
     const [isLoading, setIsLoading] = useState(false);
@@ -31,7 +34,7 @@ export function useAuthFlow() {
     const register = async (payload: any, hasInviteToken: boolean) => {
         setIsLoading(true);
         try {
-            await authService.register(payload);
+            await authService.register({ ...payload, language: currentLanguage() });
             if (hasInviteToken) {
                 toast.success(tr('auth.toasts.join_company_success'), { duration: 3000 });
             } else {
@@ -55,7 +58,7 @@ export function useAuthFlow() {
     ) => {
         setIsLoading(true);
         try {
-            const res = await authService.socialLogin(provider, payload);
+            const res = await authService.socialLogin(provider, { ...payload, language: currentLanguage() });
 
             if (res.status === 202 && res.data.action === 'require_role') {
                 return { requireRole: true };

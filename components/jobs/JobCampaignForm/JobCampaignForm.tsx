@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Save, ChevronRight, ChevronLeft, Briefcase, FileText, BrainCircuit, CheckCircle2, MapPin, GraduationCap } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { JobFormData } from '@/types';
-import { createInitialJobFormData } from './job-form.utils';
+import { createInitialJobFormData, toLocalDateInput } from './job-form.utils';
 import Step1Basic from '@/components/jobs/form/Step1Basic';
 import Step2LocationSalary from '@/components/jobs/form/Step2LocationSalary';
 import Step3JD from '@/components/jobs/form/Step3JD';
@@ -57,10 +57,10 @@ export default function JobCampaignForm({
 
     const [isNegotiable, setIsNegotiable] = useState<boolean>(
         Boolean(
-            mode === 'edit' &&
+            // A stored job has null here, not undefined; a copied job (mode "create") counts too.
             initialData &&
-            initialData.salary.min_salary === undefined &&
-            initialData.salary.max_salary === undefined
+            initialData.salary.min_salary == null &&
+            initialData.salary.max_salary == null
         )
     );
 
@@ -112,6 +112,20 @@ export default function JobCampaignForm({
                 toast.error('Vui lòng chọn Hạn nộp hồ sơ!');
                 return false;
             }
+
+            // An expired job may keep its old deadline while the other fields are edited.
+            if (formData.deadline < toLocalDateInput(new Date()) && formData.deadline !== initialData?.deadline) {
+                toast.error('Hạn nộp hồ sơ phải từ hôm nay trở đi');
+                return false;
+            }
+        }
+
+        if (currentStep === 2 && !isNegotiable) {
+            const { min_salary: min, max_salary: max } = formData.salary;
+            if (min && max && Number(min) > Number(max)) {
+                toast.error('Lương tối thiểu không được lớn hơn lương tối đa');
+                return false;
+            }
         }
 
         if (currentStep === 3) {
@@ -128,6 +142,22 @@ export default function JobCampaignForm({
                 formData.requirements === '<p></p>'
             ) {
                 toast.error('Vui lòng nhập Yêu cầu công việc!');
+                return false;
+            }
+        }
+
+        if (currentStep === 4) {
+            if (formData.gender_requirement !== 'Không yêu cầu' && formData.gender_reason.trim().length < 10) {
+                toast.error('Ghi lý do nghề nghiệp của yêu cầu giới tính (từ 10 ký tự), hoặc chọn "Không yêu cầu"');
+                return false;
+            }
+            const asked = formData.screening_questions.map(q => q.question.trim().toLowerCase()).filter(Boolean);
+            if (asked.some(q => q.length < 5)) {
+                toast.error('Mỗi câu hỏi sàng lọc cần từ 5 ký tự');
+                return false;
+            }
+            if (new Set(asked).size !== asked.length) {
+                toast.error('Có hai câu hỏi sàng lọc giống nhau. Hãy bỏ bớt một câu');
                 return false;
             }
         }

@@ -2,6 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { companyService } from '@/features/company/company.service';
+import { invitePath } from '@/lib/pending-invite';
 import { Mail, Lock, Eye, EyeOff, User, ArrowRight, Briefcase } from 'lucide-react';
 import { useGoogleLogin } from '@react-oauth/google';
 import { useLinkedInAuth } from '@/hooks/useLinkedInAuth';
@@ -21,6 +24,7 @@ import { getPasswordStrength } from '@/utils/format';
 
 export default function RegisterPage() {
     const { t } = useTranslation();
+    const router = useRouter();
     const { register: handleRegister, isLoading, socialLoginFlow } = useAuthFlow();
     
     const [fullName, setFullName] = useState('');
@@ -37,6 +41,7 @@ export default function RegisterPage() {
 
     const [error, setError] = useState('');
     const [inviteToken, setInviteToken] = useState<string | null>(null);
+    const [inviteCompany, setInviteCompany] = useState('');
     const [consent, setConsent] = useState<SignupConsent>(NO_CONSENT);
 
     const [showRoleModal, setShowRoleModal] = useState(false);
@@ -47,12 +52,17 @@ export default function RegisterPage() {
 
     useEffect(() => {
         const urlParams = new URLSearchParams(window.location.search);
-        const token = urlParams.get('invite');
-        if (token) {
+        // `invite_token` is the name used by the e-mails sent before the /invite page existed.
+        const token = urlParams.get('invite') || urlParams.get('invite_token');
+        if (!token) return;
+        companyService.previewInvitation(token).then(invitation => {
+            if (invitation.state !== 'register') return router.replace(invitePath(token));
             setInviteToken(token);
+            setInviteCompany(invitation.company_name);
+            setEmail(invitation.email); // the invitation is for this address only
             setRole(UserRole.HR_MEMBER);
-        }
-    }, []);
+        }).catch(() => router.replace(invitePath(token))); // that page explains what is wrong
+    }, [router]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -103,6 +113,7 @@ export default function RegisterPage() {
             ? { access_token: accessToken }
             : { code: accessToken, redirect_uri: `${window.location.origin}/linkedin` };
 
+        if (inviteToken) payload.invite_token = inviteToken;
         if (roleToSubmit) payload.role = roleToSubmit;
         if (consent) Object.assign(payload, consent);
         if (companyData && roleToSubmit === UserRole.HR_OWNER) {
@@ -174,7 +185,7 @@ export default function RegisterPage() {
                         </div>
                         <div>
                             <h4 className="text-sm font-bold text-info-700 dark:text-info-400">{t('auth.register.invite_title', undefined, 'Thư mời gia nhập')}</h4>
-                            <p className="text-xs text-info-600 dark:text-info-400/80 mt-1">{t('auth.register.invite_desc', undefined, 'Bạn đang tạo tài khoản thành viên HR theo thư mời của công ty.')}</p>
+                            <p className="text-xs text-info-600 dark:text-info-400/80 mt-1">{t('auth.register.invite_desc', { company: inviteCompany })}</p>
                         </div>
                     </div>
                 )}

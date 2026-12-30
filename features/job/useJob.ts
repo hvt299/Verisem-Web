@@ -3,11 +3,10 @@ import { jobService } from './job.service';
 import { Job } from '@/types';
 import toast from 'react-hot-toast';
 
-/** Close or reopen a job after a confirmation; returns the new status, or null when nothing changed. */
-export async function setJobStatusWithToast(jobId: string, status: 'open' | 'closed') {
-    if (status === 'closed' && !confirm("Đóng tin này? Ứng viên sẽ không thấy tin và không nộp hồ sơ được nữa. Các hồ sơ đã nhận vẫn được giữ, và bạn có thể mở lại tin.")) return null;
+/** Reopen a job; returns the new status, or null when nothing changed. Closing goes through CloseJobDialog. */
+export async function reopenJobWithToast(jobId: string) {
     try {
-        const res = await jobService.setJobStatus(jobId, status);
+        const res = await jobService.setJobStatus(jobId, 'open');
         toast.success(res.message);
         return res.job_status;
     } catch (error: any) {
@@ -63,12 +62,11 @@ export function useJobList() {
         await deleteJobs([jobId]);
     };
 
-    const changeStatus = async (jobId: string, status: 'open' | 'closed') => {
-        const newStatus = await setJobStatusWithToast(jobId, status);
-        if (newStatus) setJobs(prev => prev.map(job => job.id === jobId ? { ...job, status: newStatus as Job['status'] } : job));
+    const reopenJob = async (jobId: string) => {
+        if (await reopenJobWithToast(jobId)) fetchJobs();
     };
 
-    return { jobs, isLoading, fetchJobs, deleteJob, deleteJobs, changeStatus };
+    return { jobs, isLoading, fetchJobs, deleteJob, deleteJobs, reopenJob };
 }
 
 /**

@@ -18,6 +18,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
 import { UserRole } from '@/types';
 import { downloadFile } from '@/utils/download';
+import NewVersionsDialog from '@/components/candidates/pool/NewVersionsDialog';
 import PoolLabelsModal from '@/components/candidates/pool/PoolLabelsModal';
 
 import { CV, PoolCandidate } from '@/types';
@@ -52,7 +53,7 @@ export default function TalentPoolPage() {
 
     const {
         candidates, jobs, isLoading, isUploading, uploadProgress, isMapping,
-        uploadFiles, deleteCV, bulkDeleteCVs, mapCvToJob, mapMultipleCvsToJob, savePoolLabels
+        uploadFiles, newVersions, answerNewVersions, deleteCV, bulkDeleteCVs, mapCvToJob, mapMultipleCvsToJob, savePoolLabels
     } = useTalentPool();
 
     // Lấy thông tin gói cước của HR để hiển thị hạn mức Parse CV
@@ -513,6 +514,7 @@ export default function TalentPoolPage() {
                 </div>
             )}
 
+            {newVersions.length > 0 && !isUploading && <NewVersionsDialog versions={newVersions} onAnswer={answerNewVersions} />}
             {labelRow && (
                 <PoolLabelsModal
                     row={labelRow}

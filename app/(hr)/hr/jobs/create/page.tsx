@@ -1,8 +1,8 @@
 
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { useAuthStore } from '@/store/useAuthStore';
 import { jobService } from '@/features/job/job.service';
@@ -11,11 +11,33 @@ import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { getTierBadgeConfig } from '@/utils/tier-colors';
 import { useJobList } from '@/features/job/useJob';
 import JobCampaignForm from '@/components/jobs/JobCampaignForm/JobCampaignForm';
-import { mapFormDataToJobPayload, createInitialJobFormData } from '@/components/jobs/JobCampaignForm/job-form.utils';
+import { copyJobToFormData, mapFormDataToJobPayload, createInitialJobFormData } from '@/components/jobs/JobCampaignForm/job-form.utils';
 import { ROUTES } from '@/constants/routes';
+import { JobFormData } from '@/types';
 
 export default function CreateEnterpriseJobPage() {
+    return <Suspense><CreateJob /></Suspense>;
+}
+
+function CreateJob() {
     const router = useRouter();
+    // "Create a job from this one": /hr/jobs/create?from=<job id>
+    const fromId = useSearchParams().get('from');
+    const [initialData, setInitialData] = useState<JobFormData | null>(fromId ? null : createInitialJobFormData);
+
+    useEffect(() => {
+        if (!fromId) return;
+        jobService.getJobById(fromId)
+            .then(job => {
+                setInitialData(copyJobToFormData(job));
+                toast.success('Đã chép nội dung tin. Chọn hạn nộp mới trước khi đăng');
+            })
+            .catch(() => {
+                toast.error('Không mở được tin để chép. Bạn có thể tạo tin mới từ đầu');
+                setInitialData(createInitialJobFormData());
+            });
+    }, [fromId]);
+
     const { user } = useAuthStore();
     const [isLoading, setIsLoading] = useState(false);
 
@@ -49,10 +71,14 @@ export default function CreateEnterpriseJobPage() {
         }
     };
 
+    if (!initialData) {
+        return <div className="flex justify-center py-20"><div className="h-8 w-8 animate-spin rounded-full border-b-2 border-primary-600" /></div>;
+    }
+
     return (
         <JobCampaignForm
             mode="create"
-            initialData={createInitialJobFormData()}
+            initialData={initialData}
             isSubmitting={isLoading}
             onSubmit={handleCreate}
             submitLabel="Hoàn tất & Xuất bản Job"

@@ -6,6 +6,9 @@ import { EDUCATION_LEVELS, GENDER_OPTIONS } from '@/constants/job.constants';
 import { JobFormData, FilterRequirement } from '@/types';
 import AsyncSelect from 'react-select/async';
 import { systemService } from '@/features/system/system.service';
+import ScreeningQuestionsEditor from '@/components/jobs/form/ScreeningQuestionsEditor';
+import { inputClass, labelClass } from '@/components/ui/Dialog';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface Step4Props {
     formData: JobFormData;
@@ -15,6 +18,7 @@ interface Step4Props {
 type RequirementField = 'languages' | 'required_certifications';
 
 export default function Step4Criteria({ formData, setFormData }: Step4Props) {
+    const { t } = useTranslation();
     const [certInput, setCertInput] = useState('');
     const [majorInput, setMajorInput] = useState('');
     const [languageInput, setLanguageInput] = useState('');
@@ -328,6 +332,21 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                             ))}
                         </select>
                     </div>
+
+                    {formData.gender_requirement && formData.gender_requirement !== 'Không yêu cầu' && (
+                        <div className="sm:col-span-2">
+                            <label htmlFor="gender-reason" className={labelClass}>{t('contact.gender.reason')}</label>
+                            <input
+                                id="gender-reason"
+                                value={formData.gender_reason}
+                                maxLength={300}
+                                onChange={(e) => setFormData({ ...formData, gender_reason: e.target.value })}
+                                placeholder={t('contact.gender.placeholder')}
+                                className={inputClass}
+                            />
+                            <p className="mt-1.5 text-xs text-text-muted">{t('contact.gender.hint')}</p>
+                        </div>
+                    )}
                 </div>
             </section>
 
@@ -517,6 +536,11 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                     </div>
                 </div>
             </section>
+
+            <ScreeningQuestionsEditor
+                questions={formData.screening_questions}
+                onChange={(screening_questions) => setFormData({ ...formData, screening_questions })}
+            />
 
             {/* FOOTER NOTE */}
             <div className="flex items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/50">
