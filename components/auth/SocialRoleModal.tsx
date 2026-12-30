@@ -11,6 +11,12 @@ import HrEnterpriseForm, {
 import toast from 'react-hot-toast';
 import { useTranslation } from '@/store/useLanguageStore';
 
+export interface SocialConsent {
+    terms_accepted: boolean;
+    /** Only asked of (and sent for) HR owners. */
+    marketing_consent?: boolean;
+}
+
 interface SocialRoleModalProps {
     isOpen: boolean;
     isLoading: boolean;
@@ -18,7 +24,8 @@ interface SocialRoleModalProps {
     allowedRoles?: (UserRole.HR_OWNER | UserRole.HR_MEMBER | UserRole.APPLICANT)[];
     onSubmit: (
         role: UserRole.HR_OWNER | UserRole.HR_MEMBER | UserRole.APPLICANT,
-        hrInfo: HrInfoState
+        hrInfo: HrInfoState,
+        consent: SocialConsent
     ) => void;
 }
 
@@ -54,7 +61,10 @@ export default function SocialRoleModal({
             return toast.error(t('auth.social_role.company_required'));
         }
 
-        onSubmit(selectedRole, hrInfo);
+        onSubmit(selectedRole, hrInfo, {
+            terms_accepted: agreeTerms,
+            ...(selectedRole === UserRole.HR_OWNER && { marketing_consent: agreeConsulting }),
+        });
     };
 
     return (
@@ -113,7 +123,7 @@ export default function SocialRoleModal({
                         <div className="text-sm text-text leading-relaxed font-medium">
                             {t('auth.register.agree_terms_prefix', undefined, 'Tôi đã đọc và đồng ý với')} <Link href="/terms" className="text-primary-600 font-semibold hover:underline">{t('auth.register.terms_link', undefined, 'Điều khoản dịch vụ')}</Link> {t('auth.register.and', undefined, 'và')} <Link href="/privacy" className="text-primary-600 font-semibold hover:underline">{t('auth.register.privacy_link', undefined, 'Chính sách Quyền riêng tư')}</Link> {t('auth.register.agree_terms_suffix', undefined, 'của hệ thống.')}
                             <p className="text-xs text-error-600 dark:text-error-400 mt-1.5 italic font-medium">
-                                * Chúng tôi không thể cung cấp dịch vụ nếu không nhận được sự đồng ý ở mục này.
+                                * {t('auth.social_role.terms_note')}
                             </p>
                         </div>
                     </label>

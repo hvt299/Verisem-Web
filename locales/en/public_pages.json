@@ -77,7 +77,7 @@
     "hero": {
       "title_prefix": "Terms of",
       "title_highlight": "Service",
-      "desc": "Guidelines, rights, and contractual terms governing your use of the Verisem recruitment and evaluation platform."
+      "desc": "Guidelines, rights, and contractual terms governing your use of the Verisem recruitment and evaluation platform. Version of 30 December 2026."
     },
     "toc_title": "Table of Contents",
     "s1": {
@@ -87,7 +87,7 @@
     },
     "s2": {
       "title": "2. Service Description & Technology",
-      "intro": "Verisem provides an intelligent recruitment platform powered by Natural Language Processing (NLP) and vector semantic matching algorithms (Cosine Similarity). The platform serves two primary user categories:",
+      "intro": "Verisem provides a recruitment support platform that uses Natural Language Processing (NLP), semantic vector matching (Cosine Similarity) and a large language model (Google Gemini) to extract CV information, suggest interview questions and advise on CV improvements. The system also automatically checks CV files for irregularities (such as hidden text or keyword stuffing) and shows warnings to recruiters. The platform serves two primary user categories:",
       "applicant_label": "For Job Applicants:",
       "applicant_desc": "Provides a private CV repository, location-based job search with standardized administrative divisions, and a self-scoring simulator to analyze matched vs. missing skills against specific job descriptions.",
       "employer_label": "For Employers:",
@@ -120,7 +120,7 @@
     "hero": {
       "title_prefix": "Privacy",
       "title_highlight": "Policy",
-      "desc": "Our commitment to transparency, data protection, and user confidentiality across the Verisem platform."
+      "desc": "Our commitment to transparency, data protection, and user confidentiality across the Verisem platform. Version of 30 December 2026."
     },
     "toc_title": "Table of Contents",
     "s1": {
@@ -138,12 +138,12 @@
     "s2": {
       "title": "2. Data Processing & NLP Algorithms",
       "p1": "Uploaded resumes are processed by secure text-extraction algorithms to identify educational background, work experience, and technical competencies.",
-      "p2": "Extracted text is transformed into high-dimensional vector embeddings to compute Cosine Similarity distances against job specifications. All calculations execute securely on Verisem internal servers; we strictly never sell or trade candidate profile data with third parties."
+      "p2": "To do this, Verisem uses external services whose servers may be located abroad: Google Gemini (extracting information from CVs, suggesting interview questions, advising on CV improvements) and a BGE-M3 embedding service running on Google Colab (computing Cosine Similarity against the job description). Before CV text is sent to these two services, the system automatically masks the email addresses, phone numbers and personal links it detects; the name and the rest of the text are still sent. When a DOCX CV is viewed online, the original file is opened through Google Docs Viewer using a link that expires after 60 minutes. Files are stored on Cloudinary and data is stored on MongoDB Atlas. Verisem does not sell your profile data."
     },
     "s3": {
       "title": "3. Transparent Data Sharing Mechanism",
       "note_title": "Active Application Principle:",
-      "note_desc": "A candidate's resume and contact information are only transferred to an employer when the candidate deliberately clicks \"Apply\" for that specific job posting. Prior to applying, no employer can search, browse, or download your private CV files from the repository."
+      "note_desc": "When you click \"Apply\", your CV file and contact information are transferred to the employer offering that job; the employer may consider the application for its other openings. Before you apply, employers cannot see the CV files, email address or phone number in your library. If you turn on \"Let employers find me\" (off by default), recruiters who search will see your name, headline, location, expected salary, years of experience, education, skills and match score; you can turn it off at any time. Employers may also upload CVs that they received from other sources."
     },
     "s4": {
       "title": "4. Data Storage & Security",

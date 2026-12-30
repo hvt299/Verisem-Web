@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useJobRanking } from "@/features/job/useJob";
+import { useTranslation } from '@/store/useLanguageStore';
 import JobDetailHeader from '@/components/jobs/detail/JobDetailHeader';
 import JobDetailTabs from '@/components/jobs/detail/JobDetailTabs';
 import TabJobInfo from '@/components/jobs/detail/TabJobInfo';
@@ -10,6 +11,7 @@ import TabAIConfig from '@/components/jobs/detail/TabAIConfig';
 import TabCandidates from '@/components/jobs/detail/TabCandidates';
 
 export default function JobLeaderboardPage() {
+    const { t } = useTranslation();
     const params = useParams();
     const jobId = params.id as string;
 
@@ -22,7 +24,7 @@ export default function JobLeaderboardPage() {
     }
 
     if (!jobInfo) {
-        return <div className="text-center py-20 text-slate-500 font-bold">Không tìm thấy thông tin chiến dịch.</div>;
+        return <div className="text-center py-20 text-slate-500 font-bold">{t('hr.job_not_found')}</div>;
     }
 
     return (

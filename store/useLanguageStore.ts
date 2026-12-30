@@ -22,6 +22,8 @@ import viApplicant from '../locales/vi/applicant.json';
 import enApplicant from '../locales/en/applicant.json';
 import viBilling from '../locales/vi/billing.json';
 import enBilling from '../locales/en/billing.json';
+import viHr from '../locales/vi/hr.json';
+import enHr from '../locales/en/hr.json';
 
 export type { LanguageCode };
 
@@ -36,6 +38,7 @@ const dictionaries: Record<LanguageCode, Record<string, any>> = {
         public_pages: viPublicPages,
         applicant: viApplicant,
         billing: viBilling,
+        hr: viHr,
     },
     EN: {
         common: enCommon,
@@ -47,6 +50,7 @@ const dictionaries: Record<LanguageCode, Record<string, any>> = {
         public_pages: enPublicPages,
         applicant: enApplicant,
         billing: enBilling,
+        hr: enHr,
     },
 };
 

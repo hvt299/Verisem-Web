@@ -5,15 +5,19 @@ import Link from 'next/link';
 import { Bookmark, Mail, Phone, Calendar, Search, ChevronLeft, ChevronRight, Trash2, Send, Lock, Sparkles, CheckCircle2, EyeOff } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ROUTES } from '@/constants/routes';
+import { tr } from '@/lib/i18n-label';
 import { candidateService, HuntedCandidate } from '@/features/candidate/candidate.service';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useTranslation } from '@/store/useLanguageStore';
 
-const formatSalary = (min?: number | null, max?: number | null) => {
-    const m = (v: number) => `${Math.round(v / 1_000_000)}tr`;
+type Translate = ReturnType<typeof useTranslation>['t'];
+
+const formatSalary = (t: Translate, min?: number | null, max?: number | null) => {
+    const m = (v: number) => t('hr.saved_profiles.salary_million', { value: Math.round(v / 1_000_000) });
     if (min && max) return `${m(min)} - ${m(max)}`;
-    if (min) return `từ ${m(min)}`;
-    if (max) return `đến ${m(max)}`;
-    return 'Thỏa thuận';
+    if (min) return t('hr.saved_profiles.salary_from', { value: m(min) });
+    if (max) return t('hr.saved_profiles.salary_to', { value: m(max) });
+    return t('hr.saved_profiles.negotiable');
 };
 
 /**
@@ -22,6 +26,8 @@ const formatSalary = (min?: number | null, max?: number | null) => {
  */
 export default function SavedProfilesPage() {
     const { toggleSavedProfile } = useAuthStore();
+    const { t, language } = useTranslation();
+    const dateLocale = language === 'EN' ? 'en-US' : 'vi-VN';
     const [profiles, setProfiles] = useState<HuntedCandidate[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
@@ -31,7 +37,7 @@ export default function SavedProfilesPage() {
     useEffect(() => {
         candidateService.getHuntedCandidates()
             .then(setProfiles)
-            .catch(() => toast.error('Không thể tải danh sách ứng viên săn được.'))
+            .catch(() => toast.error(tr('hr.saved_profiles.load_error')))
             .finally(() => setIsLoading(false));
     }, []);
 
@@ -40,9 +46,9 @@ export default function SavedProfilesPage() {
             await candidateService.removeHuntedCandidate(applicantId);
             setProfiles(prev => prev.filter(p => p.applicant_user_id !== applicantId));
             toggleSavedProfile(applicantId);
-            toast.success('Đã bỏ lưu ứng viên');
+            toast.success(t('hr.saved_profiles.unsaved'));
         } catch (error: any) {
-            toast.error(error?.response?.data?.detail || 'Có lỗi khi bỏ lưu');
+            toast.error(error?.response?.data?.detail || t('hr.saved_profiles.unsave_error'));
         }
     };
 
@@ -72,16 +78,16 @@ export default function SavedProfilesPage() {
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Ứng viên săn được</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Ứng viên ngoài công ty bạn lưu hoặc đã mời từ Săn ứng viên. Ứng viên của công ty nằm trong Kho hồ sơ.</p>
+                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">{t('hr.saved_profiles.title')}</h1>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t('hr.saved_profiles.subtitle')}</p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                     <div className="bg-slate-50 dark:bg-slate-800 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
                         <Bookmark className="w-4 h-4 text-primary-500" />
-                        <span className="text-primary-600 dark:text-primary-400">{profiles.length}</span> ứng viên
+                        <span className="text-primary-600 dark:text-primary-400">{profiles.length}</span> {t('hr.saved_profiles.count_unit')}
                     </div>
                     <Link href={ROUTES.HR_TALENT_DISCOVERY} className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-bold">
-                        <Sparkles className="w-4 h-4" /> Săn ứng viên
+                        <Sparkles className="w-4 h-4" /> {t('hr.saved_profiles.discover')}
                     </Link>
                 </div>
             </div>
@@ -90,7 +96,7 @@ export default function SavedProfilesPage() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
                 <input
                     type="text"
-                    placeholder="Tìm theo tên, tiêu đề hoặc ghi chú..."
+                    placeholder={t('hr.saved_profiles.search')}
                     className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-slate-700 dark:text-white text-sm font-medium focus:border-primary-500 transition-colors shadow-sm"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -100,7 +106,7 @@ export default function SavedProfilesPage() {
             {paginated.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                     {paginated.map(profile => {
-                        const name = profile.full_name || 'Ứng viên';
+                        const name = profile.full_name || t('hr.saved_profiles.candidate');
                         return (
                             <div key={profile.id} className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col hover:shadow-md transition-all group h-full">
                                 <div className="flex items-start justify-between mb-4">
@@ -111,18 +117,18 @@ export default function SavedProfilesPage() {
                                         <div className="flex-1 min-w-0">
                                             <h4 className="font-bold text-slate-900 dark:text-white text-base truncate flex items-center gap-1.5" title={name}>
                                                 <span className="truncate">{name}</span>
-                                                {profile.has_pro_badge && <span title="Ứng viên dùng gói Pro/VIP" className="shrink-0 px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 text-[10px] font-black tracking-wider">PRO</span>}
+                                                {profile.has_pro_badge && <span title={t('hr.saved_profiles.pro_title')} className="shrink-0 px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 text-[10px] font-black tracking-wider">PRO</span>}
                                             </h4>
-                                            <p className="text-xs text-slate-500 truncate">{profile.headline || 'Ứng viên'}</p>
+                                            <p className="text-xs text-slate-500 truncate">{profile.headline || t('hr.saved_profiles.candidate')}</p>
                                             <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mt-1">
-                                                <Calendar className="w-3.5 h-3.5" /> Lưu ngày: {profile.created_at ? new Date(profile.created_at).toLocaleDateString('vi-VN') : 'N/A'}
+                                                <Calendar className="w-3.5 h-3.5" /> {t('hr.saved_profiles.saved_on', { date: profile.created_at ? new Date(profile.created_at).toLocaleDateString(dateLocale) : 'N/A' })}
                                             </div>
                                         </div>
                                     </div>
                                     <button
                                         onClick={() => handleUnsave(profile.applicant_user_id)}
                                         className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-xl transition-colors shrink-0 -mt-1 -mr-1"
-                                        title="Bỏ lưu"
+                                        title={t('hr.saved_profiles.unsave')}
                                     >
                                         <Trash2 className="w-5 h-5" />
                                     </button>
@@ -131,17 +137,17 @@ export default function SavedProfilesPage() {
                                 <div className="flex flex-col gap-1.5 mb-4 px-1 text-sm text-slate-600 dark:text-slate-400">
                                     {profile.has_applied ? (
                                         <>
-                                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600"><CheckCircle2 className="w-3.5 h-3.5" /> Đã ứng tuyển vào công ty</span>
+                                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600"><CheckCircle2 className="w-3.5 h-3.5" /> {t('hr.saved_profiles.has_applied')}</span>
                                             {profile.email && <span className="flex items-center gap-2 truncate" title={profile.email}><Mail className="w-4 h-4 shrink-0 text-slate-400" /> <span className="truncate">{profile.email}</span></span>}
                                             {profile.phone && <span className="flex items-center gap-2"><Phone className="w-4 h-4 shrink-0 text-slate-400" /> {profile.phone}</span>}
                                         </>
                                     ) : (
-                                        <span className="flex items-center gap-2 text-xs text-slate-400"><Lock className="w-3.5 h-3.5" /> Email, SĐT hiện khi ứng viên nộp hồ sơ</span>
+                                        <span className="flex items-center gap-2 text-xs text-slate-400"><Lock className="w-3.5 h-3.5" /> {t('hr.saved_profiles.contact_locked')}</span>
                                     )}
                                     {!profile.is_searchable && (
-                                        <span className="flex items-center gap-2 text-xs text-amber-600"><EyeOff className="w-3.5 h-3.5" /> Ứng viên đã tắt chế độ cho nhà tuyển dụng tìm</span>
+                                        <span className="flex items-center gap-2 text-xs text-amber-600"><EyeOff className="w-3.5 h-3.5" /> {t('hr.saved_profiles.not_searchable')}</span>
                                     )}
-                                    <span className="text-xs">Mức lương mong muốn: <b>{formatSalary(profile.expected_salary_min, profile.expected_salary_max)}</b></span>
+                                    <span className="text-xs">{t('hr.saved_profiles.expected_salary')} <b>{formatSalary(t, profile.expected_salary_min, profile.expected_salary_max)}</b></span>
                                 </div>
 
                                 <div className="mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
@@ -150,13 +156,13 @@ export default function SavedProfilesPage() {
                                             {profile.invitations.map(inv => (
                                                 <div key={inv.job_id} className="flex items-center gap-2 text-xs text-slate-500">
                                                     <Send className="w-3.5 h-3.5 text-primary-500 shrink-0" />
-                                                    <span className="truncate">Đã mời: {inv.job_title || 'Chiến dịch'}</span>
-                                                    <span className="text-slate-400 shrink-0">{new Date(inv.invited_at).toLocaleDateString('vi-VN')}</span>
+                                                    <span className="truncate">{t('hr.saved_profiles.invited', { job: inv.job_title || t('hr.saved_profiles.campaign') })}</span>
+                                                    <span className="text-slate-400 shrink-0">{new Date(inv.invited_at).toLocaleDateString(dateLocale)}</span>
                                                 </div>
                                             ))}
                                         </div>
                                     ) : (
-                                        <span className="italic text-slate-400 text-sm">Chưa mời ứng tuyển. Mời từ trang Săn ứng viên.</span>
+                                        <span className="italic text-slate-400 text-sm">{t('hr.saved_profiles.not_invited')}</span>
                                     )}
                                 </div>
                             </div>
@@ -165,14 +171,14 @@ export default function SavedProfilesPage() {
                 </div>
             ) : (
                 <div className="text-center py-16 text-slate-400 text-sm font-medium">
-                    {profiles.length === 0 ? 'Chưa có ứng viên nào. Dùng Săn ứng viên để tìm và lưu ứng viên.' : 'Không tìm thấy ứng viên nào.'}
+                    {profiles.length === 0 ? t('hr.saved_profiles.empty') : t('hr.saved_profiles.no_match')}
                 </div>
             )}
 
             {totalPages > 1 && (
                 <div className="flex items-center justify-between pt-8 border-t border-slate-200 dark:border-slate-800 mt-8">
                     <p className="text-sm font-medium text-slate-500">
-                        Hiển thị <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> kết quả
+                        {t('hr.saved_profiles.range', { from: (currentPage - 1) * pageSize + 1, to: Math.min(currentPage * pageSize, filtered.length), total: filtered.length })}
                     </p>
                     <div className="flex items-center gap-2">
                         <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">

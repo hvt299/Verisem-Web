@@ -10,7 +10,7 @@ import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { TURNSTILE_SITE_KEY } from '@/constants/turnstile';
 import { useAuthFlow } from '@/features/auth/useAuthFlow';
 import AuthSocialButtons from '@/components/auth/AuthSocialButtons';
-import SocialRoleModal from '@/components/auth/SocialRoleModal';
+import SocialRoleModal, { type SocialConsent } from '@/components/auth/SocialRoleModal';
 import { UserRole } from '@/types';
 import HrEnterpriseForm, { HrInfoState, DEFAULT_HR_INFO } from '@/components/auth/HrEnterpriseForm';
 import { ROUTES } from '@/constants/routes';
@@ -71,6 +71,8 @@ export default function RegisterPage() {
             full_name: fullName, email, password, role,
             cf_turnstile_response: turnstileToken,
             invite_token: inviteToken,
+            terms_accepted: agreeTerms,
+            ...(role === UserRole.HR_OWNER && { marketing_consent: agreeConsulting }),
             ...(role === UserRole.HR_OWNER && !inviteToken && {
                 company_name: hrInfo.companyName,
                 tax_code: hrInfo.taxCode,
@@ -95,13 +97,15 @@ export default function RegisterPage() {
         accessToken: string,
         provider: 'google' | 'linkedin',
         roleToSubmit?: UserRole.HR_OWNER | UserRole.HR_MEMBER | UserRole.APPLICANT,
-        companyData?: HrInfoState
+        companyData?: HrInfoState,
+        consent?: SocialConsent
     ) => {
         const payload: any = provider === 'google'
             ? { access_token: accessToken }
             : { code: accessToken, redirect_uri: `${window.location.origin}/linkedin` };
 
         if (roleToSubmit) payload.role = roleToSubmit;
+        if (consent) Object.assign(payload, consent);
         if (companyData && roleToSubmit === UserRole.HR_OWNER) {
             payload.company_name = companyData.companyName;
             payload.tax_code = companyData.taxCode;
@@ -315,7 +319,7 @@ export default function RegisterPage() {
             <SocialRoleModal
                 isOpen={showRoleModal}
                 isLoading={isLoading}
-                onSubmit={(role, companyData) => handleSocialAuth(tempSocialToken, socialProvider, role, companyData)}
+                onSubmit={(role, companyData, consent) => handleSocialAuth(tempSocialToken, socialProvider, role, companyData, consent)}
             />
         </AuthShell>
     );

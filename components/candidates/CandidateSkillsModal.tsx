@@ -1,4 +1,5 @@
 import { X, CheckCircle2, AlertCircle, User, Briefcase, PlusCircle, Globe, Award, Target, FileText } from 'lucide-react';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface CandidateSkillsModalProps {
     isOpen: boolean;
@@ -13,6 +14,7 @@ export default function CandidateSkillsModal({
     candidate,
     showMissingSkills = false
 }: CandidateSkillsModalProps) {
+    const { t } = useTranslation();
     if (!isOpen || !candidate) return null;
 
     const info = candidate.candidate_info || candidate.cv_snapshot?.candidate_info || {};
@@ -30,7 +32,7 @@ export default function CandidateSkillsModal({
 
     const languages = info.languages || [];
     const certifications = info.certifications || [];
-    const displayName = candidate.display_name || candidate.filename || info.full_name || 'Ứng viên';
+    const displayName = candidate.display_name || candidate.filename || info.full_name || t('hr.skills_modal.candidate');
     
     // Skills evaluated against JD
     const skillDetails = candidate.ai_score?.skill_details || [];
@@ -55,7 +57,7 @@ export default function CandidateSkillsModal({
                                 {displayName}
                             </h2>
                             <p className="mt-1 text-sm font-medium text-text-subtle">
-                                Phân tích năng lực (Skills, Ngoại ngữ, Chứng chỉ)
+                                {t('hr.skills_modal.subtitle')}
                             </p>
                         </div>
                     </div>
@@ -77,7 +79,7 @@ export default function CandidateSkillsModal({
                             <div className="flex items-center gap-2 mb-4 border-b border-border pb-2">
                                 <FileText className="w-5 h-5 text-primary-500" />
                                 <h3 className="text-base font-black uppercase tracking-wider text-text">
-                                    Dữ liệu trích xuất từ CV
+                                    {t('hr.skills_modal.extracted')}
                                 </h3>
                             </div>
 
@@ -85,7 +87,7 @@ export default function CandidateSkillsModal({
                             <div>
                                 <h4 className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">
                                     <Briefcase className="w-4 h-4 text-slate-500" />
-                                    Năng lực chuyên môn (Skills)
+                                    {t('hr.skills_modal.skills')}
                                 </h4>
                                 {Object.keys(skillExp).length > 0 ? (
                                     <div className={`grid grid-cols-1 ${skillDetails.length > 0 ? 'sm:grid-cols-2' : 'sm:grid-cols-3 lg:grid-cols-4'} gap-3`}>
@@ -94,7 +96,7 @@ export default function CandidateSkillsModal({
                                                 <span className="font-bold text-sm text-text truncate pr-2" title={skill}>{skill}</span>
                                                 {Number(years) > 0 && (
                                                     <span className="shrink-0 bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 text-xs font-bold px-2 py-1 rounded-md border border-primary-100 dark:border-primary-800">
-                                                        {String(years)} năm
+                                                        {t('hr.skills_modal.years', { count: String(years) })}
                                                     </span>
                                                 )}
                                             </div>
@@ -102,7 +104,7 @@ export default function CandidateSkillsModal({
                                     </div>
                                 ) : (
                                     <div className="text-sm text-text-subtle italic bg-background border border-dashed border-border rounded-xl p-4 text-center">
-                                        Không tìm thấy kỹ năng chuyên môn
+                                        {t('hr.skills_modal.no_skills')}
                                     </div>
                                 )}
                             </div>
@@ -112,7 +114,7 @@ export default function CandidateSkillsModal({
                                 <div>
                                     <h4 className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">
                                         <Globe className="w-4 h-4 text-info-500" />
-                                        Ngoại ngữ
+                                        {t('hr.skills_modal.languages')}
                                     </h4>
                                     {languages.length > 0 ? (
                                         <div className="flex flex-wrap gap-2">
@@ -124,7 +126,7 @@ export default function CandidateSkillsModal({
                                         </div>
                                     ) : (
                                         <div className="text-sm text-text-subtle italic bg-background border border-dashed border-border rounded-xl p-4 text-center">
-                                            Không có dữ liệu ngoại ngữ
+                                            {t('hr.skills_modal.no_languages')}
                                         </div>
                                     )}
                                 </div>
@@ -133,7 +135,7 @@ export default function CandidateSkillsModal({
                                 <div>
                                     <h4 className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">
                                         <Award className="w-4 h-4 text-warning-500" />
-                                        Chứng chỉ
+                                        {t('hr.skills_modal.certifications')}
                                     </h4>
                                     {certifications.length > 0 ? (
                                         <div className="flex flex-col gap-2">
@@ -146,7 +148,7 @@ export default function CandidateSkillsModal({
                                         </div>
                                     ) : (
                                         <div className="text-sm text-text-subtle italic bg-background border border-dashed border-border rounded-xl p-4 text-center">
-                                            Không có dữ liệu chứng chỉ
+                                            {t('hr.skills_modal.no_certifications')}
                                         </div>
                                     )}
                                 </div>
@@ -159,7 +161,7 @@ export default function CandidateSkillsModal({
                                 <div className="flex items-center gap-2 mb-4 border-b border-border pb-2">
                                     <Target className="w-5 h-5 text-success-500" />
                                     <h3 className="text-base font-black uppercase tracking-wider text-text">
-                                        Đối chiếu với JD (Yêu cầu công việc)
+                                        {t('hr.skills_modal.jd_match')}
                                     </h3>
                                 </div>
 
@@ -175,18 +177,18 @@ export default function CandidateSkillsModal({
                                                         <span className="font-bold text-base text-text">{s.skill}</span>
                                                         {s.is_knockout && (
                                                             <span className="px-2 py-0.5 rounded text-[10px] uppercase font-black bg-error-100 text-error-700 dark:bg-error-500/20 dark:text-error-400">
-                                                                Bắt buộc
+                                                                {t('hr.skills_modal.required')}
                                                             </span>
                                                         )}
                                                         {!s.matched && (
                                                             <span className="px-2 py-0.5 rounded text-[10px] uppercase font-black bg-error-100 text-error-700 dark:bg-error-500/20 dark:text-error-400">
-                                                                Chưa có
+                                                                {t('hr.skills_modal.missing')}
                                                             </span>
                                                         )}
                                                     </div>
                                                     {s.years_experience > 0 && (
                                                         <p className="text-sm font-semibold text-text-subtle mt-0.5">
-                                                            Phát hiện KN: {s.years_experience} năm
+                                                            {t('hr.skills_modal.years_found', { count: s.years_experience })}
                                                         </p>
                                                     )}
                                                 </div>
@@ -194,7 +196,7 @@ export default function CandidateSkillsModal({
                                             
                                             {s.matched && s.confidence > 0 && (
                                                 <div className="shrink-0 text-right sm:text-center px-3 py-1.5 bg-background border border-border rounded-lg">
-                                                    <p className="text-[10px] font-bold text-text-muted uppercase">Độ tin cậy</p>
+                                                    <p className="text-[10px] font-bold text-text-muted uppercase">{t('hr.skills_modal.confidence')}</p>
                                                     <p className="text-sm font-black text-success-600 dark:text-success-400">{Math.round(s.confidence * 100)}%</p>
                                                 </div>
                                             )}
@@ -212,7 +214,7 @@ export default function CandidateSkillsModal({
                         onClick={onClose}
                         className="rounded-xl bg-card-bg border border-border px-8 py-2.5 text-sm font-bold text-text transition-colors hover:bg-surface-hover shadow-sm"
                     >
-                        Đóng
+                        {t('hr.skills_modal.close')}
                     </button>
                 </div>
             </div>
