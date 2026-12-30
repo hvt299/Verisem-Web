@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { AlertTriangle, Award, Search, LayoutList, Kanban } from 'lucide-react';
 import apiClient from '@/lib/api-client';
 import toast from 'react-hot-toast';
-import { ApplicationStatus } from '@/types';
+import { ApplicationStatus, UserRole } from '@/types';
 import { useCredits } from '@/hooks/useCredits';
 import { APPLICATION_STATUS_CONFIG } from "@/constants/application.constants";
 import CandidateListView from './CandidateListView';
@@ -15,10 +15,13 @@ import CompareModal from '@/components/candidates/CompareModal';
 import HistoryModal from '@/components/contact/HistoryModal';
 import MessageThread from '@/components/contact/MessageThread';
 import OfferModal from '@/components/contact/OfferModal';
+import OfferApprovalModal from '@/components/contact/OfferApprovalModal';
+import OnboardingModal from '@/components/contact/OnboardingModal';
 import OnQueryParam from '@/components/shared/OnQueryParam';
 import { btnSmall } from '@/components/ui/Dialog';
 import { contactService, OfferInput } from '@/features/contact/contact.service';
 import { downloadCvZip } from '@/features/job/downloadCvs';
+import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError, downloadFile } from '@/utils/download';
 import InterviewRoundsModal from '@/components/candidates/InterviewRoundsModal';
@@ -59,6 +62,9 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
     const [interviewQuestions, setInterviewQuestions] = useState<{ appId: string, questions: any[] } | null>(null);
     const [resultFor, setResultFor] = useState<{ kind: 'rejected' | 'hired', cvs: any[] } | null>(null);
     const [offerFor, setOfferFor] = useState<any>(null);
+    const [approvalFor, setApprovalFor] = useState<any>(null);
+    const [onboardingFor, setOnboardingFor] = useState<any>(null);
+    const isOwner = useAuthStore(s => s.user?.role) === UserRole.HR_OWNER;
     const [threadFor, setThreadFor] = useState<any>(null);
     const [historyFor, setHistoryFor] = useState<any>(null);
     const [comparing, setComparing] = useState(false);
@@ -120,15 +126,25 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
                 payload.send_email = emailData.send_email || false;
                 if (emailData.interview_schedule) payload.interview_schedule = emailData.interview_schedule;
             }
-            await apiClient.patch(`/cv/applications/${appId}`, payload);
+            const { data } = await apiClient.patch(`/cv/applications/${appId}`, payload);
+            if (data.pending_approval && extra?.offer) return showWaitingOffer(appId, extra.offer, data.message);
             toast.success("Cập nhật trạng thái thành công");
-            applyStatus([appId], newStatus, extra?.offer ? { offer_detail: { ...extra.offer, response: null } } : {});
+            applyStatus([appId], newStatus, { offer_request: null, onboarding: null, ...(extra?.offer ? { offer_detail: { ...extra.offer, response: null } } : {}) });
             setEmailModalData(null);
             setResultFor(null);
             setOfferFor(null);
         } catch (error: any) {
             toast.error(error.response?.data?.detail || "Lỗi khi cập nhật trạng thái");
         }
+    };
+
+    const patch = (id: string, more: object) => setCandidates((prev: any[]) => prev.map(cv => cv.id === id ? { ...cv, ...more } : cv));
+
+    /** H5: the member's offer waits for the Owner; the status and what the candidate sees stay the same. */
+    const showWaitingOffer = (id: string, offer: OfferInput, message: string) => {
+        patch(id, { offer_request: { status: 'pending', offer } });
+        toast.success(message, { duration: 6000 });
+        setOfferFor(null);
     };
 
     const applyStatus = (ids: string[], status: string, more: object = {}) => setCandidates((prev: any[]) => prev.map(cv =>
@@ -155,9 +171,10 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
     const saveOffer = async (offer: OfferInput, sendEmail: boolean) => {
         if (offerFor.status !== ApplicationStatus.OFFERED) return executeStatusUpdate(offerFor.id, ApplicationStatus.OFFERED, undefined, { offer, send_email: sendEmail });
         try {
-            await contactService.sendOffer(offerFor.id, offer, sendEmail);
+            const res = await contactService.sendOffer(offerFor.id, offer, sendEmail);
+            if (res.pending_approval) return showWaitingOffer(offerFor.id, offer, res.message);
             toast.success(t('contact.offer.sent'));
-            applyStatus([offerFor.id], ApplicationStatus.OFFERED, { offer_detail: { ...offer, response: null } });
+            applyStatus([offerFor.id], ApplicationStatus.OFFERED, { offer_request: null, offer_detail: { ...offer, response: null } });
             setOfferFor(null);
         } catch (e) {
             toast.error(apiError(e, t('contact.offer.error')));
@@ -168,6 +185,12 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
     const toggleSelected = (id: string) => setSelectedIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : prev.length >= MAX_SELECTED ? prev : [...prev, id]);
     const allSelected = filteredCandidates.length > 0 && filteredCandidates.slice(0, MAX_SELECTED).every(c => selectedIds.includes(c.id));
     const find = (id: string) => candidates.find(c => c.id === id);
+
+    /** From the badge or the notification: the Owner decides, the member corrects what was returned. */
+    const openOffer = (cv: any) => {
+        if (isOwner && cv?.offer_request?.status === 'pending') setApprovalFor(cv);
+        else if (cv?.offer_request) setOfferFor(cv);
+    };
 
     const handleToggleView = async (cv: any) => {
         const newStatus = !cv.is_viewed;
@@ -251,6 +274,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
             {/* Opened from a notification */}
             <OnQueryParam name="messages" onValue={(id) => { if (find(id)) setThreadFor(find(id)); }} />
             <OnQueryParam name="rounds" onValue={(id) => { const cv = find(id); if (cv) setRoundsFor({ id: cv.id, status: cv.status, name: candidateName(cv) }); }} />
+            <OnQueryParam name="offer" onValue={(id) => openOffer(find(id))} />
             <OnQueryParam name="waiting" onValue={() => { setWaitingOnly(true); setViewMode('list'); }} />
 
             {!semanticReady && candidates.length > 0 && (
@@ -345,7 +369,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
             ) : (
                 <div className="w-full">
                     <CandidateListView candidates={filteredCandidates.slice(0, visibleCount)} expandedInsights={expandedInsights} isGeneratingInterview={isGeneratingInterview} onStatusChange={handleStatusChange} onToggleView={handleToggleView} onViewCV={handleViewCV} onViewLetter={handleViewLetter} onAddNote={(id) => { setEditingNote({ id }); setNoteInput(''); }} onRemoveFromJob={handleRemoveFromJob} onToggleInsightExpand={(id) => setExpandedInsights(prev => ({ ...prev, [id]: !prev[id] }))} onViewSkills={setSelectedCandidateForSkills} onGenerateQuestions={handleGenerateInterviewQuestions} onOpenRounds={(cv) => setRoundsFor({ id: cv.id, status: cv.status, name: candidateName(cv) })}
-                        selectedIds={selectedIds} onToggleSelected={toggleSelected} onOpenMessages={setThreadFor} onOpenHistory={setHistoryFor} onEditOffer={setOfferFor}
+                        selectedIds={selectedIds} onToggleSelected={toggleSelected} onOpenMessages={setThreadFor} onOpenHistory={setHistoryFor} onEditOffer={setOfferFor} onOpenOffer={openOffer} onOnboarding={setOnboardingFor}
                         onDownloadCV={(cv) => downloadFile({ url: `/cv/applications/${cv.id}/file` }, t('contact.download.error'))} />
                     {filteredCandidates.length > visibleCount && (
                         <button onClick={() => setVisibleCount(n => n + LIST_STEP)} className="mt-4 w-full rounded-xl border border-slate-200 bg-white py-3 text-sm font-bold text-primary-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-primary-400 dark:hover:bg-slate-800">
@@ -364,11 +388,26 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
                         : executeStatusUpdate(resultFor.cvs[0].id, resultFor.kind, undefined, result)} />
             )}
             {offerFor && (
-                <OfferModal candidateName={candidateName(offerFor)} hasAccount={!!offerFor.applicant_user_id} hasEmail={!!emailOf(offerFor)}
-                    current={offerFor.status === ApplicationStatus.OFFERED ? offerFor.offer_detail : null} onClose={() => setOfferFor(null)} onConfirm={saveOffer} />
+                <OfferModal candidateName={candidateName(offerFor)} jobTitle={jobTitle} hasAccount={!!offerFor.applicant_user_id} hasEmail={!!emailOf(offerFor)}
+                    current={offerFor.offer_request?.offer || (offerFor.status === ApplicationStatus.OFFERED ? offerFor.offer_detail : null)}
+                    returnedReason={offerFor.offer_request?.status === 'returned' ? offerFor.offer_request.reason : null} onClose={() => setOfferFor(null)} onConfirm={saveOffer} />
+            )}
+            {approvalFor && (
+                <OfferApprovalModal applicationId={approvalFor.id} candidateName={candidateName(approvalFor)} request={approvalFor.offer_request} onClose={() => setApprovalFor(null)}
+                    onEdit={() => { setOfferFor(approvalFor); setApprovalFor(null); }}
+                    onDone={(approved, reason) => {
+                        const { id, offer_request: request } = approvalFor;
+                        if (approved) applyStatus([id], ApplicationStatus.OFFERED, { offer_request: null, offer_detail: { ...request.offer, response: null } });
+                        else patch(id, { offer_request: { ...request, status: 'returned', reason } });
+                        setApprovalFor(null);
+                    }} />
+            )}
+            {onboardingFor && (
+                <OnboardingModal applicationId={onboardingFor.id} candidateName={candidateName(onboardingFor)} current={onboardingFor.onboarding} onClose={() => setOnboardingFor(null)}
+                    onSaved={(onboarding) => { patch(onboardingFor.id, { onboarding }); setOnboardingFor(null); }} />
             )}
             {threadFor && (
-                <MessageThread side="hr" applicationId={threadFor.id} name={candidateName(threadFor)} onClose={() => setThreadFor(null)}
+                <MessageThread side="hr" applicationId={threadFor.id} name={candidateName(threadFor)} jobTitle={jobTitle} onClose={() => setThreadFor(null)}
                     onRead={(count) => setCandidates((prev: any[]) => prev.map(c => c.id === threadFor.id ? { ...c, message_count: count, unread_messages: 0 } : c))} />
             )}
             {historyFor && <HistoryModal applicationId={historyFor.id} name={candidateName(historyFor)} onClose={() => setHistoryFor(null)} />}

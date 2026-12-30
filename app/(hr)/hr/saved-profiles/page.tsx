@@ -10,6 +10,7 @@ import { candidateService, HuntedCandidate } from '@/features/candidate/candidat
 import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
 import { useJobList } from '@/features/job/useJob';
+import DoNotContactModal, { DoNotContactBadge } from '@/components/contact/DoNotContact';
 import InviteModal from '@/components/contact/InviteModal';
 import { btnSmall } from '@/components/ui/Dialog';
 
@@ -41,6 +42,7 @@ export default function SavedProfilesPage() {
     const pageSize = 9;
     const { jobs } = useJobList();
     const [inviting, setInviting] = useState<HuntedCandidate | null>(null);
+    const [labelling, setLabelling] = useState<HuntedCandidate | null>(null);
     const [now] = useState(() => Date.now());
 
     const invitableJobs = (profile: HuntedCandidate) => jobs.filter(job => {
@@ -148,6 +150,7 @@ export default function SavedProfilesPage() {
                                     </button>
                                 </div>
 
+                                {profile.do_not_contact && <div className="mb-3 flex px-1"><DoNotContactBadge label={profile.do_not_contact} /></div>}
                                 <div className="flex flex-col gap-1.5 mb-4 px-1 text-sm text-slate-600 dark:text-slate-400">
                                     {profile.has_applied || profile.contact_allowed ? (
                                         <>
@@ -192,11 +195,16 @@ export default function SavedProfilesPage() {
                                     ) : (
                                         <p className="italic text-slate-400 text-sm">{t('hr.saved_profiles.not_invited')}</p>
                                     )}
+                                    <div className="mt-3 flex flex-wrap gap-2">
                                     {profile.is_searchable && (
-                                        <button type="button" onClick={() => invitableJobs(profile).length ? setInviting(profile) : toast.error(t('contact.hunted.none_left'))} className={`${btnSmall} mt-3 w-fit`}>
+                                        <button type="button" onClick={() => invitableJobs(profile).length ? setInviting(profile) : toast.error(t('contact.hunted.none_left'))} className={btnSmall}>
                                             <Send className="h-3.5 w-3.5" /> {t('contact.hunted.invite')}
                                         </button>
                                     )}
+                                    {(profile.is_searchable || profile.has_applied || profile.do_not_contact) && (
+                                        <button type="button" onClick={() => setLabelling(profile)} className={btnSmall}>{t(profile.do_not_contact ? 'contact.dnc.view' : 'contact.dnc.mark')}</button>
+                                    )}
+                                    </div>
                                 </div>
                             </div>
                         );
@@ -209,8 +217,13 @@ export default function SavedProfilesPage() {
             )}
 
             {inviting && (
-                <InviteModal applicantId={inviting.applicant_user_id} name={inviting.full_name} jobs={invitableJobs(inviting)} onClose={() => setInviting(null)}
+                <InviteModal applicantId={inviting.applicant_user_id} name={inviting.full_name} jobs={invitableJobs(inviting)} label={inviting.do_not_contact} onClose={() => setInviting(null)}
                     onInvited={() => { setInviting(null); loadProfiles(); }} />
+            )}
+
+            {labelling && (
+                <DoNotContactModal person={{ applicant_user_id: labelling.applicant_user_id }} name={labelling.full_name} label={labelling.do_not_contact}
+                    onClose={() => setLabelling(null)} onChanged={() => { setLabelling(null); loadProfiles(); }} />
             )}
 
             {totalPages > 1 && (

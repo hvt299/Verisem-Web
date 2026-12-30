@@ -1,5 +1,6 @@
 'use client';
 
+import { DoNotContactBadge } from '@/components/contact/DoNotContact';
 import { PoolCandidate } from '@/types';
 import { currentLocale } from '@/lib/i18n-label';
 import { useTranslation } from '@/store/useLanguageStore';
@@ -23,6 +24,7 @@ export default function PoolRowMeta({ row, compact = false }: { row: PoolCandida
                     {SOURCE_LABEL[row.sources[0]] || row.sources[0]}
                 </span>
             )}
+            <DoNotContactBadge label={row.do_not_contact} />
             {row.is_withdrawn && (
                 <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-amber-50 text-amber-600 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30">
                     Đã rút

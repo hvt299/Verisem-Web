@@ -32,6 +32,13 @@ export const authService = {
         return response.data;
     },
 
+    /** Sends a link to the new address; nothing changes until it is opened. */
+    changeEmail: async (new_email: string, password: string): Promise<{ message: string }> =>
+        (await apiClient.post('/auth/me/email', { new_email, password })).data,
+
+    confirmEmailChange: async (token: string): Promise<{ message: string }> =>
+        (await apiClient.post('/auth/confirm-email-change', { token })).data,
+
     deleteAccount: async () => {
         const response = await apiClient.delete('/auth/me/anonymize');
         return response.data;

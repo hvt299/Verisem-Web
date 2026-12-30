@@ -1,7 +1,8 @@
 'use client';
 
-import AccountSecurity from '@/components/shared/AccountSecurity';
 import ProfileForm from '@/components/shared/ProfileForm';
+import Link from 'next/link';
+import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
 
 export default function ProfilePage() {
@@ -16,7 +17,7 @@ export default function ProfilePage() {
             </div>
 
             <ProfileForm />
-            <AccountSecurity />
+            <p className="text-sm text-text-muted">{t('contact.account.moved')} <Link href={ROUTES.APPLICANT_ACCOUNT} className="font-semibold text-primary-600 hover:underline">{t('contact.account.title')}</Link></p>
         </div>
     );
 }

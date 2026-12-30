@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { Tag, X, Plus } from 'lucide-react';
+import { btnSmall } from '@/components/ui/Dialog';
+import { useTranslation } from '@/store/useLanguageStore';
 import { PoolCandidate } from '@/types';
 
 export const PRESET_POOL_TAGS = ['Tiềm năng', 'Liên hệ sau'];
@@ -11,11 +13,14 @@ const MAX_TAG_LENGTH = 40;
 interface PoolLabelsModalProps {
     row: PoolCandidate;
     onClose: () => void;
+    /** Opens the "do not contact" label, which belongs to the company and needs a reason. */
+    onDoNotContact: () => void;
     onSave: (tags: string[], note: string | null) => Promise<boolean>;
 }
 
 /** Gắn nhãn ("Tiềm năng", "Liên hệ sau" hoặc nhãn tự đặt) và ghi chú cho một người trong Kho hồ sơ. */
-export default function PoolLabelsModal({ row, onClose, onSave }: PoolLabelsModalProps) {
+export default function PoolLabelsModal({ row, onClose, onDoNotContact, onSave }: PoolLabelsModalProps) {
+    const { t } = useTranslation();
     const [tags, setTags] = useState<string[]>(row.tags || []);
     const [note, setNote] = useState<string>(row.pool_note || '');
     const [custom, setCustom] = useState('');
@@ -91,6 +96,8 @@ export default function PoolLabelsModal({ row, onClose, onSave }: PoolLabelsModa
                     className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm outline-none focus:border-primary-500 text-slate-700 dark:text-white resize-none"
                     placeholder="Ví dụ: hẹn liên hệ lại sau Tết"
                 />
+
+                <button type="button" onClick={onDoNotContact} className={`${btnSmall} mt-4`}>{t(row.do_not_contact ? 'contact.dnc.view' : 'contact.dnc.mark')}</button>
 
                 <div className="flex justify-end gap-3 mt-5">
                     <button onClick={onClose} disabled={isSaving} className="px-4 py-2 text-sm font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl disabled:opacity-50">Hủy</button>

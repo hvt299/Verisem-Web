@@ -4,11 +4,16 @@ import { useState, useEffect } from 'react';
 import { Mail, Loader2, UserCog, UserMinus, Search, Filter, ChevronLeft, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { UserRole } from '@/types';
+import { useQueryClient } from '@tanstack/react-query';
+import OfferApprovalSetting from './OfferApprovalSetting';
+import WaitingInvitations from './WaitingInvitations';
+import { INVITATIONS_KEY } from '@/features/workspace/useWorkspace';
 import { companyService } from '@/features/company/company.service';
 import { cn } from '@/utils/utils';
 import { useDepartments } from '@/features/company/useDepartments';
 
 export default function CompanyMembers({ user, companyId }: { user: any; companyId: string }) {
+    const client = useQueryClient();
     const [members, setMembers] = useState<any[]>([]);
     const [inviteEmail, setInviteEmail] = useState('');
     const [isLoading, setIsLoading] = useState(true);
@@ -72,7 +77,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
             await companyService.inviteMember(inviteEmail);
             toast.success('Đã gửi thư mời gia nhập công ty thành công!');
             setInviteEmail('');
-            loadMembers();
+            client.invalidateQueries({ queryKey: INVITATIONS_KEY });
         } catch (e: any) {
             toast.error(e.response?.data?.detail || 'Không thể gửi thư mời');
         } finally {
@@ -174,6 +179,9 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                     </div>
                 </div>
             )}
+
+            {isOwnerUser && <WaitingInvitations />}
+            {isOwnerUser && <OfferApprovalSetting />}
 
             {/* THANH TÌM KIẾM & BỘ LỌC QUYỀN (ĐỒNG BỘ VỚI ADMIN/SETTINGS) */}
             <div className="flex flex-col lg:flex-row gap-4 bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">

@@ -10,6 +10,7 @@ import { candidateService, DiscoveredCandidate, DiscoveryResult } from '@/featur
 import { useCredits } from '@/hooks/useCredits';
 import { useAuthStore } from '@/store/useAuthStore';
 import { ROUTES } from '@/constants/routes';
+import { DoNotContactBadge } from '@/components/contact/DoNotContact';
 import InviteModal from '@/components/contact/InviteModal';
 import { useTranslation } from '@/store/useLanguageStore';
 
@@ -202,6 +203,7 @@ export default function TalentDiscoveryPage() {
                                             </h3>
                                             <p className="text-xs text-slate-500 truncate">{row.headline || 'Ứng viên'}</p>
                                             <div className="flex flex-wrap gap-1.5 mt-1">
+                                                <DoNotContactBadge label={row.do_not_contact} />
                                                 {row.already_applied && <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30">Đã ứng tuyển</span>}
                                                 {row.invited && !row.already_applied && <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-50 text-amber-600 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30">Đã mời</span>}
                                             </div>
@@ -252,7 +254,7 @@ export default function TalentDiscoveryPage() {
             )}
 
             {inviting && (
-                <InviteModal applicantId={inviting.applicant_user_id} name={inviting.full_name} jobs={openJobs} jobId={jobId}
+                <InviteModal applicantId={inviting.applicant_user_id} name={inviting.full_name} jobs={openJobs} jobId={jobId} label={inviting.do_not_contact}
                     onClose={() => setInviting(null)} onInvited={() => onInvited(inviting)} />
             )}
         </div>

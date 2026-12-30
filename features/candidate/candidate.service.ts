@@ -1,4 +1,5 @@
 import apiClient from '@/lib/api-client';
+import type { DoNotContactLabel } from '@/features/workspace/workspace.service';
 import { PoolCandidate } from '@/types';
 
 /** Một ứng viên tìm được khi Săn ứng viên (không có email/SĐT). */
@@ -22,6 +23,7 @@ export interface DiscoveredCandidate {
     invited: boolean;
     /** The candidate's answer to the invitation to this job. */
     invitation_response?: 'contact_allowed' | 'declined' | null;
+    do_not_contact?: DoNotContactLabel | null;
 }
 
 export interface DiscoveryResult {
@@ -53,6 +55,7 @@ export interface HuntedCandidate {
     match?: { job_id: string; job_title?: string; total_score: number; matched_skills: string[]; missing_skills: string[] } | null;
     invitations: { job_id: string; job_title?: string; invited_at: string; message?: string | null; response?: { status: 'contact_allowed' | 'declined'; at: string } | null }[];
     created_at?: string;
+    do_not_contact?: DoNotContactLabel | null;
 }
 
 export interface UploadCvResult {
@@ -158,8 +161,8 @@ export const candidateService = {
     },
 
     /** Mời ứng tuyển: thông báo + email kèm link tới job */
-    async inviteCandidate(applicantUserId: string, jobId: string, message?: string): Promise<{ status: string, message: string }> {
-        const response = await apiClient.post('/cv/talent-pool/invite', { applicant_user_id: applicantUserId, job_id: jobId, message });
+    async inviteCandidate(applicantUserId: string, jobId: string, message?: string, contactAnyway = false): Promise<{ status: string, message: string }> {
+        const response = await apiClient.post('/cv/talent-pool/invite', { applicant_user_id: applicantUserId, job_id: jobId, message, contact_anyway: contactAnyway });
         return response.data;
     }
 };

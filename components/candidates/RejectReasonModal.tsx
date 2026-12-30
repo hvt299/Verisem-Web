@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import Dialog, { btnDanger, btnPrimary, btnSecondary, inputClass, labelClass } from '@/components/ui/Dialog';
+import TemplatePicker from '@/components/contact/TemplatePicker';
 import { useTranslation } from '@/store/useLanguageStore';
 
 export interface ResultMessage {
@@ -30,7 +31,8 @@ export default function RejectReasonModal({ kind = 'rejected', candidateName, jo
     const { t } = useTranslation();
     const rejecting = kind === 'rejected';
     const [reason, setReason] = useState('');
-    const [message, setMessage] = useState(t(`contact.result.${kind}_template`, { job: jobTitle || t('contact.result.this_job') }));
+    const readyMade = t(`contact.result.${kind}_template`, { job: jobTitle || t('contact.result.this_job') });
+    const [message, setMessage] = useState(readyMade);
     const [sendEmail, setSendEmail] = useState(hasEmail);
     const [isSaving, setIsSaving] = useState(false);
 
@@ -73,6 +75,8 @@ export default function RejectReasonModal({ kind = 'rejected', candidateName, jo
                 )}
                 <div>
                     <label htmlFor="result-message" className={labelClass}>{t('contact.result.message')}</label>
+                    <TemplatePicker kind={rejecting ? 'rejected' : 'message'} value={message} onChange={setMessage} maxLength={2000} readyMade={readyMade}
+                        candidateName={count > 1 ? undefined : candidateName} jobTitle={jobTitle} />
                     <textarea id="result-message" rows={5} maxLength={2000} value={message} onChange={e => setMessage(e.target.value)} className={`${inputClass} resize-none`} />
                 </div>
                 {hasEmail && (

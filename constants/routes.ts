@@ -23,6 +23,7 @@ export const ROUTES = {
     APPLICANT_APPLICATIONS: '/applicant/my-applications',
     APPLICANT_SELF_SCORE: '/applicant/self-score',
     APPLICANT_PROFILE: '/applicant/profile',
+    APPLICANT_ACCOUNT: '/applicant/account',
     APPLICANT_SAVED_JOBS: '/applicant/saved-jobs',
     APPLICANT_SAVED_COMPANIES: '/applicant/saved-companies',
     APPLICANT_SETTINGS: '/applicant/settings',

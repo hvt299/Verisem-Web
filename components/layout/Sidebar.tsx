@@ -157,6 +157,11 @@ export default function Sidebar({
             name: t('common.sidebar.applicant.self_score'),
             icon: ClipboardCheck,
             href: ROUTES.APPLICANT_SELF_SCORE
+        },
+        {
+            name: t('contact.account.title'),
+            icon: ShieldCheck,
+            href: ROUTES.APPLICANT_ACCOUNT
         }
     ];
 

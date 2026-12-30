@@ -218,6 +218,6 @@ export function useTalentPool() {
         bulkDeleteCVs,
         mapCvToJob,
         mapMultipleCvsToJob,
-        refetch: () => fetchData()
+        refetch: (silent = false) => fetchData(silent)
     };
 }

@@ -53,7 +53,7 @@
             },
             {
               "label": "Quá trình tuyển dụng:",
-              "text": "đơn ứng tuyển, trạng thái, lịch phỏng vấn, ghi chú và phiếu đánh giá của nhà tuyển dụng, đề nghị làm việc, tin nhắn giữa bạn và nhà tuyển dụng, trả lời lời mời, đánh giá công ty, báo cáo vi phạm."
+              "text": "đơn ứng tuyển, trạng thái, lịch phỏng vấn, ghi chú và phiếu đánh giá của nhà tuyển dụng, trả lời câu hỏi sàng lọc, đề nghị làm việc, tin nhắn giữa bạn và nhà tuyển dụng, trả lời lời mời, việc bạn có đến nhận việc hay không, đánh giá công ty, báo cáo vi phạm. Doanh nghiệp có thể gắn nhãn nội bộ \"Không liên hệ nữa\" kèm lý do; nhãn bị xóa khi bạn xóa tài khoản."
             },
             {
               "label": "Doanh nghiệp:",
@@ -269,11 +269,11 @@
           "items": [
             {
               "label": "Tự thực hiện:",
-              "text": "sửa hồ sơ, xóa CV, rút đơn ứng tuyển, bật hoặc tắt chế độ cho nhà tuyển dụng tìm thấy, cho hoặc rút quyền liên hệ, giải thích cảnh báo trên CV, đổi mật khẩu, xóa tài khoản."
+              "text": "sửa hồ sơ, xóa CV, rút đơn ứng tuyển, bật hoặc tắt chế độ cho nhà tuyển dụng tìm thấy, cho hoặc rút quyền liên hệ, giải thích cảnh báo trên CV; đổi email, mật khẩu, chọn email muốn nhận, tải bản sao dữ liệu và xóa tài khoản ở trang Tài khoản và dữ liệu."
             },
             {
               "label": "Gửi yêu cầu:",
-              "text": "nhận bản sao dữ liệu, rút lại sự đồng ý hoặc xem xét lại kết quả AI qua trang Hỗ trợ. Chúng tôi có thể cần xác minh bạn là chủ tài khoản."
+              "text": "rút lại sự đồng ý, hỏi về nhãn nội bộ của doanh nghiệp hoặc xem xét lại kết quả AI qua trang Hỗ trợ. Chúng tôi có thể cần xác minh bạn là chủ tài khoản."
             }
           ]
         },

@@ -53,7 +53,7 @@
             },
             {
               "label": "Recruitment process:",
-              "text": "applications, statuses, interview schedules, recruiter notes and scorecards, job offers, messages between you and the employer, answers to invitations, company reviews and violation reports."
+              "text": "applications, statuses, interview schedules, recruiter notes and scorecards, answers to screening questions, job offers, messages between you and the employer, answers to invitations, whether you started the job, company reviews and violation reports. An employer can add an internal \"Do not contact again\" label with a reason; it is deleted when you delete your account."
             },
             {
               "label": "Employers:",
@@ -269,11 +269,11 @@
           "items": [
             {
               "label": "Do it yourself:",
-              "text": "edit your profile, delete CVs, withdraw applications, turn employer search on or off, give or withdraw contact permission, explain a warning on your CV, change your password and delete your account."
+              "text": "edit your profile, delete CVs, withdraw applications, turn employer search on or off, give or withdraw contact permission, explain a warning on your CV; change your e-mail or password, choose which e-mails you receive, download a copy of your data and delete your account on the Account and data page."
             },
             {
               "label": "Send a request:",
-              "text": "a copy of your data, withdrawal of consent or review of an AI result through the Support page. We may need to verify that you own the account."
+              "text": "withdrawal of consent, questions about an employer's internal label or review of an AI result through the Support page. We may need to verify that you own the account."
             }
           ]
         },

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Loader2, Send } from 'lucide-react';
 import toast from 'react-hot-toast';
 import Dialog, { btnPrimary, inputClass } from '@/components/ui/Dialog';
+import TemplatePicker from '@/components/contact/TemplatePicker';
 import { contactService, ThreadMessage } from '@/features/contact/contact.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError } from '@/utils/download';
@@ -12,10 +13,11 @@ import { formatDateTimeShort } from '@/utils/format';
 const REFRESH_MS = 20_000;
 
 /** Messages between HR and an applicant about one application. Opening it marks them as read. */
-export default function MessageThread({ side, applicationId, name, onClose, onRead }: {
+export default function MessageThread({ side, applicationId, name, jobTitle, onClose, onRead }: {
     side: 'hr' | 'applicant';
     applicationId: string;
     name: string;
+    jobTitle?: string;
     onClose: () => void;
     onRead?: (count: number) => void;
 }) {
@@ -90,6 +92,7 @@ export default function MessageThread({ side, applicationId, name, onClose, onRe
                     {canWrite ? (
                         <form onSubmit={send} className="mt-4 border-t border-border pt-4">
                             <label htmlFor="thread-text" className="sr-only">{t('contact.messages.placeholder')}</label>
+                            {side === 'hr' && <TemplatePicker kind="message" value={text} onChange={setText} maxLength={2000} candidateName={name} jobTitle={jobTitle} />}
                             <textarea id="thread-text" rows={3} maxLength={2000} value={text} onChange={e => setText(e.target.value)}
                                 placeholder={t('contact.messages.placeholder')} className={`${inputClass} resize-none`} />
                             <div className="mt-2 flex items-center justify-between gap-3">

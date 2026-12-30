@@ -19,6 +19,7 @@ import { useTranslation } from '@/store/useLanguageStore';
 import { UserRole } from '@/types';
 import { downloadFile } from '@/utils/download';
 import NewVersionsDialog from '@/components/candidates/pool/NewVersionsDialog';
+import DoNotContactModal from '@/components/contact/DoNotContact';
 import PoolLabelsModal from '@/components/candidates/pool/PoolLabelsModal';
 
 import { CV, PoolCandidate } from '@/types';
@@ -53,7 +54,7 @@ export default function TalentPoolPage() {
 
     const {
         candidates, jobs, isLoading, isUploading, uploadProgress, isMapping,
-        uploadFiles, newVersions, answerNewVersions, deleteCV, bulkDeleteCVs, mapCvToJob, mapMultipleCvsToJob, savePoolLabels
+        uploadFiles, newVersions, answerNewVersions, deleteCV, bulkDeleteCVs, mapCvToJob, mapMultipleCvsToJob, savePoolLabels, refetch
     } = useTalentPool();
 
     // Lấy thông tin gói cước của HR để hiển thị hạn mức Parse CV
@@ -68,6 +69,7 @@ export default function TalentPoolPage() {
     const [filterExperience, setFilterExperience] = useState('');
     const [filterSource, setFilterSource] = useState<'' | 'hr_upload' | 'applied'>('');
     const [filterTag, setFilterTag] = useState('');
+    const [doNotContactRow, setDoNotContactRow] = useState<PoolCandidate | null>(null);
     const [labelRow, setLabelRow] = useState<PoolCandidate | null>(null);
 
     const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
@@ -519,7 +521,17 @@ export default function TalentPoolPage() {
                 <PoolLabelsModal
                     row={labelRow}
                     onClose={() => setLabelRow(null)}
+                    onDoNotContact={() => { setDoNotContactRow(labelRow); setLabelRow(null); }}
                     onSave={(tags, note) => savePoolLabels(labelRow, tags, note)}
+                />
+            )}
+            {doNotContactRow && (
+                <DoNotContactModal
+                    person={{ pool_key: doNotContactRow.pool_key }}
+                    name={doNotContactRow.candidate_info?.full_name || doNotContactRow.display_name || doNotContactRow.filename || 'Ứng viên'}
+                    label={doNotContactRow.do_not_contact}
+                    onClose={() => setDoNotContactRow(null)}
+                    onChanged={() => { setDoNotContactRow(null); refetch(true); }}
                 />
             )}
             {selectedCandidateForSkills && (

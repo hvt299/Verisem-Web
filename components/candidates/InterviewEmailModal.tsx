@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { companyService } from '@/features/company/company.service';
 import { InterviewScheduleInput, localInputToIso } from '@/features/interview/interview.service';
 import { useAuthStore } from '@/store/useAuthStore';
+import TemplatePicker from '@/components/contact/TemplatePicker';
 import ScheduleConflicts from '@/components/candidates/ScheduleConflicts';
 
 interface InterviewEmailModalProps {
@@ -13,6 +14,7 @@ interface InterviewEmailModalProps {
     onClose: () => void;
     onConfirm: (data: { send_email: boolean, interview_schedule?: InterviewScheduleInput }) => void | Promise<void>;
     candidateName: string;
+    jobTitle?: string;
     /** Thêm vòng cho đơn đã ở "Phỏng vấn": lịch là bắt buộc. */
     mode?: 'status' | 'add_round';
     defaultRoundName?: string;
@@ -26,7 +28,7 @@ interface Member { id: string; full_name?: string; email?: string; is_verified?:
  * Lên lịch một vòng phỏng vấn (P3 nhóm 3). Mỗi vòng là một bản ghi lịch phỏng vấn riêng
  * (thời gian thật, thời lượng, hội đồng), thay cho ô thời gian gõ tự do trước đây.
  */
-export default function InterviewEmailModal({ isOpen, onClose, onConfirm, candidateName, mode = 'status', defaultRoundName, applicationId }: InterviewEmailModalProps) {
+export default function InterviewEmailModal({ isOpen, onClose, onConfirm, candidateName, jobTitle, mode = 'status', defaultRoundName, applicationId }: InterviewEmailModalProps) {
     const { user } = useAuthStore();
     const [withSchedule, setWithSchedule] = useState(true);
     const [sendEmail, setSendEmail] = useState(true);
@@ -166,6 +168,7 @@ export default function InterviewEmailModal({ isOpen, onClose, onConfirm, candid
 
                             <div>
                                 <label className={labelCls}><MessageSquare className="w-4 h-4 text-purple-500" /> Lời nhắn cho ứng viên</label>
+                                <TemplatePicker kind="interview" value={formData.message} onChange={(message) => setFormData(prev => ({ ...prev, message }))} maxLength={2000} candidateName={candidateName} jobTitle={jobTitle} />
                                 <textarea rows={3} maxLength={2000} placeholder="VD: Bạn nhớ mang theo laptop..." className={`${inputCls} resize-none`} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} />
                             </div>
 

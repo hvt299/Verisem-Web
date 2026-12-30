@@ -22,6 +22,22 @@ export interface Offer {
 
 export type OfferInput = Pick<Offer, 'offered_salary' | 'currency' | 'start_date' | 'note' | 'respond_by'>;
 
+/** H5: an offer a member prepared; the candidate sees nothing until the Owner approves. */
+export interface OfferRequest {
+    status: 'pending' | 'returned' | 'sending';
+    offer: OfferInput;
+    send_email?: boolean;
+    requested_by?: string;
+    requested_by_user_id?: string;
+    reason?: string | null;
+}
+
+/** H9: what happened after "hired". */
+export interface Onboarding {
+    result: 'started' | 'no_show';
+    note?: string | null;
+}
+
 export interface CandidateResponse {
     status: 'confirmed' | 'reschedule_requested' | 'declined';
     note?: string | null;
@@ -81,8 +97,12 @@ export const contactService = {
 
     // HR
     history: async (id: string): Promise<StatusHistory> => (await apiClient.get(`/cv/applications/${id}/history`)).data.data,
-    sendOffer: async (id: string, offer: OfferInput, sendEmail: boolean) =>
+    sendOffer: async (id: string, offer: OfferInput, sendEmail: boolean): Promise<{ message: string; pending_approval?: boolean }> =>
         (await apiClient.post(`/cv/applications/${id}/offer`, offer, { params: { send_email: sendEmail } })).data,
+    decideOffer: async (id: string, approve: boolean, reason?: string): Promise<{ message: string }> =>
+        (await apiClient.post(`/cv/applications/${id}/offer-approval`, { approve, reason })).data,
+    setOnboarding: async (id: string, result: Onboarding['result'] | null, note: string | null): Promise<{ message: string }> =>
+        (await apiClient.post(`/cv/applications/${id}/onboarding`, { result, note })).data,
     bulkStatus: async (body: { application_ids: string[]; status: 'reviewing' | 'rejected'; rejection_reason?: string; candidate_message?: string; send_email?: boolean }):
         Promise<{ message: string; updated_ids: string[]; skipped: { id: string; name: string | null; reason: string }[] }> =>
         (await apiClient.post('/cv/applications/bulk-status', body)).data,

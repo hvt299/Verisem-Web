@@ -11,6 +11,7 @@ import StatusBadge from '@/components/ui/StatusBadge';
 import DocumentViewer from '@/components/shared/DocumentViewer';
 import OnQueryParam from '@/components/shared/OnQueryParam';
 import ApplicationUpdates from '@/components/applications/ApplicationUpdates';
+import ScreeningAnswers from '@/components/candidates/ScreeningAnswers';
 import MessageThread from '@/components/contact/MessageThread';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
@@ -184,6 +185,7 @@ export default function MyApplicationsPage() {
 
                                     <ApplicationUpdates app={app} onChange={patch => patchApp(app.id, patch)} onOpenMessages={() => setThreadId(app.id)}
                                         onReapply={() => openApplyModal(app.job_id, app.job_title)} />
+                                    {app.screening_answers?.length > 0 && <div className="mt-3"><ScreeningAnswers answers={app.screening_answers} title={t('contact.questions.your_answers')} /></div>}
 
                                     {/* Footer Hành động */}
                                     <div className="mt-auto pt-5 flex justify-between items-center px-1">
