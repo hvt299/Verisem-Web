@@ -113,6 +113,12 @@ function JobCardItem({ job, deleteJob, onReopen, onRequestClose, isSelected, onT
                 </Link>
             )}
 
+            {job.edit_request && (
+                <Link href={ROUTES.HR_JOB_DETAIL(job.id)} className="mb-4 inline-flex w-fit max-w-full rounded border border-warning-500 px-2 py-1 text-xs font-semibold text-text hover:border-warning-600">
+                    <span className="wrap-break-word min-w-0">{job.edit_request.status === 'returned' ? t('contact.job_edit.returned', { reason: job.edit_request.reason || '' }) : t(isOwner ? 'contact.job_edit.badge_owner' : 'contact.job_edit.badge')}</span>
+                </Link>
+            )}
+
             {!!job.waiting_applications && (
                 <Link href={`${ROUTES.HR_JOB_DETAIL(job.id)}?waiting=1`} className="mb-4 inline-flex w-fit rounded border border-warning-500 px-2 py-1 text-xs font-semibold text-text hover:border-warning-600">
                     {t('contact.waiting.job', { count: job.waiting_applications })}

@@ -53,7 +53,7 @@
             },
             {
               "label": "Recruitment process:",
-              "text": "applications, statuses, interview schedules, recruiter notes and scorecards, answers to screening questions, job offers, messages between you and the employer, answers to invitations, whether you started the job, company reviews and violation reports. An employer can add an internal \"Do not contact again\" label with a reason; it is deleted when you delete your account."
+              "text": "applications, statuses, interview schedules, recruiter notes and scorecards, answers to screening questions, job offers, messages between you and the employer, answers to invitations, whether you started the job, your first day, the probation result and the papers you handed in (their names only), company reviews and violation reports. An employer can add an internal \"Do not contact again\" label with a reason; the copy of your data says which company added it and when, and you can ask for the reason through Support. The label is deleted when you delete your account."
             },
             {
               "label": "Employers:",

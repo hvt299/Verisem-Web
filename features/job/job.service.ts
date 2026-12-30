@@ -88,8 +88,9 @@ export const jobService = {
     /**
      * Cập nhật thông tin chiến dịch tuyển dụng
      */
-    async updateJob(jobId: string, payload: JobPayload): Promise<{ status: string; message: string }> {
-        const response = await apiClient.put(`/jobs/${jobId}`, payload);
+    /** `editRequestId`: the waiting edit the form was filled with; saving replaces or settles it. */
+    async updateJob(jobId: string, payload: JobPayload, editRequestId?: string): Promise<{ status: string; message: string; pending_approval?: boolean }> {
+        const response = await apiClient.put(`/jobs/${jobId}`, payload, { params: { edit_request_id: editRequestId } });
         return response.data;
     },
 
@@ -110,6 +111,15 @@ export const jobService = {
     /** The Owner sends a member's draft back to be corrected. */
     async returnJob(jobId: string, reason: string): Promise<{ message: string }> {
         return (await apiClient.post(`/jobs/${jobId}/return`, { reason })).data;
+    },
+
+    /** Owner only: apply a member's edit of a posted job, or return it with a reason. */
+    async decideEdit(jobId: string, requestId: string, approve: boolean, reason?: string): Promise<{ message: string }> {
+        return (await apiClient.post(`/jobs/${jobId}/edit-approval`, { request_id: requestId, approve, reason })).data;
+    },
+
+    async dropEdit(jobId: string, requestId: string): Promise<{ message: string }> {
+        return (await apiClient.delete(`/jobs/${jobId}/edit-request/${requestId}`)).data;
     },
 
     /**

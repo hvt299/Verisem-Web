@@ -9,6 +9,7 @@ import JobDetailTabs from '@/components/jobs/detail/JobDetailTabs';
 import TabJobInfo from '@/components/jobs/detail/TabJobInfo';
 import TabAIConfig from '@/components/jobs/detail/TabAIConfig';
 import TabCandidates from '@/components/jobs/detail/TabCandidates';
+import EditRequest from '@/components/jobs/detail/EditRequest';
 import PostingRequest from '@/components/jobs/detail/PostingRequest';
 import CloseJobDialog from '@/components/jobs/CloseJobDialog';
 import { btnSmall } from '@/components/ui/Dialog';
@@ -47,6 +48,7 @@ export default function JobLeaderboardPage() {
             />
 
             {jobInfo.posting_request && <PostingRequest job={jobInfo} onChanged={refetch} />}
+            {jobInfo.edit_request && <EditRequest job={jobInfo} onChanged={refetch} />}
 
             {/* H3: enough people hired, the job still takes applications */}
             {isFilled && (

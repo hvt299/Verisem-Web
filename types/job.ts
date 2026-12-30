@@ -123,6 +123,15 @@ export interface Job {
     suspend_reason?: string | null;
     /** HR-only: a member's draft that an Owner has to post, or returned with a reason. */
     posting_request?: { status: 'pending' | 'returned'; reason: string | null; requested_by?: string } | null;
+    /** HR-only: a member's edit of this posted job. `data` comes with the job, `changes` with the ranking. */
+    edit_request?: {
+        id: string;
+        status: 'pending' | 'returned' | 'applying';
+        reason: string | null;
+        requested_by?: string;
+        data?: Partial<Job>;
+        changes?: { field: string; before: string; after: string }[];
+    } | null;
     /** HR-only: false while the semantic part of the score cannot be computed. */
     semantic_ready?: boolean;
     /** HR-only, job list: applications without an answer for 7 days or more. */

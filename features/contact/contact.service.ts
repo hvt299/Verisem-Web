@@ -32,10 +32,21 @@ export interface OfferRequest {
     reason?: string | null;
 }
 
-/** H9: what happened after "hired". */
+/** H9: what happened after "hired". Dates are ISO strings. */
 export interface Onboarding {
-    result: 'started' | 'no_show';
+    result: 'started' | 'no_show' | null;
+    start_date?: string | null;
+    probation_end?: string | null;
+    probation_result?: 'passed' | 'failed' | 'extended' | null;
+    documents?: { name: string; done: boolean }[];
     note?: string | null;
+}
+
+/** "Mong muốn tìm việc": narrows the suggested jobs and the weekly e-mail. */
+export interface JobPreferences {
+    remote_flexibility: 'any' | 'remote_only' | 'hybrid' | 'onsite_only';
+    preferred_industries: string[];
+    strictly_avoided_keywords: string[];
 }
 
 export interface CandidateResponse {
@@ -101,8 +112,8 @@ export const contactService = {
         (await apiClient.post(`/cv/applications/${id}/offer`, offer, { params: { send_email: sendEmail } })).data,
     decideOffer: async (id: string, approve: boolean, reason?: string): Promise<{ message: string }> =>
         (await apiClient.post(`/cv/applications/${id}/offer-approval`, { approve, reason })).data,
-    setOnboarding: async (id: string, result: Onboarding['result'] | null, note: string | null): Promise<{ message: string }> =>
-        (await apiClient.post(`/cv/applications/${id}/onboarding`, { result, note })).data,
+    setOnboarding: async (id: string, value: Onboarding): Promise<{ message: string }> =>
+        (await apiClient.post(`/cv/applications/${id}/onboarding`, value)).data,
     bulkStatus: async (body: { application_ids: string[]; status: 'reviewing' | 'rejected'; rejection_reason?: string; candidate_message?: string; send_email?: boolean }):
         Promise<{ message: string; updated_ids: string[]; skipped: { id: string; name: string | null; reason: string }[] }> =>
         (await apiClient.post('/cv/applications/bulk-status', body)).data,
@@ -111,6 +122,8 @@ export const contactService = {
         (await apiClient.post(`/interviews/${roundId}/feedback`, body)).data,
 
     // Applicant
+    jobPreferences: async (): Promise<JobPreferences | null> => (await apiClient.get('/apply/matching-preferences')).data.data,
+    saveJobPreferences: async (body: JobPreferences): Promise<{ message: string }> => (await apiClient.post('/apply/matching-preferences', body)).data,
     nudge: async (id: string) => (await apiClient.post(`/apply/applications/${id}/nudge`)).data,
     answerOffer: async (id: string, accept: boolean, note?: string) =>
         (await apiClient.post(`/apply/applications/${id}/offer-response`, { accept, note })).data,
