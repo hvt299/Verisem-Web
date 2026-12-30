@@ -42,7 +42,7 @@ export default function AdminEditBlogPage({ params }: { params: Promise<{ id: st
     if (isLoading || !blog) {
         return (
             <div className="flex justify-center py-20">
-                <Loader2 className="w-8 h-8 animate-spin text-primary-500" />
+                <Loader2 className="w-8 h-8 animate-spin text-primary-500 dark:text-primary-400" />
             </div>
         );
     }
@@ -51,16 +51,16 @@ export default function AdminEditBlogPage({ params }: { params: Promise<{ id: st
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center gap-4">
-                    <Link href={ROUTES.ADMIN_BLOGS} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" title="Quay lại">
+                    <Link href={ROUTES.ADMIN_BLOGS} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" title="Quay lại">
                         <ChevronLeft className="w-5 h-5" />
                     </Link>
                     <div>
-                        <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Sửa bài viết</h1>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Đường dẫn: /blog/{blog.slug}</p>
+                        <h1 className="text-2xl font-semibold tracking-tight text-text">Sửa bài viết</h1>
+                        <p className="mt-1 text-sm text-text-muted">Đường dẫn: /blog/{blog.slug}</p>
                     </div>
                 </div>
                 {blog.is_published && (
-                    <a href={`${ROUTES.BLOG}/${blog.slug}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    <a href={`${ROUTES.BLOG}/${blog.slug}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                         <ExternalLink className="w-4 h-4" /> Xem trên trang Blog
                     </a>
                 )}

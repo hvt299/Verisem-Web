@@ -69,14 +69,14 @@
     },
     "mega_jobs": {
       "title": "Việc làm",
-      "col_industry": "Theo Ngành nghề hot",
-      "col_level": "Cấp bậc & Hình thức",
+      "col_industry": "Theo ngành nghề hot",
+      "col_level": "Cấp bậc & hình thức",
       "col_location": "Địa điểm & Thu nhập",
       "it_ai": "Công nghệ thông tin / AI",
-      "business": "Kinh doanh / Bán hàng",
-      "marketing": "Marketing / Truyền thông",
-      "finance": "Tài chính / Kế toán",
-      "hr": "Hành chính / Nhân sự",
+      "business": "Kinh doanh / bán hàng",
+      "marketing": "Marketing / truyền thông",
+      "finance": "Tài chính / kế toán",
+      "hr": "Hành chính / nhân sự",
       "design": "Thiết kế / UI-UX",
       "intern": "Thực tập sinh (Intern)",
       "fresher": "Mới tốt nghiệp (Fresher)",
@@ -89,31 +89,31 @@
       "jobs_dn": "Việc làm tại Đà Nẵng",
       "salary_20_50": "Thu nhập 20 - 50 triệu",
       "salary_over_50": "Thu nhập trên 50 triệu",
-      "highlight_title": "Việc làm Tuyển Gấp & Hot",
+      "highlight_title": "Việc làm tuyển gấp",
       "highlight_desc": "Hàng trăm cơ hội việc làm hấp dẫn được ứng dụng AI kết nối nhanh chóng.",
-      "highlight_btn": "Xem Việc Làm Hot",
+      "highlight_btn": "Xem việc làm Hot",
       "view_all": "Xem tất cả việc làm →",
       "view_all_mobile": "Xem tất cả cơ hội việc làm"
     },
     "mega_companies": {
       "title": "Công ty",
-      "col_field": "Theo Lĩnh vực hoạt động",
-      "col_size": "Theo Quy mô nhân sự",
+      "col_field": "Theo lĩnh vực hoạt động",
+      "col_size": "Theo quy mô nhân sự",
       "col_office": "Khu vực văn phòng",
       "software_ai": "Công nghệ phần mềm & AI",
       "finance_fintech": "Tài chính & FinTech",
       "ecommerce": "Thương mại điện tử & Retail",
-      "consulting_hr": "Dịch vụ tư vấn & Nhân sự",
-      "education": "Giáo dục & Đào tạo",
+      "consulting_hr": "Dịch vụ tư vấn & nhân sự",
+      "education": "Giáo dục & đào tạo",
       "large_corp": "Tập đoàn lớn (> 1000 nhân sự)",
       "medium_corp": "Doanh nghiệp vừa (201 - 1000)",
       "startup": "Startup & doanh nghiệp nhỏ (≤ 200)",
       "companies_hn": "Doanh nghiệp tại Hà Nội",
       "companies_hcm": "Doanh nghiệp tại TP. HCM",
       "companies_dn": "Doanh nghiệp tại Đà Nẵng",
-      "highlight_title": "Top Doanh Nghiệp Uy Tín",
+      "highlight_title": "Doanh nghiệp đang tuyển",
       "highlight_desc": "Được Verisem AI xác thực hồ sơ và đánh giá chất lượng môi trường làm việc.",
-      "highlight_btn": "Khám phá Công Ty",
+      "highlight_btn": "Xem công ty",
       "view_all_large": "Xem tập đoàn lớn →",
       "view_all_mobile": "Khám phá toàn bộ công ty"
     },
@@ -136,8 +136,8 @@
     "home": "Trang chủ Verisem",
     "select_language": "Chọn ngôn ngữ",
     "toggle_theme": "Chuyển đổi giao diện",
-    "switch_to_dark": "Chuyển sang chế độ Tối",
-    "switch_to_light": "Chuyển sang chế độ Sáng",
+    "switch_to_dark": "Chuyển sang chế độ tối",
+    "switch_to_light": "Chuyển sang chế độ sáng",
     "app": {
       "no_plan": "Chưa có gói",
       "open_menu": "Mở menu",
@@ -147,18 +147,19 @@
       "system_settings": "Cấu hình hệ thống",
       "audit_logs": "Lịch sử hoạt động",
       "support": "Hỗ trợ người dùng",
-      "billing": "Quản lý gói cước"
+      "billing": "Quản lý gói cước",
+      "search_jobs": "Tìm việc theo tên, kỹ năng"
     }
   },
   "footer": {
-    "tagline": "Nền tảng Quản trị Tuyển dụng Ứng dụng Trí tuệ Nhân tạo. Giải pháp tối ưu giúp doanh nghiệp tìm đúng người, và ứng viên tìm đúng việc chỉ trong chớp mắt.",
+    "tagline": "Nền tảng tuyển dụng đọc CV bằng AI. Mỗi điểm số đều đi kèm dòng CV làm bằng chứng, để ứng viên hiểu vì sao và nhà tuyển dụng quyết định có cơ sở.",
     "back_to_top": "Về đầu trang",
-    "candidates_title": "Dành cho Ứng viên",
+    "candidates_title": "Dành cho ứng viên",
     "latest_jobs": "Việc làm mới nhất",
     "company_directory": "Danh sách công ty",
     "career_guide": "Cẩm nang nghề nghiệp",
     "business_title": "Doanh nghiệp",
-    "products_features": "Sản phẩm & Tính năng",
+    "products_features": "Sản phẩm & tính năng",
     "pricing_plans": "Bảng giá dịch vụ",
     "customer_support": "Hỗ trợ khách hàng",
     "about_title": "Về Verisem",
@@ -170,12 +171,12 @@
   "promo": {
     "sponsored": "Được tài trợ",
     "strategic_partner": "Đối tác chiến lược",
-    "verisem_offer": "Ưu đãi Verisem",
+    "verisem_offer": "Gói ứng viên",
     "for_hr": "Dành cho HR",
-    "pro_title": "Nâng cấp Verisem – AI Mentor gợi ý sửa CV, chấm điểm độ khớp đến 100 lần mỗi ngày",
-    "pro_desc": "Tối ưu hồ sơ năng lực theo chuẩn ATS quốc tế và nhận diện lỗ hổng kỹ năng trong 3 giây.",
+    "pro_title": "Tự chấm CV với công việc bạn chọn trước khi nộp",
+    "pro_desc": "Xem kỹ năng còn thiếu và gợi ý sửa từng phần của CV.",
     "explore_now": "Khám phá ngay",
-    "hr_service_title": "Dịch vụ Tuyển dụng Doanh nghiệp",
+    "hr_service_title": "Dịch vụ tuyển dụng doanh nghiệp",
     "hr_service_desc": "Đăng ký tư vấn tuyển dụng & xếp hạng ứng viên tự động bằng AI.",
     "get_quote": "Nhận báo giá",
     "close_banner": "Đóng banner",
@@ -189,7 +190,7 @@
     "pro_lock": {
       "title": "Tính năng khóa",
       "description": "Nâng cấp gói cước để mở khóa sức mạnh AI, tối ưu hóa trải nghiệm và hiệu suất của bạn.",
-      "button": "Nâng cấp để Mở khóa"
+      "button": "Nâng cấp để mở khóa"
     },
     "scroll_top": "Lên đầu trang",
     "support": "Hỗ trợ"
@@ -211,9 +212,9 @@
     "collapse": "Thu gọn sidebar",
     "workspace": {
       "admin": "Quản trị hệ thống",
-      "applicant": "Không gian Ứng viên",
-      "owner": "Quản lý Doanh nghiệp",
-      "member": "Chuyên viên Tuyển dụng"
+      "applicant": "Không gian ứng viên",
+      "owner": "Quản lý doanh nghiệp",
+      "member": "Chuyên viên tuyển dụng"
     }
   },
   "notifications": {
@@ -249,7 +250,7 @@
       "marketing": "Marketing/PR/Quảng cáo",
       "customer_service": "Chăm sóc khách hàng/Vận hành",
       "hr_admin_legal": "Nhân sự/Hành chính/Pháp chế",
-      "it": "Công nghệ Thông tin",
+      "it": "Công nghệ thông tin",
       "labor": "Lao động phổ thông",
       "finance": "Tài chính/Ngân hàng/Bảo hiểm",
       "realestate": "Bất động sản",
@@ -323,7 +324,7 @@
       "none": "Không yêu cầu tối thiểu",
       "vocational": "Trung cấp trở lên",
       "college": "Cao đẳng trở lên",
-      "bachelor": "Cử nhân / Đại học trở lên",
+      "bachelor": "Cử nhân / đại học trở lên",
       "master": "Thạc sĩ trở lên"
     },
     "gender": {
@@ -332,9 +333,9 @@
       "female": "Nữ"
     },
     "industry_groups": {
-      "business": "Khối Kinh doanh & Vận hành",
-      "tech": "Khối Kỹ thuật & Công nghệ",
-      "professional": "Khối Chuyên môn & Khác"
+      "business": "Khối kinh doanh & vận hành",
+      "tech": "Khối kỹ thuật & công nghệ",
+      "professional": "Khối chuyên môn & khác"
     },
     "company_sizes": {
       "s1_50": "1-50 nhân sự",
@@ -361,7 +362,7 @@
     "not_found_desc": "Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc tạm thời không thể truy cập. Hệ thống Verisem không thể định tuyến yêu cầu này.",
     "explore_jobs": "Khám phá việc làm",
     "back_home": "Về trang chủ",
-    "error_title": "Oops! Đã xảy ra sự cố.",
+    "error_title": "Đã xảy ra sự cố",
     "error_desc": "Hệ thống không thể xử lý yêu cầu của bạn lúc này. Chúng tôi đã ghi nhận sự cố và sẽ khắc phục sớm nhất có thể.",
     "error_log": "Log chi tiết",
     "error_internal": "Lỗi ứng dụng nội bộ (Internal Application Error)",
@@ -406,7 +407,7 @@
   },
   "credits": {
     "this_feature": "Tính năng này",
-    "insufficient": "{action} yêu cầu {cost} Credit AI. Số dư hiện tại không đủ, vui lòng nạp thêm!"
+    "insufficient": "{action} yêu cầu {cost} Credit AI. Số dư hiện tại không đủ, vui lòng nạp thêm."
   },
   "editor": {
     "paragraph": "Đoạn văn",
@@ -425,7 +426,7 @@
     "email": "Email nhận phản hồi",
     "submit": "Gửi báo cáo",
     "cancel": "Hủy",
-    "success": "Đã gửi báo cáo. Cảm ơn bạn!",
+    "success": "Đã gửi báo cáo. Cảm ơn bạn.",
     "error": "Không gửi được báo cáo",
     "too_short": "Mô tả cần ít nhất 10 ký tự",
     "email_required": "Vui lòng nhập email",
@@ -437,5 +438,12 @@
       "other": "Khác"
     },
     "title_review": "Báo cáo đánh giá"
+  },
+  "a11y": {
+    "prev": "Trang trước",
+    "next": "Trang sau",
+    "toggle_password": "Hiện hoặc ẩn mật khẩu",
+    "upload_files": "Chọn tệp từ máy",
+    "select_candidate": "Chọn hồ sơ {name}"
   }
 }

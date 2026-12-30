@@ -30,7 +30,7 @@ export default function JobLeaderboardPage() {
     }
 
     if (!jobInfo) {
-        return <div className="text-center py-20 text-slate-500 font-bold">{t('hr.job_not_found')}</div>;
+        return <div className="text-center py-20 text-slate-500 dark:text-slate-400 font-semibold">{t('hr.job_not_found')}</div>;
     }
 
     const hiredCount = candidates.filter(c => c.status === 'hired').length;

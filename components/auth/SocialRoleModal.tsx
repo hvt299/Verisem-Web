@@ -58,10 +58,10 @@ export default function SocialRoleModal({
     };
 
     return (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center z-50 p-4">
             <div className="bg-card-bg p-6 md:p-8 rounded-card w-full max-w-2xl shadow-2xl overflow-y-auto max-h-[90vh] border border-card-border custom-scrollbar">
 
-                <h3 className="text-2xl font-bold text-text text-center mb-2">{t('auth.social_role.welcome', undefined, 'Chào mừng người mới!')}</h3>
+                <h3 className="text-2xl font-semibold text-text text-center mb-2">{t('auth.social_role.welcome', undefined, 'Chào mừng người mới')}</h3>
                 <p className="text-text-muted text-sm text-center font-medium mb-6">{t('auth.social_role.select_role_desc', undefined, 'Vui lòng chọn vai trò để hoàn tất hồ sơ.')}</p>
 
                 <div className="grid grid-cols-2 gap-3 mb-6">
@@ -71,7 +71,7 @@ export default function SocialRoleModal({
                             className={`flex items-center justify-center gap-2 p-3 rounded-button border-2 transition-all ${selectedRole === UserRole.APPLICANT ? 'border-primary-600 bg-primary-50 dark:bg-primary-900/10 text-primary-700 dark:text-primary-400 shadow-sm' : 'border-border bg-input-bg text-text-muted hover:border-primary-300'}`}
                         >
                             <User className={`w-5 h-5 ${selectedRole === UserRole.APPLICANT ? 'text-primary-600 dark:text-primary-400' : 'text-text-subtle'}`} />
-                            <span className="font-bold text-sm">{t('auth.social_role.role_applicant', undefined, 'Ứng viên')}</span>
+                            <span className="font-semibold text-sm">{t('auth.social_role.role_applicant', undefined, 'Ứng viên')}</span>
                         </button>
                     )}
 
@@ -81,18 +81,18 @@ export default function SocialRoleModal({
                             className={`flex items-center justify-center gap-2 p-3 rounded-button border-2 transition-all ${selectedRole === UserRole.HR_OWNER ? 'border-primary-600 bg-primary-50 dark:bg-primary-900/10 text-primary-700 dark:text-primary-400 shadow-sm' : 'border-border bg-input-bg text-text-muted hover:border-primary-300'}`}
                         >
                             <Briefcase className={`w-5 h-5 ${selectedRole === UserRole.HR_OWNER ? 'text-primary-600 dark:text-primary-400' : 'text-text-subtle'}`} />
-                            <span className="font-bold text-sm">{t('auth.social_role.role_hr', undefined, 'Nhà tuyển dụng')}</span>
+                            <span className="font-semibold text-sm">{t('auth.social_role.role_hr', undefined, 'Nhà tuyển dụng')}</span>
                         </button>
                     )}
 
                     {isHrMember && (
                         <div className="col-span-2 bg-info-50 dark:bg-info-900/20 border border-info-100 dark:border-info-800 p-4 rounded-card flex items-center gap-3">
-                            <div className="p-2 bg-info-100 dark:bg-info-500/20 text-info-600 rounded-full shrink-0">
+                            <div className="p-2 bg-info-100 dark:bg-info-500/20 text-info-600 dark:text-info-400 rounded-full shrink-0">
                                 <Users className="w-5 h-5" />
                             </div>
 
                             <div>
-                                <p className="text-sm font-bold text-info-700 dark:text-info-400">{t('auth.social_role.member_title', undefined, 'Thành viên doanh nghiệp')}</p>
+                                <p className="text-sm font-semibold text-info-700 dark:text-info-400">{t('auth.social_role.member_title', undefined, 'Thành viên doanh nghiệp')}</p>
                                 <p className="text-xs text-info-600/80 dark:text-info-400/80 mt-0.5">{t('auth.social_role.member_desc', undefined, 'Bạn sẽ gia nhập doanh nghiệp thông qua thư mời.')}</p>
                             </div>
                         </div>
@@ -113,7 +113,7 @@ export default function SocialRoleModal({
                 <button
                     onClick={handleSubmit}
                     disabled={isLoading}
-                    className="w-full bg-button-primary-bg hover:bg-button-primary-hover disabled:bg-primary-400 dark:disabled:bg-primary-800 text-button-primary-text py-3.5 rounded-button mt-6 font-bold shadow-sm transition-all"
+                    className="w-full bg-button-primary-bg hover:bg-button-primary-hover disabled:bg-primary-400 dark:disabled:bg-primary-800 text-button-primary-text py-3.5 rounded-button mt-6 font-semibold shadow-sm transition-all"
                 >
                     {isLoading ? t('auth.social_role.processing') : t('auth.social_role.submit')}
                 </button>

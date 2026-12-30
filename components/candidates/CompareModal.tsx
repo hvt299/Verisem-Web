@@ -49,7 +49,7 @@ export default function CompareModal({ candidates, onClose }: { candidates: any[
                                     return (
                                         <td key={c.id} className={cell}>
                                             <span className={`inline-flex items-center gap-1 ${matched ? '' : 'text-text-muted'}`}>
-                                                {matched ? <Check className="h-4 w-4 text-success-600" /> : <X className="h-4 w-4" />}
+                                                {matched ? <Check className="h-4 w-4 text-success-600 dark:text-success-400" /> : <X className="h-4 w-4" />}
                                                 {t(matched ? 'contact.compare.has' : 'contact.compare.missing')}
                                             </span>
                                         </td>

@@ -89,11 +89,13 @@ export default function LandingClient() {
             <PublicHeader isScrolled={isScrolled} isAuthenticated={isAuthenticated} user={user} />
             <HeroSection searchQuery={searchQuery} setSearchQuery={setSearchQuery} filters={filters} setFilters={setFilters} filterOptions={filterOptions} />
             <CompanyMarquee companies={uniqueCompanies} onSelectCompany={handleSelectCompany} />
+            <div className="mx-auto w-full max-w-7xl space-y-14 px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+                <HotJobsSection />
+                <LatestJobsSection />
+            </div>
             <FeaturesSection />
-            <StatsSection />
-            <HotJobsSection />
-            <LatestJobsSection />
             <WorkflowSection />
+            <StatsSection />
             <FaqSection />
             <BottomCTA />
             <PublicFooter />

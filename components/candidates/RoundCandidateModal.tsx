@@ -25,7 +25,7 @@ export default function RoundCandidateModal({ roundId, name, onClose }: { roundI
 
     return (
         <Dialog title={name} subtitle={data?.job.title} onClose={onClose}>
-            {!data ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600" /></div> : (
+            {!data ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></div> : (
                 <dl className="space-y-4 text-sm">
                     <div className="flex flex-wrap gap-2">
                         {data.cv.file_url && <a href={data.cv.file_url} target="_blank" rel="noreferrer" className={btnSmall}><ExternalLink className="h-3.5 w-3.5" /> {t('contact.interview.open_cv')}</a>}

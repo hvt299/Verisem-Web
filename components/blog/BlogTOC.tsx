@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ListCollapse, ChevronRight } from 'lucide-react';
 import { useTranslation } from '@/store/useLanguageStore';
 
 interface HeadingItem {
@@ -113,13 +112,10 @@ export default function BlogTOC({ htmlContent }: BlogTOCProps) {
     return (
         <nav
             aria-label={t('public_pages.blog.toc.title', undefined, 'Mục lục bài viết')}
-            className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 shadow-xs backdrop-blur-md font-sans"
+            className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs font-sans"
         >
             <div className="flex items-center gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
-                <div className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
-                    <ListCollapse className="w-4 h-4" />
-                </div>
-                <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
+                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                     {t('public_pages.blog.toc.title', undefined, 'Mục lục bài viết')}
                 </h4>
             </div>
@@ -132,13 +128,13 @@ export default function BlogTOC({ htmlContent }: BlogTOCProps) {
                             <button
                                 type="button"
                                 onClick={() => scrollToHeading(item.id)}
-                                className={`w-full text-left py-1.5 px-2.5 rounded-xl font-bold transition-all flex items-start gap-2 cursor-pointer ${
+                                className={`w-full text-left py-1.5 px-2.5 rounded-xl font-semibold transition-all flex items-start gap-2 cursor-pointer ${
                                     isActive
                                         ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 shadow-2xs'
                                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60'
                                 }`}
                             >
-                                <span className={`text-[11px] font-black shrink-0 mt-0.5 ${isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}`}>
+                                <span className={`text-[11px] font-bold shrink-0 mt-0.5 ${isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500'}`}>
                                     0{idx + 1}.
                                 </span>
                                 <span className="line-clamp-2 leading-snug">{item.text}</span>

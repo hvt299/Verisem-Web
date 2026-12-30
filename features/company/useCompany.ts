@@ -43,11 +43,11 @@ export function useAdminCompanies() {
     const updateCompany = async (companyId: string, payload: any) => {
         try {
             await companyService.updateCompanyByAdmin(companyId, payload);
-            toast.success("Cập nhật thông tin thành công!");
+            toast.success("Cập nhật thông tin thành công");
             await fetchCompanies();
             return true;
         } catch (e: any) {
-            toast.error("Lỗi cập nhật!");
+            toast.error("Lỗi cập nhật");
             return false;
         }
     };

@@ -52,7 +52,7 @@ export default function MessageTemplates() {
                 </div>
                 <button type="button" onClick={() => setDraft({ name: '', kind: 'message', body: '' })} className={btnPrimary}><Plus className="h-4 w-4" /> {t('contact.templates.add')}</button>
             </div>
-            {isLoading ? <Loader2 className="mx-auto my-10 h-6 w-6 animate-spin text-primary-600" />
+            {isLoading ? <Loader2 className="mx-auto my-10 h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" />
                 : isError ? <p className="mt-6 text-sm text-text-muted">{t('contact.templates.load_error')}</p>
                 : templates.length === 0 ? <p className="mt-6 rounded-lg border border-border px-4 py-8 text-center text-sm text-text-muted">{t('contact.templates.empty')}</p>
                 : (

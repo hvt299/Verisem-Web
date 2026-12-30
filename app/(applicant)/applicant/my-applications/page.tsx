@@ -1,5 +1,6 @@
 'use client';
 
+import { EmptyState } from '@/components/ui/EmptyState';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { FileText, Building2, Calendar, Eye, ExternalLink, Briefcase, ChevronRight, Search, ChevronLeft, Undo2 } from 'lucide-react';
@@ -93,15 +94,15 @@ export default function MyApplicationsPage() {
     const totalPages = Math.ceil(filtered.length / pageSize);
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
+        <div className="space-y-6 animate-in fade-in pb-8">
             {/* Tiêu đề & Thống kê */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">{t('applicant.my_applications.title')}</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t('applicant.my_applications.subtitle')}</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-text">{t('applicant.my_applications.title')}</h1>
+                    <p className="mt-1 text-sm text-text-muted">{t('applicant.my_applications.subtitle')}</p>
                 </div>
-                <div className="bg-slate-50 dark:bg-slate-800 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2 shrink-0">
-                    <Briefcase className="w-4 h-4 text-primary-500" />
+                <div className="bg-slate-50 dark:bg-slate-800 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-2 shrink-0">
+                    <Briefcase className="w-4 h-4 text-primary-500 dark:text-primary-400" />
                     {t('applicant.my_applications.total_before')}<span className="text-primary-600 dark:text-primary-400">{applications.length}</span>{t('applicant.my_applications.total_after')}
                 </div>
             </div>
@@ -109,7 +110,7 @@ export default function MyApplicationsPage() {
             {/* BỘ LỌC TÌM KIẾM */}
             <div className="flex flex-col lg:flex-row gap-4">
                 <div className="relative flex-1">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-5 h-5" />
                     <input
                         type="text"
                         placeholder={t('applicant.my_applications.search')}
@@ -120,8 +121,8 @@ export default function MyApplicationsPage() {
                 </div>
             </div>
 
-            <div className="text-sm font-medium text-slate-500 px-2">
-                {t('applicant.common.found_before')}<span className="text-primary-600 font-bold">{filtered.length}</span>{t('applicant.common.found_after')}
+            <div className="text-sm font-medium text-slate-500 dark:text-slate-400 px-2">
+                {t('applicant.common.found_before')}<span className="text-primary-600 dark:text-primary-400 font-semibold">{filtered.length}</span>{t('applicant.common.found_after')}
             </div>
 
             {/* DANH SÁCH APPLICATION CARD */}
@@ -139,7 +140,7 @@ export default function MyApplicationsPage() {
                                     {/* Header Card: Job & Company */}
                                     <div className="flex items-start justify-between gap-4 mb-4">
                                         <div className="flex-1 min-w-0">
-                                            <Link href={ROUTES.PUBLIC_JOB_DETAIL(app.job_id)} target="_blank" className="font-bold text-slate-900 dark:text-white text-base truncate block hover:text-primary-600 dark:hover:text-primary-400 transition-colors" title={app.job_title}>
+                                            <Link href={ROUTES.PUBLIC_JOB_DETAIL(app.job_id)} target="_blank" className="font-semibold text-slate-900 dark:text-white text-base truncate block hover:text-primary-600 dark:hover:text-primary-400 transition-colors" title={app.job_title}>
                                                 {app.job_title}
                                             </Link>
                                             <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
@@ -160,13 +161,13 @@ export default function MyApplicationsPage() {
                                     {/* Thông tin chi tiết */}
                                     <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 space-y-3">
                                         <div className="flex items-center gap-2.5 text-sm">
-                                            <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
+                                            <Calendar className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                                             <span className="font-semibold text-slate-700 dark:text-slate-200">
                                                 {t('applicant.viewer.applied_on', { date: formattedDate })}
                                             </span>
                                         </div>
                                         <div className="flex items-center gap-2.5 text-sm">
-                                            <FileText className="w-4 h-4 text-slate-400 shrink-0" />
+                                            <FileText className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                                             <span className="font-semibold text-slate-700 dark:text-slate-200 truncate" title={cvSnapshot.display_name || cvSnapshot.filename}>
                                                 CV: {cvSnapshot.display_name || cvSnapshot.filename || t('applicant.common.unknown')}
                                             </span>
@@ -174,7 +175,7 @@ export default function MyApplicationsPage() {
                                         {/* When HR first opened the CV; "not yet" only while nothing else happened */}
                                         {(app.viewed_at || app.is_viewed || (app.status || 'new') === 'new') && (
                                             <div className="flex items-center gap-2.5 text-sm">
-                                                <Eye className="w-4 h-4 text-slate-400 shrink-0" />
+                                                <Eye className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                                                 <span className="font-semibold text-slate-700 dark:text-slate-200">
                                                     {app.viewed_at
                                                         ? t('applicant.my_applications.viewed_on', { date: new Date(app.viewed_at).toLocaleDateString(language === 'EN' ? 'en-US' : 'vi-VN') })
@@ -194,7 +195,7 @@ export default function MyApplicationsPage() {
                                     <div className="mt-auto pt-5 flex justify-between items-center px-1">
                                         {!app.applicant_anonymized_at && <button
                                             onClick={() => setPreviewDocument({ url: cvSnapshot.file_url || '', filename: cvSnapshot.display_name || 'CV' })}
-                                            className="flex items-center gap-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                                            className="flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                                         >
                                             <Eye className="w-4 h-4" /> {t('applicant.my_applications.view_cv')}
                                         </button>}
@@ -203,7 +204,7 @@ export default function MyApplicationsPage() {
                                             <button
                                                 onClick={() => withdraw(app)}
                                                 disabled={withdrawingId === app.id}
-                                                className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-rose-600 transition-colors disabled:opacity-50"
+                                                className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-rose-600 transition-colors disabled:opacity-50"
                                                 title={t('applicant.my_applications.withdraw')}
                                             >
                                                 <Undo2 className="w-4 h-4" /> {t('applicant.my_applications.withdraw')}
@@ -213,7 +214,7 @@ export default function MyApplicationsPage() {
                                         <Link
                                             href={ROUTES.PUBLIC_JOB_DETAIL(app.job_id)}
                                             target="_blank"
-                                            className="p-2 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded-xl transition-colors"
+                                            className="p-2 text-slate-500 dark:text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded-xl transition-colors"
                                             title={t('applicant.my_applications.view_job')}
                                         >
                                             <ExternalLink className="w-4.5 h-4.5" />
@@ -227,21 +228,21 @@ export default function MyApplicationsPage() {
                     {/* UI PHÂN TRANG */}
                     {totalPages > 1 && (
                         <div className="flex items-center justify-between pt-8 border-t border-slate-200 dark:border-slate-800 mt-8">
-                            <p className="text-sm font-medium text-slate-500">
-                                {t('applicant.common.showing')} <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> {t('applicant.common.to')} <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> {t('applicant.common.results')}
+                            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                                {t('applicant.common.showing')} <span className="font-semibold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> {t('applicant.common.to')} <span className="font-semibold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> {t('applicant.common.results')}
                             </p>
                             <div className="flex items-center gap-2">
-                                <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
+                                <button aria-label={t('common.a11y.prev')} onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
                                     <ChevronLeft className="w-5 h-5" />
                                 </button>
                                 <div className="flex items-center gap-1">
                                     {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-                                        <button key={page} onClick={() => setCurrentPage(page)} className={`w-9 h-9 rounded-lg text-sm font-bold transition-colors shadow-sm ${currentPage === page ? 'bg-primary-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700'}`}>
+                                        <button key={page} onClick={() => setCurrentPage(page)} className={`w-9 h-9 rounded-lg text-sm font-semibold transition-colors shadow-sm ${currentPage === page ? 'bg-primary-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700'}`}>
                                             {page}
                                         </button>
                                     ))}
                                 </div>
-                                <button onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
+                                <button aria-label={t('common.a11y.next')} onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
                                     <ChevronRight className="w-5 h-5" />
                                 </button>
                             </div>
@@ -249,19 +250,14 @@ export default function MyApplicationsPage() {
                     )}
                 </>
             ) : searchTerm ? (
-                <div className="text-center py-24 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 shadow-sm">
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">{t('applicant.my_applications.no_match_title')}</h3>
-                    <p className="text-slate-500 font-medium mb-6">{t('applicant.my_applications.no_match', { term: searchTerm })}</p>
-                </div>
+                <EmptyState art="search" title={t('applicant.my_applications.no_match_title')} description={t('applicant.my_applications.no_match', { term: searchTerm })} />
             ) : (
-                <div className="text-center py-24 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 shadow-sm">
-                    <Briefcase className="w-16 h-16 text-slate-300 dark:text-slate-700 mx-auto mb-4" />
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">{t('applicant.my_applications.empty_title')}</h3>
-                    <p className="text-slate-500 font-medium mb-6">{t('applicant.my_applications.empty_desc')}</p>
-                    <Link href={ROUTES.PUBLIC_JOBS} className="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl transition-colors shadow-md shadow-primary-500/20">
-                        {t('applicant.my_applications.find_jobs')} <ChevronRight className="w-4 h-4" />
-                    </Link>
-                </div>
+                <EmptyState
+                    art="jobs"
+                    title={t('applicant.my_applications.empty_title')}
+                    description={t('applicant.my_applications.empty_desc')}
+                    action={<Link href={ROUTES.PUBLIC_JOBS} className="inline-flex h-10 items-center gap-2 rounded-lg bg-button-primary-bg px-4 text-sm font-semibold text-white transition-colors hover:bg-button-primary-hover">{t('applicant.my_applications.find_jobs')}</Link>}
+                />
             )}
 
             <OnQueryParam name="messages" onValue={setThreadId} />

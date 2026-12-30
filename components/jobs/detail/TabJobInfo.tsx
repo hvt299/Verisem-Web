@@ -14,7 +14,7 @@ export default function TabJobInfo({ jobInfo }: TabJobInfoProps) {
 
     const renderHTML = (htmlContent?: string) => {
         if (!htmlContent || htmlContent === '<p></p>') {
-            return <p className="text-sm text-slate-400 italic">Chưa có dữ liệu.</p>;
+            return <p className="text-sm text-slate-500 dark:text-slate-400 italic">Chưa có dữ liệu.</p>;
         }
 
         return (
@@ -51,7 +51,7 @@ export default function TabJobInfo({ jobInfo }: TabJobInfoProps) {
                     </section>
 
                     <section>
-                        <SectionHeader icon={Star} iconClass="text-warning-600 dark:text-warning-400" title="Quyền lợi & Chế độ" description="Các chính sách và quyền lợi dành cho nhân sự" />
+                        <SectionHeader icon={Star} iconClass="text-warning-600 dark:text-warning-400" title="Quyền lợi & chế độ" description="Các chính sách và quyền lợi dành cho nhân sự" />
                         <ContentPanel>{renderHTML(jobInfo.benefits)}</ContentPanel>
                     </section>
 
@@ -69,12 +69,9 @@ export default function TabJobInfo({ jobInfo }: TabJobInfoProps) {
 
                         <div className="border-b border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-700 dark:bg-slate-800/70">
                             <div className="flex items-center gap-3">
-                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-slate-200 dark:border-slate-700 dark:bg-slate-900">
-                                    <Briefcase className="h-4 w-4 text-slate-600 dark:text-slate-300" />
-                                </div>
 
                                 <div className="min-w-0">
-                                    <h3 className="text-sm font-bold text-slate-800 dark:text-white">Tổng quan vị trí</h3>
+                                    <h3 className="text-sm font-semibold text-slate-800 dark:text-white">Tổng quan vị trí</h3>
                                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Thông tin tuyển dụng</p>
                                 </div>
                             </div>
@@ -133,12 +130,9 @@ function SectionHeader({
 }) {
     return (
         <div className="mb-4 flex items-start gap-3">
-            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 ${iconClass}`}>
-                <Icon className="h-4 w-4" />
-            </div>
 
             <div className="min-w-0">
-                <h3 className="text-sm font-bold text-slate-800 dark:text-white">{title}</h3>
+                <h3 className="text-sm font-semibold text-slate-800 dark:text-white">{title}</h3>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{description}</p>
             </div>
         </div>
@@ -176,7 +170,7 @@ function InfoRow({
 
             <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</p>
-                <p className={`mt-1 text-sm font-bold ${valueClass}`}>{value || 'Đang cập nhật'}</p>
+                <p className={`mt-1 text-sm font-semibold ${valueClass}`}>{value || 'Đang cập nhật'}</p>
 
                 {description && (
                     <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{description}</p>
@@ -203,7 +197,7 @@ function CompactInfo({
 
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</p>
 
-            <p className="mt-1 line-clamp-2 text-xs font-bold text-slate-800 dark:text-white" title={value}>
+            <p className="mt-1 line-clamp-2 text-xs font-semibold text-slate-800 dark:text-white" title={value}>
                 {value}
             </p>
         </div>

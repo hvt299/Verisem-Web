@@ -48,22 +48,22 @@ export default function TabAIConfig({ jobInfo }: TabAIConfigProps) {
             <section className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-2 min-w-0">
-                        <BrainCircuit className="w-5 h-5 text-blue-500 shrink-0" />
-                        <h3 className="text-base font-black text-slate-800 dark:text-white tracking-wide">Phân bổ Trọng số Thuật toán AI</h3>
+                        <BrainCircuit className="w-5 h-5 text-blue-500 dark:text-blue-400 shrink-0" />
+                        <h3 className="text-base font-bold text-slate-800 dark:text-white">Phân bổ trọng số thuật toán AI</h3>
 
                         {canCustomizeAI ? (
-                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest shadow-sm border ml-1 shrink-0 ${userPlanColor.bg} ${userPlanColor.text} ${userPlanColor.border}`}>
+                            <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold shadow-sm border ml-1 shrink-0 ${userPlanColor.bg} ${userPlanColor.text} ${userPlanColor.border}`}>
                                 {currentPlan?.name || 'Đã mở khóa'}
                             </span>
                         ) : (
-                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest shadow-sm border ml-1 shrink-0 ${unlockTierConfig.bg} ${unlockTierConfig.text} ${unlockTierConfig.border}`}>
+                            <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold shadow-sm border ml-1 shrink-0 ${unlockTierConfig.bg} ${unlockTierConfig.text} ${unlockTierConfig.border}`}>
                                 {unlockPlanName.replace('HR ', '')}
                             </span>
                         )}
                     </div>
 
                     {!canCustomizeAI && (
-                        <Link href={ROUTES.HR_BILLING} className="flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-500 hover:text-amber-700 dark:hover:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-3 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800/30 transition-colors w-fit shrink-0">
+                        <Link href={ROUTES.HR_BILLING} className="flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-500 hover:text-amber-700 dark:hover:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-3 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800/30 transition-colors w-fit shrink-0">
                             <Lock className="w-3.5 h-3.5" />
                             Mở khóa quyền tùy chỉnh
                         </Link>
@@ -72,7 +72,7 @@ export default function TabAIConfig({ jobInfo }: TabAIConfigProps) {
 
                 <div className={`relative w-full rounded-3xl overflow-hidden ${!canCustomizeAI ? 'min-h-90 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-10 flex flex-col justify-center' : ''}`}>
                     {!canCustomizeAI && (
-                        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 sm:p-8 bg-white/60 dark:bg-slate-900/80 backdrop-blur-md">
+                        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 sm:p-8 bg-white/60 dark:bg-slate-900">
                             <div className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 p-2 sm:p-4">
                                 <ProFeatureLock
                                     title="Mở khóa Tinh chỉnh AI"
@@ -96,11 +96,11 @@ export default function TabAIConfig({ jobInfo }: TabAIConfigProps) {
             {/* KỸ NĂNG + TIÊU CHÍ */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
                 <section className="flex flex-col min-w-0">
-                    <SectionTitle icon={Zap} iconClass="text-primary-500" title="Kỹ năng Truy vấn (Vector)" />
+                    <SectionTitle icon={Zap} iconClass="text-primary-500 dark:text-primary-400" title="Kỹ năng Truy vấn (Vector)" />
 
                     <div className="mt-4 flex-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-7">
                         <div>
-                            <FieldTitle icon={CheckCircle2} iconClass="text-emerald-500" title="Kỹ năng bắt buộc" suffix="MUST-HAVE" />
+                            <FieldTitle icon={CheckCircle2} iconClass="text-emerald-500 dark:text-emerald-400" title="Kỹ năng bắt buộc" suffix="MUST-HAVE" />
 
                             {jobInfo.required_skills && jobInfo.required_skills.length > 0 ? (
                                 <div className="space-y-2.5">
@@ -108,7 +108,7 @@ export default function TabAIConfig({ jobInfo }: TabAIConfigProps) {
                                         <div key={idx} className="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700">
                                             <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 min-w-0">{skill.name}</span>
 
-                                            <div className="flex items-center gap-2 shrink-0 text-[10px] font-black">
+                                            <div className="flex items-center gap-2 shrink-0 text-[11px] font-bold">
                                                 {(skill.min_years ?? 0) > 0 && (
                                                     <span className="bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 px-2 py-1 rounded-md">{skill.min_years} năm</span>
                                                 )}
@@ -124,14 +124,14 @@ export default function TabAIConfig({ jobInfo }: TabAIConfigProps) {
                         </div>
 
                         <div>
-                            <FieldTitle icon={Star} iconClass="text-amber-500" title="Kỹ năng ưu tiên" suffix="ĐIỂM CỘNG" />
+                            <FieldTitle icon={Star} iconClass="text-amber-500 dark:text-amber-400" title="Kỹ năng ưu tiên" suffix="ĐIỂM CỘNG" />
 
                             {jobInfo.preferred_skills && jobInfo.preferred_skills.length > 0 ? (
                                 <div className="flex flex-wrap gap-2">
                                     {jobInfo.preferred_skills.map((skill: any, idx: number) => (
                                         <span key={idx} className="px-3 py-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-1.5">
                                             {skill.name}
-                                            <span className="text-[10px] text-slate-400">({skill.weight})</span>
+                                            <span className="text-[11px] text-slate-500 dark:text-slate-400">({skill.weight})</span>
                                         </span>
                                     ))}
                                 </div>
@@ -143,7 +143,7 @@ export default function TabAIConfig({ jobInfo }: TabAIConfigProps) {
                 </section>
 
                 <section className="flex flex-col min-w-0">
-                    <SectionTitle icon={GraduationCap} iconClass="text-emerald-500" title="Tiêu chí Sàng lọc cứng" />
+                    <SectionTitle icon={GraduationCap} iconClass="text-emerald-500 dark:text-emerald-400" title="Tiêu chí sàng lọc cứng" />
 
                     <div className="mt-4 flex-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5">
                         <CriteriaRow label="Kinh nghiệm tối thiểu" value={`${jobInfo.min_yoe || 0} năm`} />
@@ -151,7 +151,7 @@ export default function TabAIConfig({ jobInfo }: TabAIConfigProps) {
                         <CriteriaRow
                             label="Giới tính"
                             value={jobInfo.gender_reason ? `${jobInfo.gender_requirement} (${jobInfo.gender_reason})` : jobInfo.gender_requirement || 'Không yêu cầu'}
-                            icon={<User className="w-3.5 h-3.5 text-slate-400" />}
+                            icon={<User className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />}
                         />
 
                         <CriteriaRow label="Học vấn tối thiểu" value={jobInfo.education?.min_level || 'Không yêu cầu'} />
@@ -192,8 +192,8 @@ function WeightCard({ label, value, color }: { label: string; value: number; col
     return (
         <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
             <div className={`absolute bottom-0 left-0 h-1 ${style.bar} transition-all`} style={{ width: `${Math.min(Math.max(value, 0), 100)}%` }} />
-            <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">{label}</p>
-            <p className={`text-3xl font-black ${style.value}`}>{value}%</p>
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">{label}</p>
+            <p className={`text-3xl font-bold ${style.value}`}>{value}%</p>
         </div>
     );
 }
@@ -202,17 +202,17 @@ function SectionTitle({ icon: Icon, iconClass, title }: { icon: typeof Zap; icon
     return (
         <div className="h-9 flex items-center gap-2 shrink-0">
             <Icon className={`w-5 h-5 ${iconClass}`} />
-            <h3 className="text-base font-black text-slate-800 dark:text-white tracking-wide">{title}</h3>
+            <h3 className="text-base font-bold text-slate-800 dark:text-white">{title}</h3>
         </div>
     );
 }
 
 function FieldTitle({ icon: Icon, iconClass, title, suffix }: { icon: typeof CheckCircle2; iconClass: string; title: string; suffix?: string }) {
     return (
-        <p className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5">
+        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5">
             <Icon className={`w-4 h-4 ${iconClass}`} />
             <span>{title}</span>
-            {suffix && <span className="text-[10px] font-semibold text-slate-400">({suffix})</span>}
+            {suffix && <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">({suffix})</span>}
         </p>
     );
 }
@@ -221,7 +221,7 @@ function CriteriaRow({ label, value, icon }: { label: string; value: string; ico
     return (
         <div className="flex items-center justify-between gap-4 py-3 border-b border-slate-100 dark:border-slate-800">
             <span className="text-sm font-medium text-slate-500 dark:text-slate-400">{label}</span>
-            <span className="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-1.5 text-right">{icon}{value}</span>
+            <span className="text-sm font-semibold text-slate-800 dark:text-white flex items-center gap-1.5 text-right">{icon}{value}</span>
         </div>
     );
 }
@@ -249,5 +249,5 @@ function TagCriteria({ label, tags, tone = 'slate', last = false }: { label: str
 }
 
 function EmptyState({ text }: { text: string }) {
-    return <p className="text-sm italic text-slate-400">{text}</p>;
+    return <p className="text-sm italic text-slate-500 dark:text-slate-400">{text}</p>;
 }

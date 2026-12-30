@@ -5,7 +5,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { BookmarkX, Bookmark, Building2, Calendar, MapPin, DollarSign, Search, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { Bookmark, Calendar, MapPin, DollarSign, Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import apiClient from '@/lib/api-client';
 import { ROUTES } from '@/constants/routes';
@@ -66,20 +66,20 @@ export default function SavedJobsPage() {
     const totalPages = Math.ceil(filtered.length / pageSize);
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="space-y-6 animate-in fade-in pb-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">{t('applicant.saved_jobs.title')}</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t('applicant.saved_jobs.subtitle')}</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-text">{t('applicant.saved_jobs.title')}</h1>
+                    <p className="mt-1 text-sm text-text-muted">{t('applicant.saved_jobs.subtitle')}</p>
                 </div>
-                <div className="bg-slate-50 dark:bg-slate-800 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2 shrink-0">
-                    <Bookmark className="w-4 h-4 text-primary-500" />
+                <div className="bg-slate-50 dark:bg-slate-800 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-2 shrink-0">
+                    <Bookmark className="w-4 h-4 text-primary-500 dark:text-primary-400" />
                     {t('applicant.my_applications.total_before')}<span className="text-primary-600 dark:text-primary-400">{jobs.length}</span>{t('applicant.saved_jobs.total_after')}
                 </div>
             </div>
 
             <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-5 h-5" />
                 <input
                     type="text"
                     placeholder={t('applicant.common.search')}
@@ -98,13 +98,13 @@ export default function SavedJobsPage() {
                                     {job.company_logo ? (
                                         <img src={job.company_logo} alt={job.company_name} className="w-full h-full object-contain p-2" />
                                     ) : (
-                                        <span className="font-black text-xl text-slate-300 bg-slate-50 w-full h-full flex items-center justify-center">
+                                        <span className="font-bold text-xl text-slate-300 bg-slate-50 w-full h-full flex items-center justify-center">
                                             {job.company_name?.charAt(0).toUpperCase()}
                                         </span>
                                     )}
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                    <h4 className="font-bold text-slate-900 dark:text-white text-base truncate group-hover:text-primary-600 transition-colors" title={job.title}>{job.title}</h4>
+                                    <h4 className="font-semibold text-slate-900 dark:text-white text-base truncate group-hover:text-primary-600 transition-colors" title={job.title}>{job.title}</h4>
                                     <div className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-1 truncate">
                                         {job.company_name}
                                     </div>
@@ -114,7 +114,7 @@ export default function SavedJobsPage() {
                             <div className="space-y-3 mb-6">
                                 <div className="flex flex-wrap gap-2">
                                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                                        <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                                        <MapPin className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                                         {typeof job.location === 'object' ? (job.location?.country && job.location.country !== 'Việt Nam' ? job.location.country : job.location?.province_name || t('applicant.saved_jobs.nationwide')) : (job.location || t('applicant.common.unknown'))}
                                     </span>
                                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-xs font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-500/20">
@@ -128,10 +128,10 @@ export default function SavedJobsPage() {
                             </div>
 
                             <div className="mt-auto pt-5 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center gap-3">
-                                <Link href={ROUTES.PUBLIC_JOB_DETAIL(job.id)} className="flex-1 text-center py-2 bg-primary-50 hover:bg-primary-100 text-primary-600 font-bold rounded-xl transition-colors text-sm">
+                                <Link href={ROUTES.PUBLIC_JOB_DETAIL(job.id)} className="flex-1 text-center py-2 bg-primary-50 hover:bg-primary-100 text-primary-600 font-semibold rounded-xl transition-colors text-sm dark:bg-primary-500/15 dark:text-primary-300">
                                     {t('applicant.common.view_details')}
                                 </Link>
-                                <button onClick={() => handleUnsave(job.id)} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-xl transition-colors text-sm">
+                                <button onClick={() => handleUnsave(job.id)} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl transition-colors text-sm">
                                     {t('applicant.saved_companies.unsave')}
                                 </button>
                             </div>
@@ -139,19 +139,24 @@ export default function SavedJobsPage() {
                     ))}
                 </div>
             ) : (
-                <div className="text-center py-16 text-slate-400 text-sm font-medium">{t('applicant.saved_jobs.no_match')}</div>
+                <EmptyState
+                    art="jobs"
+                    title={jobs.length ? t('applicant.saved_jobs.no_match') : t('applicant.saved_jobs.empty')}
+                    description={jobs.length ? undefined : t('applicant.saved_jobs.empty_hint')}
+                    action={!jobs.length && <Link href={ROUTES.PUBLIC_JOBS} className="inline-flex h-10 items-center rounded-lg bg-button-primary-bg px-4 text-sm font-semibold text-white transition-colors hover:bg-button-primary-hover">{t('applicant.my_applications.find_jobs')}</Link>}
+                />
             )}
             
             {totalPages > 1 && (
                 <div className="flex items-center justify-between pt-8 border-t border-slate-200 dark:border-slate-800 mt-8">
-                    <p className="text-sm font-medium text-slate-500">
-                        {t('applicant.common.showing')} <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> {t('applicant.common.to')} <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> {t('applicant.common.results')}
+                    <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                        {t('applicant.common.showing')} <span className="font-semibold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> {t('applicant.common.to')} <span className="font-semibold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> {t('applicant.common.results')}
                     </p>
                     <div className="flex items-center gap-2">
-                        <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
+                        <button aria-label={t('common.a11y.prev')} onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
                             <ChevronLeft className="w-5 h-5" />
                         </button>
-                        <button onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
+                        <button aria-label={t('common.a11y.next')} onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
                             <ChevronRight className="w-5 h-5" />
                         </button>
                     </div>

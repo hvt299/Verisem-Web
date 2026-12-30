@@ -88,7 +88,7 @@ export default function AdminOrdersPage() {
                     </thead>
                     <tbody className="divide-y divide-border">
                         {isLoading ? (
-                            <tr><td colSpan={7} className="py-10"><Loader2 className="mx-auto h-6 w-6 animate-spin text-primary-600" /></td></tr>
+                            <tr><td colSpan={7} className="py-10"><Loader2 className="mx-auto h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></td></tr>
                         ) : !result?.data.length ? (
                             <tr><td colSpan={7} className="py-10 text-center text-text-muted">{t('contact.orders.empty')}</td></tr>
                         ) : result.data.map(o => (
@@ -102,7 +102,7 @@ export default function AdminOrdersPage() {
                                 </td>
                                 <td className={cell}>
                                     {t(`contact.orders.${o.status}`)}
-                                    {o.payment_issue && <span className="mt-1 flex items-start gap-1 text-xs"><AlertTriangle className="h-4 w-4 shrink-0 text-warning-600" /> {t(`contact.orders.issue.${o.payment_issue}`, undefined, o.payment_issue)}</span>}
+                                    {o.payment_issue && <span className="mt-1 flex items-start gap-1 text-xs"><AlertTriangle className="h-4 w-4 shrink-0 text-warning-600 dark:text-warning-400" /> {t(`contact.orders.issue.${o.payment_issue}`, undefined, o.payment_issue)}</span>}
                                     {o.refund_request?.status === 'pending' && <span className="mt-1 block text-xs font-semibold">{t('contact.orders.refund_requested')}</span>}
                                     {!!o.paid_amount && (o.paid_amount + (o.extra_amount || 0)) > (o.refunded_amount || 0) && (o.status !== 'refunded' || !!o.payment_issue) && (
                                         <button type="button" onClick={() => setRefunding(o)} className={`${btnSmall} mt-2`}>{t('contact.orders.refund')}</button>

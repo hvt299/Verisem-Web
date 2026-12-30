@@ -4,7 +4,7 @@
     "mentor_reopened": "Reopened your previous suggestions (no credits charged).",
     "mentor_busy": "AI Mentor is busy, please try again later.",
     "select_both": "Please select both a job and a CV.",
-    "done": "Analysis complete!",
+    "done": "Analysis complete",
     "score_error": "Scoring failed. Please try again later.",
     "title": "Self-assessment",
     "subtitle": "Use AI to compare your CV with a job description: strengths, gaps and your chances of being shortlisted.",
@@ -139,7 +139,7 @@
   "apply": {
     "select_cv_error": "Please choose a CV from your library.",
     "agree_error": "Please accept the terms first.",
-    "success": "Your application has been sent!",
+    "success": "Your application has been sent",
     "error": "Something went wrong while applying. Please try again.",
     "title": "Apply for",
     "today": "Today",
@@ -236,7 +236,7 @@
     "no_match_title": "No jobs found",
     "no_match": "No application matches \"{term}\".",
     "empty_title": "You have not applied to any job yet",
-    "empty_desc": "Explore the open jobs and send your CV!",
+    "empty_desc": "Explore the open jobs and send your CV",
     "find_jobs": "Find jobs",
     "withdraw": "Withdraw",
     "withdraw_confirm": "Withdraw your application for \"{job}\"? The employer will be notified and this cannot be undone.",
@@ -275,7 +275,10 @@
     "total_after": " companies",
     "no_rating": "No reviews yet",
     "unsave": "Remove",
-    "no_match": "No companies found."
+    "no_match": "No companies found.",
+    "empty": "You have not saved any companies",
+    "empty_hint": "Save a company to reach its new job posts quickly.",
+    "browse": "Browse companies"
   },
   "notifications": {
     "load_error": "Could not load notifications",
@@ -298,7 +301,9 @@
     "negotiable": "Negotiable",
     "deadline": "Deadline: {date}",
     "no_deadline": "No deadline",
-    "no_match": "No jobs found."
+    "no_match": "No jobs found.",
+    "empty": "You have not saved any jobs",
+    "empty_hint": "Use the save icon on a job to compare and apply later."
   },
   "overview": {
     "view_all": "View all",
@@ -310,7 +315,8 @@
       "flexible_location": "Flexible location",
       "empty": "No suggestions yet",
       "empty_desc": "Add more skills so the AI can suggest better jobs.",
-      "explore_all": "Explore all"
+      "explore_all": "Explore all",
+      "matched": "Matching skills"
     },
     "analytics": {
       "title": "Profile performance",
@@ -340,9 +346,16 @@
       "no_headline": "Add a profile headline so the AI can recommend jobs that fit you.",
       "title": "Profile health",
       "completeness": "How complete your profile is",
-      "incomplete": "Complete your profile to get noticed by employers.",
-      "update_now": "Update now",
-      "complete": "Great! Your profile is ready for employers."
+      "incomplete": "Complete your profile so employers can reach you",
+      "update_now": "Complete profile",
+      "complete": "Your profile is complete, you are ready to apply",
+      "steps": {
+        "account": "Create an account",
+        "phone": "Contact phone number",
+        "headline": "Profile headline",
+        "bio": "About you",
+        "links": "Location or personal links"
+      }
     },
     "stats": {
       "title": "Activity",
@@ -351,13 +364,14 @@
       "applied": "Applied",
       "pending": "Awaiting review",
       "shortlisted": "Shortlisted",
-      "manage": "Manage CVs"
+      "manage": "Manage CVs",
+      "closed": "Closed"
     },
     "recent": {
       "title": "Recent activity",
       "subtitle": "Status of your latest applications",
       "empty": "No activity yet",
-      "empty_desc": "You have not applied anywhere yet. Start exploring jobs!",
+      "empty_desc": "You have not applied anywhere yet. Start exploring jobs.",
       "explore": "Explore jobs",
       "all_history": "View full history"
     }

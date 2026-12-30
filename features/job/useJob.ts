@@ -87,7 +87,7 @@ export function useJobRanking(jobId: string) {
             setCandidates(data.leaderboard);
             if (data.company_info) setCompanyInfo(data.company_info);
         } catch (error) {
-            toast.error("Không thể tải danh sách ứng viên!");
+            toast.error("Không thể tải danh sách ứng viên");
         } finally {
             setIsLoading(false);
         }

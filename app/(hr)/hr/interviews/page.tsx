@@ -1,8 +1,9 @@
 'use client';
 
+import EmptyState from '@/components/ui/EmptyState';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, CalendarClock, CalendarPlus, ChevronLeft, ChevronRight, ExternalLink, Loader2 } from 'lucide-react';
+import { AlertTriangle, CalendarPlus, ChevronLeft, ChevronRight, ExternalLink, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { CandidateAnswer } from '@/components/candidates/CandidateAnswer';
 import RoundCandidateModal from '@/components/candidates/RoundCandidateModal';
@@ -80,7 +81,7 @@ export default function InterviewsPage() {
                     <p className="text-text-muted">{t('contact.schedule.interviewers', { names: (r.interviewer_names || []).join(', ') })}</p>
                     {r.location && <p className="wrap-break-word text-text-muted">{r.location}</p>}
                     {r.status === 'scheduled' ? <CandidateAnswer response={r.candidate_response} /> : <p className="mt-1 text-xs font-semibold">{t(`contact.status.${r.status}`)}</p>}
-                    {clashes.has(r.id) && <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold"><AlertTriangle className="h-4 w-4 text-warning-600" /> {t('contact.schedule.overlap')}</p>}
+                    {clashes.has(r.id) && <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold"><AlertTriangle className="h-4 w-4 text-warning-600 dark:text-warning-400" /> {t('contact.schedule.overlap')}</p>}
                 </div>
                 <div className="flex flex-wrap content-start gap-2 md:max-w-72 md:justify-end">
                     <button type="button" onClick={() => setReading(r)} className={btnSmall}>{t('contact.schedule.view')}</button>
@@ -118,16 +119,12 @@ export default function InterviewsPage() {
             </div>
 
             {rounds === null ? (
-                <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary-600" /></div>
+                <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary-600 dark:text-primary-400" /></div>
             ) : days.length === 0 ? (
-                <div className="rounded-lg border border-border bg-surface px-6 py-16 text-center">
-                    <CalendarClock className="mx-auto h-8 w-8 text-text-subtle" />
-                    <p className="mt-3 font-semibold">{t('contact.schedule.empty')}</p>
-                    <p className="mt-1 text-sm text-text-muted">{t('contact.schedule.empty_hint')}</p>
-                </div>
+                <EmptyState art="calendar" title={t('contact.schedule.empty')} description={t('contact.schedule.empty_hint')} />
             ) : days.map(({ day, rows }) => (
                 <section key={day.toDateString()}>
-                    <h2 className="mb-2 text-sm font-semibold first-letter:uppercase">{day.toLocaleDateString(locale, { weekday: 'long', day: '2-digit', month: '2-digit' })}</h2>
+                    <h2 className="mb-2 text-sm font-semibold">{day.toLocaleDateString(locale, { weekday: 'long', day: '2-digit', month: '2-digit' })}</h2>
                     <ul className="divide-y divide-border rounded-lg border border-border bg-surface">{rows.map(card)}</ul>
                 </section>
             ))}

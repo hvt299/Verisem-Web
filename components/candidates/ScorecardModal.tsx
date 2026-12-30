@@ -47,7 +47,7 @@ export default function ScorecardModal({ roundId, title, onClose, onSaved }: { r
 
     return (
         <Dialog title={t('contact.scorecard.title')} subtitle={title} onClose={onClose}>
-            {!list ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600" /></div> : (
+            {!list ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></div> : (
                 <div className="space-y-6">
                     {list.can_submit && (
                         <div className="space-y-4">

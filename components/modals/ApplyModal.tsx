@@ -125,7 +125,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
         <div className="fixed inset-0 z-100 flex items-center justify-center px-4 pt-4 pb-20 sm:p-0">
             {/* Backdrop */}
             <div
-                className="fixed inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm transition-opacity animate-in fade-in"
+                className="fixed inset-0 bg-slate-900/60 dark:bg-black/80 transition-opacity animate-in fade-in"
                 onClick={!isSubmitting ? onClose : undefined}
             />
 
@@ -135,19 +135,19 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row items-start justify-between px-6 py-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900 gap-4">
                     <div className="flex-1 pr-4">
-                        <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                        <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                             <Send className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                             {t('applicant.apply.title')}
                         </h2>
-                        <p className="text-sm font-bold text-blue-600 dark:text-blue-400 mt-1 line-clamp-2">{jobTitle}</p>
+                        <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mt-1 line-clamp-2">{jobTitle}</p>
                     </div>
 
                     <div className="flex items-center gap-4 shrink-0 w-full sm:w-auto justify-between sm:justify-end">
                         <div className="flex items-center gap-2 px-3 py-1.5 bg-info-50 dark:bg-info-500/10 border border-info-100 dark:border-info-500/20 rounded-lg">
                             <Activity className="w-4 h-4 text-info-600 dark:text-info-400" />
                             <div className="flex flex-col">
-                                <span className="text-[9px] font-bold text-info-600 dark:text-info-500 uppercase tracking-wider">{t('applicant.apply.today')}</span>
-                                <span className={`text-xs font-black ${isQuotaExceeded ? 'text-error-600 dark:text-error-400' : 'text-info-700 dark:text-info-300'}`}>
+                                <span className="text-[11px] font-semibold text-info-600 dark:text-info-400">{t('applicant.apply.today')}</span>
+                                <span className={`text-xs font-bold ${isQuotaExceeded ? 'text-error-600 dark:text-error-400' : 'text-info-700 dark:text-info-300'}`}>
                                     {isLoadingApps ? '...' : todayAppliesCount} / {t('applicant.apply.turns', { max: maxAppliesPerDay })}
                                 </span>
                             </div>
@@ -156,7 +156,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                         <button
                             onClick={onClose}
                             disabled={isSubmitting}
-                            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full transition-colors shrink-0 border border-slate-200 dark:border-slate-700 sm:border-transparent sm:bg-transparent"
+                            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-white bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors shrink-0 border border-slate-200 dark:border-slate-700 sm:border-transparent sm:bg-transparent"
                         >
                             <X className="w-5 h-5" />
                         </button>
@@ -168,13 +168,13 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
 
                     {/* Khối 1: Chọn CV */}
                     <div className="space-y-3">
-                        <label className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-                            <FileText className="w-4 h-4 text-slate-500" />
-                            {t('applicant.apply.step_cv')} <span className="text-rose-500">*</span>
+                        <label className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                            <FileText className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                            {t('applicant.apply.step_cv')} <span className="text-rose-600 dark:text-rose-400">*</span>
                         </label>
 
                         {isLoadingCvs ? (
-                            <div className="flex items-center gap-3 p-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-sm text-slate-500">
+                            <div className="flex items-center gap-3 p-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-sm text-slate-500 dark:text-slate-400">
                                 <Loader2 className="w-4 h-4 animate-spin" /> {t('applicant.apply.loading_cvs')}
                             </div>
                         ) : cvList.length > 0 ? (
@@ -190,33 +190,33 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                                     ))}
                                 </select>
                                 <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
-                                    <ChevronDown className="w-4 h-4 text-slate-400" />
+                                    <ChevronDown className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                                 </div>
                             </div>
                         ) : (
                             <div className="p-4 border border-dashed border-rose-200 dark:border-rose-900/50 rounded-xl bg-rose-50/50 dark:bg-rose-500/10 flex flex-col items-center justify-center text-center gap-2">
                                 <UploadCloud className="w-6 h-6 text-rose-400" />
                                 <p className="text-sm font-medium text-rose-600 dark:text-rose-400">{t('applicant.apply.no_cv')}</p>
-                                <a href={ROUTES.APPLICANT_CV_LIBRARY} target="_blank" className="text-xs font-bold text-blue-600 hover:underline">
+                                <a href={ROUTES.APPLICANT_CV_LIBRARY} target="_blank" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
                                     {t('applicant.apply.open_cv_library')}
                                 </a>
                             </div>
                         )}
                         {selectedCvWarning && (
                             <p className="flex items-start gap-2 rounded-lg border border-warning-500 p-3 text-xs text-text">
-                                <AlertTriangle className="h-4 w-4 shrink-0 text-warning-600" /> {t('contact.cv.apply_warning', { reason: selectedCvWarning })}
+                                <AlertTriangle className="h-4 w-4 shrink-0 text-warning-600 dark:text-warning-400" /> {t('contact.cv.apply_warning', { reason: selectedCvWarning })}
                             </p>
                         )}
                     </div>
 
                     {/* Khối 2: Thư giới thiệu (Cover Letter) */}
                     <div className="space-y-3">
-                        <label className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+                        <label className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between">
                             <span className="flex items-center gap-2">
-                                <FileText className="w-4 h-4 text-slate-500" />
+                                <FileText className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                                 {t('applicant.apply.step_cl')}
                             </span>
-                            <span className="text-[11px] font-medium text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">{t('applicant.apply.recommended')}</span>
+                            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">{t('applicant.apply.recommended')}</span>
                         </label>
                         
                         {clList.length > 0 ? (
@@ -232,13 +232,13 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                                     ))}
                                 </select>
                                 <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
-                                    <ChevronDown className="w-4 h-4 text-slate-400" />
+                                    <ChevronDown className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                                 </div>
                             </div>
                         ) : (
                             <div className="p-4 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 flex flex-col items-center justify-center text-center gap-2">
                                 <p className="text-sm font-medium text-slate-600 dark:text-slate-400">{t('applicant.apply.no_cl')}</p>
-                                <a href={ROUTES.APPLICANT_CV_LIBRARY.replace('cv-library', 'cover-letters')} target="_blank" className="text-xs font-bold text-blue-600 hover:underline">
+                                <a href={ROUTES.APPLICANT_CV_LIBRARY.replace('cv-library', 'cover-letters')} target="_blank" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
                                     {t('applicant.apply.open_cl_library')}
                                 </a>
                             </div>
@@ -300,7 +300,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                 <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex justify-between items-center gap-3 shrink-0">
 
                     {isQuotaExceeded ? (
-                        <div className="flex items-center gap-2 text-error-600 dark:text-error-500 text-xs font-bold animate-in fade-in flex-1">
+                        <div className="flex items-center gap-2 text-error-600 dark:text-error-500 text-xs font-semibold animate-in fade-in flex-1">
                             <AlertTriangle className="w-4 h-4 shrink-0" />
                             <span>{t('applicant.apply.out_of_turns')} <Link href={ROUTES.APPLICANT_BILLING} onClick={onClose} className="underline hover:text-error-700 dark:hover:text-error-400">{t('applicant.apply.upgrade')}</Link></span>
                         </div>
@@ -312,14 +312,14 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                         <button
                             onClick={onClose}
                             disabled={isSubmitting}
-                            className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-xl transition-colors hidden sm:block"
+                            className="px-5 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-xl transition-colors hidden sm:block"
                         >
                             {t('applicant.apply.cancel')}
                         </button>
                         <button
                             onClick={handleSubmit}
                             disabled={isSubmitting || !questions || !selectedCvId || !agreeRules || isQuotaExceeded}
-                            className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 disabled:text-slate-500 text-white font-bold rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md shadow-blue-500/20 disabled:shadow-none w-full sm:w-auto"
+                            className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 disabled:text-slate-500 text-white font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md disabled:shadow-none w-full sm:w-auto"
                         >
                             {isSubmitting ? (
                                 <><Loader2 className="w-4 h-4 animate-spin" /> {t('applicant.apply.submitting')}</>

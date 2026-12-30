@@ -27,7 +27,7 @@
     "respond_by": "Hạn trả lời",
     "note": "Lời nhắn cho ứng viên",
     "note_placeholder": "Ví dụ: thử việc 2 tháng, thưởng tháng 13, bảo hiểm sức khỏe",
-    "hint": "Ứng viên xem đề nghị trong mục Việc làm đã nộp và bấm nhận hoặc từ chối ở đó.",
+    "hint": "Ứng viên xem đề nghị trong mục việc làm đã nộp và bấm nhận hoặc từ chối ở đó.",
     "hint_no_account": "Ứng viên này không có tài khoản nên không trả lời trên web được. Hãy gửi e-mail hoặc gọi điện.",
     "answer_accepted": "Ứng viên đã nhận đề nghị",
     "answer_declined": "Ứng viên đã từ chối đề nghị",
@@ -251,7 +251,7 @@
     "explain_send": "Lưu lời giải thích",
     "explain_saved": "Đã lưu lời giải thích",
     "explain_error": "Không lưu được lời giải thích",
-    "apply_warning": "CV này có cảnh báo mà nhà tuyển dụng sẽ thấy: {reason}. Bạn giải thích được trong Thư viện CV."
+    "apply_warning": "CV này có cảnh báo mà nhà tuyển dụng sẽ thấy: {reason}. Bạn giải thích được trong thư viện CV."
   },
   "account": {
     "password_title": "Đổi mật khẩu",
@@ -492,7 +492,7 @@
     "remove": "Xóa câu hỏi {n}",
     "kind": "Kiểu trả lời",
     "kind_text": "Trả lời bằng chữ",
-    "kind_yes_no": "Có hoặc Không",
+    "kind_yes_no": "Có hoặc không",
     "required": "Bắt buộc trả lời",
     "add": "Thêm câu hỏi",
     "answers": "Trả lời câu hỏi sàng lọc",
@@ -745,7 +745,7 @@
   },
   "retention": {
     "apply": "Cho công ty giữ hồ sơ 12 tháng nếu tôi không được tuyển",
-    "apply_hint": "Không bắt buộc. Nếu không chọn, hồ sơ được ẩn danh 30 ngày sau khi có kết quả. Bạn đổi được ở trang Việc làm đã nộp.",
+    "apply_hint": "Không bắt buộc. Nếu không chọn, hồ sơ được ẩn danh 30 ngày sau khi có kết quả. Bạn đổi được ở trang việc làm đã nộp.",
     "short": "Nếu không được tuyển, hồ sơ được ẩn danh sau 30 ngày.",
     "long": "Nếu không được tuyển, công ty giữ hồ sơ 12 tháng.",
     "until": "Công ty giữ hồ sơ này đến {date}.",

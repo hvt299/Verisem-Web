@@ -62,7 +62,7 @@ function CreateJob() {
         try {
             const payload = mapFormDataToJobPayload(formData, user?.company_id);
             const res = await jobService.createJob(payload);
-            toast.success(res.pending_approval ? res.message : 'Xuất bản chiến dịch tuyển dụng thành công!');
+            toast.success(res.pending_approval ? res.message : 'Xuất bản chiến dịch tuyển dụng thành công');
             router.push(ROUTES.HR_JOBS);
         } catch (error: any) {
             toast.error(error.response?.data?.detail || 'Lỗi hệ thống khi tạo Job');

@@ -4,9 +4,9 @@ import type { CandidateResponse } from '@/features/contact/contact.service';
 import { useTranslation } from '@/store/useLanguageStore';
 
 const TONE: Record<CandidateResponse['status'], string> = {
-    confirmed: 'text-success-600',
-    reschedule_requested: 'text-warning-600',
-    declined: 'text-error-600',
+    confirmed: 'text-success-600 dark:text-success-400',
+    reschedule_requested: 'text-warning-600 dark:text-warning-400',
+    declined: 'text-error-600 dark:text-error-400',
 };
 
 /** What the candidate answered to an interview round, for HR. */

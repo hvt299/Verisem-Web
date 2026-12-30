@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Images, Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from '@/store/useLanguageStore';
 
 interface BlogGalleryProps {
@@ -42,13 +42,10 @@ export default function BlogGallery({ images, title: titleProp }: BlogGalleryPro
     return (
         <section aria-label={t('public_pages.blog.gallery.aria')} className="pt-6 font-sans">
             <div className="flex items-center gap-2 mb-4">
-                <div className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
-                    <Images className="w-4 h-4" />
-                </div>
-                <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                     {title}
                 </h3>
-                <span className="text-xs font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
                     {t('public_pages.blog.gallery.count', { count: images.length })}
                 </span>
             </div>
@@ -64,15 +61,15 @@ export default function BlogGallery({ images, title: titleProp }: BlogGalleryPro
                         <img
                             src={imgUrl}
                             alt={t('public_pages.blog.gallery.image_alt', { index: idx + 1 })}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            className="w-full h-full object-cover transition-transform duration-500"
                             loading="lazy"
                         />
-                        <div className="absolute inset-0 bg-slate-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
-                            <span className="p-2.5 rounded-full bg-white/90 text-slate-900 shadow-md transform scale-90 group-hover:scale-100 transition-transform">
+                        <div className="absolute inset-0 bg-slate-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span className="p-2.5 rounded-full bg-white text-slate-900 shadow-md transform scale-90 transition-transform">
                                 <Maximize2 className="w-4 h-4" />
                             </span>
                         </div>
-                        <span className="absolute bottom-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900/70 text-white backdrop-blur-xs">
+                        <span className="absolute bottom-2 right-2 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-900 text-white">
                             {t('public_pages.blog.gallery.image_label', { index: `0${idx + 1}` })}
                         </span>
                     </div>
@@ -84,21 +81,21 @@ export default function BlogGallery({ images, title: titleProp }: BlogGalleryPro
                 <div
                     role="dialog"
                     aria-modal="true"
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 animate-in fade-in duration-200"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950 p-4 animate-in fade-in duration-200"
                     onClick={() => setLightboxIndex(null)}
                 >
                     {/* Nút Đóng */}
                     <button
                         type="button"
                         onClick={() => setLightboxIndex(null)}
-                        className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
+                        className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
                         title={t('public_pages.blog.gallery.close')}
                     >
                         <X className="w-6 h-6" />
                     </button>
 
                     {/* Vị trí ảnh hiện tại */}
-                    <div className="absolute top-5 left-1/2 -translate-x-1/2 text-xs font-bold text-white/80 bg-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-xs">
+                    <div className="absolute top-5 left-1/2 -translate-x-1/2 text-xs font-semibold text-white/80 bg-white/10 px-3.5 py-1.5 rounded-md">
                         {lightboxIndex + 1} / {images.length}
                     </div>
 
@@ -110,7 +107,7 @@ export default function BlogGallery({ images, title: titleProp }: BlogGalleryPro
                                 e.stopPropagation();
                                 setLightboxIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : images.length - 1));
                             }}
-                            className="absolute left-3 sm:left-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
+                            className="absolute left-3 sm:left-6 p-3 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
                             title={t('public_pages.blog.gallery.prev')}
                         >
                             <ChevronLeft className="w-6 h-6" />
@@ -137,7 +134,7 @@ export default function BlogGallery({ images, title: titleProp }: BlogGalleryPro
                                 e.stopPropagation();
                                 setLightboxIndex((prev) => (prev !== null && prev < images.length - 1 ? prev + 1 : 0));
                             }}
-                            className="absolute right-3 sm:right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
+                            className="absolute right-3 sm:right-6 p-3 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
                             title={t('public_pages.blog.gallery.next')}
                         >
                             <ChevronRight className="w-6 h-6" />

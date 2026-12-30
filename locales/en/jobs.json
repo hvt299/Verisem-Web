@@ -1,6 +1,6 @@
 {
   "title": "Explore Jobs",
-  "subtitle": "Discover career opportunities aligned with your skills and goals from leading companies.",
+  "subtitle": "Find work that fits your skills and the pay you want.",
   "search_placeholder": "Search by job title, skill, or company...",
   "found_results": "Found {count} matching positions",
   "no_results": "No jobs found matching your filter criteria.",
@@ -23,7 +23,7 @@
     "company": "Company"
   },
   "card": {
-    "hot": "HOT",
+    "hot": "Featured",
     "deadline": "Deadline: {date}",
     "deadline_unlimited": "No deadline",
     "expired": "Expired",
@@ -108,7 +108,7 @@
     "opportunity_tag": "High-impact career opportunity",
     "recommended": "Recommended for You",
     "years_exp": "yrs exp",
-    "copy_link_success": "Job link copied!",
+    "copy_link_success": "Job link copied",
     "copy_link_error": "Failed to copy link.",
     "location_unspecified": "Address not specified",
     "standard_hours": "Per company policy",
@@ -116,8 +116,8 @@
     "probation_default": "As per company policy"
   },
   "hero_title": "Discover Your Dream Career",
-  "hero_subtitle": "Over {count} career opportunities from top employers are waiting for you.",
-  "hero_subtitle_thousands": "Thousands of career opportunities from top employers are waiting for you.",
+  "hero_subtitle": "{count} vacancies. Filter by place, pay and experience to find the ones that fit you.",
+  "hero_subtitle_thousands": "Filter by place, pay and experience to find the ones that fit you.",
   "loading_jobs": "Loading jobs...",
   "grid_view": "Grid",
   "list_view": "List",
@@ -128,9 +128,9 @@
   "save_job_success": "Job saved successfully.",
   "unsave_job_success": "Job unsaved successfully.",
   "save_job_error": "An error occurred while saving the job.",
-  "save_job_applicant_only": "Please sign in as a job seeker to save jobs!",
-  "hr_cannot_apply": "Employer accounts cannot apply for jobs. Please switch accounts!",
-  "job_data_not_ready": "Job data is not ready, please try again!",
+  "save_job_applicant_only": "Please sign in as a job seeker to save jobs",
+  "hr_cannot_apply": "Employer accounts cannot apply for jobs. Please switch accounts.",
+  "job_data_not_ready": "Job data is not ready, please try again",
   "chips": {
     "salary_all": "All",
     "salary_under_10m": "< 10 Million",
@@ -169,8 +169,8 @@
     "not_found": "No skills found",
     "type_keyword": "Type keyword..."
   },
-  "title_prefix": "Discover",
-  "title_highlight": "Your Dream Career",
+  "title_prefix": "Find",
+  "title_highlight": "a job",
   "status": {
     "active": "Active",
     "closed": "Closed",

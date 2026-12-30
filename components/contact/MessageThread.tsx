@@ -72,7 +72,7 @@ export default function MessageThread({ side, applicationId, name, jobTitle, onC
     return (
         <Dialog title={t('contact.messages.title')} subtitle={name} onClose={onClose}>
             {messages === null ? (
-                <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600" /></div>
+                <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></div>
             ) : (
                 <>
                     <div className="space-y-3">

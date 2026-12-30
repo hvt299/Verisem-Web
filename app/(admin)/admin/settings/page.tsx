@@ -17,24 +17,24 @@ export default function AdminSettingsPage() {
     if (!user || user.role !== UserRole.ADMIN) return null;
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
+        <div className="space-y-6 animate-in fade-in pb-8">
             {/* HEADER CÀI ĐẶT */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Cài đặt Hệ thống</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Quản lý tài khoản cá nhân và cấu hình nền tảng.</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-text">Cài đặt hệ thống</h1>
+                    <p className="mt-1 text-sm text-text-muted">Quản lý tài khoản cá nhân và cấu hình nền tảng.</p>
                 </div>
 
                 <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl shrink-0 self-start md:self-auto border border-slate-200 dark:border-slate-700">
                     <button
                         onClick={() => setMainTab('personal')}
-                        className={`px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-bold transition-all ${mainTab === 'personal' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                        className={`px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-semibold transition-all ${mainTab === 'personal' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'}`}
                     >
                         <UserIcon className="w-4 h-4" /> Cá nhân
                     </button>
                     <button
                         onClick={() => setMainTab('admin')}
-                        className={`px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-bold transition-all ${mainTab === 'admin' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                        className={`px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-semibold transition-all ${mainTab === 'admin' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'}`}
                     >
                         <Shield className="w-4 h-4" /> Quản trị
                     </button>
@@ -133,15 +133,15 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
 
     return (
         <div className="space-y-6 animate-in fade-in">
-            <div className="flex flex-col lg:flex-row gap-4 bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div className="flex flex-col lg:flex-row gap-4 bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
                 <div className="relative flex-1">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-5 h-5" />
                     <input type="text" placeholder="Tìm theo email hoặc tên..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-medium focus:border-slate-800 transition-colors shadow-sm" />
                 </div>
                 <div className="relative min-w-48 shrink-0">
-                    <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                    <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4" />
                     <select
-                        className="w-full pl-10 pr-8 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-bold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-slate-800 shadow-sm transition-colors"
+                        className="w-full pl-10 pr-8 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-semibold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-slate-800 shadow-sm transition-colors"
                         value={roleFilter}
                         onChange={(e) => setRoleFilter(e.target.value)}
                     >
@@ -159,18 +159,18 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
             </div>
 
             <div className="flex items-center justify-between mt-2 mb-4 px-2">
-                <div className="text-sm font-medium text-slate-500">
-                    Đã tìm thấy <span className="text-primary-600 font-bold">{filtered.length}</span> người dùng
+                <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{filtered.length}</span> người dùng
                 </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col">
                 <div className="overflow-x-auto">
                     {isLoading ? (
                         <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-800" /></div>
                     ) : (
                         <table className="w-full text-left">
-                            <thead className="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase tracking-wider text-slate-500 font-bold border-b border-slate-200 dark:border-slate-700">
+                            <thead className="bg-slate-50 dark:bg-slate-900/50 text-xs text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-700">
                                 <tr><th className="p-5 pl-6">Người dùng</th><th className="p-5">Xác thực</th><th className="p-5">Hoạt động</th><th className="p-5">Ngày tạo</th><th className="p-5 pr-6 text-right">Quyền hệ thống</th></tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
@@ -183,29 +183,29 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
                                                     {u.avatar_url ? (
                                                         <img src={u.avatar_url} alt="Avatar" className="w-10 h-10 rounded-full object-cover shadow-sm border border-slate-200 dark:border-slate-700 shrink-0" referrerPolicy="no-referrer" />
                                                     ) : (
-                                                        <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center font-bold text-slate-500 uppercase shadow-sm shrink-0">
+                                                        <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center font-semibold text-slate-500 dark:text-slate-400 shadow-sm shrink-0">
                                                             {u.full_name?.charAt(0) || 'U'}
                                                         </div>
                                                     )}
                                                     <div>
-                                                        <p className="font-bold text-sm text-slate-800 dark:text-white mb-0.5">{u.full_name}</p>
-                                                        <p className="text-xs font-medium text-slate-400">{u.email}</p>
+                                                        <p className="font-semibold text-sm text-slate-800 dark:text-white mb-0.5">{u.full_name}</p>
+                                                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{u.email}</p>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className="p-5"><span className={`text-[10px] uppercase tracking-wider font-black px-3 py-1.5 rounded-lg shadow-sm ${u.is_verified ? 'bg-success-100 text-success-700' : 'bg-warning-100 text-warning-700'}`}>{u.is_verified ? 'Đã xác thực' : 'Chưa xác thực'}</span></td>
+                                            <td className="p-5"><span className={`text-[11px] font-bold px-3 py-1.5 rounded-lg shadow-sm ${u.is_verified ? 'bg-success-100 text-success-700' : 'bg-warning-100 text-warning-700'}`}>{u.is_verified ? 'Đã xác thực' : 'Chưa xác thực'}</span></td>
                                             <td className="p-5">
                                                 <button
                                                     disabled={updatingId === u.id || u.email === currentUser?.email}
                                                     onClick={() => setConfirmAction({ type: 'STATUS', user: u, newValue: u.is_active === false })}
-                                                    className={`text-[10px] uppercase tracking-wider font-black px-3 py-1.5 rounded-lg shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${u.is_active !== false ? 'bg-success-50 text-success-600 hover:bg-success-100 dark:bg-success-500/10 dark:text-success-400' : 'bg-error-50 text-error-600 hover:bg-error-100 dark:bg-error-500/10 dark:text-error-400'}`}
+                                                    className={`text-[11px] font-bold px-3 py-1.5 rounded-lg shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${u.is_active !== false ? 'bg-success-50 text-success-600 hover:bg-success-100 dark:bg-success-500/10 dark:text-success-400' : 'bg-error-50 text-error-600 hover:bg-error-100 dark:bg-error-500/10 dark:text-error-400'}`}
                                                 >
                                                     {u.is_active !== false ? 'Đang hoạt động' : 'Bị khóa'}
                                                 </button>
                                             </td>
-                                            <td className="p-5 text-sm font-medium text-slate-500">{u.created_at ? new Date(u.created_at).toLocaleDateString('vi-VN') : '—'}</td>
+                                            <td className="p-5 text-sm font-medium text-slate-500 dark:text-slate-400">{u.created_at ? new Date(u.created_at).toLocaleDateString('vi-VN') : '—'}</td>
                                             <td className="p-5 pr-6 text-right">
-                                                <select value={u.role || UserRole.APPLICANT} disabled={updatingId === u.id || u.email === currentUser?.email} onChange={e => setConfirmAction({ type: 'ROLE', user: u, newValue: e.target.value })} className={`text-xs font-bold px-4 py-2 rounded-xl outline-none cursor-pointer border border-transparent shadow-sm ${roleConfig.color} disabled:opacity-50 disabled:cursor-not-allowed transition-all`}>
+                                                <select value={u.role || UserRole.APPLICANT} disabled={updatingId === u.id || u.email === currentUser?.email} onChange={e => setConfirmAction({ type: 'ROLE', user: u, newValue: e.target.value })} className={`text-xs font-semibold px-4 py-2 rounded-xl outline-none cursor-pointer border border-transparent shadow-sm ${roleConfig.color} disabled:opacity-50 disabled:cursor-not-allowed transition-all`}>
                                                     {ROLES.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
                                                 </select>
                                             </td>
@@ -218,20 +218,20 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
                 </div>
 
                 {!isLoading && filtered.length === 0 && (
-                    <div className="text-center py-16 text-slate-400 text-sm font-medium">Không tìm thấy người dùng nào khớp với từ khóa.</div>
+                    <div className="text-center py-16 text-slate-500 dark:text-slate-400 text-sm font-medium">Không tìm thấy người dùng nào khớp với từ khóa.</div>
                 )}
 
                 {/* UI PHÂN TRANG GỌN GÀNG (SMART PAGINATION WITH ELLIPSIS) */}
                 {!isLoading && totalPages > 1 && (
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20 mt-auto">
-                        <p className="text-sm font-medium text-slate-500">
-                            Hiển thị <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> trong số <span className="font-bold text-slate-800 dark:text-white">{filtered.length}</span> kết quả
+                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                            Hiển thị <span className="font-semibold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến <span className="font-semibold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> trong số <span className="font-semibold text-slate-800 dark:text-white">{filtered.length}</span> kết quả
                         </p>
                         <div className="flex items-center gap-2">
                             <button
                                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                                 disabled={currentPage === 1}
-                                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm cursor-pointer disabled:cursor-not-allowed"
+                                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm cursor-pointer disabled:cursor-not-allowed"
                                 title="Trang trước"
                             >
                                 <ChevronLeft className="w-5 h-5" />
@@ -243,8 +243,8 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
                                         onClick={() => typeof page === 'number' && setCurrentPage(page)}
                                         disabled={page === '...'}
                                         className={cn(
-                                            "w-9 h-9 rounded-lg text-sm font-bold transition-colors",
-                                            page !== '...' ? "shadow-sm cursor-pointer" : "text-slate-400 bg-transparent cursor-default",
+                                            "w-9 h-9 rounded-lg text-sm font-semibold transition-colors",
+                                            page !== '...' ? "shadow-sm cursor-pointer" : "text-slate-500 dark:text-slate-400 bg-transparent cursor-default",
                                             currentPage === page
                                                 ? "bg-primary-600 text-white"
                                                 : page !== '...'
@@ -259,7 +259,7 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
                             <button
                                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                                 disabled={currentPage === totalPages}
-                                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm cursor-pointer disabled:cursor-not-allowed"
+                                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm cursor-pointer disabled:cursor-not-allowed"
                                 title="Trang sau"
                             >
                                 <ChevronRight className="w-5 h-5" />
@@ -271,17 +271,17 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
 
             {/* MODAL XÁC NHẬN CHO USER */}
             {confirmAction && (
-                <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-100 flex items-center justify-center p-4 animate-in fade-in">
-                    <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 w-full max-w-md shadow-xl border border-slate-200 dark:border-slate-700">
-                        <h3 className="text-lg font-black text-slate-800 dark:text-white mb-2 flex items-center gap-2">
-                            <AlertCircle className="w-5 h-5 text-warning-500" /> Xác nhận thao tác
+                <div className="fixed inset-0 bg-slate-900/60 z-100 flex items-center justify-center p-4 animate-in fade-in">
+                    <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 w-full max-w-md shadow-xl border border-slate-200 dark:border-slate-700">
+                        <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2 flex items-center gap-2">
+                            <AlertCircle className="w-5 h-5 text-warning-500 dark:text-warning-400" /> Xác nhận thao tác
                         </h3>
                         <p className="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-                            Bạn có chắc chắn muốn {confirmAction.type === 'ROLE' ? <><br />Đổi quyền của <strong>{confirmAction.user.email}</strong> thành <span className="text-primary-600 font-bold">{ROLES.find(r => r.value === confirmAction.newValue)?.label}</span>?</> : <><br /><span className={confirmAction.newValue ? 'text-success-600 font-bold' : 'text-error-600 font-bold'}>{confirmAction.newValue ? 'MỞ KHÓA' : 'KHÓA ĐÌNH CHỈ'}</span> tài khoản <strong>{confirmAction.user.email}</strong>?</>}
+                            Bạn có chắc chắn muốn {confirmAction.type === 'ROLE' ? <><br />Đổi quyền của <strong>{confirmAction.user.email}</strong> thành <span className="text-primary-600 dark:text-primary-400 font-semibold">{ROLES.find(r => r.value === confirmAction.newValue)?.label}</span>?</> : <><br /><span className={confirmAction.newValue ? 'text-success-600 font-semibold' : 'text-error-600 dark:text-error-400 font-semibold'}>{confirmAction.newValue ? 'MỞ KHÓA' : 'KHÓA ĐÌNH CHỈ'}</span> tài khoản <strong>{confirmAction.user.email}</strong>?</>}
                         </p>
                         <div className="flex justify-end gap-3">
-                            <button onClick={() => setConfirmAction(null)} className="px-5 py-2.5 text-sm font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors">Hủy</button>
-                            <button onClick={confirmAction.type === 'ROLE' ? executeRoleChange : executeStatusToggle} className="px-5 py-2.5 text-sm font-bold text-white bg-primary-600 hover:bg-primary-700 rounded-xl shadow-lg shadow-primary-500/30 transition-all">Xác nhận</button>
+                            <button onClick={() => setConfirmAction(null)} className="px-5 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors">Hủy</button>
+                            <button onClick={confirmAction.type === 'ROLE' ? executeRoleChange : executeStatusToggle} className="px-5 py-2.5 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl shadow-lg transition-all">Xác nhận</button>
                         </div>
                     </div>
                 </div>

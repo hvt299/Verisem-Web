@@ -1,8 +1,9 @@
 'use client';
 
+import { EmptyState } from '@/components/ui/EmptyState';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Loader2, MailOpen } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import Dialog, { btnPrimary, btnSecondary } from '@/components/ui/Dialog';
 import { ROUTES } from '@/constants/routes';
@@ -54,13 +55,9 @@ export default function InvitationsPage() {
             </header>
 
             {rows === null ? (
-                <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary-600" /></div>
+                <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary-600 dark:text-primary-400" /></div>
             ) : rows.length === 0 ? (
-                <div className="rounded-lg border border-border bg-surface px-6 py-16 text-center">
-                    <MailOpen className="mx-auto h-8 w-8 text-text-subtle" />
-                    <p className="mt-3 font-semibold text-text">{t('contact.invitations.empty')}</p>
-                    <p className="mt-1 text-sm text-text-muted">{t('contact.invitations.empty_hint')}</p>
-                </div>
+                <EmptyState art="inbox" title={t('contact.invitations.empty')} description={t('contact.invitations.empty_hint')} />
             ) : (
                 <ul className="space-y-4">
                     {rows.map(r => {

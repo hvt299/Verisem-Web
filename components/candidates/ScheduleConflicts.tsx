@@ -35,7 +35,7 @@ export default function ScheduleConflicts({ start, duration, interviewers, appli
     if (!found.length) return null;
     return (
         <div role="status" className="flex items-start gap-2 rounded-lg border border-warning-500 bg-surface px-3 py-2 text-xs text-text">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-600" />
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-600 dark:text-warning-400" />
             <div>
                 <p className="font-semibold">{t('contact.conflict.title')}</p>
                 {found.slice(0, 3).map(c => (

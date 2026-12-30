@@ -23,7 +23,7 @@ export default function JobPreferencesForm() {
             <h2 id="job-preferences" className="text-base font-semibold">{t('contact.preferences.title')}</h2>
             <p className="mt-1 text-sm text-text-muted">{t('contact.preferences.subtitle')}</p>
             {isPending ? <Loader2 className="mt-4 h-5 w-5 animate-spin text-text-muted" />
-                : isError ? <p className="mt-4 text-sm">{t('contact.preferences.load_error')} <button type="button" onClick={() => refetch()} className="font-semibold text-primary-600 hover:underline">{t('contact.preferences.retry')}</button></p>
+                : isError ? <p className="mt-4 text-sm">{t('contact.preferences.load_error')} <button type="button" onClick={() => refetch()} className="font-semibold text-primary-600 dark:text-primary-400 hover:underline">{t('contact.preferences.retry')}</button></p>
                     : <Fields saved={{ ...NONE, ...data }} />}
         </section>
     );

@@ -1,4 +1,4 @@
-import { X, CheckCircle2, AlertCircle, User, Briefcase, PlusCircle, Globe, Award, Target, FileText } from 'lucide-react';
+import { X, CheckCircle2, AlertCircle, Briefcase, Globe, Award, Target, FileText } from 'lucide-react';
 import { useTranslation } from '@/store/useLanguageStore';
 
 interface CandidateSkillsModalProps {
@@ -42,18 +42,15 @@ export default function CandidateSkillsModal({
     const otherSkills = Object.entries(skillExp).filter(([skill]) => !evaluatedSkillNames.has(skill.toLowerCase()));
 
     return (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 dark:bg-black/80 backdrop-blur-sm p-4 sm:p-6 animate-in fade-in">
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 dark:bg-black/80 p-4 sm:p-6 animate-in fade-in">
             <div className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-border bg-card-bg shadow-2xl animate-in zoom-in-95">
 
                 {/* Header */}
                 <div className="flex items-start justify-between border-b border-border p-5 sm:p-6 bg-background">
                     <div className="flex items-center gap-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-50 dark:bg-primary-900/30 border border-primary-100 dark:border-primary-800 shrink-0">
-                            <User className="h-6 w-6 text-primary-600 dark:text-primary-400" />
-                        </div>
 
                         <div>
-                            <h2 className="text-xl font-black text-text line-clamp-1">
+                            <h2 className="text-xl font-bold text-text line-clamp-1">
                                 {displayName}
                             </h2>
                             <p className="mt-1 text-sm font-medium text-text-subtle">
@@ -64,7 +61,7 @@ export default function CandidateSkillsModal({
 
                     <button
                         onClick={onClose}
-                        className="rounded-full p-2 text-text-subtle transition hover:bg-surface-hover hover:text-text"
+                        className="rounded-lg p-2 text-text-subtle transition hover:bg-surface-hover hover:text-text"
                     >
                         <X className="h-5 w-5" />
                     </button>
@@ -77,25 +74,25 @@ export default function CandidateSkillsModal({
                         {/* LEFT COLUMN: Data Extracted from CV */}
                         <div className="space-y-6">
                             <div className="flex items-center gap-2 mb-4 border-b border-border pb-2">
-                                <FileText className="w-5 h-5 text-primary-500" />
-                                <h3 className="text-base font-black uppercase tracking-wider text-text">
+                                <FileText className="w-5 h-5 text-primary-500 dark:text-primary-400" />
+                                <h3 className="text-base font-bold text-text">
                                     {t('hr.skills_modal.extracted')}
                                 </h3>
                             </div>
 
                             {/* Skills */}
                             <div>
-                                <h4 className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">
-                                    <Briefcase className="w-4 h-4 text-slate-500" />
+                                <h4 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
+                                    <Briefcase className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                                     {t('hr.skills_modal.skills')}
                                 </h4>
                                 {Object.keys(skillExp).length > 0 ? (
                                     <div className={`grid grid-cols-1 ${skillDetails.length > 0 ? 'sm:grid-cols-2' : 'sm:grid-cols-3 lg:grid-cols-4'} gap-3`}>
                                         {Object.entries(skillExp).map(([skill, years]) => (
                                             <div key={skill} className="flex items-center justify-between bg-background border border-border rounded-xl p-3 shadow-sm hover:border-primary-300 transition-colors">
-                                                <span className="font-bold text-sm text-text truncate pr-2" title={skill}>{skill}</span>
+                                                <span className="font-semibold text-sm text-text truncate pr-2" title={skill}>{skill}</span>
                                                 {Number(years) > 0 && (
-                                                    <span className="shrink-0 bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 text-xs font-bold px-2 py-1 rounded-md border border-primary-100 dark:border-primary-800">
+                                                    <span className="shrink-0 bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 text-xs font-semibold px-2 py-1 rounded-md border border-primary-100 dark:border-primary-800">
                                                         {t('hr.skills_modal.years', { count: String(years) })}
                                                     </span>
                                                 )}
@@ -112,14 +109,14 @@ export default function CandidateSkillsModal({
                             <div className={`grid grid-cols-1 ${skillDetails.length > 0 ? '' : 'sm:grid-cols-2'} gap-6`}>
                                 {/* Languages */}
                                 <div>
-                                    <h4 className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">
-                                        <Globe className="w-4 h-4 text-info-500" />
+                                    <h4 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
+                                        <Globe className="w-4 h-4 text-info-500 dark:text-info-400" />
                                         {t('hr.skills_modal.languages')}
                                     </h4>
                                     {languages.length > 0 ? (
                                         <div className="flex flex-wrap gap-2">
                                             {languages.map((lang: string, i: number) => (
-                                                <span key={i} className="bg-info-50 dark:bg-info-500/10 text-info-700 dark:text-info-400 border border-info-200 dark:border-info-500/20 px-3 py-1.5 rounded-lg text-sm font-bold">
+                                                <span key={i} className="bg-info-50 dark:bg-info-500/10 text-info-700 dark:text-info-400 border border-info-200 dark:border-info-500/20 px-3 py-1.5 rounded-lg text-sm font-semibold">
                                                     {lang}
                                                 </span>
                                             ))}
@@ -133,8 +130,8 @@ export default function CandidateSkillsModal({
 
                                 {/* Certifications */}
                                 <div>
-                                    <h4 className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">
-                                        <Award className="w-4 h-4 text-warning-500" />
+                                    <h4 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
+                                        <Award className="w-4 h-4 text-warning-500 dark:text-warning-400" />
                                         {t('hr.skills_modal.certifications')}
                                     </h4>
                                     {certifications.length > 0 ? (
@@ -142,7 +139,7 @@ export default function CandidateSkillsModal({
                                             {certifications.map((cert: string, i: number) => (
                                                 <div key={i} className="flex items-center gap-3 bg-warning-50/50 dark:bg-warning-500/5 border border-warning-200 dark:border-warning-500/20 px-4 py-2.5 rounded-xl">
                                                     <Award className="w-4 h-4 text-warning-600 dark:text-warning-500 shrink-0" />
-                                                    <span className="text-sm font-bold text-warning-900 dark:text-warning-100">{cert}</span>
+                                                    <span className="text-sm font-semibold text-warning-900 dark:text-warning-100">{cert}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -159,8 +156,8 @@ export default function CandidateSkillsModal({
                         {skillDetails.length > 0 && (
                             <div className="space-y-6">
                                 <div className="flex items-center gap-2 mb-4 border-b border-border pb-2">
-                                    <Target className="w-5 h-5 text-success-500" />
-                                    <h3 className="text-base font-black uppercase tracking-wider text-text">
+                                    <Target className="w-5 h-5 text-success-500 dark:text-success-400" />
+                                    <h3 className="text-base font-bold text-text">
                                         {t('hr.skills_modal.jd_match')}
                                     </h3>
                                 </div>
@@ -174,14 +171,14 @@ export default function CandidateSkillsModal({
                                                 </div>
                                                 <div>
                                                     <div className="flex items-center flex-wrap gap-2">
-                                                        <span className="font-bold text-base text-text">{s.skill}</span>
+                                                        <span className="font-semibold text-base text-text">{s.skill}</span>
                                                         {s.is_knockout && (
-                                                            <span className="px-2 py-0.5 rounded text-[10px] uppercase font-black bg-error-100 text-error-700 dark:bg-error-500/20 dark:text-error-400">
+                                                            <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-error-100 text-error-700 dark:bg-error-500/20 dark:text-error-400">
                                                                 {t('hr.skills_modal.required')}
                                                             </span>
                                                         )}
                                                         {!s.matched && (
-                                                            <span className="px-2 py-0.5 rounded text-[10px] uppercase font-black bg-error-100 text-error-700 dark:bg-error-500/20 dark:text-error-400">
+                                                            <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-error-100 text-error-700 dark:bg-error-500/20 dark:text-error-400">
                                                                 {t('hr.skills_modal.missing')}
                                                             </span>
                                                         )}
@@ -196,8 +193,8 @@ export default function CandidateSkillsModal({
                                             
                                             {s.matched && s.confidence > 0 && (
                                                 <div className="shrink-0 text-right sm:text-center px-3 py-1.5 bg-background border border-border rounded-lg">
-                                                    <p className="text-[10px] font-bold text-text-muted uppercase">{t('hr.skills_modal.confidence')}</p>
-                                                    <p className="text-sm font-black text-success-600 dark:text-success-400">{Math.round(s.confidence * 100)}%</p>
+                                                    <p className="text-[11px] font-semibold text-text-muted">{t('hr.skills_modal.confidence')}</p>
+                                                    <p className="text-sm font-bold text-success-600 dark:text-success-400">{Math.round(s.confidence * 100)}%</p>
                                                 </div>
                                             )}
                                         </div>
@@ -212,7 +209,7 @@ export default function CandidateSkillsModal({
                 <div className="flex justify-end border-t border-border p-4 sm:p-5 bg-background">
                     <button
                         onClick={onClose}
-                        className="rounded-xl bg-card-bg border border-border px-8 py-2.5 text-sm font-bold text-text transition-colors hover:bg-surface-hover shadow-sm"
+                        className="rounded-xl bg-card-bg border border-border px-8 py-2.5 text-sm font-semibold text-text transition-colors hover:bg-surface-hover shadow-sm"
                     >
                         {t('hr.skills_modal.close')}
                     </button>

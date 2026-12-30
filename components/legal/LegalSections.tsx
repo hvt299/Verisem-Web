@@ -46,7 +46,7 @@ export default function LegalSections({ sections, icons }: { sections: LegalSect
                 {index > 0 && <hr className="border-border" />}
                 <section id={section.id} className="scroll-mt-32">
                     <div className="flex items-center gap-3 mb-5">
-                        {Icon && <div className="p-2.5 bg-background text-primary-600 rounded-button border border-border"><Icon className="w-5 h-5" /></div>}
+                        {Icon && <div className="p-2.5 bg-background text-primary-600 dark:text-primary-400 rounded-button border border-border"><Icon className="w-5 h-5" /></div>}
                         <h2 className="text-2xl font-semibold text-text">{section.title}</h2>
                     </div>
                     <div className="space-y-4 text-text-muted text-sm sm:text-base wrap-anywhere">

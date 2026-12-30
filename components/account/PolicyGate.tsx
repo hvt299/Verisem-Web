@@ -50,7 +50,7 @@ export default function PolicyGate() {
         <>
             {user.policy?.notice && (
                 <div role="status" className={`${bar} border-border`}>
-                    <p>{t('contact.policy.notice', { date: formatDate(user.policy.notice) })} <Link href={ROUTES.PRIVACY} target="_blank" className="font-semibold text-primary-600 hover:underline">{t('contact.policy.read')}</Link></p>
+                    <p>{t('contact.policy.notice', { date: formatDate(user.policy.notice) })} <Link href={ROUTES.PRIVACY} target="_blank" className="font-semibold text-primary-600 dark:text-primary-400 hover:underline">{t('contact.policy.read')}</Link></p>
                     <button type="button" onClick={seen} className={btnSmall}>{t('contact.policy.seen')}</button>
                 </div>
             )}

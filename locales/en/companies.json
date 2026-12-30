@@ -1,5 +1,5 @@
 {
-  "title": "Explore Top Companies",
+  "title": "Companies that are hiring",
   "subtitle": "Discover enterprise culture and career opportunities across hundreds of prestigious organizations.",
   "search_placeholder": "Search company by name, tax code...",
   "found_results": "Found {count} enterprises",
@@ -57,14 +57,14 @@
     "view_map": "View map",
     "member_since": "Member since"
   },
-  "hero_title": "Explore Top Companies",
-  "hero_subtitle": "Explore company culture and job openings across {count} prestigious organizations.",
-  "hero_subtitle_hundreds": "Explore company culture and job openings across hundreds of prestigious organizations.",
+  "hero_title": "Companies that are hiring",
+  "hero_subtitle": "{count} verified companies. See their culture, size and open positions.",
+  "hero_subtitle_hundreds": "See their culture, size and open positions.",
   "loading_companies": "Loading companies...",
   "save_company_success": "Company saved successfully.",
   "unsave_company_success": "Company unsaved successfully.",
   "save_company_error": "An error occurred while saving the company.",
-  "save_company_applicant_only": "Please sign in as a job seeker to save companies!",
+  "save_company_applicant_only": "Please sign in as a job seeker to save companies",
   "chips": {
     "size_all": "All Sizes",
     "size_1_50": "1 - 50",
@@ -93,19 +93,19 @@
     "no_location_found": "No locations found"
   },
   "details": {
-    "follow_applicant_only": "Please sign in as a job seeker to follow companies!",
+    "follow_applicant_only": "Please sign in as a job seeker to follow companies",
     "unfollow_success": "Unfollowed company successfully.",
     "follow_success": "Followed company successfully.",
     "follow_error": "An error occurred while following company.",
-    "copy_link_success": "Company link copied!",
+    "copy_link_success": "Company link copied",
     "copy_link_error": "Failed to copy link.",
     "photos_count": "{count} photos",
     "office_photo": "Office",
     "view_map": "View Map",
     "social_media": "Social Media"
   },
-  "title_prefix": "Discover",
-  "title_highlight": "Top Companies",
+  "title_prefix": "Explore",
+  "title_highlight": "companies",
   "anonymous": "Anonymous company",
   "filters": {
     "clear_count": "Clear ({count}) filters"

@@ -31,7 +31,7 @@ export default function RetentionNote({ app, onChange }: { app: any; onChange: (
     return (
         <p className="mt-3 text-sm text-text-muted">
             {app.anonymize_at ? t('contact.retention.until', { date: formatDate(app.anonymize_at) }) : t(keep ? 'contact.retention.long' : 'contact.retention.short')}{' '}
-            <button type="button" onClick={change} disabled={isSaving} className="font-semibold text-primary-600 hover:underline disabled:opacity-60">
+            <button type="button" onClick={change} disabled={isSaving} className="font-semibold text-primary-600 dark:text-primary-400 hover:underline disabled:opacity-60">
                 {t(keep ? 'contact.retention.make_short' : 'contact.retention.make_long')}
             </button>
         </p>

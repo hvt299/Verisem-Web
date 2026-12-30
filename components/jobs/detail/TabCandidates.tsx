@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { AlertTriangle, Award, Search, LayoutList, Kanban } from 'lucide-react';
+import { AlertTriangle, Search, LayoutList, Kanban } from 'lucide-react';
+import { EmptyState } from '@/components/ui/EmptyState';
 import apiClient from '@/lib/api-client';
 import toast from 'react-hot-toast';
 import { ApplicationStatus, UserRole } from '@/types';
@@ -226,7 +227,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
         if (!confirm(`Gỡ CV ${filename} khỏi chiến dịch này?`)) return;
         try {
             await apiClient.delete(`/cv/applications/${appId}`);
-            toast.success("Đã gỡ CV khỏi chiến dịch!");
+            toast.success("Đã gỡ CV khỏi chiến dịch");
             setCandidates((prev: any[]) => prev.filter(cv => cv.id !== appId));
         } catch (error: any) {
             toast.error(error.response?.data?.detail || "Lỗi khi gỡ CV");
@@ -234,10 +235,10 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
     };
 
     const handleSaveNote = async () => {
-        if (!editingNote || !noteInput.trim()) return toast.error("Vui lòng nhập nội dung!");
+        if (!editingNote || !noteInput.trim()) return toast.error("Vui lòng nhập nội dung");
         try {
             await apiClient.patch(`/cv/applications/${editingNote.id}`, { note_to_add: noteInput });
-            toast.success("Đã thêm ghi chú mới!");
+            toast.success("Đã thêm ghi chú mới");
             setCandidates((prev: any[]) => prev.map(cv => cv.id === editingNote.id ? { ...cv, notes: [...(cv.notes || []), noteInput] } : cv));
             setEditingNote(null);
             setNoteInput('');
@@ -259,7 +260,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
         try {
             const res = await apiClient.get(`/cv/applications/${cv.id}/ai-interview`);
             setInterviewQuestions({ appId: cv.id, questions: res.data.data });
-            toast.success("AI đã sinh câu hỏi thành công!");
+            toast.success("AI đã sinh câu hỏi thành công");
             invalidateCredits();
             setCandidates((prev: any[]) => prev.map(c => c.id === cv.id ? { ...c, ai_interview_questions: res.data.data } : c));
         } catch (error: any) {
@@ -279,7 +280,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
 
             {!semanticReady && candidates.length > 0 && (
                 <p role="status" className="flex items-start gap-2 rounded-lg border border-warning-500 bg-surface px-4 py-3 text-sm text-text">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-600" /> {t('contact.job.semantic_off')}
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-600 dark:text-warning-400" /> {t('contact.job.semantic_off')}
                 </p>
             )}
 
@@ -287,21 +288,18 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
             <div className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-col gap-4 border-b border-slate-100 p-4 sm:p-5 dark:border-slate-800 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-900/20">
-                            <Award className="h-5 w-5 text-amber-500" />
-                        </div>
                         <div className="min-w-0">
-                            <h2 className="text-base font-black text-slate-800 dark:text-white sm:text-lg">Bảng xếp hạng ứng viên</h2>
-                            <p className="mt-0.5 text-xs font-medium text-slate-400 dark:text-slate-500">{filteredCandidates.length} ứng viên phù hợp với bộ lọc</p>
+                            <h2 className="text-base font-semibold text-text">Bảng xếp hạng ứng viên</h2>
+                            <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">{filteredCandidates.length} ứng viên phù hợp với bộ lọc</p>
                         </div>
                     </div>
 
                     <div className="grid w-full grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800 lg:w-auto">
-                        <button onClick={() => setViewMode('list')} className={`flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all sm:text-sm ${viewMode === 'list' ? 'bg-white text-primary-600 shadow-sm dark:bg-slate-700 dark:text-primary-400' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}`}>
+                        <button onClick={() => setViewMode('list')} className={`flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${viewMode === 'list' ? 'bg-white text-primary-600 shadow-sm dark:bg-slate-700 dark:text-primary-300' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}`}>
                             <LayoutList className="h-4 w-4" />
                             Danh sách
                         </button>
-                        <button onClick={() => setViewMode('kanban')} className={`flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all sm:text-sm ${viewMode === 'kanban' ? 'bg-white text-primary-600 shadow-sm dark:bg-slate-700 dark:text-primary-400' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}`}>
+                        <button onClick={() => setViewMode('kanban')} className={`flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${viewMode === 'kanban' ? 'bg-white text-primary-600 shadow-sm dark:bg-slate-700 dark:text-primary-300' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}`}>
                             <Kanban className="h-4 w-4" />
                             Kanban
                         </button>
@@ -310,7 +308,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
 
                 <div className="grid gap-3 p-4 sm:p-5 xl:grid-cols-12">
                     <div className="relative xl:col-span-5">
-                        <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                        <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                         <input type="text" placeholder="Tìm kiếm tên ứng viên, email..." className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm font-medium outline-none transition-colors placeholder:font-normal focus:border-primary-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-900" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
                     </div>
 
@@ -359,9 +357,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
 
             {/* DANH SÁCH / KANBAN */}
             {filteredCandidates.length === 0 ? (
-                <div className="flex min-h-64 items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center text-sm font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-                    Chưa có ứng viên nào đáp ứng bộ lọc.
-                </div>
+                <EmptyState art="people" title={candidates.length ? 'Không có ứng viên nào khớp bộ lọc' : 'Chưa có ứng viên nào'} description={candidates.length ? 'Thử bớt điều kiện lọc hoặc tìm bằng tên khác.' : 'Ứng viên nộp hồ sơ hoặc CV bạn đưa vào chiến dịch sẽ hiện ở đây.'} />
             ) : viewMode === 'kanban' ? (
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-900/50 sm:p-4">
                     <CandidateKanban candidates={kanbanCandidates} onOpenOffer={openOffer} onStatusChange={(id, status) => handleStatusChange(id, status, candidates.find(c => c.id === id))} onPreviewCV={(url, name) => handleViewCV({ id: candidates.find(c => c.cv_snapshot?.file_url === url || c.file_url === url)?.id, file_url: url, filename: name })} />
@@ -372,7 +368,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
                         selectedIds={selectedIds} onToggleSelected={toggleSelected} onOpenMessages={setThreadFor} onOpenHistory={setHistoryFor} onEditOffer={setOfferFor} onOpenOffer={openOffer} onOnboarding={setOnboardingFor}
                         onDownloadCV={(cv) => downloadFile({ url: `/cv/applications/${cv.id}/file` }, t('contact.download.error'))} />
                     {filteredCandidates.length > visibleCount && (
-                        <button onClick={() => setVisibleCount(n => n + LIST_STEP)} className="mt-4 w-full rounded-xl border border-slate-200 bg-white py-3 text-sm font-bold text-primary-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-primary-400 dark:hover:bg-slate-800">
+                        <button onClick={() => setVisibleCount(n => n + LIST_STEP)} className="mt-4 w-full rounded-xl border border-slate-200 bg-white py-3 text-sm font-semibold text-primary-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-primary-400 dark:hover:bg-slate-800">
                             Xem thêm ({filteredCandidates.length - visibleCount} ứng viên)
                         </button>
                     )}

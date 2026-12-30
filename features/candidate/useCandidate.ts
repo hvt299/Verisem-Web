@@ -39,7 +39,7 @@ export function useTalentPool() {
             setCandidates(cvData);
             setJobs(jobData.filter(j => j.status === JobStatus.OPEN));
         } catch (error) {
-            toast.error("Lỗi khi tải dữ liệu hệ thống!");
+            toast.error("Lỗi khi tải dữ liệu hệ thống");
         } finally {
             setIsLoading(false);
         }
@@ -89,7 +89,7 @@ export function useTalentPool() {
         setIsUploading(false);
         // Two files of one person: only the last upload is still waiting on the server.
         setNewVersions(waiting.filter((v, i) => !waiting.slice(i + 1).some(later => later.existing.cv_id === v.existing.cv_id)));
-        if (successCount > 0) toast.success(`Đã thêm ${successCount} CV mới vào Kho!`);
+        if (successCount > 0) toast.success(`Đã thêm ${successCount} CV mới vào Kho`);
         await fetchData();
     };
 
@@ -105,10 +105,10 @@ export function useTalentPool() {
     };
 
     const deleteCV = async (cvId: string, filename: string) => {
-        if (!confirm(`Bạn có chắc chắn muốn xóa vĩnh viễn ${filename} khỏi hệ thống không? Dữ liệu ứng tuyển ở các chiến dịch cũng sẽ bị xóa!`)) return;
+        if (!confirm(`Bạn có chắc chắn muốn xóa vĩnh viễn ${filename} khỏi hệ thống không? Dữ liệu ứng tuyển ở các chiến dịch cũng sẽ bị xóa.`)) return;
         try {
             await candidateService.deleteCV(cvId);
-            toast.success("Đã xóa vĩnh viễn CV!");
+            toast.success("Đã xóa vĩnh viễn CV");
             await fetchData(true);
         } catch (error) {
             toast.error(apiDetail(error) || "Lỗi khi xóa CV");
@@ -141,14 +141,14 @@ export function useTalentPool() {
     };
 
     const mapCvToJob = async (cvId: string, jobId: string) => {
-        if (!cvId || !jobId) return toast.error("Vui lòng chọn một chiến dịch!");
+        if (!cvId || !jobId) return toast.error("Vui lòng chọn một chiến dịch");
 
         // 1. Gatekeeper Check (Giả định giá 1 action = 1 Credit)
         if (!checkCredits(1, "Chấm điểm CV AI")) return false;
 
         try {
             await candidateService.mapCvToJob(cvId, jobId);
-            toast.success("Đã đưa ứng viên vào chiến dịch & bắt đầu chấm điểm AI!");
+            toast.success("Đã đưa ứng viên vào chiến dịch & bắt đầu chấm điểm AI");
 
             // 2. Đồng bộ số dư
             invalidateCredits();
@@ -160,7 +160,7 @@ export function useTalentPool() {
     };
 
     const mapMultipleCvsToJob = async (cvIds: string[], jobId: string) => {
-        if (!cvIds || cvIds.length === 0 || !jobId) return toast.error("Vui lòng chọn ứng viên và chiến dịch!");
+        if (!cvIds || cvIds.length === 0 || !jobId) return toast.error("Vui lòng chọn ứng viên và chiến dịch");
 
         // 1. Gatekeeper Check (Giả định Batch Cost = số lượng CV)
         if (!checkCredits(cvIds.length, "Chấm điểm hàng loạt")) return false;

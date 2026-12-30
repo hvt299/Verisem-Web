@@ -4,11 +4,11 @@
       "badge": "About Us",
       "title_prefix": "About",
       "title_brand": "Verisem",
-      "desc": "Applying Natural Language Processing (NLP) and vector mathematics to modern recruitment, connecting candidates and companies with transparent, data-driven precision."
+      "desc": "We use natural language processing to make hiring more transparent: anyone can see why a profile received its score."
     },
     "story": {
       "badge": "Project Origin",
-      "title": "Built to Solve Real-World Hiring Challenges",
+      "title": "It started with a very real hiring problem",
       "p1": "In traditional recruitment, HR teams face hundreds of resumes across fragmented formats. Manual screening is time-consuming and prone to missing qualified talent simply because phrasing does not strictly match keywords in the job description (JD).",
       "p2": "For job seekers, submitting applications without knowing skill alignment against enterprise requirements often results in uncertainty and discouraging response rates.",
       "p3": "Verisem was created to solve these challenges through practical technology: accurate document parsing, standardized domain-specific skill taxonomies, and semantic similarity scoring via Cosine Similarity vector algorithms."
@@ -28,47 +28,47 @@
       "desc": "Continuously refining our normalized skill dictionary and semantic embedding models to become the premier intelligent ATS ecosystem for tech talent and enterprises globally."
     },
     "values": {
-      "title": "Core Values",
-      "subtitle": "The technical and ethical principles guiding every feature built on the Verisem platform.",
-      "speed_title": "Speed & Practicality",
-      "speed_desc": "Automating resume parsing and preliminary screening with NLP algorithms, saving recruiters dozens of manual review hours per hiring cycle.",
-      "transparent_title": "Transparent & Evidence-Based",
+      "title": "How we work",
+      "subtitle": "Four principles behind every Verisem function.",
+      "speed_title": "Fast, and useful",
+      "speed_desc": "The machine reads and orders profiles so recruiters do less manual reading. The decision stays with people.",
+      "transparent_title": "Transparent and grounded",
       "transparent_desc": "Every compatibility score is derived from direct cross-examination between skills, experience in the CV and requirement benchmarks in the JD.",
-      "technical_title": "Technical Rigor",
-      "technical_desc": "No artificial marketing hype. We focus strictly on optimizing Vector Cosine Similarity algorithms and industry-standard skill taxonomies.",
-      "user_first_title": "Real Human Impact",
-      "user_first_desc": "Technology serves as an intelligent assistant helping candidates self-diagnose competencies and enabling employers to discover top potential objectively."
+      "technical_title": "Say only what it can do",
+      "technical_desc": "We do not oversell technology. The core is semantic vector matching and a skill dictionary for each industry.",
+      "user_first_title": "Built for real users",
+      "user_first_desc": "Applicants learn what they are missing, and recruiters find suitable people objectively."
     }
   },
   "features": {
     "hero": {
-      "title_prefix": "Products &",
-      "title_highlight": "Features",
-      "desc": "Explore Verisem's core NLP technology and vector matching engine. Simplifying recruitment, boosting precision, and connecting the right talent with the ideal role."
+      "title_prefix": "What Verisem",
+      "title_highlight": "can do",
+      "desc": "The functions running in the system today, for applicants and recruiters."
     },
     "modules": {
-      "m1_title": "Resume Parsing & Standardization (CV Parsing)",
-      "m1_desc": "Advanced document extraction algorithms supporting PDF and DOCX formats. Automatically structures education, career history, and classifies skills against technical dictionaries, normalizing lexical variations (e.g., React, ReactJS, and React.js resolve to a single canonical term).",
-      "m1_highlight": "Automated PDF & DOCX document processing",
-      "m2_title": "Vector Semantic Matching (Cosine Similarity)",
-      "m2_desc": "Converts resume content and job descriptions into high-dimensional semantic text embeddings. Evaluates multi-dimensional cosine angles combined with weighted skill matrices to produce accurate compatibility scores (0 - 100%), transcending mechanical keyword counting.",
-      "m2_highlight": "Mathematically rigorous semantic matching",
-      "m3_title": "Self-Scoring & Skill Gap Analysis",
-      "m3_desc": "Enables candidates to pre-evaluate resumes against target job descriptions prior to official submission. Visualizes matched skills, missing competencies, and actionable recommendations to optimize application competitiveness.",
-      "m3_highlight": "Clear insights into strengths & skill gaps",
-      "m4_title": "Comprehensive Hiring Pipeline Management",
-      "m4_desc": "Unified employer dashboard to track applicants across hiring milestones: Applied, Screened, Interview, Offered, or Rejected. Features multi-criteria filtering by official administrative locations, work arrangements (Remote/On-site/Hybrid), and salary brackets.",
-      "m4_highlight": "Saves 70% of preliminary screening time",
-      "m5_title": "Data Privacy & Private CV Repository",
-      "m5_desc": "Personal documents stored in the candidate library remain completely confidential. Employers can only view full contact details and download original resumes if and only if the candidate explicitly applies to their active job posting.",
-      "m5_highlight": "Candidates retain full data ownership",
-      "m6_title": "Automated Credit & Payment System",
-      "m6_desc": "Transparent credit quota system for AI tasks (scoring, extraction). Integrated with instant QR bank transfers and automated webhook synchronization, provisioning subscription plans and credits 24/7 without manual approval delays.",
-      "m6_highlight": "Instant VietQR activation & provisioning"
+      "m1_title": "Reads CVs and standardises skills",
+      "m1_desc": "A PDF or DOCX file is split into education, experience and skills. Different spellings of one skill get a single name, for example React, ReactJS and React.js.",
+      "m1_highlight": "PDF and DOCX supported",
+      "m2_title": "Matches meaning, not keyword counts",
+      "m2_desc": "The CV and the job description become semantic vectors whose similarity is measured (cosine similarity), combined with the weights the recruiter sets for skills, experience and education.",
+      "m2_highlight": "Each criterion has its own score and CV line",
+      "m3_title": "Score yourself before applying",
+      "m3_desc": "Applicants compare their CV with a specific job and see the skills that match, the ones that are missing and how to improve each part.",
+      "m3_highlight": "For applicants",
+      "m4_title": "Follow candidates step by step",
+      "m4_desc": "The candidate board moves through New, Approved, Interview, Hired or Rejected, with filters for location, work mode and salary.",
+      "m4_highlight": "For recruiters",
+      "m5_title": "Applicants decide who sees their CV",
+      "m5_desc": "A CV reaches a recruiter only when the applicant applies, or chooses to let their profile be found. They can turn this off, download their data or delete the account at any time.",
+      "m5_highlight": "Managed in Account and data",
+      "m6_title": "Clear credits and payments",
+      "m6_desc": "Each AI task costs a stated number of credits. Pay by scanning a VietQR code; the plan starts once the transfer is received.",
+      "m6_highlight": "With transaction history and refunds"
     },
     "cta": {
-      "title": "Ready to Experience Verisem?",
-      "desc": "Create a free account today to benchmark your competency profile or publish hiring campaigns in minutes.",
+      "title": "Try it with your own CV or vacancy",
+      "desc": "Create a free account to score your CV or post your first job.",
       "btn_register": "Create Free Account",
       "btn_pricing": "View Pricing Plans"
     }
@@ -76,7 +76,7 @@
   "terms": {
     "hero": {
       "title_prefix": "Terms of",
-      "title_highlight": "Service",
+      "title_highlight": "service",
       "desc": "Guidelines, rights, and contractual terms governing your use of the Verisem recruitment and evaluation platform. Version of 31 December 2026."
     },
     "toc_title": "Table of Contents"
@@ -84,7 +84,7 @@
   "privacy": {
     "hero": {
       "title_prefix": "Privacy",
-      "title_highlight": "Policy",
+      "title_highlight": "policy",
       "desc": "What data Verisem collects, why, who receives it and what rights you have. Version of 31 December 2026."
     },
     "toc_title": "Table of Contents"
@@ -92,8 +92,8 @@
   "support": {
     "hero": {
       "title_prefix": "Support",
-      "title_highlight": "Center",
-      "desc": "Find quick answers to common questions or submit a direct ticket to the Verisem engineering team."
+      "title_highlight": "center",
+      "desc": "Read the answers we already have, or send a request to the Verisem team."
     },
     "faq_title": "Frequently Asked Questions",
     "faqs": [
@@ -137,7 +137,7 @@
       "new_ticket_btn": "Submit Another Request",
       "error_required": "Please complete all required fields.",
       "error_invalid": "Invalid submission data. Please verify your email address and input fields.",
-      "success_toast": "Support request submitted successfully!"
+      "success_toast": "Support request submitted successfully"
     },
     "cards": {
       "phone_title": "Call Our Hotline",
@@ -153,8 +153,8 @@
   "pricing": {
     "hero": {
       "title_prefix": "Pricing",
-      "title_highlight": "Plans",
-      "desc": "Smart investment to optimize recruitment costs and accelerate career growth with Verisem AI."
+      "title_highlight": "plans",
+      "desc": "Choose a plan by the number of vacancies or AI credits you need."
     },
     "audience": {
       "hr": "Employers",
@@ -170,9 +170,9 @@
     "btn_select": "Choose This Plan",
     "btn_start": "Get Started",
     "custom": {
-      "title": "Need a Custom Enterprise Solution?",
-      "desc": "Large-scale hiring demands or custom API limits? Our enterprise consulting team is ready to design a tailored package for your organization.",
-      "btn": "Contact Enterprise Sales"
+      "title": "Need a custom plan?",
+      "desc": "Large companies or teams with other limits can send a request and we will advise.",
+      "btn": "Contact us"
     },
     "downgrade_blocked": "Cannot downgrade to Free plan while current plan is still active.",
     "free_active_default": "Free plan is active by default.",
@@ -182,8 +182,8 @@
   "blog": {
     "hero": {
       "title_prefix": "Career",
-      "title_highlight": "Guide",
-      "desc": "Discover ATS-optimized resume guidelines, in-depth interview strategies, and emerging AI recruitment insights."
+      "title_highlight": "guide",
+      "desc": "How to write a CV, prepare for interviews and recruit, from the Verisem team."
     },
     "status": {
       "all_articles": "All Articles",
@@ -238,9 +238,9 @@
       "title": "Table of Contents"
     },
     "card": {
-      "toast_saved": "Article saved to your reading list!",
+      "toast_saved": "Article saved to your reading list",
       "toast_unmarked": "Article removed from reading list.",
-      "toast_copied": "Article link copied!",
+      "toast_copied": "Article link copied",
       "toast_copy_error": "Unable to copy link",
       "bookmark": "Bookmark article",
       "unbookmark": "Remove bookmark",
@@ -262,9 +262,9 @@
       "related_title": "Related Articles",
       "view_more_category": "View more in category →",
       "most_read": "Most Popular",
-      "toast_copied": "Article link copied to clipboard!",
+      "toast_copied": "Article link copied to clipboard",
       "toast_copy_error": "Unable to copy link.",
-      "toast_bookmarked": "Article saved to your reading list!",
+      "toast_bookmarked": "Article saved to your reading list",
       "toast_unbookmarked": "Article removed from reading list.",
       "loading_detail": "Loading article content...",
       "unbookmark": "Remove Bookmark",
@@ -309,5 +309,12 @@
       "next": "Next photo (Right arrow)",
       "zoom_alt": "Enlarged photo {index}"
     }
+  },
+  "photos": {
+    "laptops": "Two people working on laptops at one desk",
+    "da_nang": "Da Nang skyline along the Han river at dusk",
+    "colleagues": "Two colleagues looking at a laptop screen",
+    "team": "A team working around a table in an office",
+    "resume": "A résumé on a clipboard next to a laptop"
   }
 }

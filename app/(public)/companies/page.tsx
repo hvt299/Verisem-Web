@@ -1,11 +1,13 @@
 'use client';
 
+import { EmptyState } from '@/components/ui/EmptyState';
 import { useState, useEffect, useMemo } from 'react';
-import { Building2, Loader2, XCircle, LayoutGrid, List, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Loader2, LayoutGrid, List, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 
 import PublicHeader from '@/components/layout/PublicHeader';
+import PageHero from '@/components/layout/PageHero';
 import PublicFooter from '@/components/layout/PublicFooter';
 import { useTranslation } from '@/store/useLanguageStore';
 import CompanyCard from '@/components/companies/CompanyCard';
@@ -14,7 +16,6 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { Company } from '@/types';
 import { companyService } from '@/features/company/company.service';
 import { systemService } from '@/features/system/system.service';
-import Image from 'next/image';
 
 export default function PublicCompaniesPage() {
     const { isAuthenticated, user } = useAuthStore();
@@ -184,55 +185,15 @@ export default function PublicCompaniesPage() {
             <PublicHeader isScrolled={isScrolled} isAuthenticated={isAuthenticated} user={user} />
 
             {/* Khối Hero Banner Tích hợp Pattern */}
-            <div className="relative pt-32 pb-24 md:pt-40 md:pb-32 border-b border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-950">
-                {/* Background image - giống HeroSection */}
-                <div className="absolute inset-0">
-                    <Image
-                        src="/images/company-bg.jpg"
-                        alt=""
-                        fill
-                        priority
-                        sizes="100vw"
-                        className="object-cover object-center opacity-[0.22] dark:opacity-[0.22]"
-                    />
-
-                    {/* Light mode overlay */}
-                    <div className="absolute inset-0 bg-linear-to-b from-background/45 via-background/70 to-background/95 dark:hidden" />
-
-                    {/* Dark mode overlay */}
-                    <div className="absolute inset-0 hidden bg-linear-to-b from-[#020617]/55 dark:block" />
-
-                    {/* Dark mode color tint */}
-                    <div className="absolute inset-0 hidden bg-blue-950/20 mix-blend-multiply dark:block" />
-                </div>
-
-                {/* Primary glow */}
-                <div className="absolute left-1/2 top-[-12%] h-130 w-205 -translate-x-1/2 rounded-full bg-primary-500/10 blur-[140px] dark:bg-primary-500/10" />
-
-                {/* Soft side glows */}
-                <div className="absolute left-[-15%] top-[20%] h-105 w-105 rounded-full bg-primary-400/4.5 blur-[120px] dark:bg-primary-500/6" />
-
-                <div className="absolute right-[-15%] top-[30%] h-105 w-105 rounded-full bg-blue-300/4 blur-[120px] dark:bg-blue-500/5" />
-
-                {/* Bottom fade */}
-                <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-background via-background/65 to-transparent" />
-
-                <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-                    <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm border border-blue-200 dark:border-blue-800/50">
-                        <Building2 className="w-8 h-8" />
-                    </div>
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight mb-4">
-                        {t('companies.title_prefix', undefined, 'Khám phá')}{' '}<span className="text-transparent bg-clip-text bg-linear-to-r from-primary-600 to-primary-400">{t('companies.title_highlight', undefined, 'doanh nghiệp hàng đầu')}</span>
-                    </h1>
-                    <p className="text-slate-500 dark:text-slate-400 font-medium text-lg max-w-2xl mx-auto">
-                        {companies.length > 0
+            <PageHero
+                title={`${t('companies.title_prefix')} ${t('companies.title_highlight')}`}
+                description={companies.length > 0
                             ? t('companies.hero_subtitle', { count: companies.length }, `Tìm hiểu văn hóa doanh nghiệp và cơ hội nghề nghiệp tại ${companies.length} tổ chức uy tín.`)
                             : t('companies.hero_subtitle_hundreds', undefined, 'Tìm hiểu văn hóa doanh nghiệp và cơ hội nghề nghiệp tại hàng trăm tổ chức uy tín.')}
-                    </p>
-                </div>
-            </div>
+                photo={{ src: '/images/da-nang.jpg', alt: t('public_pages.photos.da_nang') }}
+            />
 
-            <main className="flex-1 max-w-350 mx-auto px-4 sm:px-6 w-full py-12 -mt-12 sm:-mt-14 relative z-10 flex flex-col gap-20">
+            <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 relative z-10 flex flex-col gap-20">
                 <div id="companies-results-section" className="flex flex-col lg:flex-row gap-8 items-start scroll-mt-28">
 
                     {/* CỘT TRÁI (25%): Bộ lọc dính (Sticky Sidebar) */}
@@ -253,29 +214,29 @@ export default function PublicCompaniesPage() {
 
                         {/* Khu vực Điều hướng Lọc Phụ & Chế độ xem */}
                         <div className="flex flex-col sm:flex-row items-center justify-between text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm gap-4">
-                            <span className="font-bold text-slate-800 dark:text-slate-200">
+                            <span className="font-semibold text-slate-800 dark:text-slate-200">
                                 {t('companies.found_results', { count: filteredCompanies.length }, `Tìm thấy ${filteredCompanies.length} doanh nghiệp`)}
                             </span>
 
                             <div className="flex items-center gap-4">
                                 {activeFiltersCount > 0 && (
-                                    <button onClick={clearFilters} className="text-rose-500 font-bold hover:underline hidden md:block">
+                                    <button onClick={clearFilters} className="text-rose-600 dark:text-rose-400 font-semibold hover:underline hidden md:block">
                                         {t('companies.filters.clear_count', { count: activeFiltersCount }, `Xóa (${activeFiltersCount}) bộ lọc`)}
                                     </button>
                                 )}
                                 <div className="flex items-center gap-2 border-r border-slate-200 dark:border-slate-700 pr-4">
-                                    <label className="font-bold hidden sm:block">{t('companies.sort.label', undefined, 'Sắp xếp:')}</label>
-                                    <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-[#1e293b] text-slate-800 dark:text-white text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer">
+                                    <label className="font-semibold hidden sm:block">{t('companies.sort.label', undefined, 'Sắp xếp:')}</label>
+                                    <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-[#222c42] text-slate-800 dark:text-white text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer">
                                         <option value="rating">{t('companies.sort.rating', undefined, 'Đánh giá cao')}</option>
                                         <option value="views">{t('companies.sort.views', undefined, 'Nhiều lượt xem')}</option>
                                         <option value="newest">{t('companies.sort.newest', undefined, 'Mới gia nhập')}</option>
                                     </select>
                                 </div>
-                                <div className="flex bg-slate-100 dark:bg-[#1e293b] p-1 rounded-xl">
-                                    <button onClick={() => setViewMode('grid')} className={`p-1.5 rounded-lg flex items-center justify-center transition-all ${viewMode === 'grid' ? 'bg-white dark:bg-slate-800 shadow-sm text-blue-600 dark:text-blue-400' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`} title={t('companies.grid_view', undefined, 'Lưới')}>
+                                <div className="flex bg-slate-100 dark:bg-[#222c42] p-1 rounded-xl">
+                                    <button onClick={() => setViewMode('grid')} className={`p-1.5 rounded-lg flex items-center justify-center transition-all ${viewMode === 'grid' ? 'bg-white dark:bg-slate-800 shadow-sm text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`} title={t('companies.grid_view', undefined, 'Lưới')}>
                                         <LayoutGrid className="w-5 h-5" />
                                     </button>
-                                    <button onClick={() => setViewMode('list')} className={`p-1.5 rounded-lg flex items-center justify-center transition-all ${viewMode === 'list' ? 'bg-white dark:bg-slate-800 shadow-sm text-blue-600 dark:text-blue-400' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`} title={t('companies.list_view', undefined, 'Danh sách')}>
+                                    <button onClick={() => setViewMode('list')} className={`p-1.5 rounded-lg flex items-center justify-center transition-all ${viewMode === 'list' ? 'bg-white dark:bg-slate-800 shadow-sm text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`} title={t('companies.list_view', undefined, 'Danh sách')}>
                                         <List className="w-5 h-5" />
                                     </button>
                                 </div>
@@ -284,19 +245,17 @@ export default function PublicCompaniesPage() {
 
                         {/* Danh sách Công ty */}
                         {isLoading ? (
-                            <div className="flex flex-col items-center justify-center py-20 text-blue-500">
+                            <div className="flex flex-col items-center justify-center py-20 text-blue-500 dark:text-blue-400">
                                 <Loader2 className="w-10 h-10 animate-spin mb-4" />
-                                <p className="text-slate-500 font-medium">{t('companies.loading_companies', undefined, 'Đang tải danh sách công ty...')}</p>
+                                <p className="text-slate-500 dark:text-slate-400 font-medium">{t('companies.loading_companies', undefined, 'Đang tải danh sách công ty...')}</p>
                             </div>
                         ) : filteredCompanies.length === 0 ? (
-                            <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center">
-                                <XCircle className="w-16 h-16 text-slate-300 dark:text-slate-600 mb-4" />
-                                <h3 className="text-lg font-bold text-slate-700 dark:text-slate-200 mb-2">{t('companies.no_results', undefined, 'Không tìm thấy công ty phù hợp')}</h3>
-                                <p className="text-slate-500 font-medium mb-6">{t('companies.no_results_desc', undefined, 'Thử thay đổi từ khóa hoặc thiết lập lại bộ lọc.')}</p>
-                                <button onClick={clearFilters} className="px-6 py-2.5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl font-bold hover:bg-blue-100 transition-colors">
-                                    {t('companies.clear_filters', undefined, 'Xóa toàn bộ bộ lọc')}
-                                </button>
-                            </div>
+                            <EmptyState
+                                art="companies"
+                                title={t('companies.no_results', undefined, 'Không tìm thấy công ty phù hợp')}
+                                description={t('companies.no_results_desc', undefined, 'Thử thay đổi từ khóa hoặc thiết lập lại bộ lọc.')}
+                                action={<button onClick={clearFilters} className="rounded-lg border border-border bg-surface px-4 h-10 text-sm font-semibold text-text transition-colors hover:border-border-hover hover:bg-surface-hover">{t('companies.clear_filters', undefined, 'Xóa toàn bộ bộ lọc')}</button>}
+                            />
                         ) : (
                             <>
                                 <div className={`grid gap-5 ${viewMode === 'grid' ? 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3' : 'grid-cols-1'}`}>
@@ -307,13 +266,13 @@ export default function PublicCompaniesPage() {
 
                                 {Math.ceil(filteredCompanies.length / 12) > 1 && (
                                     <div className="mt-8 flex items-center justify-center gap-4">
-                                        <button disabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)} className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                        <button aria-label={t('common.a11y.prev')} disabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)} className="w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                                             <ChevronLeft className="w-5 h-5" />
                                         </button>
-                                        <span className="text-sm font-bold text-slate-600 dark:text-slate-400">
+                                        <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                                             <span className="text-blue-600 dark:text-blue-400">{currentPage}</span> / {Math.ceil(filteredCompanies.length / 12)}
                                         </span>
-                                        <button disabled={currentPage === Math.ceil(filteredCompanies.length / 12)} onClick={() => handlePageChange(currentPage + 1)} className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                        <button aria-label={t('common.a11y.next')} disabled={currentPage === Math.ceil(filteredCompanies.length / 12)} onClick={() => handlePageChange(currentPage + 1)} className="w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                                             <ChevronRight className="w-5 h-5" />
                                         </button>
                                     </div>

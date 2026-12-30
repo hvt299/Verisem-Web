@@ -58,7 +58,7 @@ export default function EditEnterpriseJobPage({ params }: { params: Promise<{ id
         try {
             const payload = mapFormDataToJobPayload(formData, user?.company_id);
             const res: any = await jobService.updateJob(jobId, payload, editRequest?.id);
-            toast.success(res?.message || 'Cập nhật chiến dịch thành công!');
+            toast.success(res?.message || 'Cập nhật chiến dịch thành công');
             router.push(ROUTES.HR_JOBS);
         } catch (error: any) {
             toast.error(error.response?.data?.detail || 'Lỗi hệ thống khi cập nhật Job');

@@ -1,7 +1,8 @@
 'use client';
 
+import { EmptyState } from '@/components/ui/EmptyState';
 import { useState, useEffect } from 'react';
-import { Bell, CheckCircle2, Trash2, Clock, Briefcase, ChevronLeft, ChevronRight, Search, RefreshCw } from 'lucide-react';
+import { CheckCircle2, Trash2, Clock, Briefcase, ChevronLeft, ChevronRight, Search, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { notificationPath, useOpenNotification } from '@/hooks/useOpenNotification';
@@ -79,22 +80,22 @@ export default function HrNotificationsPage() {
     const unreadCount = notifications.filter(n => n.status === NotificationReadStatus.UNREAD).length;
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
+        <div className="space-y-6 animate-in fade-in pb-8">
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight flex items-center gap-3">
-                        Quản lý Thông báo
+                    <h1 className="text-2xl font-semibold tracking-tight text-text flex items-center gap-3">
+                        Quản lý thông báo
                         {unreadCount > 0 && (
-                            <span className="bg-error-500 text-white text-xs px-2.5 py-0.5 rounded-full shadow-sm animate-pulse">
+                            <span className="shrink-0 whitespace-nowrap rounded-full bg-primary-50 px-2.5 py-0.5 text-xs text-primary-700 dark:bg-primary-500/15 dark:text-primary-300">
                                 {unreadCount} chưa đọc
                             </span>
                         )}
                     </h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Cập nhật nhanh nhất trạng thái và hoạt động ứng tuyển.</p>
+                    <p className="mt-1 text-sm text-text-muted">Cập nhật nhanh nhất trạng thái và hoạt động ứng tuyển.</p>
                 </div>
                 {unreadCount > 0 && (
-                    <button onClick={markAllAsRead} className="px-5 py-2.5 bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors shrink-0">
+                    <button onClick={markAllAsRead} className="px-5 py-2.5 bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 rounded-xl text-sm font-semibold flex items-center gap-2 transition-colors shrink-0">
                         <CheckCircle2 className="w-4 h-4" /> Đánh dấu đã đọc tất cả
                     </button>
                 )}
@@ -103,7 +104,7 @@ export default function HrNotificationsPage() {
             {/* Search */}
             {notifications.length > 0 && (
                 <div className="relative">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-5 h-5" />
                     <input
                         type="text"
                         placeholder="Tìm kiếm thông báo theo tiêu đề hoặc tên công việc..."
@@ -129,23 +130,23 @@ export default function HrNotificationsPage() {
                                             <IconComponent className="w-6 h-6" />
                                         </div>
                                         <div>
-                                            <h4 className="font-bold text-slate-800 dark:text-white md:text-lg">
+                                            <h4 className="font-semibold text-slate-800 dark:text-white md:text-lg">
                                                 {notificationPath(notification) ? <Link href={notificationPath(notification)!} className="hover:text-primary-600 dark:hover:text-primary-400">{notification.title}</Link> : notification.title}
                                             </h4>
                                             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{notification.message}</p>
 
                                             <div className="flex flex-wrap items-center gap-3 mt-3">
                                                 {notification.job_title_snapshot && (
-                                                    <span className="text-[11px] font-bold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 px-2.5 py-1 rounded-md flex items-center gap-1.5">
+                                                    <span className="text-[11px] font-semibold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 px-2.5 py-1 rounded-md flex items-center gap-1.5">
                                                         <Briefcase className="w-3.5 h-3.5" /> {notification.job_title_snapshot}
                                                     </span>
                                                 )}
                                                 {notification.application_status_snapshot && (
-                                                    <span className={`text-[11px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1.5 ${APPLICATION_STATUS_CONFIG[notification.application_status_snapshot as ApplicationStatus]?.color || 'bg-slate-100 text-slate-600'}`}>
-                                                        <RefreshCw className="w-3.5 h-3.5 animate-spin-slow" /> {APPLICATION_STATUS_CONFIG[notification.application_status_snapshot as ApplicationStatus]?.label}
+                                                    <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-md flex items-center gap-1.5 ${APPLICATION_STATUS_CONFIG[notification.application_status_snapshot as ApplicationStatus]?.color || 'bg-slate-100 text-slate-600'}`}>
+                                                        <RefreshCw className="w-3.5 h-3.5" /> {APPLICATION_STATUS_CONFIG[notification.application_status_snapshot as ApplicationStatus]?.label}
                                                     </span>
                                                 )}
-                                                <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1.5">
+                                                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                                                     <Clock className="w-3.5 h-3.5" /> {new Date(notification.created_at).toLocaleString('vi-VN')}
                                                 </span>
                                             </div>
@@ -153,11 +154,11 @@ export default function HrNotificationsPage() {
                                     </div>
                                     <div className="flex items-center gap-2 pl-14 md:pl-0">
                                         {notification.status === NotificationReadStatus.UNREAD && (
-                                            <button onClick={() => markAsRead(notification.id)} className="px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary-500 hover:text-primary-600 rounded-lg text-xs font-bold transition-all shadow-sm">
+                                            <button onClick={() => markAsRead(notification.id)} className="px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary-500 hover:text-primary-600 rounded-lg text-xs font-semibold transition-all shadow-sm">
                                                 Đánh dấu đã đọc
                                             </button>
                                         )}
-                                        <button onClick={() => deleteNotification(notification.id)} className="p-2 text-slate-400 hover:text-error-600 hover:bg-error-50 dark:hover:bg-error-500/10 rounded-lg transition-colors">
+                                        <button onClick={() => deleteNotification(notification.id)} className="p-2 text-slate-500 dark:text-slate-400 hover:text-error-600 hover:bg-error-50 dark:hover:bg-error-500/10 rounded-lg transition-colors">
                                             <Trash2 className="w-4 h-4" />
                                         </button>
                                     </div>
@@ -168,26 +169,23 @@ export default function HrNotificationsPage() {
                 </div>
 
                 {filtered.length === 0 && (
-                    <div className="text-center py-20">
-                        <Bell className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                        <p className="text-slate-500 font-medium">Không tìm thấy thông báo nào.</p>
-                    </div>
+                    <EmptyState compact art="inbox" title="Chưa có thông báo nào" />
                 )}
 
                 {/* Phân trang */}
                 {totalPages > 1 && (
-                    <div className="flex items-center justify-between p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20">
-                        <p className="text-sm font-medium text-slate-500">
-                            Hiển thị <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> kết quả
+                    <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between p-4 sm:p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20">
+                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                            Hiển thị <span className="font-semibold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến <span className="font-semibold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> kết quả
                         </p>
                         <div className="flex items-center gap-2">
-                            <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm"><ChevronLeft className="w-5 h-5" /></button>
+                            <button aria-label="Trang trước" onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm"><ChevronLeft className="w-5 h-5" /></button>
                             <div className="flex items-center gap-1">
                                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-                                    <button key={page} onClick={() => setCurrentPage(page)} className={`w-9 h-9 rounded-lg text-sm font-bold transition-colors shadow-sm ${currentPage === page ? 'bg-primary-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:bg-white hover:border-slate-200'}`}>{page}</button>
+                                    <button key={page} onClick={() => setCurrentPage(page)} className={`w-9 h-9 rounded-lg text-sm font-semibold transition-colors shadow-sm ${currentPage === page ? 'bg-primary-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:bg-white hover:border-slate-200'}`}>{page}</button>
                                 ))}
                             </div>
-                            <button onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm"><ChevronRight className="w-5 h-5" /></button>
+                            <button aria-label="Trang sau" onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm"><ChevronRight className="w-5 h-5" /></button>
                         </div>
                     </div>
                 )}

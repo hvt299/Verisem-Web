@@ -21,7 +21,7 @@ export default function CompanyBrandAssets({ company, setCompany }: { company: a
             const res = await companyService.uploadFile(formData);
             const url = res.file_url || res.url;
             setCompany((prev: any) => ({ ...prev, [type === 'logo' ? 'logo_url' : 'banner_url']: url }));
-            toast.success(`Đã tải ${type === 'logo' ? 'Logo' : 'Ảnh bìa'} lên thành công!`);
+            toast.success(`Đã tải ${type === 'logo' ? 'Logo' : 'Ảnh bìa'} lên thành công`);
         } catch (error) {
             toast.error('Lỗi khi tải ảnh lên');
         } finally {
@@ -36,9 +36,9 @@ export default function CompanyBrandAssets({ company, setCompany }: { company: a
                 {company.banner_url ? (
                     <img src={company.banner_url} className="w-full h-full object-cover" alt="Banner" />
                 ) : (
-                    <div className="w-full h-full flex items-center justify-center text-slate-300 dark:text-slate-600"><ImageIcon className="w-10 h-10" /></div>
+                    <div className="w-full h-full flex items-center justify-center text-slate-300 dark:text-slate-400"><ImageIcon className="w-10 h-10" /></div>
                 )}
-                <label className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer text-white font-bold gap-2">
+                <label className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer text-white font-semibold gap-2">
                     <Camera className="w-5 h-5" /> Thay ảnh bìa
                     <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, 'banner')} disabled={isUploadingBanner} />
                 </label>

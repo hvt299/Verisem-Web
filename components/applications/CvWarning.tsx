@@ -38,7 +38,7 @@ export default function CvWarning({ cv, onReplied }: { cv: CV; onReplied: (text:
 
     return (
         <div className="mt-4 rounded-lg border border-warning-500 p-3 text-xs text-text">
-            <p className="flex items-center gap-1.5 font-semibold"><AlertTriangle className="h-4 w-4 shrink-0 text-warning-600" /> {t('contact.cv.warning_title')}</p>
+            <p className="flex items-center gap-1.5 font-semibold"><AlertTriangle className="h-4 w-4 shrink-0 text-warning-600 dark:text-warning-400" /> {t('contact.cv.warning_title')}</p>
             <p className="mt-1">{warning}</p>
             <p className="mt-1 wrap-break-word text-text-muted">{reply ? t('contact.cv.your_reply', { text: reply }) : t('contact.cv.warning_hint')}</p>
             <button type="button" onClick={() => { setText(reply || ''); setIsOpen(true); }} className={`${btnSmall} mt-2`}>{t(reply ? 'contact.cv.edit_explain' : 'contact.cv.explain')}</button>

@@ -86,46 +86,45 @@ export default function ApplicantBillingPage() {
     };
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
+        <div className="space-y-6 animate-in fade-in pb-8">
             {/* HEADER */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">{t('billing.applicant.title')}</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t('billing.applicant.subtitle')}</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-text">{t('billing.applicant.title')}</h1>
+                    <p className="mt-1 text-sm text-text-muted">{t('billing.applicant.subtitle')}</p>
                 </div>
             </div>
 
             {/* TRẠNG THÁI */}
             <div className="bg-primary-50/50 dark:bg-primary-900/10 border-2 border-primary-200 dark:border-primary-800/50 rounded-3xl p-8 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 blur-3xl rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
                 <div className="relative z-5 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                     <div>
-                        <p className="text-slate-500 dark:text-slate-400 font-bold text-xs uppercase tracking-wider mb-1">{t('billing.applicant.current_plan')}</p>
-                        <h2 className="text-3xl font-black text-slate-800 dark:text-white flex items-center gap-2">
+                        <p className="text-slate-500 dark:text-slate-400 font-semibold text-xs mb-1">{t('billing.applicant.current_plan')}</p>
+                        <h2 className="text-3xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
                             {planInfo?.current_plan || t('billing.applicant.loading')}
                             {planInfo?.current_plan_code !== 'app_free' && (
-                                <ShieldCheck className="w-6 h-6 text-primary-500" />
+                                <ShieldCheck className="w-6 h-6 text-primary-500 dark:text-primary-400" />
                             )}
                         </h2>
                         {planInfo && (
-                            <p className="text-sm font-medium text-slate-500 mt-2">
-                                {t('billing.applicant.valid_until')} <span className="font-bold text-slate-700 dark:text-slate-300">
+                            <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-2">
+                                {t('billing.applicant.valid_until')} <span className="font-semibold text-slate-700 dark:text-slate-300">
                                     {planInfo.period_end ? new Date(planInfo.period_end).toLocaleDateString(locale) : t('billing.applicant.forever')}
                                 </span>
                             </p>
                         )}
                     </div>
                     <div>
-                        <p className="text-slate-500 dark:text-slate-400 font-bold text-xs uppercase tracking-wider mb-1">{t('billing.applicant.credits_label')}</p>
+                        <p className="text-slate-500 dark:text-slate-400 font-semibold text-xs mb-1">{t('billing.applicant.credits_label')}</p>
                         <div className="flex items-center gap-2">
-                            <Zap className="w-8 h-8 text-amber-500" fill="currentColor" />
-                            <h2 className="text-3xl font-black text-slate-800 dark:text-white">{planInfo?.credits_remaining || 0}</h2>
+                            <Zap className="w-8 h-8 text-amber-500 dark:text-amber-400" fill="currentColor" />
+                            <h2 className="text-3xl font-bold text-slate-800 dark:text-white">{planInfo?.credits_remaining || 0}</h2>
                         </div>
                         {creditBreakdown.length > 0 && (
                             <ul className="mt-3 space-y-1">
                                 {creditBreakdown.map((item: any) => (
                                     <li key={item.grant_id} className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                                        <span className="font-bold text-slate-700 dark:text-slate-300">{item.remaining}</span>{' '}
+                                        <span className="font-semibold text-slate-700 dark:text-slate-300">{item.remaining}</span>{' '}
                                         {CREDIT_SOURCES.has(item.source) ? t(`billing.applicant.sources.${item.source}`) : item.source}
                                         {' · '}
                                         {item.expires_at ? t('billing.applicant.expires_on', { date: new Date(item.expires_at).toLocaleDateString(locale) }) : t('billing.applicant.never_expires')}
@@ -140,13 +139,13 @@ export default function ApplicantBillingPage() {
             {/* BỘ LỌC CHU KỲ / LOẠI GÓI (Đồng bộ với /pricing) */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
                 <div>
-                    <h3 className="text-lg font-black text-slate-800 dark:text-white tracking-tight">{t('billing.applicant.choose_title')}</h3>
+                    <h3 className="text-lg font-bold text-slate-800 dark:text-white tracking-tight">{t('billing.applicant.choose_title')}</h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{t('billing.applicant.choose_subtitle')}</p>
                 </div>
-                <div className="inline-flex items-center p-1 bg-white/90 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs backdrop-blur-md">
+                <div className="inline-flex items-center p-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
                     <button
                         onClick={() => setCycleFilter('monthly')}
-                        className={`px-4 sm:px-5 py-2 text-xs sm:text-sm rounded-xl font-bold transition-all cursor-pointer ${
+                        className={`px-4 sm:px-5 py-2 text-xs sm:text-sm rounded-xl font-semibold transition-all cursor-pointer ${
                             cycleFilter === 'monthly'
                                 ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/70 dark:border-blue-800/70 shadow-2xs'
                                 : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 border border-transparent'
@@ -156,20 +155,20 @@ export default function ApplicantBillingPage() {
                     </button>
                     <button
                         onClick={() => setCycleFilter('yearly')}
-                        className={`px-4 sm:px-5 py-2 text-xs sm:text-sm rounded-xl font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                        className={`px-4 sm:px-5 py-2 text-xs sm:text-sm rounded-xl font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                             cycleFilter === 'yearly'
                                 ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/70 dark:border-blue-800/70 shadow-2xs'
                                 : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 border border-transparent'
                         }`}
                     >
                         <span>{t('billing.applicant.yearly')}</span>
-                        <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400">
+                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400">
                             {t('billing.applicant.save_20')}
                         </span>
                     </button>
                     <button
                         onClick={() => setCycleFilter('topup')}
-                        className={`px-4 sm:px-5 py-2 text-xs sm:text-sm rounded-xl font-bold transition-all cursor-pointer ${
+                        className={`px-4 sm:px-5 py-2 text-xs sm:text-sm rounded-xl font-semibold transition-all cursor-pointer ${
                             cycleFilter === 'topup'
                                 ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/70 dark:border-blue-800/70 shadow-2xs'
                                 : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 border border-transparent'

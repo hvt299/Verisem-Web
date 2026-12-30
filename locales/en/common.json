@@ -147,11 +147,12 @@
       "system_settings": "System settings",
       "audit_logs": "Activity log",
       "support": "User support",
-      "billing": "Manage subscription"
+      "billing": "Manage subscription",
+      "search_jobs": "Search jobs by title or skill"
     }
   },
   "footer": {
-    "tagline": "AI-Powered Recruitment Management Platform. Connecting companies with the right talent and candidates with ideal careers in seconds.",
+    "tagline": "A recruitment platform that reads CVs with AI. Every score comes with the CV line behind it, so applicants see why and recruiters decide on evidence.",
     "back_to_top": "Back to top",
     "candidates_title": "For Candidates",
     "latest_jobs": "Latest Jobs",
@@ -170,10 +171,10 @@
   "promo": {
     "sponsored": "Sponsored",
     "strategic_partner": "Strategic Partner",
-    "verisem_offer": "Verisem Offer",
+    "verisem_offer": "Applicant plan",
     "for_hr": "For HR / Employers",
-    "pro_title": "Upgrade Verisem – AI Mentor CV rewrite tips, job match scoring up to 100 times a day",
-    "pro_desc": "Optimize competency profiles to international ATS standards and discover skill gaps in 3 seconds.",
+    "pro_title": "Score your CV against a job before you apply",
+    "pro_desc": "See which skills are missing and how to improve each part of your CV.",
     "explore_now": "Explore Now",
     "hr_service_title": "Enterprise Recruitment Solutions",
     "hr_service_desc": "Get expert hiring consultation & automated AI talent ranking.",
@@ -361,7 +362,7 @@
     "not_found_desc": "The page you are looking for may have been removed, renamed or is temporarily unavailable. Verisem could not route this request.",
     "explore_jobs": "Explore jobs",
     "back_home": "Back to home",
-    "error_title": "Oops! Something went wrong.",
+    "error_title": "Something went wrong",
     "error_desc": "We cannot process your request right now. The issue has been logged and we will fix it as soon as possible.",
     "error_log": "Error details",
     "error_internal": "Internal application error",
@@ -406,7 +407,7 @@
   },
   "credits": {
     "this_feature": "This feature",
-    "insufficient": "{action} requires {cost} AI credits. Your balance is too low, please top up!"
+    "insufficient": "{action} requires {cost} AI credits. Your balance is too low, please top up."
   },
   "editor": {
     "paragraph": "Paragraph",
@@ -425,7 +426,7 @@
     "email": "Email for our reply",
     "submit": "Send report",
     "cancel": "Cancel",
-    "success": "Report sent. Thank you!",
+    "success": "Report sent. Thank you.",
     "error": "Could not send the report",
     "too_short": "Details need at least 10 characters",
     "email_required": "Please enter your email",
@@ -437,5 +438,12 @@
       "other": "Other"
     },
     "title_review": "Report this review"
+  },
+  "a11y": {
+    "prev": "Previous page",
+    "next": "Next page",
+    "toggle_password": "Show or hide password",
+    "upload_files": "Choose files from your device",
+    "select_candidate": "Select {name}"
   }
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Search, Globe, MapPin, Users, AlignLeft } from 'lucide-react';
+import { Search, Globe, MapPin, Users } from 'lucide-react';
 import Select from 'react-select';
 import { GROUPED_INDUSTRIES, INDUSTRIES } from '@/constants/job.constants';
 import { COMPANY_SIZES } from '@/constants/company.constants';
@@ -186,7 +186,7 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
         <div className="grid grid-cols-1 gap-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label className="block text-sm font-semibold text-text mb-1.5">{t('auth.hr_form.tax_code', undefined, 'Mã số thuế')} <span className="text-error-500">*</span></label>
+                    <label className="block text-sm font-semibold text-text mb-1.5">{t('auth.hr_form.tax_code', undefined, 'Mã số thuế')} <span className="text-error-500 dark:text-error-400">*</span></label>
                     <div className="flex gap-2">
                         <input
                             type="text" required
@@ -205,7 +205,7 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
                     </div>
                 </div>
                 <div>
-                    <label className="block text-sm font-semibold text-text mb-1.5">{t('auth.hr_form.company_name', undefined, 'Tên Công ty')} <span className="text-error-500">*</span></label>
+                    <label className="block text-sm font-semibold text-text mb-1.5">{t('auth.hr_form.company_name', undefined, 'Tên Công ty')} <span className="text-error-500 dark:text-error-400">*</span></label>
                     <input
                         type="text" required
                         value={hrInfo.companyName}
@@ -218,7 +218,7 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label className="block text-sm font-semibold text-text mb-1.5">{t('auth.hr_form.industry_label', undefined, 'Ngành nghề (Tối đa 3)')} <span className="text-error-500">*</span></label>
+                    <label className="block text-sm font-semibold text-text mb-1.5">{t('auth.hr_form.industry_label', undefined, 'Ngành nghề (Tối đa 3)')} <span className="text-error-500 dark:text-error-400">*</span></label>
                     <Select
                         isMulti
                         options={GROUPED_INDUSTRIES}
@@ -231,7 +231,7 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
                         }).filter(Boolean)}
                         onChange={(selected: any) => {
                             if (selected && selected.length > 3) {
-                                return toast.error(t('auth.hr_form.industry_max_error', undefined, 'Chỉ được chọn tối đa 3 ngành nghề!'));
+                                return toast.error(t('auth.hr_form.industry_max_error', undefined, 'Chỉ được chọn tối đa 3 ngành nghề'));
                             }
                             setHrInfo({ ...hrInfo, industries: selected ? selected.map((s: any) => s.value) : [] });
                         }}
@@ -239,7 +239,7 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
                 </div>
 
                 <div>
-                    <label className="block text-sm font-semibold text-text mb-1.5">{t('auth.hr_form.size_label', undefined, 'Quy mô')} <span className="text-error-500">*</span></label>
+                    <label className="block text-sm font-semibold text-text mb-1.5">{t('auth.hr_form.size_label', undefined, 'Quy mô')} <span className="text-error-500 dark:text-error-400">*</span></label>
                     <div className="relative">
                         <Users className="absolute left-3 top-1/2 -translate-y-1/2 text-text-subtle w-4 h-4" />
                         <select
@@ -262,8 +262,8 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
                     <label className="block text-sm font-semibold text-text">{t('auth.hr_form.location_label', undefined, 'Trụ sở kinh doanh')}</label>
                     {(hrInfo.location?.country || 'Việt Nam') === 'Việt Nam' && (
                         <div className="flex bg-background p-1 rounded-lg border border-border">
-                            <button type="button" onClick={() => handleVersionChange('new')} className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-colors ${domesticVersion === 'new' ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 shadow-sm' : 'text-text-muted hover:text-text'}`}>{t('auth.hr_form.domestic_new', undefined, 'Mới')}</button>
-                            <button type="button" onClick={() => handleVersionChange('old')} className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-colors ${domesticVersion === 'old' ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 shadow-sm' : 'text-text-muted hover:text-text'}`}>{t('auth.hr_form.domestic_old', undefined, 'Cũ')}</button>
+                            <button type="button" onClick={() => handleVersionChange('new')} className={`px-2 py-0.5 text-[11px] font-semibold rounded-md transition-colors ${domesticVersion === 'new' ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 shadow-sm' : 'text-text-muted hover:text-text'}`}>{t('auth.hr_form.domestic_new', undefined, 'Mới')}</button>
+                            <button type="button" onClick={() => handleVersionChange('old')} className={`px-2 py-0.5 text-[11px] font-semibold rounded-md transition-colors ${domesticVersion === 'old' ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 shadow-sm' : 'text-text-muted hover:text-text'}`}>{t('auth.hr_form.domestic_old', undefined, 'Cũ')}</button>
                         </div>
                     )}
                 </div>
@@ -345,7 +345,7 @@ export default function HrEnterpriseForm({ hrInfo, setHrInfo }: HrEnterpriseForm
                         value={hrInfo.license_file_url || ''}
                         onChange={e => setHrInfo({ ...hrInfo, license_file_url: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-button bg-input-bg border border-input-border text-sm outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-input-focus text-text transition-all placeholder-text-subtle"
-                        placeholder={t('auth.hr_form.license_placeholder', undefined, 'Link tới Giấy ĐKKD hoặc tài liệu xác minh...')}
+                        placeholder={t('auth.hr_form.license_placeholder', undefined, 'Link tới giấy ĐKKD hoặc tài liệu xác minh...')}
                     />
                     <p className="text-xs text-text-subtle mt-1.5">{t('auth.hr_form.license_hint', undefined, 'Cung cấp tài liệu giúp Admin duyệt tài khoản nhanh hơn.')}</p>
                 </div>

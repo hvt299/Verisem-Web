@@ -9,6 +9,7 @@ import { queryClient } from '@/lib/query-client';
 import GlobalUrlListener from '@/components/shared/GlobalUrlListener';
 import ApplyModalGate from '@/components/modals/ApplyModalGate';
 import { Toaster, ToastBar, toast } from 'react-hot-toast';
+import { MotionConfig } from 'framer-motion';
 import { X } from 'lucide-react';
 import apiClient from '@/lib/api-client';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -44,6 +45,7 @@ export function Providers({ children, initialLanguage }: { children: React.React
             <QueryClientProvider client={queryClient}>
                 <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
 
+                    <MotionConfig reducedMotion="user">
                     <Suspense fallback={null}>
                         <GlobalUrlListener />
                     </Suspense>
@@ -76,7 +78,7 @@ export function Providers({ children, initialLanguage }: { children: React.React
                                         {t.type !== 'loading' && (
                                             <button
                                                 onClick={() => toast.dismiss(t.id)}
-                                                className="p-1 ml-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors shrink-0"
+                                                className="p-1 ml-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors shrink-0"
                                             >
                                                 <X className="w-4 h-4" />
                                             </button>
@@ -86,6 +88,7 @@ export function Providers({ children, initialLanguage }: { children: React.React
                             </ToastBar>
                         )}
                     </Toaster>
+                    </MotionConfig>
 
                 </ThemeProvider>
                 {/* <ReactQueryDevtools initialIsOpen={false} /> */}

@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import Select from 'react-select';
-import { Briefcase, Flame, LockKeyhole } from 'lucide-react';
+import { Flame, LockKeyhole } from 'lucide-react';
 import { GROUPED_INDUSTRIES, JOB_LEVELS, EMPLOYMENT_TYPES, WORK_MODES } from '@/constants/job.constants';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
@@ -60,15 +60,15 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
         control: (base: any, state: any) => ({
             ...base,
             minHeight: '52px',
-            background: isDark ? '#0f172a' : '#f8fafc',
-            borderColor: state.isFocused ? '#3b82f6' : isDark ? '#334155' : '#e2e8f0',
+            background: isDark ? '#161f33' : '#f6f8fb',
+            borderColor: state.isFocused ? '#3f6ce0' : isDark ? '#313b50' : '#dee3eb',
             borderRadius: '0.75rem',
             padding: '2px 6px',
-            boxShadow: state.isFocused ? '0 0 0 1px #3b82f6' : 'none',
+            boxShadow: state.isFocused ? '0 0 0 1px #3f6ce0' : 'none',
             fontSize: '0.875rem',
             transition: 'all 150ms ease',
             '&:hover': {
-                borderColor: state.isFocused ? '#3b82f6' : isDark ? '#475569' : '#cbd5e1',
+                borderColor: state.isFocused ? '#3f6ce0' : isDark ? '#414c63' : '#c5ccd8',
             },
         }),
 
@@ -76,8 +76,8 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
             ...base,
             zIndex: 9999,
             fontSize: '0.875rem',
-            backgroundColor: isDark ? '#1e293b' : '#ffffff',
-            border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
+            backgroundColor: isDark ? '#222c42' : '#ffffff',
+            border: `1px solid ${isDark ? '#313b50' : '#dee3eb'}`,
             borderRadius: '0.75rem',
             overflow: 'hidden',
             boxShadow: isDark ? '0 10px 30px rgba(0,0,0,0.35)' : '0 10px 30px rgba(15,23,42,0.12)',
@@ -87,25 +87,25 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
             ...base,
             cursor: 'pointer',
             padding: '10px 12px',
-            backgroundColor: state.isSelected ? (isDark ? '#1d4ed8' : '#eff6ff') : state.isFocused ? (isDark ? '#334155' : '#f1f5f9') : 'transparent',
-            color: state.isSelected ? (isDark ? '#ffffff' : '#1d4ed8') : isDark ? '#f8fafc' : '#1e293b',
+            backgroundColor: state.isSelected ? (isDark ? '#1d47b0' : '#f1f5fe') : state.isFocused ? (isDark ? '#313b50' : '#edf0f5') : 'transparent',
+            color: state.isSelected ? (isDark ? '#ffffff' : '#1d47b0') : isDark ? '#f6f8fb' : '#222c42',
             fontWeight: state.isSelected ? 700 : 500,
         }),
 
         singleValue: (base: any) => ({
             ...base,
-            color: isDark ? '#f8fafc' : '#1e293b',
+            color: isDark ? '#f6f8fb' : '#222c42',
             fontWeight: 500,
         }),
 
         placeholder: (base: any) => ({
             ...base,
-            color: isDark ? '#64748b' : '#94a3b8',
+            color: 'var(--color-text-subtle)',
         }),
 
         input: (base: any) => ({
             ...base,
-            color: isDark ? '#f8fafc' : '#1e293b',
+            color: isDark ? '#f6f8fb' : '#222c42',
         }),
 
         indicatorSeparator: () => ({
@@ -114,17 +114,17 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
 
         dropdownIndicator: (base: any) => ({
             ...base,
-            color: isDark ? '#64748b' : '#94a3b8',
+            color: 'var(--color-text-subtle)',
             '&:hover': {
-                color: isDark ? '#94a3b8' : '#64748b',
+                color: isDark ? '#7c879d' : '#55617a',
             },
         }),
 
         clearIndicator: (base: any) => ({
             ...base,
-            color: isDark ? '#64748b' : '#94a3b8',
+            color: 'var(--color-text-subtle)',
             '&:hover': {
-                color: '#ef4444',
+                color: '#cb4840',
             },
         }),
     };
@@ -142,13 +142,10 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
         <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-300">
             {/* Header */}
             <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-700 pb-5">
-                <div className="p-2.5 bg-primary-100 dark:bg-primary-500/20 rounded-xl text-primary-600 dark:text-primary-400">
-                    <Briefcase className="w-5 h-5" />
-                </div>
 
                 <div>
-                    <h2 className="text-xl font-bold text-slate-800 dark:text-white">
-                        Cơ bản & Phân loại
+                    <h2 className="text-xl font-semibold text-slate-800 dark:text-white">
+                        Cơ bản & phân loại
                     </h2>
 
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -160,14 +157,14 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
             {/* Job title */}
             <section>
                 <div className="mb-2.5">
-                    <label htmlFor="job-title" className="block text-sm font-bold text-slate-700 dark:text-slate-300">
-                        Tên vị trí tuyển dụng <span className="text-rose-500">*</span>
+                    <label htmlFor="job-title" className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                        Tên vị trí tuyển dụng <span className="text-rose-600 dark:text-rose-400">*</span>
                     </label>
                 </div>
 
                 <input id="job-title" type="text" required value={formData.title} onChange={e => updateField('title', e.target.value)} className="w-full p-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10 dark:text-white shadow-sm transition-all" placeholder="VD: Senior ReactJS Developer" />
 
-                <p className="text-[11px] text-slate-400 mt-2">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
                     Ví dụ: Senior Frontend Developer, Sales Manager, HR Executive...
                 </p>
             </section>
@@ -175,7 +172,7 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
             {/* Classification */}
             <section>
                 <div className="mb-4">
-                    <h3 className="text-sm font-bold text-slate-800 dark:text-white">
+                    <h3 className="text-sm font-semibold text-slate-800 dark:text-white">
                         Phân loại vị trí
                     </h3>
 
@@ -187,7 +184,7 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Industry */}
                     <div className="relative z-20">
-                        <label htmlFor="job-industry" className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">
+                        <label htmlFor="job-industry" className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
                             Ngành nghề
                         </label>
 
@@ -196,7 +193,7 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
 
                     {/* Job level */}
                     <div className="relative z-20">
-                        <label htmlFor="job-level" className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">
+                        <label htmlFor="job-level" className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
                             Cấp bậc
                         </label>
 
@@ -208,7 +205,7 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
             {/* Employment information */}
             <section>
                 <div className="mb-4">
-                    <h3 className="text-sm font-bold text-slate-800 dark:text-white">
+                    <h3 className="text-sm font-semibold text-slate-800 dark:text-white">
                         Thông tin tuyển dụng
                     </h3>
 
@@ -220,7 +217,7 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Employment type */}
                     <div>
-                        <label htmlFor="employment-type" className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">
+                        <label htmlFor="employment-type" className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
                             Loại công việc
                         </label>
 
@@ -235,7 +232,7 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
 
                     {/* Work mode */}
                     <div>
-                        <label htmlFor="work-mode" className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">
+                        <label htmlFor="work-mode" className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
                             Hình thức làm việc
                         </label>
 
@@ -250,14 +247,14 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
 
                     {/* Headcount */}
                     <div>
-                        <label htmlFor="headcount" className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">
+                        <label htmlFor="headcount" className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
                             Số lượng cần tuyển
                         </label>
 
                         <div className="relative">
                             <input id="headcount" type="number" min={1} value={formData.headcount} onChange={e => { const value = Number(e.target.value); updateField('headcount', value > 0 ? value : 1); }} className="w-full p-3.5 pr-16 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none dark:text-white shadow-sm transition-all focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10" />
 
-                            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">
+                            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 dark:text-slate-400">
                                 người
                             </span>
                         </div>
@@ -266,7 +263,7 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
                     {/* Department (P3 group 3): an organisational label, only when the company has departments */}
                     {departments.length > 0 && (
                         <div>
-                            <label htmlFor="job-department" className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">
+                            <label htmlFor="job-department" className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
                                 Phòng ban
                             </label>
                             <select id="job-department" value={formData.department_id || ''} onChange={e => updateField('department_id', e.target.value || null)} className="w-full p-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none dark:text-white shadow-sm transition-all focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10">
@@ -278,8 +275,8 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
 
                     {/* Deadline */}
                     <div>
-                        <label htmlFor="job-deadline" className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">
-                            Hạn nộp hồ sơ <span className="text-rose-500">*</span>
+                        <label htmlFor="job-deadline" className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
+                            Hạn nộp hồ sơ <span className="text-rose-600 dark:text-rose-400">*</span>
                         </label>
 
                         <input id="job-deadline" type="date" required min={today} value={formData.deadline} onChange={e => updateField('deadline', e.target.value)} className="w-full p-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none dark:text-white shadow-sm transition-all focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10" />
@@ -291,18 +288,18 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
             <section className={`rounded-2xl border p-4 sm:p-5 transition-all ${formData.is_hot ? 'bg-orange-50 dark:bg-orange-500/10 border-orange-200 dark:border-orange-500/30' : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-700'}`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-start gap-3">
-                        <div className={`shrink-0 p-2 rounded-xl ${formData.is_hot ? 'bg-orange-100 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'}`}>
+                        <div className={`shrink-0 p-2 rounded-xl ${formData.is_hot ? 'bg-orange-100 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}`}>
                             <Flame className="w-5 h-5" />
                         </div>
 
                         <div>
                             <div className="flex items-center gap-2">
-                                <h3 className="text-sm font-bold text-slate-800 dark:text-white">
+                                <h3 className="text-sm font-semibold text-slate-800 dark:text-white">
                                     Đẩy tin HOT
                                 </h3>
 
                                 {!canSetHotJob && (
-                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-[9px] font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">
                                         <LockKeyhole className="w-2.5 h-2.5" />
                                         {unlockHotPlanName.replace('HR ', '')}
                                     </span>
@@ -310,12 +307,12 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
                             </div>
 
                             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                                Tăng x3 lượt tiếp cận ứng viên cho chiến dịch này.
+                                Tin có nhãn Hot và nằm trong mục việc làm nổi bật.
                             </p>
 
                             {!canSetHotJob && (
-                                <p className="text-[11px] text-slate-400 mt-1.5">
-                                    Tính năng này dành cho gói <span className="font-bold text-slate-500 dark:text-slate-300">{unlockHotPlanName.replace('HR ', '')}</span>.
+                                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                                    Tính năng này dành cho gói <span className="font-semibold text-slate-500 dark:text-slate-300">{unlockHotPlanName.replace('HR ', '')}</span>.
                                 </p>
                             )}
                         </div>
@@ -331,12 +328,12 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
             {/* AI hint */}
             <div className="flex items-start gap-2.5 px-1">
                 <div className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-primary-50 dark:bg-primary-500/10 flex items-center justify-center">
-                    <span className="text-[10px] text-primary-600 dark:text-primary-400">
+                    <span className="text-[11px] text-primary-600 dark:text-primary-400">
                         ✦
                     </span>
                 </div>
 
-                <p className="text-[11px] leading-relaxed text-slate-400">
+                <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                     <span className="font-semibold text-slate-500 dark:text-slate-300">
                         Gợi ý:
                     </span>{' '}

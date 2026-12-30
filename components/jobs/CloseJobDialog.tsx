@@ -76,7 +76,7 @@ export default function CloseJobDialog({ job, onClose, onClosed }: {
                 </button>
             </>}
         >
-            {!summary ? <div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-primary-600" /></div> : (
+            {!summary ? <div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></div> : (
                 <div className="space-y-4 text-sm">
                     <p>{t('contact.closing.effect')}</p>
                     {!!summary.headcount && <p className="text-text-muted">{t('contact.closing.hired', { hired: summary.hired, total: summary.headcount })}</p>}

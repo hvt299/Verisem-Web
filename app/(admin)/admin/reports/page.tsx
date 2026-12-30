@@ -82,18 +82,18 @@ export default function AdminReportsPage() {
 
     return (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight flex items-center gap-3">
-                    <Flag className="w-6 h-6 text-rose-500" /> Báo cáo vi phạm
+            <div>
+                <h1 className="text-2xl font-semibold tracking-tight text-text flex items-center gap-3">
+                    <Flag className="w-6 h-6 text-rose-600 dark:text-rose-400" /> Báo cáo vi phạm
                 </h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Báo cáo của người dùng về tin tuyển dụng, công ty và đánh giá công ty. Xử lý hoặc bác bỏ kèm ghi chú; có thể khóa tin hoặc ẩn đánh giá vi phạm.</p>
+                <p className="mt-1 text-sm text-text-muted">Báo cáo của người dùng về tin tuyển dụng, công ty và đánh giá công ty. Xử lý hoặc bác bỏ kèm ghi chú; có thể khóa tin hoặc ẩn đánh giá vi phạm.</p>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                 <div className="flex flex-wrap gap-2">
                     {STATUS_TABS.map(tab => (
                         <button key={tab.value} onClick={() => setStatus(tab.value)}
-                            className={`px-4 py-2 rounded-xl text-sm font-bold border transition-colors ${status === tab.value ? 'bg-primary-600 text-white border-primary-600' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-primary-300'}`}>
+                            className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-colors ${status === tab.value ? 'bg-primary-600 text-white border-primary-600' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-primary-300'}`}>
                             {tab.label}
                         </button>
                     ))}
@@ -109,13 +109,13 @@ export default function AdminReportsPage() {
 
             <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
                 {isLoading ? (
-                    <div className="py-16 flex justify-center"><Loader2 className="w-7 h-7 animate-spin text-primary-500" /></div>
+                    <div className="py-16 flex justify-center"><Loader2 className="w-7 h-7 animate-spin text-primary-500 dark:text-primary-400" /></div>
                 ) : reports.length === 0 ? (
-                    <div className="py-16 text-center text-sm text-slate-400">Không có báo cáo nào.</div>
+                    <div className="py-16 text-center text-sm text-slate-500 dark:text-slate-400">Không có báo cáo nào.</div>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
-                            <thead className="bg-slate-50 dark:bg-slate-800/50 text-left text-xs font-bold uppercase text-slate-500">
+                            <thead className="bg-slate-50 dark:bg-slate-800/50 text-left text-xs font-semibold text-slate-500 dark:text-slate-400">
                                 <tr>
                                     <th className="px-5 py-3">Đối tượng</th>
                                     <th className="px-5 py-3">Lý do</th>
@@ -132,24 +132,24 @@ export default function AdminReportsPage() {
                                         <tr key={r.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/30">
                                             <td className="px-5 py-4 max-w-xs">
                                                 <div className="flex items-center gap-2 min-w-0">
-                                                    {r.target_type === 'company' ? <Building2 className="w-4 h-4 shrink-0 text-slate-400" /> : r.target_type === 'review' ? <MessageSquareQuote className="w-4 h-4 shrink-0 text-slate-400" /> : <Briefcase className="w-4 h-4 shrink-0 text-slate-400" />}
-                                                    <span className="font-bold text-slate-800 dark:text-white truncate" title={r.target_title}>{r.target_title || '(Đã bị xóa)'}</span>
-                                                    {link && <Link href={link} target="_blank" className="shrink-0 text-slate-400 hover:text-primary-600"><ExternalLink className="w-3.5 h-3.5" /></Link>}
+                                                    {r.target_type === 'company' ? <Building2 className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" /> : r.target_type === 'review' ? <MessageSquareQuote className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" /> : <Briefcase className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />}
+                                                    <span className="font-semibold text-slate-800 dark:text-white truncate" title={r.target_title}>{r.target_title || '(Đã bị xóa)'}</span>
+                                                    {link && <Link href={link} target="_blank" className="shrink-0 text-slate-500 dark:text-slate-400 hover:text-primary-600"><ExternalLink className="w-3.5 h-3.5" /></Link>}
                                                 </div>
-                                                {r.target_suspended && <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-rose-600"><Lock className="w-3 h-3" /> {r.target_type === 'review' ? 'Đã ẩn' : 'Đã khóa'}</span>}
+                                                {r.target_suspended && <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-rose-600 dark:text-rose-400"><Lock className="w-3 h-3" /> {r.target_type === 'review' ? 'Đã ẩn' : 'Đã khóa'}</span>}
                                             </td>
                                             <td className="px-5 py-4 max-w-xs">
                                                 <p className="font-semibold text-slate-700 dark:text-slate-200">{r.reason}</p>
-                                                <p className="text-xs text-slate-500 line-clamp-2">{r.description}</p>
+                                                <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{r.description}</p>
                                             </td>
                                             <td className="px-5 py-4 text-slate-600 dark:text-slate-300">
                                                 <span className="block max-w-48 truncate" title={r.reporter_email}>{r.reporter_email}</span>
-                                                {!r.reporter_user_id && <span className="text-xs text-slate-400">Khách</span>}
+                                                {!r.reporter_user_id && <span className="text-xs text-slate-500 dark:text-slate-400">Khách</span>}
                                             </td>
-                                            <td className="px-5 py-4 text-slate-500 whitespace-nowrap">{formatDate(r.created_at)}</td>
-                                            <td className="px-5 py-4"><span className={`px-2.5 py-1 text-xs font-bold rounded-md whitespace-nowrap ${STATUS_BADGE[r.status]?.cls}`}>{STATUS_BADGE[r.status]?.label || r.status}</span></td>
+                                            <td className="px-5 py-4 text-slate-500 dark:text-slate-400 whitespace-nowrap">{formatDate(r.created_at)}</td>
+                                            <td className="px-5 py-4"><span className={`px-2.5 py-1 text-xs font-semibold rounded-md whitespace-nowrap ${STATUS_BADGE[r.status]?.cls}`}>{STATUS_BADGE[r.status]?.label || r.status}</span></td>
                                             <td className="px-5 py-4 text-right">
-                                                <button onClick={() => setSelected(r)} className="px-3 py-1.5 text-xs font-bold text-primary-600 border border-primary-200 dark:border-primary-800 rounded-lg hover:bg-primary-50 dark:hover:bg-primary-500/10 whitespace-nowrap">
+                                                <button onClick={() => setSelected(r)} className="px-3 py-1.5 text-xs font-semibold text-primary-600 dark:text-primary-400 border border-primary-200 dark:border-primary-800 rounded-lg hover:bg-primary-50 dark:hover:bg-primary-500/10 whitespace-nowrap">
                                                     {r.status === 'pending' ? 'Xử lý' : 'Xem'}
                                                 </button>
                                             </td>
@@ -206,20 +206,20 @@ function ReportDetailModal({ report, link, onClose, onDone }: {
 
     const row = (label: string, value?: React.ReactNode) => value ? (
         <div>
-            <p className="text-xs font-bold uppercase text-slate-400">{label}</p>
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</p>
             <div className="text-sm text-slate-700 dark:text-slate-200 mt-0.5 whitespace-pre-wrap break-words">{value}</div>
         </div>
     ) : null;
 
     return (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-90 flex items-center justify-center p-4" onClick={onClose}>
-            <div onClick={(e) => e.stopPropagation()} className="bg-white dark:bg-slate-800 rounded-3xl w-full max-w-xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 bg-slate-900/60 z-90 flex items-center justify-center p-4" onClick={onClose}>
+            <div onClick={(e) => e.stopPropagation()} className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col max-h-[90vh]">
                 <div className="p-6 border-b border-slate-100 dark:border-slate-700 flex items-start justify-between gap-3 shrink-0">
                     <div className="min-w-0">
-                        <h3 className="text-lg font-black text-slate-800 dark:text-white">{report.target_type === 'company' ? 'Báo cáo công ty' : report.target_type === 'review' ? 'Báo cáo đánh giá công ty' : 'Báo cáo tin tuyển dụng'}</h3>
-                        <p className="text-sm text-slate-500 mt-1 truncate">{report.target_title || '(Đã bị xóa)'}</p>
+                        <h3 className="text-lg font-bold text-slate-800 dark:text-white">{report.target_type === 'company' ? 'Báo cáo công ty' : report.target_type === 'review' ? 'Báo cáo đánh giá công ty' : 'Báo cáo tin tuyển dụng'}</h3>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 truncate">{report.target_title || '(Đã bị xóa)'}</p>
                     </div>
-                    <button onClick={onClose} className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400"><X className="w-4 h-4" /></button>
+                    <button onClick={onClose} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400"><X className="w-4 h-4" /></button>
                 </div>
 
                 <div className="p-6 space-y-4 overflow-y-auto custom-scrollbar">
@@ -227,15 +227,15 @@ function ReportDetailModal({ report, link, onClose, onDone }: {
                     {row('Lý do', report.reason)}
                     {row('Mô tả', report.description)}
                     {row('Người báo cáo', `${report.reporter_email}${report.reporter_user_id ? '' : ' (khách)'} · ${formatDate(report.created_at)}`)}
-                    {link && row('Đối tượng', <Link href={link} target="_blank" className="text-primary-600 hover:underline inline-flex items-center gap-1">Mở trang công khai <ExternalLink className="w-3.5 h-3.5" /></Link>)}
+                    {link && row('Đối tượng', <Link href={link} target="_blank" className="text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-1">Mở trang công khai <ExternalLink className="w-3.5 h-3.5" /></Link>)}
                     {report.target_type === 'company' && isPending && (
-                        <p className="text-xs text-slate-500">Cần tạm ngưng công ty? Thực hiện ở <Link href={ROUTES.ADMIN_COMPANIES} className="text-primary-600 hover:underline">Quản lý công ty</Link> rồi quay lại ghi chú.</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Cần tạm ngưng công ty? Thực hiện ở <Link href={ROUTES.ADMIN_COMPANIES} className="text-primary-600 dark:text-primary-400 hover:underline">Quản lý công ty</Link> rồi quay lại ghi chú.</p>
                     )}
 
                     {isPending ? (
                         <>
                             <label className="block">
-                                <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Ghi chú xử lý <span className="text-rose-500">*</span></span>
+                                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">Ghi chú xử lý <span className="text-rose-600 dark:text-rose-400">*</span></span>
                                 <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} maxLength={2000}
                                     className="w-full mt-1.5 p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-700 dark:text-white outline-none focus:border-primary-500 resize-none" />
                             </label>
@@ -263,10 +263,10 @@ function ReportDetailModal({ report, link, onClose, onDone }: {
 
                 {isPending && (
                     <div className="px-6 pb-6 pt-2 flex justify-end gap-2 shrink-0">
-                        <button onClick={() => submit('reject')} disabled={!!busy} className="px-4 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-2 disabled:opacity-60">
+                        <button onClick={() => submit('reject')} disabled={!!busy} className="px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-2 disabled:opacity-60">
                             {busy === 'reject' && <Loader2 className="w-4 h-4 animate-spin" />} Bác bỏ
                         </button>
-                        <button onClick={() => submit('resolve')} disabled={!!busy} className="px-4 py-2.5 text-sm font-bold text-white bg-primary-600 hover:bg-primary-700 rounded-xl flex items-center gap-2 disabled:opacity-60">
+                        <button onClick={() => submit('resolve')} disabled={!!busy} className="px-4 py-2.5 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl flex items-center gap-2 disabled:opacity-60">
                             {busy === 'resolve' && <Loader2 className="w-4 h-4 animate-spin" />} {suspendJob && canSuspend ? 'Khóa tin & xử lý' : hideReview && canHide ? 'Ẩn đánh giá & xử lý' : 'Đánh dấu đã xử lý'}
                         </button>
                     </div>

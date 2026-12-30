@@ -1,8 +1,9 @@
 'use client';
 
+import EmptyState from '@/components/ui/EmptyState';
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { Bookmark, Mail, Phone, Calendar, Search, ChevronLeft, ChevronRight, Trash2, Send, Lock, Sparkles, CheckCircle2, EyeOff, FileText } from 'lucide-react';
+import { Bookmark, Mail, Phone, Calendar, Search, ChevronLeft, ChevronRight, Trash2, Send, Lock, ScanSearch, CheckCircle2, EyeOff, FileText } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ROUTES } from '@/constants/routes';
 import { tr } from '@/lib/i18n-label';
@@ -91,25 +92,25 @@ export default function SavedProfilesPage() {
     const totalPages = Math.ceil(filtered.length / pageSize);
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="space-y-6 animate-in fade-in pb-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">{t('hr.saved_profiles.title')}</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t('hr.saved_profiles.subtitle')}</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-text">{t('hr.saved_profiles.title')}</h1>
+                    <p className="mt-1 text-sm text-text-muted">{t('hr.saved_profiles.subtitle')}</p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
-                    <div className="bg-slate-50 dark:bg-slate-800 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                        <Bookmark className="w-4 h-4 text-primary-500" />
+                    <div className="bg-slate-50 dark:bg-slate-800 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                        <Bookmark className="w-4 h-4 text-primary-500 dark:text-primary-400" />
                         <span className="text-primary-600 dark:text-primary-400">{profiles.length}</span> {t('hr.saved_profiles.count_unit')}
                     </div>
-                    <Link href={ROUTES.HR_TALENT_DISCOVERY} className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-bold">
-                        <Sparkles className="w-4 h-4" /> {t('hr.saved_profiles.discover')}
+                    <Link href={ROUTES.HR_TALENT_DISCOVERY} className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-semibold">
+                        <ScanSearch className="w-4 h-4" /> {t('hr.saved_profiles.discover')}
                     </Link>
                 </div>
             </div>
 
             <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-5 h-5" />
                 <input
                     type="text"
                     placeholder={t('hr.saved_profiles.search')}
@@ -127,23 +128,23 @@ export default function SavedProfilesPage() {
                             <div key={profile.id} className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col hover:shadow-md transition-all group h-full">
                                 <div className="flex items-start justify-between mb-4">
                                     <div className="flex items-center gap-3 min-w-0">
-                                        <div className="w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center font-black text-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 border border-primary-100 dark:border-primary-800">
+                                        <div className="w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center font-bold text-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 border border-primary-100 dark:border-primary-800">
                                             {name.charAt(0).toUpperCase()}
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <h4 className="font-bold text-slate-900 dark:text-white text-base truncate flex items-center gap-1.5" title={name}>
+                                            <h4 className="font-semibold text-slate-900 dark:text-white text-base truncate flex items-center gap-1.5" title={name}>
                                                 <span className="truncate">{name}</span>
-                                                {profile.has_pro_badge && <span title={t('hr.saved_profiles.pro_title')} className="shrink-0 px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 text-[10px] font-black tracking-wider">PRO</span>}
+                                                {profile.has_pro_badge && <span title={t('hr.saved_profiles.pro_title')} className="shrink-0 px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 text-[11px] font-bold">PRO</span>}
                                             </h4>
-                                            <p className="text-xs text-slate-500 truncate">{profile.headline || t('hr.saved_profiles.candidate')}</p>
-                                            <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mt-1">
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{profile.headline || t('hr.saved_profiles.candidate')}</p>
+                                            <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">
                                                 <Calendar className="w-3.5 h-3.5" /> {t('hr.saved_profiles.saved_on', { date: profile.created_at ? new Date(profile.created_at).toLocaleDateString(dateLocale) : 'N/A' })}
                                             </div>
                                         </div>
                                     </div>
                                     <button
                                         onClick={() => handleUnsave(profile.applicant_user_id)}
-                                        className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-xl transition-colors shrink-0 -mt-1 -mr-1"
+                                        className="p-2 text-slate-500 dark:text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-xl transition-colors shrink-0 -mt-1 -mr-1"
                                         title={t('hr.saved_profiles.unsave')}
                                     >
                                         <Trash2 className="w-5 h-5" />
@@ -154,15 +155,15 @@ export default function SavedProfilesPage() {
                                 <div className="flex flex-col gap-1.5 mb-4 px-1 text-sm text-slate-600 dark:text-slate-400">
                                     {profile.has_applied || profile.contact_allowed ? (
                                         <>
-                                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600"><CheckCircle2 className="w-3.5 h-3.5" /> {t(profile.has_applied ? 'hr.saved_profiles.has_applied' : 'contact.hunted.agreed')}</span>
-                                            {profile.email && <span className="flex items-center gap-2 truncate" title={profile.email}><Mail className="w-4 h-4 shrink-0 text-slate-400" /> <span className="truncate">{profile.email}</span></span>}
-                                            {profile.phone && <span className="flex items-center gap-2"><Phone className="w-4 h-4 shrink-0 text-slate-400" /> {profile.phone}</span>}
+                                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="w-3.5 h-3.5" /> {t(profile.has_applied ? 'hr.saved_profiles.has_applied' : 'contact.hunted.agreed')}</span>
+                                            {profile.email && <span className="flex items-center gap-2 truncate" title={profile.email}><Mail className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" /> <span className="truncate">{profile.email}</span></span>}
+                                            {profile.phone && <span className="flex items-center gap-2"><Phone className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" /> {profile.phone}</span>}
                                         </>
                                     ) : (
-                                        <span className="flex items-center gap-2 text-xs text-slate-400"><Lock className="w-3.5 h-3.5" /> {t('hr.saved_profiles.contact_locked')}</span>
+                                        <span className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400"><Lock className="w-3.5 h-3.5" /> {t('hr.saved_profiles.contact_locked')}</span>
                                     )}
                                     {profile.shared_cv?.file_url && (
-                                        <a href={profile.shared_cv.file_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-primary-600 hover:underline"><FileText className="w-4 h-4 shrink-0" /> {t('contact.hunted.open_cv')}</a>
+                                        <a href={profile.shared_cv.file_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:underline"><FileText className="w-4 h-4 shrink-0" /> {t('contact.hunted.open_cv')}</a>
                                     )}
                                     {profile.match && (
                                         <div className="space-y-1 text-xs">
@@ -172,7 +173,7 @@ export default function SavedProfilesPage() {
                                         </div>
                                     )}
                                     {!profile.is_searchable && (
-                                        <span className="flex items-center gap-2 text-xs text-amber-600"><EyeOff className="w-3.5 h-3.5" /> {t('hr.saved_profiles.not_searchable')}</span>
+                                        <span className="flex items-center gap-2 text-xs text-amber-600 dark:text-amber-400"><EyeOff className="w-3.5 h-3.5" /> {t('hr.saved_profiles.not_searchable')}</span>
                                     )}
                                     <span className="text-xs">{t('hr.saved_profiles.expected_salary')} <b>{formatSalary(t, profile.expected_salary_min, profile.expected_salary_max)}</b></span>
                                 </div>
@@ -181,11 +182,11 @@ export default function SavedProfilesPage() {
                                     {profile.invitations.length > 0 ? (
                                         <div className="space-y-1">
                                             {profile.invitations.map(inv => (
-                                                <div key={inv.job_id} className="text-xs text-slate-500">
+                                                <div key={inv.job_id} className="text-xs text-slate-500 dark:text-slate-400">
                                                 <div className="flex items-center gap-2">
-                                                    <Send className="w-3.5 h-3.5 text-primary-500 shrink-0" />
+                                                    <Send className="w-3.5 h-3.5 text-primary-500 dark:text-primary-400 shrink-0" />
                                                     <span className="truncate">{t('hr.saved_profiles.invited', { job: inv.job_title || t('hr.saved_profiles.campaign') })}</span>
-                                                    <span className="text-slate-400 shrink-0">{new Date(inv.invited_at).toLocaleDateString(dateLocale)}</span>
+                                                    <span className="text-slate-500 dark:text-slate-400 shrink-0">{new Date(inv.invited_at).toLocaleDateString(dateLocale)}</span>
                                                 </div>
                                                 <p className="pl-5.5 font-semibold text-text">{t(`contact.hunted.${inv.response?.status || 'no_answer'}`)}</p>
                                                 {inv.message && <p className="wrap-break-word pl-5.5">{t('contact.hunted.message', { text: inv.message })}</p>}
@@ -193,7 +194,7 @@ export default function SavedProfilesPage() {
                                             ))}
                                         </div>
                                     ) : (
-                                        <p className="italic text-slate-400 text-sm">{t('hr.saved_profiles.not_invited')}</p>
+                                        <p className="italic text-slate-500 dark:text-slate-400 text-sm">{t('hr.saved_profiles.not_invited')}</p>
                                     )}
                                     <div className="mt-3 flex flex-wrap gap-2">
                                     {profile.is_searchable && (
@@ -211,9 +212,7 @@ export default function SavedProfilesPage() {
                     })}
                 </div>
             ) : (
-                <div className="text-center py-16 text-slate-400 text-sm font-medium">
-                    {profiles.length === 0 ? t('hr.saved_profiles.empty') : t('hr.saved_profiles.no_match')}
-                </div>
+                <EmptyState art="people" title={profiles.length === 0 ? t('hr.saved_profiles.empty') : t('hr.saved_profiles.no_match')} />
             )}
 
             {inviting && (
@@ -228,14 +227,14 @@ export default function SavedProfilesPage() {
 
             {totalPages > 1 && (
                 <div className="flex items-center justify-between pt-8 border-t border-slate-200 dark:border-slate-800 mt-8">
-                    <p className="text-sm font-medium text-slate-500">
+                    <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                         {t('hr.saved_profiles.range', { from: (currentPage - 1) * pageSize + 1, to: Math.min(currentPage * pageSize, filtered.length), total: filtered.length })}
                     </p>
                     <div className="flex items-center gap-2">
-                        <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
+                        <button aria-label={t('common.a11y.prev')} onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
                             <ChevronLeft className="w-5 h-5" />
                         </button>
-                        <button onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
+                        <button aria-label={t('common.a11y.next')} onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
                             <ChevronRight className="w-5 h-5" />
                         </button>
                     </div>

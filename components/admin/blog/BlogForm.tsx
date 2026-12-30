@@ -46,8 +46,8 @@ const EMPTY_VALUES: BlogFormValues = {
     tags: [],
     key_takeaways: [],
     target_audience: 'all',
-    author_name: 'Ban Biên Tập',
-    author_role: 'Ban Biên Tập Verisem',
+    author_name: 'Ban biên tập',
+    author_role: 'Ban biên tập Verisem',
     author_avatar: '',
     author_bio: '',
     is_featured: false,
@@ -61,7 +61,7 @@ export const toBlogFormValues = (blog: any): BlogFormValues => ({
 });
 
 const inputCls = 'w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 text-sm font-medium dark:text-white';
-const labelCls = 'text-sm font-bold text-slate-700 dark:text-slate-300';
+const labelCls = 'text-sm font-semibold text-slate-700 dark:text-slate-300';
 const cardCls = 'bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-5';
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
@@ -104,19 +104,19 @@ function ImageUploadField({ label, value, onChange, required, aspect = 'aspect-v
 
     return (
         <div className="space-y-2">
-            <label className={labelCls}>{label}{required && <span className="text-error-500"> *</span>}</label>
+            <label className={labelCls}>{label}{required && <span className="text-error-500 dark:text-error-400"> *</span>}</label>
             <div className={`relative ${aspect} w-full rounded-2xl overflow-hidden border-2 border-dashed border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50`}>
                 {value ? (
                     <>
                         <img src={value} alt="" className="w-full h-full object-cover" />
-                        <button type="button" onClick={() => onChange('')} className="absolute top-2 right-2 p-1.5 bg-slate-900/60 hover:bg-slate-900/80 text-white rounded-full transition-colors" title="Xóa ảnh">
+                        <button type="button" onClick={() => onChange('')} className="absolute top-2 right-2 p-1.5 bg-slate-900/60 hover:bg-slate-900 text-white rounded-lg transition-colors" title="Xóa ảnh">
                             <X className="w-4 h-4" />
                         </button>
                     </>
                 ) : (
-                    <button type="button" onClick={() => inputRef.current?.click()} disabled={isUploading} className="w-full h-full flex flex-col items-center justify-center gap-2 text-slate-400 hover:text-primary-500 transition-colors">
+                    <button type="button" onClick={() => inputRef.current?.click()} disabled={isUploading} className="w-full h-full flex flex-col items-center justify-center gap-2 text-slate-500 dark:text-slate-400 hover:text-primary-500 transition-colors">
                         {isUploading ? <Loader2 className="w-6 h-6 animate-spin" /> : <UploadCloud className="w-6 h-6" />}
-                        <span className="text-xs font-bold">{isUploading ? 'Đang tải lên...' : 'Bấm để tải ảnh (tối đa 5MB)'}</span>
+                        <span className="text-xs font-semibold">{isUploading ? 'Đang tải lên...' : 'Bấm để tải ảnh (tối đa 5MB)'}</span>
                     </button>
                 )}
             </div>
@@ -180,15 +180,15 @@ export default function BlogForm({ initialValues, isSubmitting, submitLabel, onS
             <div className="lg:col-span-2 space-y-6">
                 <div className={cardCls}>
                     <div className="space-y-2">
-                        <label className={labelCls}>Tiêu đề <span className="text-error-500">*</span></label>
-                        <input type="text" value={values.title} onChange={(e) => set('title', e.target.value)} className={`${inputCls} text-base font-bold`} placeholder="VD: 10 câu hỏi phỏng vấn thường gặp và cách trả lời" />
+                        <label className={labelCls}>Tiêu đề <span className="text-error-500 dark:text-error-400">*</span></label>
+                        <input type="text" value={values.title} onChange={(e) => set('title', e.target.value)} className={`${inputCls} text-base font-semibold`} placeholder="VD: 10 câu hỏi phỏng vấn thường gặp và cách trả lời" />
                     </div>
                     <div className="space-y-2">
                         <label className={labelCls}>Tóm tắt</label>
                         <textarea value={values.summary} onChange={(e) => set('summary', e.target.value)} className={`${inputCls} min-h-20`} placeholder="Đoạn mô tả ngắn hiển thị ở danh sách bài viết và khi chia sẻ" />
                     </div>
                     <div className="space-y-2">
-                        <label className={labelCls}>Nội dung <span className="text-error-500">*</span></label>
+                        <label className={labelCls}>Nội dung <span className="text-error-500 dark:text-error-400">*</span></label>
                         <RichTextEditor value={values.content_html} onChange={(val) => set('content_html', val)} placeholder="Viết nội dung bài viết..." />
                     </div>
                     <div className="space-y-2">
@@ -203,7 +203,7 @@ export default function BlogForm({ initialValues, isSubmitting, submitLabel, onS
                 </div>
 
                 <div className={cardCls}>
-                    <h3 className="text-base font-black text-slate-800 dark:text-white">Hình ảnh</h3>
+                    <h3 className="text-base font-bold text-slate-800 dark:text-white">Hình ảnh</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <ImageUploadField label="Ảnh bìa (thumbnail)" required value={values.thumbnail_url} onChange={(url) => set('thumbnail_url', url)} />
                         <ImageUploadField label="Ảnh banner đầu bài" value={values.banner_url} onChange={(url) => set('banner_url', url)} />
@@ -214,14 +214,14 @@ export default function BlogForm({ initialValues, isSubmitting, submitLabel, onS
                             {values.gallery_images.map((url, idx) => (
                                 <div key={url + idx} className="relative aspect-square rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
                                     <img src={url} alt="" className="w-full h-full object-cover" />
-                                    <button type="button" onClick={() => set('gallery_images', values.gallery_images.filter((_, i) => i !== idx))} className="absolute top-1 right-1 p-1 bg-slate-900/60 hover:bg-slate-900/80 text-white rounded-full">
+                                    <button type="button" onClick={() => set('gallery_images', values.gallery_images.filter((_, i) => i !== idx))} className="absolute top-1 right-1 p-1 bg-slate-900/60 hover:bg-slate-900 text-white rounded-lg">
                                         <X className="w-3.5 h-3.5" />
                                     </button>
                                 </div>
                             ))}
-                            <button type="button" onClick={() => galleryInputRef.current?.click()} disabled={isUploadingGallery} className="aspect-square rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary-500 transition-colors">
+                            <button type="button" onClick={() => galleryInputRef.current?.click()} disabled={isUploadingGallery} className="aspect-square rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 hover:text-primary-500 transition-colors">
                                 {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <ImagePlus className="w-5 h-5" />}
-                                <span className="text-[11px] font-bold">Thêm ảnh</span>
+                                <span className="text-[11px] font-semibold">Thêm ảnh</span>
                             </button>
                         </div>
                         <input ref={galleryInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple className="hidden" onChange={(e) => handleGalleryFiles(e.target.files)} />
@@ -232,29 +232,29 @@ export default function BlogForm({ initialValues, isSubmitting, submitLabel, onS
             {/* CỘT PHẢI: XUẤT BẢN & PHÂN LOẠI */}
             <div className="space-y-6 lg:sticky lg:top-6">
                 <div className={cardCls}>
-                    <h3 className="text-base font-black text-slate-800 dark:text-white">Xuất bản</h3>
+                    <h3 className="text-base font-bold text-slate-800 dark:text-white">Xuất bản</h3>
                     <label className="flex items-center justify-between gap-3 cursor-pointer">
-                        <span className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300"><Star className="w-4 h-4 text-amber-500" /> Bài tiêu điểm (ghim)</span>
+                        <span className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300"><Star className="w-4 h-4 text-amber-500 dark:text-amber-400" /> Bài tiêu điểm (ghim)</span>
                         <input type="checkbox" checked={values.is_featured} onChange={(e) => set('is_featured', e.target.checked)} className="w-4 h-4 accent-primary-600" />
                     </label>
                     <label className="flex items-center justify-between gap-3 cursor-pointer">
-                        <span className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300"><Flame className="w-4 h-4 text-rose-500" /> Bài thịnh hành</span>
+                        <span className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300"><Flame className="w-4 h-4 text-rose-600 dark:text-rose-400" /> Bài thịnh hành</span>
                         <input type="checkbox" checked={values.is_hot} onChange={(e) => set('is_hot', e.target.checked)} className="w-4 h-4 accent-primary-600" />
                     </label>
                     <div className="grid grid-cols-2 gap-3 pt-2">
-                        <button type="button" onClick={() => handleSubmit(false)} disabled={isSubmitting} className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 disabled:opacity-50 transition-colors">
+                        <button type="button" onClick={() => handleSubmit(false)} disabled={isSubmitting} className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 disabled:opacity-50 transition-colors">
                             <Save className="w-4 h-4" /> Lưu nháp
                         </button>
-                        <button type="button" onClick={() => handleSubmit(true)} disabled={isSubmitting} className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 transition-colors">
+                        <button type="button" onClick={() => handleSubmit(true)} disabled={isSubmitting} className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 transition-colors">
                             {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} {submitLabel}
                         </button>
                     </div>
                 </div>
 
                 <div className={cardCls}>
-                    <h3 className="text-base font-black text-slate-800 dark:text-white">Phân loại</h3>
+                    <h3 className="text-base font-bold text-slate-800 dark:text-white">Phân loại</h3>
                     <div className="space-y-2">
-                        <label className={labelCls}>Danh mục <span className="text-error-500">*</span></label>
+                        <label className={labelCls}>Danh mục <span className="text-error-500 dark:text-error-400">*</span></label>
                         <select value={values.category} onChange={(e) => set('category', e.target.value as BlogCategory)} className={inputCls}>
                             {Object.entries(BLOG_CATEGORY_LABELS).map(([value, label]) => (
                                 <option key={value} value={value}>{label}</option>
@@ -273,7 +273,7 @@ export default function BlogForm({ initialValues, isSubmitting, submitLabel, onS
                         <label className={labelCls}>Tag</label>
                         <div className="flex flex-wrap gap-2">
                             {values.tags.map((tag) => (
-                                <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 text-xs font-bold">
+                                <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 text-xs font-semibold">
                                     #{tag}
                                     <button type="button" onClick={() => set('tags', values.tags.filter((t) => t !== tag))}><X className="w-3 h-3" /></button>
                                 </span>
@@ -297,7 +297,7 @@ export default function BlogForm({ initialValues, isSubmitting, submitLabel, onS
                 </div>
 
                 <div className={cardCls}>
-                    <h3 className="text-base font-black text-slate-800 dark:text-white">Tác giả</h3>
+                    <h3 className="text-base font-bold text-slate-800 dark:text-white">Tác giả</h3>
                     <ImageUploadField label="Ảnh đại diện" aspect="aspect-square max-w-28" value={values.author_avatar} onChange={(url) => set('author_avatar', url)} />
                     <div className="space-y-2">
                         <label className={labelCls}>Tên tác giả</label>

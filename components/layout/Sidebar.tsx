@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarClock, MailOpen, Receipt, LayoutDashboard, Briefcase, Users, FolderOpen, FileText, ClipboardCheck, Home, BarChart2, Settings, HelpCircle, ChevronLeft, ChevronRight, Hexagon, X, Building2, ShieldCheck, ArrowRightLeft, MessageSquare, Sliders, CreditCard, Star, Map, History, FileSignature, Bookmark, Heart, Mail, Send, Newspaper, Search, Flag } from "lucide-react";
+import { CalendarClock, MailOpen, Receipt, LayoutDashboard, Briefcase, Users, FolderOpen, FileText, ClipboardCheck, Home, BarChart2, Settings, HelpCircle, ChevronLeft, ChevronRight, X, Building2, ShieldCheck, ArrowRightLeft, MessageSquare, Sliders, CreditCard, Star, Map, History, FileSignature, Bookmark, Heart, Newspaper, Search, Flag } from 'lucide-react';
 import { useState } from "react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useHRViewStore } from "@/store/useHRViewStore";
@@ -11,6 +11,7 @@ import { cn } from "@/utils/utils";
 import { getTierBadgeConfig } from "@/utils/tier-colors";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from '@/store/useLanguageStore';
+import BrandLogo from '@/components/ui/BrandLogo';
 
 type MenuItem = {
     name: string;
@@ -88,7 +89,7 @@ export default function Sidebar({
     const hrAdvancedMenu: MenuItem[] = viewMode === 'OWNER'
         ? [
             {
-                name: "Phân tích & Báo cáo",
+                name: "Phân tích & báo cáo",
                 icon: BarChart2,
                 href: ROUTES.HR_ANALYTICS,
                 requiredTierLevel: 2
@@ -217,11 +218,6 @@ export default function Sidebar({
                     ? "bg-warning-50 dark:bg-warning-500/10 text-warning-600 dark:text-warning-500"
                     : "bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400";
 
-            const indicatorClass =
-                tierLevel === 3
-                    ? "bg-warning-500"
-                    : "bg-primary-600";
-
             const iconActiveClass =
                 tierLevel === 3
                     ? "text-warning-600 dark:text-warning-500"
@@ -233,14 +229,10 @@ export default function Sidebar({
                     href={item.href}
                     onClick={() => setIsMobileOpen(false)}
                     title={!showText ? item.name : undefined}
-                    className={cn("group relative flex items-center gap-3 overflow-hidden rounded-xl text-sm font-medium transition-all duration-200", !showText ? "justify-center p-3" : "px-4 py-3", isActive ? activeBgClass : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-200")}
+                    className={cn("group relative flex items-center gap-3 rounded-lg text-sm transition-colors", !showText ? "justify-center p-2.5" : "px-3 py-2.5", isActive ? "font-semibold" : "font-medium", isActive ? activeBgClass : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-200")}
                 >
-                    {isActive && (
-                        <div className={`absolute bottom-0 left-0 top-0 w-1 rounded-r-full ${indicatorClass}`} />
-                    )}
-
                     <item.icon
-                        className={cn("h-5 w-5 shrink-0 transition-all duration-200", isActive ? iconActiveClass : "text-slate-500 group-hover:scale-105 group-hover:text-slate-700 dark:group-hover:text-slate-300")}
+                        className={cn("h-4.5 w-4.5 shrink-0 transition-colors", isActive ? iconActiveClass : "text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300")}
                     />
 
                     {showText && (
@@ -251,7 +243,7 @@ export default function Sidebar({
 
                     {showText && item.badge && (
                         <span
-                            className={cn("rounded-full border px-2 py-0.5 text-[10px] font-bold shadow-sm", tierConfig.bg, tierConfig.text, tierConfig.border)}
+                            className={cn("rounded-md border px-2 py-0.5 text-[11px] font-semibold shadow-sm", tierConfig.bg, tierConfig.text, tierConfig.border)}
                         >
                             {item.badge}
                         </span>
@@ -265,16 +257,16 @@ export default function Sidebar({
         <>
             {isMobileOpen && (
                 <div
-                    className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm transition-opacity dark:bg-slate-950/50 md:hidden"
+                    className="fixed inset-0 z-40 bg-slate-900/40 transition-opacity dark:bg-slate-950/50 md:hidden"
                     onClick={() => setIsMobileOpen(false)}
                 />
             )}
 
             <aside
-                className={cn("fixed left-0 top-0 z-50 flex h-full shrink-0 flex-col border-r border-slate-200 bg-white shadow-[8px_0_30px_-20px_rgba(37,99,235,0.35)] transition-all duration-300 dark:border-slate-800 dark:bg-slate-900 dark:shadow-[8px_0_30px_-20px_rgba(37,99,235,0.28)] md:relative", isCollapsed ? "w-20" : "w-64", isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0")}
+                className={cn("fixed left-0 top-0 z-50 flex h-full shrink-0 flex-col border-r transition-[width,transform] duration-300 md:relative", isAdmin ? "dark border-slate-800 bg-slate-900" : "border-border bg-surface", isCollapsed ? "w-20" : "w-64", isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0")}
             >
                 <div
-                    className="flex h-20 shrink-0 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800/80"
+                    className="flex h-16 shrink-0 items-center justify-between border-b border-border px-5"
                 >
                     <Link
                         href={
@@ -284,34 +276,10 @@ export default function Sidebar({
                                     ? ROUTES.APPLICANT_DASHBOARD
                                     : ROUTES.HR_DASHBOARD
                         }
-                        className="group relative z-50 flex items-center gap-2"
+                        className="flex items-center rounded-md"
+                        aria-label="Verisem"
                     >
-                        {/* Logo Mark */}
-                        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center">
-                            {/* Ambient glow */}
-                            <div className="absolute inset-0 rounded-xl bg-primary-500/20 blur-md transition-all duration-500 group-hover:bg-primary-500/35 group-hover:blur-lg" />
-
-                            {/* Main mark */}
-                            <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-primary-600 to-primary-800 shadow-md shadow-primary-500/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl group-hover:shadow-primary-600/30">
-                                {/* Subtle light sweep */}
-                                <span className="absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-all duration-700 group-hover:left-[130%]" />
-
-                                {/* Hexagon */}
-                                <Hexagon
-                                    className="relative z-10 h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110"
-                                    fill="currentColor"
-                                />
-                            </div>
-                        </div>
-
-                        {(!isCollapsed || isMobileOpen) && (
-                            <span className="whitespace-nowrap text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                                VERI
-                                <span className="text-primary-600 transition-colors duration-300 group-hover:text-primary-500 dark:text-primary-400 dark:group-hover:text-primary-300">
-                                    SEM
-                                </span>
-                            </span>
-                        )}
+                        <BrandLogo markOnly={isCollapsed && !isMobileOpen} />
                     </Link>
 
                     <button
@@ -324,7 +292,7 @@ export default function Sidebar({
 
                 <button
                     onClick={() => setIsCollapsed(!isCollapsed)}
-                    className="absolute -right-3 top-6 z-50 hidden h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-white shadow-lg shadow-primary-500/30 transition-all duration-200 hover:scale-110 hover:bg-primary-500 md:flex"
+                    className="absolute -right-3 top-5 z-50 hidden h-6 w-6 items-center justify-center rounded-full border border-border bg-surface text-text-muted transition-colors hover:border-border-hover hover:text-text md:flex"
                     aria-label={isCollapsed ? t('common.sidebar.expand') : t('common.sidebar.collapse')}
                 >
                     {isCollapsed
@@ -333,25 +301,25 @@ export default function Sidebar({
                     }
                 </button>
 
-                <nav className="scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-800 flex-1 overflow-x-hidden overflow-y-auto px-3 py-6">
+                <nav className="scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-800 flex-1 overflow-x-hidden overflow-y-auto px-3 py-5">
                     {isHrOwner && (
-                        <div className="mb-6 px-2">
+                        <div className="mb-5">
                             {(!isCollapsed || isMobileOpen) ? (
-                                <div className="relative flex items-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-1 shadow-inner dark:border-slate-700/70 dark:bg-slate-800/80">
+                                <div className="relative flex items-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-700/70 dark:bg-slate-800/80">
                                     <div
                                         className={cn("absolute inset-y-1 w-[calc(50%-4px)] rounded-lg bg-white shadow-sm transition-all duration-300 ease-out dark:bg-slate-700", viewMode === 'OWNER' ? "left-1" : "left-[calc(50%+1px)]")}
                                     />
 
                                     <button
                                         onClick={() => setHrViewMode('OWNER')}
-                                        className={cn("relative z-10 flex-1 rounded-lg py-1.5 text-xs font-bold transition-colors duration-200", viewMode === 'OWNER' ? "text-primary-600 dark:text-primary-400" : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200")}
+                                        className={cn("relative z-10 flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors duration-200", viewMode === 'OWNER' ? "text-primary-600 dark:text-primary-400" : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200")}
                                     >
                                         Quản lý
                                     </button>
 
                                     <button
                                         onClick={() => setHrViewMode('MEMBER')}
-                                        className={cn("relative z-10 flex-1 rounded-lg py-1.5 text-xs font-bold transition-colors duration-200", viewMode === 'MEMBER' ? "text-primary-600 dark:text-primary-400" : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200")}
+                                        className={cn("relative z-10 flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors duration-200", viewMode === 'MEMBER' ? "text-primary-600 dark:text-primary-400" : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200")}
                                     >
                                         Tuyển dụng
                                     </button>
@@ -360,31 +328,31 @@ export default function Sidebar({
                                 <button
                                     onClick={handleToggleView}
                                     title={viewMode === 'OWNER' ? "Đổi sang: Tuyển dụng" : "Đổi sang: Quản lý"}
-                                    className="flex w-full items-center justify-center rounded-xl border border-slate-200 bg-slate-100 p-3 text-primary-600 shadow-inner transition-all duration-200 hover:bg-slate-200 hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:text-primary-400 dark:hover:bg-slate-700"
+                                    className="flex w-full items-center justify-center rounded-xl border border-slate-200 bg-slate-100 p-3 text-primary-600 transition-all duration-200 hover:bg-slate-200 hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:text-primary-400 dark:hover:bg-slate-700"
                                 >
-                                    <ArrowRightLeft className="h-5 w-5 transition-transform duration-300 hover:rotate-180" />
+                                    <ArrowRightLeft className="h-5 w-5 transition-transform duration-300" />
                                 </button>
                             )}
                         </div>
                     )}
                     {isAdmin && (
-                        <div className="mb-6 px-2">
+                        <div className="mb-5">
                             {(!isCollapsed || isMobileOpen) ? (
-                                <div className="relative flex items-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-1 shadow-inner dark:border-slate-700/70 dark:bg-slate-800/80">
+                                <div className="relative flex items-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-700/70 dark:bg-slate-800/80">
                                     <div
                                         className={cn("absolute inset-y-1 w-[calc(50%-4px)] rounded-lg bg-white shadow-sm transition-all duration-300 ease-out dark:bg-slate-700", adminMenuGroup === 'MANAGEMENT' ? "left-1" : "left-[calc(50%+1px)]")}
                                     />
 
                                     <button
                                         onClick={() => setAdminMenuGroup('MANAGEMENT')}
-                                        className={cn("relative z-10 flex-1 rounded-lg py-1.5 text-xs font-bold transition-colors duration-200", adminMenuGroup === 'MANAGEMENT' ? "text-primary-600 dark:text-primary-400" : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200")}
+                                        className={cn("relative z-10 flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors duration-200", adminMenuGroup === 'MANAGEMENT' ? "text-primary-600 dark:text-primary-400" : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200")}
                                     >
                                         Quản lý
                                     </button>
 
                                     <button
                                         onClick={() => setAdminMenuGroup('SYSTEM')}
-                                        className={cn("relative z-10 flex-1 rounded-lg py-1.5 text-xs font-bold transition-colors duration-200", adminMenuGroup === 'SYSTEM' ? "text-primary-600 dark:text-primary-400" : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200")}
+                                        className={cn("relative z-10 flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors duration-200", adminMenuGroup === 'SYSTEM' ? "text-primary-600 dark:text-primary-400" : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200")}
                                     >
                                         Hệ thống
                                     </button>
@@ -393,9 +361,9 @@ export default function Sidebar({
                                 <button
                                     onClick={() => setAdminMenuGroup(prev => prev === 'MANAGEMENT' ? 'SYSTEM' : 'MANAGEMENT')}
                                     title={adminMenuGroup === 'MANAGEMENT' ? "Đổi sang: Hệ thống" : "Đổi sang: Quản lý"}
-                                    className="flex w-full items-center justify-center rounded-xl border border-slate-200 bg-slate-100 p-3 text-primary-600 shadow-inner transition-all duration-200 hover:bg-slate-200 hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:text-primary-400 dark:hover:bg-slate-700"
+                                    className="flex w-full items-center justify-center rounded-xl border border-slate-200 bg-slate-100 p-3 text-primary-600 transition-all duration-200 hover:bg-slate-200 hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:text-primary-400 dark:hover:bg-slate-700"
                                 >
-                                    <ArrowRightLeft className="h-5 w-5 transition-transform duration-300 hover:rotate-180" />
+                                    <ArrowRightLeft className="h-5 w-5 transition-transform duration-300" />
                                 </button>
                             )}
                         </div>
@@ -403,7 +371,7 @@ export default function Sidebar({
 
                     <div className="mb-2 px-3">
                         {(!isCollapsed || isMobileOpen) && (
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-500">
+                            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                                 {isAdmin
                                     ? t('common.sidebar.workspace.admin')
                                     : role === UserRole.APPLICANT
@@ -415,28 +383,28 @@ export default function Sidebar({
                         )}
                     </div>
 
-                    <div className="space-y-1.5">
+                    <div className="space-y-0.5">
                         {renderMenuBlock(mainMenuItems)}
                     </div>
 
                     {advancedMenuItems.length > 0 && (
                         <div className="mb-2 mt-6">
                             {(!isCollapsed || isMobileOpen) ? (
-                                <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-500">
+                                <p className="px-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                                     Tính năng nâng cao
                                 </p>
                             ) : (
                                 <div className="my-4 h-px w-full bg-slate-200 dark:bg-slate-700/50" />
                             )}
 
-                            <div className="mt-2 space-y-1.5">
+                            <div className="mt-2 space-y-0.5">
                                 {renderMenuBlock(advancedMenuItems)}
                             </div>
                         </div>
                     )}
                 </nav>
 
-                <div className="shrink-0 space-y-1.5 border-t border-slate-200 px-3 py-4 dark:border-slate-800/50">
+                <div className="shrink-0 space-y-0.5 border-t border-border px-3 py-3">
                     {bottomItems.map((item) => {
                         const isActive = pathname === item.href;
                         const showText = !isCollapsed || isMobileOpen;
@@ -447,10 +415,10 @@ export default function Sidebar({
                                 href={item.href}
                                 onClick={() => setIsMobileOpen(false)}
                                 title={!showText ? item.name : undefined}
-                                className={cn("group flex items-center gap-3 overflow-hidden rounded-xl text-sm font-medium transition-all duration-200", !showText ? "justify-center p-3" : "px-4 py-3", isActive ? "bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-200")}
+                                className={cn("group flex items-center gap-3 rounded-lg text-sm font-medium transition-colors", !showText ? "justify-center p-2.5" : "px-3 py-2.5", isActive ? "bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-200")}
                             >
                                 <item.icon
-                                    className={cn("h-5 w-5 shrink-0 transition-all duration-200", isActive ? "text-primary-600 dark:text-primary-400" : "text-slate-500 group-hover:scale-105 group-hover:text-slate-700 dark:group-hover:text-slate-300")}
+                                    className={cn("h-4.5 w-4.5 shrink-0 transition-colors", isActive ? "text-primary-600 dark:text-primary-400" : "text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300")}
                                 />
 
                                 {showText && (

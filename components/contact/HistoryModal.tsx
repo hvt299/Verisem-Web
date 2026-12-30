@@ -26,7 +26,7 @@ export default function HistoryModal({ applicationId, name, onClose }: { applica
 
     return (
         <Dialog title={t('contact.history.title')} subtitle={name} onClose={onClose}>
-            {!data ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600" /></div> : (
+            {!data ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></div> : (
                 <ol className="space-y-4 border-l border-border pl-4 text-sm">
                     <li>
                         <p className="font-semibold">{t('contact.history.applied')}</p>

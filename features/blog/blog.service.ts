@@ -66,37 +66,37 @@ export const BLOG_CATEGORY_LABELS = Object.defineProperties(
 // Màu sắc & Gradient tối giản, tinh tế, đồng bộ chuẩn mực cho ảnh mặc định
 export const BLOG_CATEGORY_STYLES: Record<BlogCategory, { gradient: string; badge: string; border: string; accent: string }> = {
     interview: {
-        gradient: 'from-slate-100 via-slate-50 to-slate-200 dark:from-slate-800 dark:via-slate-850 dark:to-slate-900',
+        gradient: '',
         badge: 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40',
         border: 'border-slate-200 dark:border-slate-800',
         accent: 'text-blue-600 dark:text-blue-400',
     },
     cv_writing: {
-        gradient: 'from-slate-100 via-slate-50 to-slate-200 dark:from-slate-800 dark:via-slate-850 dark:to-slate-900',
+        gradient: '',
         badge: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/40',
         border: 'border-slate-200 dark:border-slate-800',
         accent: 'text-emerald-600 dark:text-emerald-400',
     },
     career_path: {
-        gradient: 'from-slate-100 via-slate-50 to-slate-200 dark:from-slate-800 dark:via-slate-850 dark:to-slate-900',
+        gradient: '',
         badge: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/40',
         border: 'border-slate-200 dark:border-slate-800',
         accent: 'text-amber-600 dark:text-amber-400',
     },
     hr_corner: {
-        gradient: 'from-slate-100 via-slate-50 to-slate-200 dark:from-slate-800 dark:via-slate-850 dark:to-slate-900',
+        gradient: '',
         badge: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/40',
         border: 'border-slate-200 dark:border-slate-800',
         accent: 'text-indigo-600 dark:text-indigo-400',
     },
     ai_tech: {
-        gradient: 'from-slate-100 via-slate-50 to-slate-200 dark:from-slate-800 dark:via-slate-850 dark:to-slate-900',
+        gradient: '',
         badge: 'bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300 border border-cyan-200/60 dark:border-cyan-800/40',
         border: 'border-slate-200 dark:border-slate-800',
         accent: 'text-cyan-600 dark:text-cyan-400',
     },
     market_insights: {
-        gradient: 'from-slate-100 via-slate-50 to-slate-200 dark:from-slate-800 dark:via-slate-850 dark:to-slate-900',
+        gradient: '',
         badge: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700',
         border: 'border-slate-200 dark:border-slate-800',
         accent: 'text-slate-600 dark:text-slate-400',
@@ -104,7 +104,7 @@ export const BLOG_CATEGORY_STYLES: Record<BlogCategory, { gradient: string; badg
 };
 
 const DEFAULT_CATEGORY_STYLE = {
-    gradient: 'from-slate-100 via-slate-50 to-slate-200 dark:from-slate-800 dark:via-slate-850 dark:to-slate-900',
+    gradient: '',
     badge: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700',
     border: 'border-slate-200 dark:border-slate-800',
     accent: 'text-slate-600 dark:text-slate-400',
@@ -112,6 +112,20 @@ const DEFAULT_CATEGORY_STYLE = {
 
 export function getBlogCategoryStyle(category: string) {
     return BLOG_CATEGORY_STYLES[category as BlogCategory] ?? DEFAULT_CATEGORY_STYLE;
+}
+
+// Cover photos used when an article has none of its own. Sources: public/images/CREDITS.md.
+const BLOG_CATEGORY_COVERS: Record<BlogCategory, string> = {
+    interview: '/images/team.jpg',
+    cv_writing: '/images/resume.jpg',
+    career_path: '/images/colleagues.jpg',
+    hr_corner: '/images/interview.jpg',
+    ai_tech: '/images/laptops.jpg',
+    market_insights: '/images/da-nang.jpg',
+};
+
+export function getBlogCover(post: Pick<BlogPost, 'thumbnail_url' | 'category'>) {
+    return post.thumbnail_url || BLOG_CATEGORY_COVERS[post.category] || '/images/team.jpg';
 }
 
 export const blogService = {
@@ -189,7 +203,7 @@ export function getSmartBlogAuthor(post: BlogPost): BlogAuthor {
 
     return {
         name: post.author_name || tr('public_pages.blog.fallback.author_name', undefined, 'Ban Biên Tập Verisem'),
-        avatar_url: post.author_avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(post.author_name || 'Verisem Editorial')}&background=0284c7&color=fff&bold=true`,
+        avatar_url: post.author_avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(post.author_name || 'Verisem Editorial')}&background=1d47b0&color=fff&bold=true`,
         role: post.author_role || roleMap[post.category] || tr('public_pages.blog.fallback.author_role', undefined, 'Ban Biên Tập Chuyên môn'),
         bio: post.author_bio || tr('public_pages.blog.fallback.author_bio', undefined, 'Đội ngũ cố vấn và chuyên gia của Verisem, chuyên nghiên cứu phương pháp tối ưu hóa tuyển dụng và kết nối nhân tài ứng dụng công nghệ AI.'),
     };

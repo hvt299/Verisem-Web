@@ -1,6 +1,6 @@
 'use client';
 
-import { ShieldCheck, Mail, Globe, Award } from 'lucide-react';
+import { ShieldCheck, Award } from 'lucide-react';
 import { BlogAuthor } from '@/features/blog/blog.service';
 import { useTranslation } from '@/store/useLanguageStore';
 
@@ -11,7 +11,7 @@ interface BlogAuthorBioProps {
 export default function BlogAuthorBio({ author }: BlogAuthorBioProps) {
     const { t } = useTranslation();
     return (
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 sm:p-7 shadow-xs backdrop-blur-md font-sans">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-xs font-sans">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
                 <div className="relative shrink-0">
                     <img
@@ -29,10 +29,10 @@ export default function BlogAuthorBio({ author }: BlogAuthorBioProps) {
 
                 <div className="flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+                        <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                             {author.name}
                         </h4>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-[11px] font-bold border border-blue-200/60 dark:border-blue-800/60">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-[11px] font-semibold border border-blue-200/60 dark:border-blue-800/60">
                             <Award className="w-3 h-3" />
                             {author.role}
                         </span>

@@ -22,7 +22,8 @@
     "open_letter": "View the cover letter",
     "interviews": "Interview schedule",
     "notes": "Internal notes",
-    "remove": "Remove from this job"
+    "remove": "Remove from this job",
+    "status": "Application status"
   },
   "skills_modal": {
     "candidate": "Candidate",

@@ -35,12 +35,12 @@ export default function ConsentCheckboxes({ role, value, onChange }: ConsentChec
     const { t } = useTranslation();
     // New tab: following the link must not lose the half-filled form.
     const link = (href: string, label: string) => (
-        <Link href={href} target="_blank" className="text-primary-600 font-semibold hover:underline">{label}</Link>
+        <Link href={href} target="_blank" className="text-primary-600 dark:text-primary-400 font-semibold hover:underline">{label}</Link>
     );
     const row = (key: keyof SignupConsent, text: React.ReactNode) => (
         <label key={key} className="flex items-start gap-3 cursor-pointer w-full">
             <input type="checkbox" checked={!!value[key]} onChange={(e) => onChange({ ...value, [key]: e.target.checked })}
-                className="mt-1 w-4 h-4 shrink-0 rounded border-border-hover text-primary-600 focus:ring-primary-500 cursor-pointer" />
+                className="mt-1 w-4 h-4 shrink-0 rounded border-border-hover text-primary-600 dark:text-primary-400 focus:ring-primary-500 cursor-pointer" />
             <span className="text-sm text-text leading-relaxed">{text}</span>
         </label>
     );

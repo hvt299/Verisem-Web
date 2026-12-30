@@ -1,11 +1,13 @@
 'use client';
 
+import { chartColor } from '@/lib/chart-colors';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { useState, useEffect } from 'react';
 import { useHRViewStore } from '@/store/useHRViewStore';
 import { useAuthStore } from '@/store/useAuthStore';
 import { UserRole } from '@/types';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area } from 'recharts';
-import { TrendingUp, Filter, Loader2, Activity, Database, Cloud, BarChart2 } from 'lucide-react';
+import { Filter, Loader2, Cloud, BarChart2 } from 'lucide-react';
 import ProFeatureLock from '@/components/shared/ProFeatureLock';
 import { useRouter } from 'next/navigation';
 import apiClient from '@/lib/api-client';
@@ -67,21 +69,21 @@ export default function AnalyticsPage() {
     if (isMemberView) {
         return (
             <div className="flex flex-col items-center justify-center h-[70vh] text-center">
-                <div className="w-16 h-16 bg-error-50 dark:bg-error-500/10 text-error-500 rounded-2xl flex items-center justify-center mb-4">
+                <div className="w-16 h-16 bg-error-50 dark:bg-error-500/10 text-error-500 dark:text-error-400 rounded-2xl flex items-center justify-center mb-4">
                     <Filter className="w-8 h-8" />
                 </div>
-                <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-2">Quyền truy cập bị từ chối</h2>
-                <p className="text-slate-500 font-medium max-w-md">Bạn đang ở chế độ Tuyển dụng (Member) hoặc không có quyền xem dữ liệu phân tích hệ thống.</p>
-                <button onClick={() => router.push(ROUTES.HR_DASHBOARD)} className="mt-6 px-6 py-2.5 bg-primary-600 text-white font-bold rounded-xl">Quay lại Bàn làm việc</button>
+                <h2 className="text-xl font-semibold text-slate-800 dark:text-white mb-2">Quyền truy cập bị từ chối</h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium max-w-md">Bạn đang ở chế độ tuyển dụng (Member) hoặc không có quyền xem dữ liệu phân tích hệ thống.</p>
+                <button onClick={() => router.push(ROUTES.HR_DASHBOARD)} className="mt-6 px-6 py-2.5 bg-primary-600 text-white font-semibold rounded-xl">Quay lại bàn làm việc</button>
             </div>
         );
     }
 
     if (isLoading || isCreditsLoading) {
         return (
-            <div className="flex flex-col items-center justify-center py-20 text-primary-500">
+            <div className="flex flex-col items-center justify-center py-20 text-primary-500 dark:text-primary-400">
                 <Loader2 className="w-10 h-10 animate-spin mb-4" />
-                <p className="text-slate-500 font-medium">Đang trích xuất dữ liệu phân tích...</p>
+                <p className="text-slate-500 dark:text-slate-400 font-medium">Đang trích xuất dữ liệu phân tích...</p>
             </div>
         );
     }
@@ -107,26 +109,26 @@ export default function AnalyticsPage() {
     const knockoutData = data?.knockout_analysis || [];
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8 min-h-[calc(100vh-100px)]">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 bg-card-bg p-8 rounded-2xl border border-border shadow-sm">
+        <div className="space-y-6 animate-in fade-in pb-8 min-h-[calc(100vh-100px)]">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                     <div className="flex items-center">
-                        <h1 className="text-3xl font-black text-text tracking-tight flex items-center gap-3">
-                            Phân tích Tuyển dụng Chuyên sâu
+                        <h1 className="text-2xl font-semibold tracking-tight text-text flex items-center gap-3">
+                            Phân tích tuyển dụng
                         </h1>
                         <span
-                            className={`ml-3 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest shadow-sm border ${unlockTierConfig.bg} ${unlockTierConfig.text} ${unlockTierConfig.border}`}
+                            className={`ml-3 px-2 py-0.5 rounded text-[11px] font-semibold shadow-sm border ${unlockTierConfig.bg} ${unlockTierConfig.text} ${unlockTierConfig.border}`}
                         >
                             {unlockPlanName.replace('HR ', '')}
                         </span>
                     </div>
                     <p className="text-sm text-text-muted mt-2 font-medium">
-                        Insight độc quyền từ AI về kỹ năng, lý do từ chối và thói quen ứng viên.
+                        Kỹ năng, lý do từ chối và thói quen ứng tuyển của ứng viên.
                     </p>
                 </div>
 
                 <div className="flex gap-2">
-                    <select value={days.toString()} onChange={(e) => setDays(Number(e.target.value))} className="bg-background border border-border text-text font-bold rounded-xl px-4 py-2.5 outline-none focus:border-primary-500 shadow-sm cursor-pointer disabled:opacity-50" disabled={!isPro}>
+                    <select value={days.toString()} onChange={(e) => setDays(Number(e.target.value))} className="bg-background border border-border text-text font-semibold rounded-xl px-4 py-2.5 outline-none focus:border-primary-500 shadow-sm cursor-pointer disabled:opacity-50" disabled={!isPro}>
                         <option value="7">7 ngày qua</option>
                         <option value="14">14 ngày qua</option>
                         <option value="30">30 ngày qua</option>
@@ -144,18 +146,18 @@ export default function AnalyticsPage() {
                         description={`Báo cáo chuyên sâu về phễu chuyển đổi và chất lượng ứng viên chỉ dành cho gói HR ${unlockPlanName.replace('HR ', '')}.`}
                         requiredTierName={unlockPlanName.replace('HR ', '')}
                         requiredTierLevel={unlockPlan?.tier_level || 2}
-                        title="Phân tích Tuyển dụng"
+                        title="Phân tích tuyển dụng"
                     />
                 )}
 
                 <div className={`grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 ${!isPro ? 'filter blur-[6px] pointer-events-none select-none' : ''}`}>
                     
                     {/* BIỂU ĐỒ 1: PHỄU ỨNG TUYỂN */}
-                    <div className="bg-card-bg rounded-2xl p-6 border border-border shadow-sm flex flex-col h-full xl:col-span-2">
-                        <div className="flex items-center justify-between mb-8">
+                    <div className="bg-surface rounded-xl p-5 border border-border flex flex-col h-full xl:col-span-2">
+                        <div className="flex items-center justify-between mb-4">
                             <div>
-                                <h3 className="font-bold text-text text-lg">Phễu Ứng tuyển</h3>
-                                <p className="text-sm font-medium text-text-muted mt-1">Tỷ lệ chuyển đổi qua các vòng</p>
+                                <h3 className="text-[15px] font-semibold text-text">Phễu ứng tuyển</h3>
+                                <p className="mt-0.5 text-xs text-text-muted">Tỷ lệ chuyển đổi qua các vòng</p>
                             </div>
                         </div>
                         <div className="h-72 w-full mt-auto">
@@ -167,20 +169,20 @@ export default function AnalyticsPage() {
                                     <RechartsTooltip cursor={{ fill: 'var(--color-surface-hover)', opacity: 0.5 }} contentStyle={{ borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', fontWeight: 'bold', color: 'var(--color-text)' }}  itemStyle={{ color: "var(--color-text)", fontWeight: "bold" }} />
                                     <Bar dataKey="value" name="Ứng viên" radius={[0, 6, 6, 0]} barSize={25}>
                                         {funnelData.map((entry: any, index: number) => (
-                                            <Cell key={`cell-${index}`} fill={entry.fill || 'var(--color-primary-500)'} />
+                                            <Cell key={`cell-${index}`} fill={chartColor(entry.fill)} />
                                         ))}
                                     </Bar>
                                 </BarChart>
-                            </ResponsiveContainer>) : (<ChartEmptyState icon={<Database className="w-6 h-6" />} title="Chưa có dữ liệu" description="Chưa có ứng viên trong phễu." />)}
+                            </ResponsiveContainer>) : (<EmptyState compact art="chart" title="Chưa có dữ liệu" description="Chưa có ứng viên trong phễu." />)}
                         </div>
                     </div>
 
                     {/* BIỂU ĐỒ 2: ĐIỂM AI */}
-                    <div className="bg-card-bg rounded-2xl p-6 border border-border shadow-sm flex flex-col h-full">
-                        <div className="flex items-center justify-between mb-8">
+                    <div className="bg-surface rounded-xl p-5 border border-border flex flex-col h-full">
+                        <div className="flex items-center justify-between mb-4">
                             <div>
-                                <h3 className="font-bold text-text text-lg">Chất lượng CV (Điểm AI)</h3>
-                                <p className="text-sm font-medium text-text-muted mt-1">Phân bố điểm đánh giá từ AI</p>
+                                <h3 className="text-[15px] font-semibold text-text">Chất lượng CV (Điểm AI)</h3>
+                                <p className="mt-0.5 text-xs text-text-muted">Phân bố điểm đánh giá từ AI</p>
                             </div>
                         </div>
                         <div className="h-72 w-full flex items-center justify-center mt-auto">
@@ -188,21 +190,21 @@ export default function AnalyticsPage() {
                                 <PieChart>
                                     <Pie data={scoreData} cx="50%" cy="50%" innerRadius={60} outerRadius={90} paddingAngle={5} dataKey="value" stroke="var(--color-card-bg)" strokeWidth={2}>
                                         {scoreData.map((entry: any, index: number) => (
-                                            <Cell key={`cell-${index}`} fill={entry.color} />
+                                            <Cell key={`cell-${index}`} fill={chartColor(entry.color)} />
                                         ))}
                                     </Pie>
                                     <RechartsTooltip contentStyle={{ borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', fontWeight: 'bold', color: 'var(--color-text)' }}  itemStyle={{ color: "var(--color-text)", fontWeight: "bold" }} />
                                 </PieChart>
-                            </ResponsiveContainer>) : (<ChartEmptyState icon={<Database className="w-6 h-6" />} title="Chưa có dữ liệu" description="Chưa có đủ điểm AI để hiển thị." />)}
+                            </ResponsiveContainer>) : (<EmptyState compact art="chart" title="Chưa có dữ liệu" description="Chưa có đủ điểm AI để hiển thị." />)}
                         </div>
                     </div>
 
                     {/* BIỂU ĐỒ 3: XU HƯỚNG ỨNG TUYỂN */}
-                    <div className="bg-card-bg rounded-2xl p-6 border border-border shadow-sm flex flex-col h-full xl:col-span-2">
-                        <div className="flex items-center justify-between mb-8">
+                    <div className="bg-surface rounded-xl p-5 border border-border flex flex-col h-full xl:col-span-2">
+                        <div className="flex items-center justify-between mb-4">
                             <div>
-                                <h3 className="font-bold text-text text-lg">Xu hướng Ứng tuyển</h3>
-                                <p className="text-sm font-medium text-text-muted mt-1">Lượng CV nộp theo thời gian</p>
+                                <h3 className="text-[15px] font-semibold text-text">Xu hướng ứng tuyển</h3>
+                                <p className="mt-0.5 text-xs text-text-muted">Lượng CV nộp theo thời gian</p>
                             </div>
                         </div>
                         <div className="h-72 w-full mt-auto">
@@ -220,16 +222,16 @@ export default function AnalyticsPage() {
                                     <RechartsTooltip cursor={{ stroke: 'var(--color-primary-500)', strokeWidth: 1, strokeDasharray: '4 4' }} contentStyle={{ borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', fontWeight: 'bold', color: 'var(--color-text)' }}  itemStyle={{ color: "var(--color-text)", fontWeight: "bold" }} />
                                     <Area type="monotone" dataKey="cv_count" name="Số lượng CV" stroke="var(--color-primary-500)" strokeWidth={3} fillOpacity={1} fill="url(#trendGradient)" />
                                 </AreaChart>
-                            </ResponsiveContainer>) : (<ChartEmptyState icon={<Database className="w-6 h-6" />} title="Chưa có dữ liệu" description="Chưa ghi nhận biến động CV." />)}
+                            </ResponsiveContainer>) : (<EmptyState compact art="chart" title="Chưa có dữ liệu" description="Chưa ghi nhận biến động CV." />)}
                         </div>
                     </div>
 
                     {/* BIỂU ĐỒ 4: PHÂN BỐ KINH NGHIỆM */}
-                    <div className="bg-card-bg rounded-2xl p-6 border border-border shadow-sm flex flex-col h-full">
-                        <div className="flex items-center justify-between mb-8">
+                    <div className="bg-surface rounded-xl p-5 border border-border flex flex-col h-full">
+                        <div className="flex items-center justify-between mb-4">
                             <div>
-                                <h3 className="font-bold text-text text-lg">Kinh nghiệm Ứng viên</h3>
-                                <p className="text-sm font-medium text-text-muted mt-1">Số năm kinh nghiệm</p>
+                                <h3 className="text-[15px] font-semibold text-text">Kinh nghiệm ứng viên</h3>
+                                <p className="mt-0.5 text-xs text-text-muted">Số năm kinh nghiệm</p>
                             </div>
                         </div>
                         <div className="h-72 w-full mt-auto">
@@ -241,20 +243,20 @@ export default function AnalyticsPage() {
                                     <RechartsTooltip cursor={{ fill: 'var(--color-surface-hover)', opacity: 0.5 }} contentStyle={{ borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', fontWeight: 'bold', color: 'var(--color-text)' }}  itemStyle={{ color: "var(--color-text)", fontWeight: "bold" }} />
                                     <Bar dataKey="value" name="Số lượng" radius={[4, 4, 0, 0]} barSize={30}>
                                         {expData.map((entry: any, index: number) => (
-                                            <Cell key={`cell-${index}`} fill={entry.color} />
+                                            <Cell key={`cell-${index}`} fill={chartColor(entry.color)} />
                                         ))}
                                     </Bar>
                                 </BarChart>
-                            </ResponsiveContainer>) : (<ChartEmptyState icon={<Database className="w-6 h-6" />} title="Chưa có dữ liệu" description="Chưa có dữ liệu kinh nghiệm." />)}
+                            </ResponsiveContainer>) : (<EmptyState compact art="chart" title="Chưa có dữ liệu" description="Chưa có dữ liệu kinh nghiệm." />)}
                         </div>
                     </div>
 
                     {/* BIỂU ĐỒ 5: HIỆU QUẢ NGUỒN (ROI) */}
-                    <div className="bg-card-bg rounded-2xl p-6 border border-border shadow-sm flex flex-col h-full xl:col-span-2">
-                        <div className="flex items-center justify-between mb-8">
+                    <div className="bg-surface rounded-xl p-5 border border-border flex flex-col h-full xl:col-span-2">
+                        <div className="flex items-center justify-between mb-4">
                             <div>
-                                <h3 className="font-bold text-text text-lg">Hiệu quả Nguồn Ứng viên (ROI)</h3>
-                                <p className="text-sm font-medium text-text-muted mt-1">Kênh mang lại nhiều CV trúng tuyển nhất</p>
+                                <h3 className="text-[15px] font-semibold text-text">Hiệu quả nguồn ứng viên (ROI)</h3>
+                                <p className="mt-0.5 text-xs text-text-muted">Kênh mang lại nhiều CV trúng tuyển nhất</p>
                             </div>
                         </div>
                         <div className="h-72 w-full mt-auto">
@@ -267,16 +269,16 @@ export default function AnalyticsPage() {
                                     <Bar dataKey="value" name="Tổng CV" radius={[0, 4, 4, 0]} barSize={15} fill="var(--color-slate-300)" />
                                     <Bar dataKey="hired" name="Đã tuyển" radius={[0, 4, 4, 0]} barSize={15} fill="var(--color-success-500)" />
                                 </BarChart>
-                            </ResponsiveContainer>) : (<ChartEmptyState icon={<Database className="w-6 h-6" />} title="Chưa có dữ liệu" description="Chưa có dữ liệu hiệu quả nguồn." />)}
+                            </ResponsiveContainer>) : (<EmptyState compact art="chart" title="Chưa có dữ liệu" description="Chưa có dữ liệu hiệu quả nguồn." />)}
                         </div>
                     </div>
 
                     {/* BIỂU ĐỒ 6: THỜI GIAN TUYỂN DỤNG */}
-                    <div className="bg-card-bg rounded-2xl p-6 border border-border shadow-sm flex flex-col h-full">
-                        <div className="flex items-center justify-between mb-8">
+                    <div className="bg-surface rounded-xl p-5 border border-border flex flex-col h-full">
+                        <div className="flex items-center justify-between mb-4">
                             <div>
-                                <h3 className="font-bold text-text text-lg">Tốc độ Tuyển dụng</h3>
-                                <p className="text-sm font-medium text-text-muted mt-1">Thời gian trung bình (ngày)</p>
+                                <h3 className="text-[15px] font-semibold text-text">Tốc độ tuyển dụng</h3>
+                                <p className="mt-0.5 text-xs text-text-muted">Thời gian trung bình (ngày)</p>
                             </div>
                         </div>
                         <div className="h-72 w-full mt-auto">
@@ -294,16 +296,16 @@ export default function AnalyticsPage() {
                                     <RechartsTooltip cursor={{ stroke: 'var(--color-info-500)', strokeWidth: 1, strokeDasharray: '4 4' }} contentStyle={{ borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', fontWeight: 'bold', color: 'var(--color-text)' }}  itemStyle={{ color: "var(--color-text)", fontWeight: "bold" }} />
                                     <Area type="monotone" dataKey="days" name="Ngày" stroke="var(--color-info-500)" strokeWidth={3} fillOpacity={1} fill="url(#timeGradient)" dot={{ r: 4, fill: 'var(--color-info-500)', strokeWidth: 2, stroke: 'var(--color-card-bg)' }} />
                                 </AreaChart>
-                            </ResponsiveContainer>) : (<ChartEmptyState icon={<Database className="w-6 h-6" />} title="Chưa có dữ liệu" description="Chưa có ứng viên nào được tuyển." />)}
+                            </ResponsiveContainer>) : (<EmptyState compact art="chart" title="Chưa có dữ liệu" description="Chưa có ứng viên nào được tuyển." />)}
                         </div>
                     </div>
 
                     {/* BIỂU ĐỒ 7: KNOCKOUT ANALYSIS */}
-                    <div className="bg-card-bg rounded-2xl p-6 border border-border shadow-sm flex flex-col h-full xl:col-span-2">
-                        <div className="flex items-center justify-between mb-8">
+                    <div className="bg-surface rounded-xl p-5 border border-border flex flex-col h-full xl:col-span-2">
+                        <div className="flex items-center justify-between mb-4">
                             <div>
-                                <h3 className="font-bold text-text text-lg">Phân tích Tiêu chí Tử thần</h3>
-                                <p className="text-sm font-medium text-text-muted mt-1">Các yêu cầu bắt buộc khiến ứng viên rớt nhiều nhất</p>
+                                <h3 className="text-[15px] font-semibold text-text">Phân tích tiêu chí loại</h3>
+                                <p className="mt-0.5 text-xs text-text-muted">Các yêu cầu bắt buộc khiến ứng viên rớt nhiều nhất</p>
                             </div>
                         </div>
                         <div className="h-72 w-full mt-auto">
@@ -315,25 +317,25 @@ export default function AnalyticsPage() {
                                     <RechartsTooltip cursor={{ fill: 'var(--color-surface-hover)', opacity: 0.5 }} contentStyle={{ borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', fontWeight: 'bold', color: 'var(--color-text)' }}  itemStyle={{ color: "var(--color-text)", fontWeight: "bold" }} />
                                     <Bar dataKey="value" name="Số CV rớt" radius={[0, 4, 4, 0]} barSize={20}>
                                         {knockoutData.map((entry: any, index: number) => (
-                                            <Cell key={`cell-${index}`} fill={entry.color} />
+                                            <Cell key={`cell-${index}`} fill={chartColor(entry.color)} />
                                         ))}
                                     </Bar>
                                 </BarChart>
-                            </ResponsiveContainer>) : (<ChartEmptyState icon={<Database className="w-6 h-6" />} title="Chưa có dữ liệu" description="Chưa có dữ liệu tiêu chí bị trượt." />)}
+                            </ResponsiveContainer>) : (<EmptyState compact art="chart" title="Chưa có dữ liệu" description="Chưa có dữ liệu tiêu chí bị trượt." />)}
                         </div>
                     </div>
 
                     {/* BIỂU ĐỒ 8: WORD CLOUD KỸ NĂNG */}
-                    <div className="bg-card-bg rounded-2xl p-6 border border-border shadow-sm flex flex-col h-full">
+                    <div className="bg-surface rounded-xl p-5 border border-border flex flex-col h-full">
                         <div className="flex items-center justify-between mb-6">
                             <div>
-                                <h3 className="font-bold text-text text-lg">Top Kỹ năng (Word Cloud)</h3>
-                                <p className="text-sm font-medium text-text-muted mt-1">Tần suất kỹ năng xuất hiện trong CV</p>
+                                <h3 className="text-[15px] font-semibold text-text">Kỹ năng phổ biến</h3>
+                                <p className="mt-0.5 text-xs text-text-muted">Tần suất kỹ năng xuất hiện trong CV</p>
                             </div>
                             <div className="flex items-center p-1 bg-surface border border-border rounded-xl">
                                 <button
                                     onClick={() => setSkillsViewMode('cloud')}
-                                    className={`p-1.5 rounded-lg transition-colors flex items-center gap-1 text-xs font-bold cursor-pointer ${
+                                    className={`p-1.5 rounded-lg transition-colors flex items-center gap-1 text-xs font-semibold cursor-pointer ${
                                         skillsViewMode === 'cloud'
                                             ? 'bg-primary-600 text-white shadow-xs'
                                             : 'text-text-muted hover:text-text'
@@ -344,7 +346,7 @@ export default function AnalyticsPage() {
                                 </button>
                                 <button
                                     onClick={() => setSkillsViewMode('bar')}
-                                    className={`p-1.5 rounded-lg transition-colors flex items-center gap-1 text-xs font-bold cursor-pointer ${
+                                    className={`p-1.5 rounded-lg transition-colors flex items-center gap-1 text-xs font-semibold cursor-pointer ${
                                         skillsViewMode === 'bar'
                                             ? 'bg-primary-600 text-white shadow-xs'
                                             : 'text-text-muted hover:text-text'
@@ -380,19 +382,19 @@ export default function AnalyticsPage() {
                                                 
                                                 let sizeClass = 'text-xs font-semibold py-1 px-2.5';
                                                 if (weight >= 0.75) {
-                                                    sizeClass = 'text-base font-black py-2 px-4 shadow-sm';
+                                                    sizeClass = 'text-base font-bold py-2 px-4 shadow-sm';
                                                 } else if (weight >= 0.4) {
-                                                    sizeClass = 'text-sm font-bold py-1.5 px-3';
+                                                    sizeClass = 'text-sm font-semibold py-1.5 px-3';
                                                 }
 
                                                 return (
                                                     <div
                                                         key={`skill-${idx}`}
-                                                        className={`inline-flex items-center gap-1.5 rounded-xl border transition-all duration-200 cursor-default hover:scale-105 select-none ${sizeClass} ${scheme}`}
+                                                        className={`inline-flex items-center gap-1.5 rounded-xl border transition-all duration-200 cursor-default select-none ${sizeClass} ${scheme}`}
                                                         title={`${skill.text}: ${skill.value} ứng viên sở hữu kỹ năng này`}
                                                     >
                                                         <span>{skill.text}</span>
-                                                        <span className="text-[10px] opacity-75 font-mono px-1 rounded bg-black/5 dark:bg-white/10">
+                                                        <span className="text-[11px] opacity-75 font-mono px-1 rounded bg-black/5 dark:bg-white/10">
                                                             {skill.value}
                                                         </span>
                                                     </div>
@@ -409,7 +411,7 @@ export default function AnalyticsPage() {
                                             <RechartsTooltip cursor={{ fill: 'transparent' }} contentStyle={{ borderRadius: '12px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', fontWeight: 'bold', color: 'var(--color-text)' }} itemStyle={{ color: "var(--color-text)", fontWeight: "bold" }} />
                                             <Bar dataKey="value" name="Tần suất" radius={[0, 4, 4, 0]} barSize={18} fill="var(--color-primary-500)">
                                                 {skillsData.map((_: any, index: number) => {
-                                                    const barColors = ['#3b82f6', '#6366f1', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#ec4899'];
+                                                    const barColors = ['#3f6ce0', '#3f6ce0', '#7a9df0', '#3b7ba6', '#2f9169', '#c58820', '#cb4840'];
                                                     return <Cell key={`bar-cell-${index}`} fill={barColors[index % barColors.length]} />;
                                                 })}
                                             </Bar>
@@ -417,25 +419,12 @@ export default function AnalyticsPage() {
                                     </ResponsiveContainer>
                                 )
                             ) : (
-                                <ChartEmptyState icon={<Database className="w-6 h-6" />} title="Chưa có dữ liệu" description="Chưa có từ khóa kỹ năng từ CV ứng tuyển." />
+                                <EmptyState compact art="chart" title="Chưa có dữ liệu" description="Chưa có từ khóa kỹ năng từ CV ứng tuyển." />
                             )}
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    );
-}
-
-function ChartEmptyState({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
-    return (
-        <div className="relative flex flex-col items-center justify-center text-center px-6 py-8 w-full h-full animate-in fade-in duration-500">
-            <div className="absolute w-32 h-32 rounded-full bg-primary-500/[0.035] dark:bg-primary-500/5 blur-2xl" />
-            <div className="relative w-14 h-14 rounded-2xl bg-background border border-border shadow-sm flex items-center justify-center text-text-subtle mb-4">
-                {icon}
-            </div>
-            <p className="relative text-sm font-black text-text">{title}</p>
-            <p className="relative text-xs text-text-subtle font-medium mt-1.5 max-w-xs leading-relaxed">{description}</p>
         </div>
     );
 }

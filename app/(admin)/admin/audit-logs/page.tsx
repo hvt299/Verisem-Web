@@ -45,23 +45,23 @@ export default function AuditLogsPage() {
     if (isLoading) return <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" /></div>;
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
+        <div className="space-y-6 animate-in fade-in pb-8">
             {/* HEADER */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Lưu vết Hệ thống (Audit Logs)</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Giám sát mọi thao tác nhạy cảm. Dữ liệu được bảo vệ và phân trang tối ưu.</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-text">Nhật ký hệ thống</h1>
+                    <p className="mt-1 text-sm text-text-muted">Giám sát mọi thao tác nhạy cảm. Dữ liệu được bảo vệ và phân trang tối ưu.</p>
                 </div>
             </div>
 
             {/* BỘ LỌC TÌM KIẾM SERVER-SIDE */}
             <div className="flex flex-col sm:flex-row gap-4">
                 <div className="relative flex-1">
-                    <Filter className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                    <Filter className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-5 h-5" />
                     <select
                         value={filters.action}
                         onChange={e => handleFilterChange('action', e.target.value)}
-                        className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm rounded-xl outline-none text-sm font-bold text-slate-700 dark:text-slate-200 focus:border-primary-500 appearance-none cursor-pointer"
+                        className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm rounded-xl outline-none text-sm font-semibold text-slate-700 dark:text-slate-200 focus:border-primary-500 appearance-none cursor-pointer"
                     >
                         <option value="">Tất cả Hành động</option>
                         {Object.entries(AUDIT_ACTION_CONFIG).map(([actionValue, config]) => (
@@ -87,16 +87,16 @@ export default function AuditLogsPage() {
 
             {/* ĐẾM SỐ LƯỢNG */}
             <div className="flex items-center justify-between mt-2 mb-4 px-2">
-                <div className="text-sm font-medium text-slate-500">
-                    Đã tìm thấy <span className="text-primary-600 font-bold">{pagination.total_items}</span> bản ghi
+                <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{pagination.total_items}</span> bản ghi
                 </div>
             </div>
 
             {/* BẢNG DỮ LIỆU */}
-            <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col">
                 <div className="overflow-x-auto">
                         <table className="w-full text-left">
-                            <thead className="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase tracking-wider text-slate-500 font-bold border-b border-slate-200 dark:border-slate-700">
+                            <thead className="bg-slate-50 dark:bg-slate-900/50 text-xs text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-700">
                                 <tr>
                                     <th className="p-5 pl-6">Thời gian</th>
                                     <th className="p-5">Người thực hiện</th>
@@ -109,33 +109,33 @@ export default function AuditLogsPage() {
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                                 {logs.map(l => (
                                     <tr key={l.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
-                                        <td className="p-5 pl-6 text-xs text-slate-500 font-bold">
+                                        <td className="p-5 pl-6 text-xs text-slate-500 dark:text-slate-400 font-semibold">
                                             <span className="flex items-center gap-1.5">
                                                 <Clock className="w-3.5 h-3.5" />
                                                 {formatDateTimeGMT7(l.created_at)}
                                             </span>
                                         </td>
                                         <td className="p-5">
-                                            <div className="flex items-center gap-1.5 text-sm font-black text-slate-800 dark:text-slate-200 uppercase">
-                                                <User className="w-4 h-4 text-primary-500" /> {l.actor_role}
+                                            <div className="flex items-center gap-1.5 text-sm font-bold text-slate-800 dark:text-slate-200">
+                                                <User className="w-4 h-4 text-primary-500 dark:text-primary-400" /> {l.actor_role}
                                             </div>
-                                            <p className="text-[10px] text-slate-400 font-mono mt-1 bg-slate-100 dark:bg-slate-900 inline-block px-1.5 py-0.5 rounded">{l.actor_id}</p>
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-1 bg-slate-100 dark:bg-slate-900 inline-block px-1.5 py-0.5 rounded">{l.actor_id}</p>
                                         </td>
                                         <td className="p-5">
-                                            <span className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider ${AUDIT_ACTION_CONFIG[l.action]?.colorClass || 'text-slate-600 bg-slate-100 dark:bg-slate-800 dark:text-slate-300'}`}>
+                                            <span className={`px-3 py-1.5 rounded-lg text-xs font-bold ${AUDIT_ACTION_CONFIG[l.action]?.colorClass || 'text-slate-600 bg-slate-100 dark:bg-slate-800 dark:text-slate-300'}`}>
                                                 {AUDIT_ACTION_CONFIG[l.action]?.label || l.action}
                                             </span>
                                         </td>
-                                        <td className="p-5 text-sm text-slate-600 dark:text-slate-400 flex items-center gap-2 font-bold uppercase mt-2">
-                                            <Target className="w-4 h-4 text-slate-400" /> {l.target_type}
+                                        <td className="p-5 text-sm text-slate-600 dark:text-slate-400 flex items-center gap-2 font-semibold mt-2">
+                                            <Target className="w-4 h-4 text-slate-500 dark:text-slate-400" /> {l.target_type}
                                         </td>
-                                        <td className="p-5 text-xs font-medium text-slate-500 max-w-50 truncate" title={l.note}>
+                                        <td className="p-5 text-xs font-medium text-slate-500 dark:text-slate-400 max-w-50 truncate" title={l.note}>
                                             {l.note || '-'}
                                         </td>
                                         <td className="p-5 pr-6 text-right">
                                             <button
                                                 onClick={() => setSelectedLog(l)}
-                                                className="p-2 text-slate-400 hover:text-primary-600 bg-slate-50 hover:bg-primary-50 dark:bg-slate-900 dark:hover:bg-primary-500/10 rounded-xl transition-colors"
+                                                className="p-2 text-slate-500 dark:text-slate-400 hover:text-primary-600 bg-slate-50 hover:bg-primary-50 dark:bg-slate-900 dark:hover:bg-primary-500/10 rounded-xl transition-colors"
                                                 title="Xem mã nguồn thay đổi"
                                             >
                                                 <Eye className="w-5 h-5" />
@@ -148,17 +148,17 @@ export default function AuditLogsPage() {
                 </div>
 
                 {logs.length === 0 && (
-                    <div className="text-center py-16 text-slate-400 text-sm font-medium">Không tìm thấy bản ghi nào khớp với bộ lọc.</div>
+                    <div className="text-center py-16 text-slate-500 dark:text-slate-400 text-sm font-medium">Không tìm thấy bản ghi nào khớp với bộ lọc.</div>
                 )}
 
                 {/* SERVER-SIDE PAGINATION UI */}
                 {pagination.total_pages > 1 && (
-                    <div className="flex items-center justify-between p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20">
-                        <p className="text-sm font-medium text-slate-500">
-                            Hiển thị <span className="font-bold text-slate-800 dark:text-white">{(pagination.current_page - 1) * 15 + 1}</span> đến <span className="font-bold text-slate-800 dark:text-white">{Math.min(pagination.current_page * 15, pagination.total_items)}</span> trong <span className="font-bold text-slate-800 dark:text-white">{pagination.total_items}</span> bản ghi
+                    <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between p-4 sm:p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20">
+                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                            Hiển thị <span className="font-semibold text-slate-800 dark:text-white">{(pagination.current_page - 1) * 15 + 1}</span> đến <span className="font-semibold text-slate-800 dark:text-white">{Math.min(pagination.current_page * 15, pagination.total_items)}</span> trong <span className="font-semibold text-slate-800 dark:text-white">{pagination.total_items}</span> bản ghi
                         </p>
                         <div className="flex items-center gap-2">
-                            <button onClick={() => handleFilterChange('page', String(Math.max(1, pagination.current_page - 1)))} disabled={pagination.current_page === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm"><ChevronLeft className="w-5 h-5" /></button>
+                            <button aria-label="Trang trước" onClick={() => handleFilterChange('page', String(Math.max(1, pagination.current_page - 1)))} disabled={pagination.current_page === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm"><ChevronLeft className="w-5 h-5" /></button>
                             <div className="flex items-center gap-1">
                                 {Array.from({ length: Math.min(5, pagination.total_pages) }, (_, i) => {
                                     let pageNum = i + 1;
@@ -167,11 +167,11 @@ export default function AuditLogsPage() {
                                         if (pageNum > pagination.total_pages) return null;
                                     }
                                     return (
-                                        <button key={pageNum} onClick={() => handleFilterChange('page', String(pageNum))} className={`w-9 h-9 rounded-lg text-sm font-bold transition-colors shadow-sm ${pagination.current_page === pageNum ? 'bg-primary-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:bg-white hover:border-slate-200'}`}>{pageNum}</button>
+                                        <button key={pageNum} onClick={() => handleFilterChange('page', String(pageNum))} className={`w-9 h-9 rounded-lg text-sm font-semibold transition-colors shadow-sm ${pagination.current_page === pageNum ? 'bg-primary-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:bg-white hover:border-slate-200'}`}>{pageNum}</button>
                                     )
                                 })}
                             </div>
-                            <button onClick={() => handleFilterChange('page', String(Math.min(pagination.total_pages, pagination.current_page + 1)))} disabled={pagination.current_page === pagination.total_pages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm"><ChevronRight className="w-5 h-5" /></button>
+                            <button aria-label="Trang sau" onClick={() => handleFilterChange('page', String(Math.min(pagination.total_pages, pagination.current_page + 1)))} disabled={pagination.current_page === pagination.total_pages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm"><ChevronRight className="w-5 h-5" /></button>
                         </div>
                     </div>
                 )}
@@ -179,17 +179,17 @@ export default function AuditLogsPage() {
 
             {/* MODAL DIFF VIEWER */}
             {selectedLog && (
-                <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-100 flex items-center justify-center p-4 animate-in fade-in">
+                <div className="fixed inset-0 bg-slate-900 z-100 flex items-center justify-center p-4 animate-in fade-in">
                     <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-5xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[90vh]">
                         {/* Modal Header */}
                         <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 rounded-t-3xl">
                             <div>
-                                <h3 className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-2">
-                                    <Activity className="w-6 h-6 text-primary-500" /> Chi tiết biến động dữ liệu
+                                <h3 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                                    <Activity className="w-6 h-6 text-primary-500 dark:text-primary-400" /> Chi tiết biến động dữ liệu
                                 </h3>
-                                <p className="text-sm font-medium text-slate-500 mt-1">ID Bản ghi: {selectedLog.id}</p>
+                                <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">ID Bản ghi: {selectedLog.id}</p>
                             </div>
-                            <button onClick={() => setSelectedLog(null)} className="p-2 text-slate-400 hover:text-error-600 bg-white dark:bg-slate-800 rounded-xl transition-colors shadow-sm border border-slate-200 dark:border-slate-700">
+                            <button onClick={() => setSelectedLog(null)} className="p-2 text-slate-500 dark:text-slate-400 hover:text-error-600 bg-white dark:bg-slate-800 rounded-xl transition-colors shadow-sm border border-slate-200 dark:border-slate-700">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -199,7 +199,7 @@ export default function AuditLogsPage() {
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                 {/* Dữ liệu Cũ */}
                                 <div className="space-y-3">
-                                    <div className="flex items-center gap-2 px-4 py-2 bg-error-50 dark:bg-error-500/10 text-error-600 dark:text-error-400 border border-error-200 dark:border-error-500/30 rounded-xl font-bold text-sm">
+                                    <div className="flex items-center gap-2 px-4 py-2 bg-error-50 dark:bg-error-500/10 text-error-600 dark:text-error-400 border border-error-200 dark:border-error-500/30 rounded-xl font-semibold text-sm">
                                         <div className="w-2 h-2 rounded-full bg-error-500"></div> Trạng thái Cũ (Before State)
                                     </div>
                                     <pre className="p-4 bg-slate-950 text-slate-100 rounded-2xl overflow-x-auto text-xs font-mono border border-slate-800 shadow-inner h-[50vh]">
@@ -209,7 +209,7 @@ export default function AuditLogsPage() {
 
                                 {/* Dữ liệu Mới */}
                                 <div className="space-y-3">
-                                    <div className="flex items-center gap-2 px-4 py-2 bg-success-50 dark:bg-success-500/10 text-success-600 dark:text-success-400 border border-success-200 dark:border-success-500/30 rounded-xl font-bold text-sm">
+                                    <div className="flex items-center gap-2 px-4 py-2 bg-success-50 dark:bg-success-500/10 text-success-600 dark:text-success-400 border border-success-200 dark:border-success-500/30 rounded-xl font-semibold text-sm">
                                         <div className="w-2 h-2 rounded-full bg-success-500"></div> Trạng thái Mới (After State)
                                     </div>
                                     <pre className="p-4 bg-slate-950 text-slate-100 rounded-2xl overflow-x-auto text-xs font-mono border border-slate-800 shadow-inner h-[50vh]">

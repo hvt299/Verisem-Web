@@ -61,15 +61,15 @@ export default function AdminCoverLettersPage() {
     const paginatedCoverLetters = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="space-y-6 animate-in fade-in pb-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <div>
-                        <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight flex items-center gap-3">
-                            Quản lý Thư giới thiệu
+                        <h1 className="text-2xl font-semibold tracking-tight text-text flex items-center gap-3">
+                            Quản lý thư giới thiệu
                         </h1>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                            Giám sát các hồ sơ Thư giới thiệu được tải lên hệ thống.
+                        <p className="mt-1 text-sm text-text-muted">
+                            Giám sát các hồ sơ thư giới thiệu được tải lên hệ thống.
                         </p>
                     </div>
                 </div>
@@ -77,7 +77,7 @@ export default function AdminCoverLettersPage() {
 
             <div className="flex flex-col sm:flex-row gap-4">
                 <div className="relative flex-1">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-5 h-5" />
                     <input
                         type="text"
                         placeholder="Tìm kiếm theo tên file..."
@@ -88,9 +88,9 @@ export default function AdminCoverLettersPage() {
                 </div>
                 <div className="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
                     <div className="relative min-w-48 flex-1">
-                        <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                        <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4" />
                         <select
-                            className="w-full pl-10 pr-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm font-bold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-primary-500 shadow-sm"
+                            className="w-full pl-10 pr-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm font-semibold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-primary-500 shadow-sm"
                             value={sourceFilter}
                             onChange={(e) => setSourceFilter(e.target.value)}
                         >
@@ -103,19 +103,19 @@ export default function AdminCoverLettersPage() {
             </div>
 
             <div className="flex items-center justify-between mt-2 mb-4 px-2">
-                <div className="text-sm font-medium text-slate-500">
-                    Đã tìm thấy <span className="text-primary-600 font-bold">{filtered.length}</span> Thư giới thiệu
+                <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{filtered.length}</span> Thư giới thiệu
                 </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
-                        <thead className="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase tracking-wider text-slate-500 font-bold border-b border-slate-200 dark:border-slate-700">
+                        <thead className="bg-slate-50 dark:bg-slate-900/50 text-xs text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-700">
                             <tr>
                                 <th className="p-5 pl-6">Tên File</th>
                                 <th className="p-5">Kích thước</th>
-                                <th className="p-5">Loại Thư giới thiệu</th>
+                                <th className="p-5">Loại thư giới thiệu</th>
                                 <th className="p-5">Ngày tải lên</th>
                                 <th className="p-5 pr-6 text-right">Thao tác</th>
                             </tr>
@@ -124,14 +124,14 @@ export default function AdminCoverLettersPage() {
                             {isLoading ? (
                                 <tr>
                                     <td colSpan={5} className="p-10 text-center">
-                                        <Loader2 className="w-6 h-6 animate-spin text-primary-500 mx-auto" />
-                                        <p className="text-slate-500 text-sm mt-3 font-medium">Đang tải dữ liệu...</p>
+                                        <Loader2 className="w-6 h-6 animate-spin text-primary-500 dark:text-primary-400 mx-auto" />
+                                        <p className="text-slate-500 dark:text-slate-400 text-sm mt-3 font-medium">Đang tải dữ liệu...</p>
                                     </td>
                                 </tr>
                             ) : filtered.length === 0 ? (
                                 <tr>
-                                    <td colSpan={5} className="p-10 text-center text-slate-500 font-medium">
-                                        Không tìm thấy Thư giới thiệu nào phù hợp.
+                                    <td colSpan={5} className="p-10 text-center text-slate-500 dark:text-slate-400 font-medium">
+                                        Không tìm thấy thư giới thiệu nào phù hợp.
                                     </td>
                                 </tr>
                             ) : (
@@ -142,34 +142,34 @@ export default function AdminCoverLettersPage() {
                                     >
                                         <td className="p-5 pl-6">
                                             <div className="flex items-center gap-2 animate-in fade-in slide-in-from-bottom-4 duration-500" style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'both' }}>
-                                                <p className="font-bold text-sm text-slate-800 dark:text-white line-clamp-1">{cv.file_name || 'Thư giới thiệu Document'}</p>
+                                                <p className="font-semibold text-sm text-slate-800 dark:text-white line-clamp-1">{cv.file_name || 'Thư giới thiệu Document'}</p>
                                                 {cv.file_url && (
-                                                    <a href={cv.file_url} target="_blank" rel="noreferrer" className="p-1.5 bg-info-50 text-info-600 dark:bg-info-500/10 dark:text-info-400 rounded-lg hover:bg-info-100 transition-colors" title="Xem Thư giới thiệu">
+                                                    <a href={cv.file_url} target="_blank" rel="noreferrer" className="p-1.5 bg-info-50 text-info-600 dark:bg-info-500/10 dark:text-info-400 rounded-lg hover:bg-info-100 transition-colors" title="Xem thư giới thiệu">
                                                         <ExternalLink className="w-4 h-4" />
                                                     </a>
                                                 )}
                                             </div>
                                         </td>
-                                        <td className="p-5 text-sm font-medium text-slate-500">
+                                        <td className="p-5 text-sm font-medium text-slate-500 dark:text-slate-400">
                                             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500" style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'both' }}>
                                                 {(cv.file_size / 1024).toFixed(2)} KB
                                             </div>
                                         </td>
                                         <td className="p-5">
                                             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500" style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'both' }}>
-                                                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-400 border border-primary-200 dark:border-primary-500/20 shadow-sm">
+                                                <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-400 border border-primary-200 dark:border-primary-500/20 shadow-sm">
                                                 {cv.source || 'Upload'}
                                                 </span>
                                             </div>
                                         </td>
-                                        <td className="p-5 text-sm font-medium text-slate-500">
+                                        <td className="p-5 text-sm font-medium text-slate-500 dark:text-slate-400">
                                             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500" style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'both' }}>
                                                 {cv.created_at ? new Date(cv.created_at).toLocaleDateString('vi-VN') : '—'}
                                             </div>
                                         </td>
                                         <td className="p-5 pr-6 text-right">
                                             <div className="flex items-center justify-end gap-2 animate-in fade-in slide-in-from-bottom-4 duration-500" style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'both' }}>
-                                                <button onClick={() => handleDelete(cv.id)} className="p-2 text-error-500 hover:bg-error-50 dark:hover:bg-error-500/10 rounded-lg transition-colors" title="Xóa vĩnh viễn">
+                                                <button onClick={() => handleDelete(cv.id)} className="p-2 text-error-500 dark:text-error-400 hover:bg-error-50 dark:hover:bg-error-500/10 rounded-lg transition-colors" title="Xóa vĩnh viễn">
                                                     <Trash2 className="w-4 h-4" />
                                                 </button>
                                             </div>
@@ -182,12 +182,12 @@ export default function AdminCoverLettersPage() {
                 </div>
 
                 {!isLoading && totalPages > 1 && (
-                    <div className="flex items-center justify-between p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20 mt-auto">
-                        <p className="text-sm font-medium text-slate-500">
-                            Hiển thị <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> kết quả
+                    <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between p-4 sm:p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20 mt-auto">
+                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                            Hiển thị <span className="font-semibold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến <span className="font-semibold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> kết quả
                         </p>
                         <div className="flex items-center gap-2">
-                            <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
+                            <button aria-label="Trang trước" onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
                                 <ChevronLeft className="w-5 h-5" />
                             </button>
                             <div className="flex items-center gap-1">
@@ -196,12 +196,12 @@ export default function AdminCoverLettersPage() {
                                         key={idx} 
                                         onClick={() => typeof page === 'number' && setCurrentPage(page)} 
                                         disabled={page === '...'}
-                                        className={`w-9 h-9 rounded-lg text-sm font-bold transition-colors ${page !== '...' ? 'shadow-sm' : ''} ${currentPage === page ? 'bg-primary-600 text-white' : page === '...' ? 'text-slate-400 bg-transparent cursor-default' : 'text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700'}`}>
+                                        className={`w-9 h-9 rounded-lg text-sm font-semibold transition-colors ${page !== '...' ? 'shadow-sm' : ''} ${currentPage === page ? 'bg-primary-600 text-white' : page === '...' ? 'text-slate-500 bg-transparent cursor-default' : 'text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700'}`}>
                                         {page}
                                     </button>
                                 ))}
                             </div>
-                            <button onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
+                            <button aria-label="Trang sau" onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
                                 <ChevronRight className="w-5 h-5" />
                             </button>
                         </div>

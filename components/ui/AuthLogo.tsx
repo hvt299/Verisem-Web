@@ -2,22 +2,21 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Hexagon, Sun, Moon, ChevronDown, Check } from 'lucide-react';
+import { Sun, Moon, ChevronDown, Check, Globe } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
 import { cn } from '@/utils/utils';
+import BrandLogo from '@/components/ui/BrandLogo';
 
 export const LANGUAGES = [
     {
         code: 'VI' as const,
-        name: 'Tiếng Việt',
-        flag: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Flag_of_Vietnam.svg/960px-Flag_of_Vietnam.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail'
+        name: 'Tiếng Việt'
     },
     {
         code: 'EN' as const,
-        name: 'English',
-        flag: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg/3840px-Flag_of_the_United_Kingdom_%283-5%29.svg.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=thumbnail'
+        name: 'English'
     },
 ];
 
@@ -51,49 +50,25 @@ export default function AuthLogo() {
     };
 
     return (
-        <header className="fixed top-0 inset-x-0 z-50 bg-transparent pointer-events-none transition-all duration-300 font-sans">
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-4 sm:py-5 pointer-events-none">
-                {/* Logo + Tên bộ nhận diện website (trùng khớp 100% PublicHeader, fixed, click về trang chủ) */}
+        <header className="absolute inset-x-0 top-0 z-50">
+            <div className="flex items-center justify-between px-4 py-4 sm:px-8 sm:py-5">
+                {/* Logo + Tên bộ nhận diện website */}
                 <Link
                     href={ROUTES.HOME}
-                    className="group relative z-50 flex items-center gap-2 pointer-events-auto focus:outline-hidden"
+                    className="group relative z-50 flex items-center gap-2"
                     title={t('common.header.home', undefined, 'Trang chủ Verisem')}
                 >
-                    {/* Logo Mark */}
-                    <div className="relative flex h-10 w-10 items-center justify-center">
-                        {/* Ambient glow */}
-                        <div className="absolute inset-0 rounded-xl bg-blue-500/20 blur-md transition-all duration-500 group-hover:bg-blue-500/35 group-hover:blur-lg" />
-
-                        {/* Main mark */}
-                        <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-blue-600 to-blue-800 shadow-md shadow-blue-500/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl group-hover:shadow-blue-600/30">
-                            {/* Subtle light sweep */}
-                            <span className="absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-all duration-700 group-hover:left-[130%]" />
-
-                            {/* Hexagon */}
-                            <Hexagon
-                                className="relative z-10 h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110"
-                                fill="currentColor"
-                            />
-                        </div>
-                    </div>
-
-                    {/* Wordmark */}
-                    <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                        VERI
-                        <span className="text-blue-600 transition-colors duration-300 group-hover:text-blue-500 dark:text-blue-400 dark:group-hover:text-blue-300">
-                            SEM
-                        </span>
-                    </span>
+                    <BrandLogo />
                 </Link>
 
-                {/* Cụm điều khiển: Dark/Light Mode & Ngôn ngữ (bám sát PublicHeader, nền trong suốt) */}
-                <div className="relative z-50 flex items-center gap-1 md:gap-2 pointer-events-auto">
+                {/* Cụm điều khiển: Dark/Light Mode & Ngôn ngữ */}
+                <div className="relative z-50 flex items-center gap-1 md:gap-2">
                     {/* Chọn Ngôn ngữ */}
                     <div className="relative" ref={languageRef}>
                         <button
                             onClick={() => setIsLanguageOpen((prev) => !prev)}
                             className={cn(
-                                'flex h-10 items-center gap-1.5 rounded-full px-2.5 text-xs font-bold transition-colors cursor-pointer',
+                                'flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold transition-colors cursor-pointer',
                                 isLanguageOpen
                                     ? 'bg-slate-100 text-blue-600 dark:bg-slate-800 dark:text-blue-400'
                                     : 'text-slate-600 hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400'
@@ -102,17 +77,13 @@ export default function AuthLogo() {
                             aria-label={t('common.header.select_language', undefined, 'Chọn ngôn ngữ')}
                             aria-expanded={isLanguageOpen}
                         >
-                            <img
-                                src={selectedLanguage.flag}
-                                alt={selectedLanguage.name}
-                                className="h-4 w-6 rounded-xs object-cover shadow-xs"
-                            />
+                            <Globe className="h-4 w-4" />
                             <span>{selectedLanguage.code}</span>
-                            <ChevronDown className={cn('h-3 w-3 text-slate-400 transition-transform duration-200', isLanguageOpen && 'rotate-180')} />
+                            <ChevronDown className={cn('h-3 w-3 text-slate-500 dark:text-slate-400 transition-transform duration-200', isLanguageOpen && 'rotate-180')} />
                         </button>
 
                         {isLanguageOpen && (
-                            <div className="absolute right-0 top-full mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10 animate-in fade-in slide-in-from-top-2 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20 z-50">
+                            <div className="absolute right-0 top-full mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl animate-in fade-in slide-in-from-top-2 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20 z-50">
                                 {LANGUAGES.map((item) => {
                                     const isSelected = language === item.code;
                                     return (
@@ -126,7 +97,6 @@ export default function AuthLogo() {
                                                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                                             )}
                                         >
-                                            <img src={item.flag} alt={item.name} className="h-4 w-6 rounded-xs object-cover shadow-xs" />
                                             <span className="flex-1">{item.name}</span>
                                             {isSelected && <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />}
                                         </button>
@@ -140,7 +110,7 @@ export default function AuthLogo() {
                     {mounted && (
                         <button
                             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                            className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400 cursor-pointer"
+                            className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400 cursor-pointer"
                             aria-label={t('common.header.toggle_theme', undefined, 'Chuyển đổi giao diện')}
                             title={theme === 'dark' ? t('common.header.switch_to_light', undefined, 'Chuyển sang chế độ Sáng') : t('common.header.switch_to_dark', undefined, 'Chuyển sang chế độ Tối')}
                         >

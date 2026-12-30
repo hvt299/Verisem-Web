@@ -49,7 +49,7 @@ export default function MyRequests({ refreshKey }: { refreshKey?: string }) {
     return (
         <section id="my-requests" ref={section} className="mb-16 scroll-mt-28 text-text">
             <h2 className="mb-4 text-xl font-semibold">{t('contact.requests.title')}</h2>
-            {!loaded ? <Loader2 className="h-6 w-6 animate-spin text-primary-600" /> : failed ? <p className="text-sm text-text-muted">{t('contact.requests.load_error')}</p> : (
+            {!loaded ? <Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /> : failed ? <p className="text-sm text-text-muted">{t('contact.requests.load_error')}</p> : (
                 <div className="grid gap-6 lg:grid-cols-2">
                     {list(t('contact.requests.tickets'), tickets.map(x => row(x.id, `#${x.ticket_number} ${x.subject}`, t(`contact.requests.ticket_status.${x.status}`), x.created_at,
                         x.reply_message && <p className="mt-1 wrap-break-word whitespace-pre-line">{t('contact.requests.answer', { text: x.reply_message })}</p>)))}

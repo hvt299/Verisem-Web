@@ -1,6 +1,6 @@
 'use client';
 
-import { Sparkles, Loader2, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { ScanSearch, Loader2, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
 
@@ -16,6 +16,7 @@ const ACTION_KEYS = new Set([
     'AI_CV_SCORING', 'AI_INTERVIEW_GEN', 'AI_JD_PARSING', 'AI_COVER_LETTER', 'AI_CANDIDATE_MATCH',
     'INITIAL_GRANT', 'FREE_PLAN_CREDITS', 'ADMIN_ADJUST', 'REFUND', 'REFUND_AI_FAILURE',
     'APPLICANT_AI_CV_REVIEW', 'REFUND_APPLICANT_AI_CV_REVIEW', 'ORDER_REFUND',
+    'REVERSE_MATCHING', 'REFUND_REVERSE_MATCHING', 'HR_PARSE_CV',
 ]);
 
 const PLAN_BASE_NAMES: Record<string, string> = {
@@ -64,8 +65,8 @@ export default function BillingLedger({ transactions, isLoading, showUser = fals
         <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
             <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <h3 className="text-lg font-black text-slate-800 dark:text-white flex items-center gap-2">
-                        <Sparkles className="w-5 h-5 text-amber-500" /> {t('billing.ledger.title')}
+                    <h3 className="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                        <ScanSearch className="w-5 h-5 text-amber-500 dark:text-amber-400" /> {t('billing.ledger.title')}
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
                         {t('billing.ledger.subtitle')}
@@ -74,7 +75,7 @@ export default function BillingLedger({ transactions, isLoading, showUser = fals
             </div>
             <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                    <thead className="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase text-slate-500 font-bold">
+                    <thead className="bg-slate-50 dark:bg-slate-800/50 text-xs text-slate-500 dark:text-slate-400 font-semibold">
                         <tr>
                             <th className="p-4 pl-6">{t('billing.ledger.col_time')}</th>
                             <th className="p-4">{t('billing.ledger.col_action')}</th>
@@ -85,7 +86,7 @@ export default function BillingLedger({ transactions, isLoading, showUser = fals
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {isLoading ? (
-                            <tr><td colSpan={columns} className="p-8 text-center text-slate-500"><Loader2 className="w-6 h-6 animate-spin mx-auto" /></td></tr>
+                            <tr><td colSpan={columns} className="p-8 text-center text-slate-500 dark:text-slate-400"><Loader2 className="w-6 h-6 animate-spin mx-auto" /></td></tr>
                         ) : transactions.length > 0 ? (
                             transactions.map((tx: any) => {
                                 // credit_cost < 0 hoặc delta > 0 là cộng credit
@@ -99,14 +100,14 @@ export default function BillingLedger({ transactions, isLoading, showUser = fals
                                         <td className="p-4 pl-6 text-sm text-slate-600 dark:text-slate-300 font-medium whitespace-nowrap">
                                             {new Date(tx.created_at).toLocaleString(locale)}
                                         </td>
-                                        <td className="p-4 text-sm font-bold text-slate-800 dark:text-white">
+                                        <td className="p-4 text-sm font-semibold text-slate-800 dark:text-white">
                                             <div className="flex items-center gap-2">
                                                 {isAddition ? (
-                                                    <span className="p-1 rounded-md bg-success-50 text-success-600 dark:bg-success-500/10">
+                                                    <span className="p-1 rounded-md bg-success-50 text-success-600 dark:text-success-400 dark:bg-success-500/10">
                                                         <ArrowDownRight className="w-3.5 h-3.5" />
                                                     </span>
                                                 ) : (
-                                                    <span className="p-1 rounded-md bg-amber-50 text-amber-600 dark:bg-amber-500/10">
+                                                    <span className="p-1 rounded-md bg-amber-50 text-amber-600 dark:text-amber-400 dark:bg-amber-500/10">
                                                         <ArrowUpRight className="w-3.5 h-3.5" />
                                                     </span>
                                                 )}
@@ -115,22 +116,22 @@ export default function BillingLedger({ transactions, isLoading, showUser = fals
                                         </td>
                                         {showUser && <td className="p-4 text-sm text-slate-600 dark:text-slate-300">{tx.actor_name || t('contact.billing.system')}</td>}
                                         <td className="p-4 text-center">
-                                            <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-black ${
+                                            <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold ${
                                                 isAddition 
-                                                    ? 'bg-success-50 text-success-600 dark:bg-success-500/10 border border-success-200 dark:border-success-800/30' 
+                                                    ? 'bg-success-50 text-success-600 dark:text-success-400 dark:bg-success-500/10 border border-success-200 dark:border-success-800/30' 
                                                     : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                                             }`}>
                                                 {displayCost} Credit
                                             </span>
                                         </td>
-                                        <td className="p-4 text-center pr-6 font-black text-slate-700 dark:text-slate-200">
+                                        <td className="p-4 text-center pr-6 font-bold text-slate-700 dark:text-slate-200">
                                             {(tx.balance_after || 0).toLocaleString(locale)}
                                         </td>
                                     </tr>
                                 );
                             })
                         ) : (
-                            <tr><td colSpan={columns} className="p-8 text-center text-slate-500 font-medium">{t('billing.ledger.empty')}</td></tr>
+                            <tr><td colSpan={columns} className="p-8 text-center text-slate-500 dark:text-slate-400 font-medium">{t('billing.ledger.empty')}</td></tr>
                         )}
                     </tbody>
                 </table>

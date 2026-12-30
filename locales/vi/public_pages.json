@@ -2,13 +2,13 @@
   "about": {
     "hero": {
       "badge": "Về chúng tôi",
-      "title_prefix": "Giới thiệu về",
+      "title_prefix": "Về",
       "title_brand": "Verisem",
-      "desc": "Ứng dụng xử lý ngôn ngữ tự nhiên (NLP) và toán học vector vào tuyển dụng thực tế, kết nối ứng viên và doanh nghiệp một cách minh bạch, hiệu quả."
+      "desc": "Chúng tôi dùng xử lý ngôn ngữ tự nhiên để việc tuyển dụng minh bạch hơn: ai cũng xem được vì sao một hồ sơ được chấm như vậy."
     },
     "story": {
       "badge": "Khởi nguồn dự án",
-      "title": "Xây dựng từ bài toán thực tế của tuyển dụng",
+      "title": "Bắt đầu từ một việc rất thật của tuyển dụng",
       "p1": "Trong thực tế tuyển dụng, các nhà tuyển dụng thường phải đối mặt với hàng trăm tệp CV ở đủ định dạng khác nhau. Việc lọc thủ công vừa tốn thời gian, vừa dễ bỏ sót các ứng viên tiềm năng chỉ vì từ ngữ mô tả không hoàn toàn khớp từng chữ với mô tả công việc (JD).",
       "p2": "Về phía người tìm việc, việc nộp hồ sơ mà không biết mức độ tương thích kỹ năng của bản thân với yêu cầu doanh nghiệp thường dẫn đến cảm giác mơ hồ và tỷ lệ phản hồi thấp.",
       "p3": "Verisem được xây dựng nhằm giải quyết bài toán này bằng công nghệ thực tế: trích xuất nội dung văn bản chính xác, chuẩn hóa thuật ngữ kỹ năng theo ngành nghề và tính toán độ tương đồng ngữ nghĩa bằng giải thuật toán học Cosine Similarity."
@@ -28,47 +28,47 @@
       "desc": "Không ngừng hoàn thiện bộ từ điển chuẩn hóa kỹ năng và mô hình embedding ngữ nghĩa, hướng tới trở thành nền tảng hỗ trợ tuyển dụng thông minh đáng tin cậy cho cộng đồng công nghệ và các doanh nghiệp tại Việt Nam."
     },
     "values": {
-      "title": "Giá trị cốt lõi",
-      "subtitle": "Những nguyên tắc kỹ thuật và đạo đức định hướng toàn bộ quá trình xây dựng nền tảng Verisem.",
-      "speed_title": "Tốc độ & Thực tiễn",
-      "speed_desc": "Tự động hóa bóc tách và sơ loại hồ sơ bằng thuật toán NLP, giúp nhà tuyển dụng tiết kiệm hàng chục giờ sàng lọc thủ công mỗi đợt tuyển.",
-      "transparent_title": "Minh bạch & Có cơ sở",
+      "title": "Cách chúng tôi làm việc",
+      "subtitle": "Bốn nguyên tắc cho mọi chức năng của Verisem.",
+      "speed_title": "Nhanh nhưng dùng được",
+      "speed_desc": "Máy đọc và xếp thứ tự hồ sơ để nhà tuyển dụng bớt việc đọc thủ công, phần quyết định vẫn là của người.",
+      "transparent_title": "Minh bạch và có cơ sở",
       "transparent_desc": "Mọi điểm số tương đồng đều được phân tích dựa trên sự đối soát trực tiếp giữa từ vựng kỹ năng, kinh nghiệm trong CV và mô tả yêu cầu trong JD.",
-      "technical_title": "Kỹ thuật Chính xác",
-      "technical_desc": "Không thổi phồng công nghệ viễn vông. Chúng tôi tập trung tối ưu thuật toán Vector Cosine Similarity và bộ từ điển kỹ năng chuẩn mực cho từng ngành.",
-      "user_first_title": "Hỗ trợ Người dùng Thực",
-      "user_first_desc": "Công nghệ đóng vai trò trợ lý đắc lực giúp ứng viên tự nhận diện lỗ hổng kỹ năng và giúp nhà tuyển dụng tìm thấy ứng viên tiềm năng một cách khách quan."
+      "technical_title": "Nói đúng những gì làm được",
+      "technical_desc": "Chúng tôi không thổi phồng công nghệ. Phần cốt lõi là so khớp vector ngữ nghĩa và bộ từ điển kỹ năng cho từng ngành.",
+      "user_first_title": "Phục vụ người dùng thật",
+      "user_first_desc": "Ứng viên biết mình còn thiếu gì, nhà tuyển dụng tìm được người phù hợp một cách khách quan."
     }
   },
   "features": {
     "hero": {
-      "title_prefix": "Sản phẩm &",
-      "title_highlight": "Tính năng",
-      "desc": "Khám phá lõi công nghệ NLP và thuật toán so khớp thực tế của Verisem. Đơn giản hóa tuyển dụng, gia tăng độ chính xác và kết nối đúng người với đúng việc."
+      "title_prefix": "Verisem làm được",
+      "title_highlight": "những gì",
+      "desc": "Các chức năng đang chạy trong hệ thống, dành cho ứng viên và nhà tuyển dụng."
     },
     "modules": {
-      "m1_title": "Trích xuất & Chuẩn hóa Hồ sơ (CV Parsing)",
-      "m1_desc": "Thuật toán bóc tách cấu trúc văn bản từ các định dạng PDF và DOCX. Tự động nhận diện học vấn, kinh nghiệm làm việc và phân loại kỹ năng theo từ điển chuyên ngành kỹ thuật, chuẩn hóa các biến thể từ ngữ (ví dụ: React, ReactJS, React.js quy về một chuẩn đồng nhất).",
-      "m1_highlight": "Xử lý tệp PDF & DOCX tự động",
-      "m2_title": "So khớp Ngữ nghĩa Vector (Cosine Similarity)",
-      "m2_desc": "Biến đổi nội dung CV ứng viên và Bản mô tả công việc (JD) thành các Vector nhúng ngữ nghĩa (Text Embeddings). Áp dụng công thức đo góc tương đồng Cosine kết hợp ma trận trọng số kỹ năng thực tế để tính điểm phù hợp (0 - 100%), không phụ thuộc vào việc đếm từ khóa cơ học.",
-      "m2_highlight": "Khớp ngữ nghĩa toán học chính xác",
-      "m3_title": "Tự Chấm điểm & Phân tích Lỗ hổng Kỹ năng (Self-Scoring)",
-      "m3_desc": "Cho phép ứng viên tự đối soát CV với JD công việc cụ thể trước khi chính thức nộp hồ sơ. Hệ thống trực quan hóa danh sách Kỹ năng đã khớp (Matched Skills), Kỹ năng còn thiếu (Missing Skills) và các khuyến nghị thiết thực để nâng cấp chất lượng hồ sơ.",
-      "m3_highlight": "Thấu hiểu điểm mạnh & thiếu sót",
-      "m4_title": "Quản lý Pipeline Tuyển dụng Toàn diện",
-      "m4_desc": "Giao diện bảng điều khiển dành cho Nhà tuyển dụng theo dõi ứng viên qua từng giai đoạn cụ thể: Mới nộp, Đã duyệt, Hẹn phỏng vấn, Nhận việc hoặc Từ chối. Tích hợp bộ lọc đa chiều theo Tỉnh/Thành, Quận/Huyện chuẩn hành chính, Chế độ làm việc (Remote/On-site/Hybrid) và Mức lương.",
-      "m4_highlight": "Tiết kiệm 70% thời gian lọc hồ sơ ban đầu",
-      "m5_title": "Bảo mật Thông tin & Kho lưu trữ CV Riêng tư",
-      "m5_desc": "Hồ sơ cá nhân trong Thư viện ứng viên được bảo mật tuyệt đối. Nhà tuyển dụng chỉ có quyền tiếp cận chi tiết hồ sơ và tải tệp CV gốc khi và chỉ khi ứng viên chủ động bấm nút \"Ứng tuyển\" vào vị trí tuyển dụng tương ứng của doanh nghiệp.",
-      "m5_highlight": "Ứng viên nắm quyền kiểm soát dữ liệu",
-      "m6_title": "Hệ thống Quản lý Credit & Thanh toán Tự động",
-      "m6_desc": "Cơ chế hạn mức Credit minh bạch cho từng lượt sử dụng tác vụ AI (chấm điểm, phân tích). Tích hợp cổng thanh toán chuyển khoản quét mã VietQR tự động qua Webhook SePay, kích hoạt gói cước và cộng credit ngay tức thì 24/7 không cần chờ duyệt thủ công.",
-      "m6_highlight": "Thanh toán VietQR kích hoạt tức thì"
+      "m1_title": "Đọc CV và chuẩn hóa kỹ năng",
+      "m1_desc": "File PDF hoặc DOCX được tách thành học vấn, kinh nghiệm và kỹ năng. Các cách viết khác nhau của cùng một kỹ năng được quy về một tên, ví dụ React, ReactJS và React.js.",
+      "m1_highlight": "Hỗ trợ PDF và DOCX",
+      "m2_title": "So khớp theo nghĩa, không đếm từ khóa",
+      "m2_desc": "CV và mô tả công việc được chuyển thành vector ngữ nghĩa rồi so độ tương đồng (Cosine Similarity), kết hợp với trọng số kỹ năng, kinh nghiệm và học vấn mà nhà tuyển dụng đặt.",
+      "m2_highlight": "Mỗi tiêu chí có điểm riêng và dòng CV làm căn cứ",
+      "m3_title": "Tự chấm điểm trước khi nộp",
+      "m3_desc": "Ứng viên so CV của mình với một công việc cụ thể, xem kỹ năng đã khớp, kỹ năng còn thiếu và gợi ý sửa từng phần.",
+      "m3_highlight": "Dành cho ứng viên",
+      "m4_title": "Theo dõi ứng viên theo từng bước",
+      "m4_desc": "Bảng ứng viên đi qua các bước mới nộp, Đã duyệt, Hẹn phỏng vấn, Nhận việc hoặc Từ chối, lọc được theo nơi ở, chế độ làm việc và mức lương.",
+      "m4_highlight": "Dành cho nhà tuyển dụng",
+      "m5_title": "Ứng viên quyết định ai được xem CV",
+      "m5_desc": "CV chỉ đến tay nhà tuyển dụng khi ứng viên nộp đơn, hoặc khi ứng viên chủ động bật cho phép tìm kiếm hồ sơ. Có thể tắt, tải dữ liệu hoặc xóa tài khoản bất cứ lúc nào.",
+      "m5_highlight": "Kiểm soát trong trang tài khoản và dữ liệu",
+      "m6_title": "Credit và thanh toán rõ ràng",
+      "m6_desc": "Mỗi lượt dùng AI trừ một số credit được ghi rõ. Thanh toán bằng cách quét mã VietQR, gói được kích hoạt sau khi hệ thống nhận được chuyển khoản.",
+      "m6_highlight": "Có lịch sử giao dịch và hoàn tiền"
     },
     "cta": {
-      "title": "Sẵn sàng trải nghiệm Verisem?",
-      "desc": "Bắt đầu tạo tài khoản miễn phí để tự chấm điểm hồ sơ năng lực hoặc đăng tuyển công việc ngay hôm nay.",
+      "title": "Thử với CV hoặc tin tuyển dụng của bạn",
+      "desc": "Tạo tài khoản miễn phí để tự chấm CV hoặc đăng tin tuyển dụng đầu tiên.",
       "btn_register": "Tạo tài khoản miễn phí",
       "btn_pricing": "Xem bảng giá dịch vụ"
     }
@@ -92,8 +92,8 @@
   "support": {
     "hero": {
       "title_prefix": "Trung tâm",
-      "title_highlight": "Hỗ trợ",
-      "desc": "Tìm câu trả lời nhanh chóng hoặc gửi yêu cầu trực tiếp đến đội ngũ kỹ thuật của Verisem."
+      "title_highlight": "hỗ trợ",
+      "desc": "Xem câu trả lời có sẵn hoặc gửi yêu cầu cho đội ngũ Verisem."
     },
     "faq_title": "Câu hỏi thường gặp",
     "faqs": [
@@ -103,11 +103,11 @@
       },
       {
         "q": "Thông tin cá nhân của tôi có được bảo mật không?",
-        "a": "Hoàn toàn bảo mật. Dữ liệu của bạn được mã hóa và lưu trữ an toàn. Tệp CV chỉ được gửi đến Nhà tuyển dụng khi và chỉ khi bạn chủ động bấm nút \"Ứng tuyển\". Chúng tôi tuân thủ nghiêm ngặt Chính sách bảo mật đã công bố."
+        "a": "Hoàn toàn bảo mật. Dữ liệu của bạn được mã hóa và lưu trữ an toàn. Tệp CV chỉ được gửi đến nhà tuyển dụng khi và chỉ khi bạn chủ động bấm nút \"Ứng tuyển\". Chúng tôi tuân thủ nghiêm ngặt Chính sách bảo mật đã công bố."
       },
       {
         "q": "Làm thế nào để tài khoản công ty được xác thực (KYC)?",
-        "a": "Doanh nghiệp cần cung cấp Mã số thuế hợp lệ và hình ảnh Giấy phép đăng ký kinh doanh trong phần Cài đặt Tài khoản. Đội ngũ kiểm duyệt của Verisem sẽ tiến hành đối chiếu với cổng thông tin quốc gia và xác duyệt trong vòng 2-4 giờ làm việc."
+        "a": "Doanh nghiệp cần cung cấp Mã số thuế hợp lệ và hình ảnh Giấy phép đăng ký kinh doanh trong phần cài đặt tài khoản. Đội ngũ kiểm duyệt của Verisem sẽ tiến hành đối chiếu với cổng thông tin quốc gia và xác duyệt trong vòng 2-4 giờ làm việc."
       },
       {
         "q": "Tôi có thể tải lên bao nhiêu CV trong thư viện?",
@@ -121,8 +121,8 @@
       "email": "Email",
       "category": "Chủ đề",
       "category_placeholder": "-- Chọn chủ đề hỗ trợ --",
-      "category_tech": "Hỗ trợ kỹ thuật / Báo lỗi",
-      "category_billing": "Thanh toán & Gói cước",
+      "category_tech": "Hỗ trợ kỹ thuật / báo lỗi",
+      "category_billing": "Thanh toán & gói cước",
       "category_kyc": "Xác thực doanh nghiệp (KYC)",
       "category_other": "Vấn đề khác",
       "subject": "Tiêu đề",
@@ -137,7 +137,7 @@
       "new_ticket_btn": "Gửi yêu cầu mới",
       "error_required": "Vui lòng điền đầy đủ các trường bắt buộc.",
       "error_invalid": "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại Email và các trường khác.",
-      "success_toast": "Gửi yêu cầu hỗ trợ thành công!"
+      "success_toast": "Gửi yêu cầu hỗ trợ thành công"
     },
     "cards": {
       "phone_title": "Gọi cho chúng tôi",
@@ -153,28 +153,28 @@
   "pricing": {
     "hero": {
       "title_prefix": "Bảng giá",
-      "title_highlight": "Dịch vụ",
-      "desc": "Đầu tư thông minh, tối ưu chi phí tuyển dụng và phát triển sự nghiệp cùng hệ thống AI Verisem."
+      "title_highlight": "dịch vụ",
+      "desc": "Chọn gói theo số tin tuyển dụng hoặc số lượt AI bạn cần."
     },
     "audience": {
       "hr": "Nhà tuyển dụng",
       "applicant": "Ứng viên"
     },
     "cycles": {
-      "monthly": "Gói Tháng",
-      "yearly": "Gói Năm",
+      "monthly": "Gói tháng",
+      "yearly": "Gói năm",
       "save_20": "Tiết kiệm 20%",
-      "topup": "Nạp Lẻ Credit AI"
+      "topup": "Nạp lẻ credit AI"
     },
     "loading": "Đang tải bảng giá dịch vụ...",
     "btn_select": "Chọn gói này",
     "btn_start": "Bắt đầu ngay",
     "custom": {
-      "title": "Cần giải pháp hoặc gói tùy chỉnh?",
-      "desc": "Doanh nghiệp quy mô lớn hoặc cần cấu hình hạn mức riêng biệt? Đội ngũ chuyên gia của Verisem luôn sẵn sàng tư vấn.",
-      "btn": "Liên hệ Đội ngũ tư vấn"
+      "title": "Cần gói riêng?",
+      "desc": "Doanh nghiệp quy mô lớn hoặc cần hạn mức khác có thể gửi yêu cầu để được tư vấn.",
+      "btn": "Liên hệ tư vấn"
     },
-    "downgrade_blocked": "Không thể hạ cấp về gói Miễn phí do gói hiện tại vẫn còn hạn sử dụng.",
+    "downgrade_blocked": "Không thể hạ cấp về gói miễn phí do gói hiện tại vẫn còn hạn sử dụng.",
     "free_active_default": "Gói miễn phí đã được kích hoạt mặc định.",
     "checkout_error": "Không thể tạo phiên thanh toán.",
     "member_cannot_buy": "Chỉ HR Owner mới được mua gói cước cho công ty."
@@ -182,8 +182,8 @@
   "blog": {
     "hero": {
       "title_prefix": "Cẩm nang",
-      "title_highlight": "Nghề nghiệp",
-      "desc": "Cập nhật phương pháp chuẩn hóa CV theo ATS, chiến lược phỏng vấn chuyên sâu và xu hướng tuyển dụng ứng dụng trí tuệ nhân tạo."
+      "title_highlight": "nghề nghiệp",
+      "desc": "Hướng dẫn viết CV, chuẩn bị phỏng vấn và tuyển dụng, từ đội ngũ Verisem."
     },
     "status": {
       "all_articles": "Tất cả bài viết",
@@ -238,9 +238,9 @@
       "title": "Mục lục bài viết"
     },
     "card": {
-      "toast_saved": "Đã lưu bài viết vào danh sách đọc!",
+      "toast_saved": "Đã lưu bài viết vào danh sách đọc",
       "toast_unmarked": "Đã bỏ lưu bài viết.",
-      "toast_copied": "Đã sao chép link bài viết!",
+      "toast_copied": "Đã sao chép link bài viết",
       "toast_copy_error": "Không thể sao chép liên kết",
       "bookmark": "Lưu bài viết",
       "unbookmark": "Bỏ lưu",
@@ -262,9 +262,9 @@
       "related_title": "Bài viết liên quan",
       "view_more_category": "Xem thêm trong danh mục →",
       "most_read": "Đọc nhiều nhất",
-      "toast_copied": "Đã sao chép link bài viết vào clipboard!",
+      "toast_copied": "Đã sao chép link bài viết vào clipboard",
       "toast_copy_error": "Không thể sao chép liên kết.",
-      "toast_bookmarked": "Đã lưu bài viết vào danh sách quan tâm!",
+      "toast_bookmarked": "Đã lưu bài viết vào danh sách quan tâm",
       "toast_unbookmarked": "Đã bỏ lưu bài viết.",
       "loading_detail": "Đang tải nội dung bài viết...",
       "unbookmark": "Bỏ lưu",
@@ -278,20 +278,20 @@
       "cv_writing": "Viết CV",
       "career_path": "Định hướng",
       "hr_corner": "Góc HR",
-      "ai_tech": "AI & Công nghệ",
+      "ai_tech": "AI & công nghệ",
       "market_insights": "Thị trường"
     },
     "fallback": {
       "roles": {
-        "cv_writing": "Chuyên gia Đánh giá Hồ sơ & ATS",
-        "interview": "Cố vấn Nhân sự & Phỏng vấn Cấp cao",
-        "career_path": "Chuyên gia Tư vấn Lộ trình Sự nghiệp",
-        "hr_corner": "Chuyên gia Chiến lược Tuyển dụng",
-        "ai_tech": "Kỹ sư Thuật toán NLP & AI",
-        "market_insights": "Nhà phân tích Thị trường Lao động"
+        "cv_writing": "Chuyên gia đánh giá hồ sơ & ATS",
+        "interview": "Cố vấn nhân sự & phỏng vấn cấp cao",
+        "career_path": "Chuyên gia tư vấn lộ trình sự nghiệp",
+        "hr_corner": "Chuyên gia chiến lược tuyển dụng",
+        "ai_tech": "Kỹ sư thuật toán NLP & AI",
+        "market_insights": "Nhà phân tích thị trường lao động"
       },
-      "author_name": "Ban Biên Tập Verisem",
-      "author_role": "Ban Biên Tập Chuyên môn",
+      "author_name": "Ban biên tập Verisem",
+      "author_role": "Ban biên tập chuyên môn",
       "author_bio": "Đội ngũ cố vấn và chuyên gia của Verisem, chuyên nghiên cứu phương pháp tối ưu hóa tuyển dụng và kết nối nhân tài ứng dụng công nghệ AI.",
       "takeaway_1": "Nắm vững bản chất yêu cầu tuyển dụng và chuẩn hóa từ khóa tương thích.",
       "takeaway_2": "Định lượng các kết quả công việc để chứng minh năng lực thực tế.",
@@ -309,5 +309,12 @@
       "next": "Ảnh tiếp theo (Mũi tên phải)",
       "zoom_alt": "Phóng to ảnh {index}"
     }
+  },
+  "photos": {
+    "laptops": "Hai người làm việc với máy tính xách tay trên cùng một bàn",
+    "da_nang": "Các tòa nhà ven sông Hàn, Đà Nẵng, lúc chạng vạng",
+    "colleagues": "Hai đồng nghiệp cùng xem màn hình máy tính",
+    "team": "Một nhóm làm việc quanh bàn trong văn phòng",
+    "resume": "Bản sơ yếu lý lịch trên bìa kẹp, cạnh máy tính"
   }
 }

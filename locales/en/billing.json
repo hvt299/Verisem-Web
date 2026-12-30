@@ -27,15 +27,18 @@
       "REFUND_AI_FAILURE": "Refund: AI unavailable",
       "APPLICANT_AI_CV_REVIEW": "AI Mentor CV suggestions",
       "REFUND_APPLICANT_AI_CV_REVIEW": "AI Mentor refund: AI unavailable",
-      "ORDER_REFUND": "Credits of a refunded order taken back"
+      "ORDER_REFUND": "Credits of a refunded order taken back",
+      "REVERSE_MATCHING": "Find candidates for a job",
+      "REFUND_REVERSE_MATCHING": "Credits returned: candidate search interrupted",
+      "HR_PARSE_CV": "CV parsing"
     }
   },
   "checkout": {
     "timeout": "The payment window has expired. Please create a new QR code.",
-    "paid": "Payment received! Your plan has been updated.",
+    "paid": "Payment received. Your plan has been updated.",
     "copied": "{label} copied",
     "qr_download_error": "Could not download the QR image",
-    "simulated_paid": "[Simulated] Payment received! Your plan has been updated.",
+    "simulated_paid": "[Simulated] Payment received. Your plan has been updated.",
     "simulate_error": "Payment simulation failed",
     "title": "Pay by bank transfer",
     "way1": "Option 1: open your banking or e-wallet app and",
@@ -73,7 +76,7 @@
     "empty": "No orders yet."
   },
   "plan_card": {
-    "current_badge": "CURRENT PLAN",
+    "current_badge": "Current plan",
     "cannot_downgrade": "Cannot downgrade",
     "free": "Free",
     "topup_cycle": "One-off top-up, never expires",
@@ -105,7 +108,7 @@
     "free_already_active": "The free plan is already active by default.",
     "checkout_error": "Could not start the payment.",
     "title": "Upgrade your profile",
-    "subtitle": "Use AI to make your CV stand out and improve your chances.",
+    "subtitle": "Pick a plan by the CVs, self-scoring runs and AI credits you need.",
     "current_plan": "Current plan",
     "loading": "Loading...",
     "valid_until": "Valid until:",
@@ -114,7 +117,7 @@
     "expires_on": "expires {date}",
     "never_expires": "never expires",
     "choose_title": "Choose a plan",
-    "choose_subtitle": "Improve your chances and your CV with AI.",
+    "choose_subtitle": "Compare what each plan includes.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "save_20": "Save 20%",

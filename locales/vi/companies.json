@@ -1,5 +1,5 @@
 {
-  "title": "Khám phá các công ty hàng đầu",
+  "title": "Khám phá công ty đang tuyển",
   "subtitle": "Tìm hiểu văn hóa doanh nghiệp và cơ hội nghề nghiệp tại hàng trăm tổ chức uy tín tại Việt Nam.",
   "search_placeholder": "Tìm kiếm công ty theo tên, mã số thuế...",
   "found_results": "Tìm thấy {count} doanh nghiệp",
@@ -57,14 +57,14 @@
     "view_map": "Xem bản đồ",
     "member_since": "Ngày gia nhập"
   },
-  "hero_title": "Khám phá các công ty hàng đầu",
-  "hero_subtitle": "Tìm hiểu văn hóa doanh nghiệp và cơ hội nghề nghiệp tại {count} tổ chức uy tín.",
-  "hero_subtitle_hundreds": "Tìm hiểu văn hóa doanh nghiệp và cơ hội nghề nghiệp tại hàng trăm tổ chức uy tín.",
+  "hero_title": "Khám phá công ty đang tuyển",
+  "hero_subtitle": "{count} doanh nghiệp đã được xác thực. Xem văn hóa, quy mô và các vị trí họ đang tuyển.",
+  "hero_subtitle_hundreds": "Xem văn hóa, quy mô và các vị trí doanh nghiệp đang tuyển.",
   "loading_companies": "Đang tải danh sách công ty...",
   "save_company_success": "Đã lưu công ty thành công.",
   "unsave_company_success": "Đã bỏ lưu công ty.",
   "save_company_error": "Có lỗi xảy ra khi lưu công ty.",
-  "save_company_applicant_only": "Vui lòng đăng nhập với tư cách ứng viên để lưu công ty!",
+  "save_company_applicant_only": "Vui lòng đăng nhập với tư cách ứng viên để lưu công ty",
   "chips": {
     "size_all": "Tất cả quy mô",
     "size_1_50": "1 - 50",
@@ -73,7 +73,7 @@
     "size_1000_plus": "1000+ nhân sự",
     "ind_it": "CNTT / Phần mềm",
     "ind_marketing": "Marketing / PR",
-    "ind_finance": "Tài chính / Ngân hàng",
+    "ind_finance": "Tài chính / ngân hàng",
     "ind_sales": "Kinh doanh"
   },
   "grid_view": "Lưới",
@@ -86,27 +86,27 @@
     "domestic_new": "Mới (Tỉnh → Xã)",
     "domestic_old": "Cũ (Tỉnh → Huyện)",
     "confirm": "Xác nhận",
-    "search_province_placeholder": "Tìm nhanh Tỉnh/Thành phố...",
+    "search_province_placeholder": "Tìm nhanh tỉnh/thành phố...",
     "foreign_label": "Quốc gia / khu vực nước ngoài:",
     "foreign_placeholder": "VD: Nhật Bản, Singapore, Mỹ...",
     "loading_regions": "Đang tải khu vực...",
     "no_location_found": "Không tìm thấy địa điểm"
   },
   "details": {
-    "follow_applicant_only": "Vui lòng đăng nhập với tư cách ứng viên để theo dõi công ty!",
+    "follow_applicant_only": "Vui lòng đăng nhập với tư cách ứng viên để theo dõi công ty",
     "unfollow_success": "Đã bỏ theo dõi công ty.",
     "follow_success": "Đã theo dõi công ty thành công.",
     "follow_error": "Có lỗi xảy ra khi theo dõi công ty.",
-    "copy_link_success": "Đã sao chép link công ty!",
+    "copy_link_success": "Đã sao chép link công ty",
     "copy_link_error": "Không thể sao chép liên kết.",
     "photos_count": "{count} ảnh",
     "office_photo": "Văn phòng",
     "view_map": "Xem bản đồ",
     "social_media": "Mạng xã hội"
   },
-  "title_prefix": "Khám phá",
-  "title_highlight": "doanh nghiệp hàng đầu",
-  "anonymous": "Công ty Ẩn danh",
+  "title_prefix": "Tìm hiểu",
+  "title_highlight": "công ty",
+  "anonymous": "Công ty ẩn danh",
   "filters": {
     "clear_count": "Xóa ({count}) bộ lọc"
   },
