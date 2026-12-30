@@ -67,9 +67,14 @@ export const applicationService = {
     /**
      * Nộp hồ sơ ứng tuyển chính thức
      */
-    async applyForJob(jobId: string, payload: { cv_document_id: string, cover_letter_id?: string, answers?: { question: string; answer: string }[] }): Promise<{ message: string }> {
+    async applyForJob(jobId: string, payload: { cv_document_id: string, cover_letter_id?: string, answers?: { question: string; answer: string }[], keep_profile?: boolean }): Promise<{ message: string }> {
         const response = await apiClient.post(`/apply/jobs/${jobId}`, payload);
         return response.data;
+    },
+
+    /** Whether the company may keep an unsuccessful application for 12 months (30 days otherwise). */
+    async setRetention(id: string, keep: boolean): Promise<{ message: string; anonymize_at?: string | null }> {
+        return (await apiClient.put(`/apply/applications/${id}/retention`, { keep })).data;
     },
 
     /**

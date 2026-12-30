@@ -56,8 +56,8 @@
               "text": "applications, statuses, interview schedules, recruiter notes and scorecards, answers to screening questions, job offers, messages between you and the employer, answers to invitations, whether you started the job, your first day, the probation result and the papers you handed in (their names only), company reviews and violation reports. An employer can add an internal \"Do not contact again\" label with a reason; the copy of your data says which company added it and when, and you can ask for the reason through Support. The label is deleted when you delete your account."
             },
             {
-              "label": "Employers:",
-              "text": "company name, tax code, business licence, job posts, orders and bank transfer transactions."
+              "label": "Employers and payments:",
+              "text": "company name, tax code, business licence, job posts, orders and bank transfer transactions. When you ask for a refund: your bank account, deleted once the request is closed."
             },
             {
               "label": "Technical:",
@@ -207,15 +207,19 @@
           "items": [
             {
               "label": "CVs in your library:",
-              "text": "kept until you delete them. If a CV was never submitted, the file is deleted too. If it was submitted, it leaves your library but the submitted copy is kept for the employer."
+              "text": "kept until you delete them. If a CV was never submitted, the file is deleted too. If it was submitted, it leaves your library but the submitted copy is kept for the employer until the application is anonymised."
             },
             {
               "label": "Unsuccessful applications:",
-              "text": "the current version does not delete them automatically. You can request deletion through the Support page."
+              "text": "for applications sent from this version on, the application is anonymised 30 days after it is rejected or withdrawn, or after the job ends; 12 months if you allowed the company to keep it longer when applying. You can change this in My applications. Successful applications are not deleted automatically. Earlier applications and CVs uploaded by a company are not deleted automatically yet; you can request deletion through the Support page."
             },
             {
               "label": "When a candidate account is deleted:",
               "text": "CV files and extracted content are deleted, the name and contact details in applications are hidden, messages are deleted, and open applications are withdrawn."
+            },
+            {
+              "label": "When a company stops using Verisem:",
+              "text": "its accounts close after 30 days. After 90 days, its applications are anonymised and the CVs it uploaded are deleted."
             },
             {
               "label": "Activity logs:",
@@ -269,13 +273,17 @@
           "items": [
             {
               "label": "Do it yourself:",
-              "text": "edit your profile, delete CVs, withdraw applications, turn employer search on or off, give or withdraw contact permission, explain a warning on your CV; change your e-mail or password, choose which e-mails you receive, download a copy of your data and delete your account on the Account and data page."
+              "text": "edit your profile, delete CVs, withdraw applications, turn employer search on or off, give or withdraw contact permission, explain a warning on your CV; change your e-mail or password, choose which e-mails you receive, download a copy of your data, stop data processing (withdraw consent), erase your application data and delete your account on the Account and data page."
             },
             {
               "label": "Send a request:",
-              "text": "withdrawal of consent, questions about an employer's internal label or review of an AI result through the Support page. We may need to verify that you own the account."
+              "text": "questions about an employer's internal label or review of an AI result through the Support page. We may need to verify that you own the account."
             }
           ]
+        },
+        {
+          "type": "text",
+          "text": "These buttons work at once. For requests sent through the Support page, we answer within 2 working days, stop processing within 15 days and delete data within 20 days, unless the law allows another period."
         },
         {
           "type": "text",
@@ -300,7 +308,7 @@
             },
             {
               "label": "Changes:",
-              "text": "the version date at the top of the page is updated with every edit. Significant changes to processing purposes will require new consent."
+              "text": "the version date at the top of the page is updated with every edit. When a purpose, a kind of data or a recipient is added, Verisem asks for your consent again when you sign in. Other changes only show a notice."
             }
           ]
         }
@@ -390,7 +398,7 @@
             },
             {
               "label": "Unsuccessful candidates:",
-              "text": "delete their data as required by law, unless otherwise agreed with the candidate."
+              "text": "Verisem anonymises applications when the period in section 7 of the Privacy Policy ends. The employer deletes the copies it exported from Verisem."
             },
             {
               "label": "Fair treatment:",
@@ -445,7 +453,32 @@
         },
         {
           "type": "text",
-          "text": "Refund requests for mistaken or duplicate transfers, or services not provided, are reviewed case by case through the Support page. There are no automatic refunds yet. Your statutory consumer rights are not affected."
+          "text": "When a plan ends, the account returns to the free plan and data is kept. If a company has more open jobs than the limit, Verisem gives 14 days of notice and then closes the extra ones; the HR Owner chooses which to keep, otherwise the newest stay."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Paid too much, paid twice, or the plan was not activated:",
+              "text": "that amount is refunded in full."
+            },
+            {
+              "label": "Within 7 days, with no credit of the order used:",
+              "text": "the full price is refunded."
+            },
+            {
+              "label": "After that, for candidates:",
+              "text": "the unused part is refunded, by the lower of the time left and the credits left, rounded down to a thousand dong."
+            },
+            {
+              "label": "After that, for companies:",
+              "text": "no refund, unless the service was not provided."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Send the request from the transaction history. Verisem answers within 2 working days and sends the money within 30 days. When the price is refunded, the remaining time and credits of that order end; used credits and free credits have no cash value. Your statutory consumer rights are not affected."
         }
       ]
     },
@@ -488,7 +521,11 @@
         },
         {
           "type": "text",
-          "text": "You can stop using the service and delete your account in your profile at any time. Section 7 of the Privacy Policy explains what happens to your data. A company owner whose company still has members must remove them from the company first."
+          "text": "You can stop using the service and delete your account on the Account and data page at any time. Section 7 of the Privacy Policy explains what happens to your data. A company owner whose company still has members must remove them from the company first."
+        },
+        {
+          "type": "text",
+          "text": "An HR Owner can stop using Verisem for the company in Settings: jobs close at once, HR has 30 days to export data or cancel, and candidate data is anonymised after 90 days. If Verisem stops its service, we give at least 30 days of notice so that you can download your data."
         }
       ]
     },
@@ -506,7 +543,7 @@
         },
         {
           "type": "text",
-          "text": "When these Terms change, the version date at the top of the page is updated."
+          "text": "When these Terms change, the version date at the top of the page is updated and you are told when you sign in."
         }
       ]
     }

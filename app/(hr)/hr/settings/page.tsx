@@ -8,6 +8,7 @@ import { UserRole } from '@/types';
 
 // Import các sub-components đã được tách
 import AccountData from '@/components/account/AccountData';
+import CloseCompany from '@/components/companies/settings/CloseCompany';
 import MessageTemplates from '@/components/companies/settings/MessageTemplates';
 import AccountSecurity from '@/components/shared/AccountSecurity';
 import ProfileForm from '@/components/shared/ProfileForm';
@@ -68,7 +69,10 @@ export default function SettingsPage() {
                 ) : mainTab === 'templates' ? (
                     <MessageTemplates />
                 ) : isOwner ? (
-                    <CompanySettingsSection user={user} />
+                    <div className="space-y-8">
+                        <CompanySettingsSection user={user} />
+                        <CloseCompany />
+                    </div>
                 ) : null}
             </div>
 

@@ -26,7 +26,8 @@
       "REFUND": "Hoàn trả Credit xử lý AI",
       "REFUND_AI_FAILURE": "Hoàn Credit do AI gián đoạn",
       "APPLICANT_AI_CV_REVIEW": "AI Mentor gợi ý sửa câu văn CV",
-      "REFUND_APPLICANT_AI_CV_REVIEW": "Hoàn Credit AI Mentor do AI gián đoạn"
+      "REFUND_APPLICANT_AI_CV_REVIEW": "Hoàn Credit AI Mentor do AI gián đoạn",
+      "ORDER_REFUND": "Thu hồi credit của đơn đã hoàn tiền"
     }
   },
   "checkout": {
@@ -58,7 +59,8 @@
       "paid": "Đã thanh toán",
       "pending": "Chờ thanh toán",
       "expired": "Hết hạn",
-      "cancelled": "Đã hủy"
+      "cancelled": "Đã hủy",
+      "refunded": "Đã hoàn tiền"
     },
     "title": "Lịch sử Giao dịch",
     "col_time": "Thời gian",
@@ -119,5 +121,26 @@
     "topup": "Nạp Lẻ Credit AI",
     "upgrade_now": "Nâng cấp ngay"
   },
-  "currency": "VNĐ"
+  "currency": "VNĐ",
+  "refund": {
+    "title": "Yêu cầu hoàn tiền",
+    "what": "Khoản cần hoàn",
+    "scope_extra": "Tiền chuyển thừa: {amount}",
+    "scope_plan": "Tiền gói: {amount}",
+    "extra_hint": "Gói của bạn không thay đổi.",
+    "full_hint": "Hoàn toàn bộ vì chưa dùng credit và còn trong 7 ngày. Gói kết thúc khi được hoàn.",
+    "part_hint": "Phần chưa dùng, tính theo thời gian hoặc credit còn lại. Gói kết thúc khi được hoàn.",
+    "reason": "Lý do",
+    "bank": "Ngân hàng",
+    "number": "Số tài khoản",
+    "holder": "Chủ tài khoản",
+    "privacy": "Verisem trả lời trong 2 ngày làm việc và chuyển tiền trong 30 ngày. Thông tin tài khoản ngân hàng bị xóa sau khi xử lý xong.",
+    "send": "Gửi yêu cầu",
+    "error": "Không gửi được yêu cầu. Hãy thử lại sau.",
+    "reason_required": "Nhập lý do, ít nhất 5 ký tự",
+    "bank_required": "Nhập ngân hàng, số tài khoản và chủ tài khoản",
+    "pending": "Đang chờ hoàn tiền",
+    "declined": "Không được hoàn: {reason}",
+    "paid_back": "Đã hoàn {amount}"
+  }
 }

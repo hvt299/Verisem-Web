@@ -47,6 +47,13 @@ export interface ClosingSummary {
     in_progress: number;
 }
 
+export interface ActiveJobQuota {
+    active_jobs: number;
+    max_active_jobs: number;
+    /** The plan has ended and more jobs are open than the current one allows. */
+    grace?: { ends_at: string; limit: number; keep: string[] } | null;
+}
+
 export const jobService = {
     async assignJob(jobId: string, hrUserIds: string[]): Promise<{ status: string; message: string }> {
         const response = await apiClient.put(`/jobs/${jobId}/assign`, { hr_user_ids: hrUserIds });
@@ -57,7 +64,7 @@ export const jobService = {
      * Số chiến dịch đang mở của cả công ty và giới hạn của gói (HR Member chỉ thấy job được giao
      * nên không đếm được từ danh sách)
      */
-    async getActiveJobQuota(): Promise<{ active_jobs: number; max_active_jobs: number }> {
+    async getActiveJobQuota(): Promise<ActiveJobQuota> {
         const response = await apiClient.get('/jobs/quota/active');
         return response.data;
     },

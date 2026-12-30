@@ -11,6 +11,7 @@ import StatusBadge from '@/components/ui/StatusBadge';
 import DocumentViewer from '@/components/shared/DocumentViewer';
 import OnQueryParam from '@/components/shared/OnQueryParam';
 import ApplicationUpdates from '@/components/applications/ApplicationUpdates';
+import RetentionNote from '@/components/applications/RetentionNote';
 import ScreeningAnswers from '@/components/candidates/ScreeningAnswers';
 import MessageThread from '@/components/contact/MessageThread';
 import { ROUTES } from '@/constants/routes';
@@ -187,14 +188,16 @@ export default function MyApplicationsPage() {
                                         onReapply={() => openApplyModal(app.job_id, app.job_title)} />
                                     {app.screening_answers?.length > 0 && <div className="mt-3"><ScreeningAnswers answers={app.screening_answers} title={t('contact.questions.your_answers')} /></div>}
 
+                                    <RetentionNote app={app} onChange={patch => patchApp(app.id, patch)} />
+
                                     {/* Footer Hành động */}
                                     <div className="mt-auto pt-5 flex justify-between items-center px-1">
-                                        <button
+                                        {!app.applicant_anonymized_at && <button
                                             onClick={() => setPreviewDocument({ url: cvSnapshot.file_url || '', filename: cvSnapshot.display_name || 'CV' })}
                                             className="flex items-center gap-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                                         >
                                             <Eye className="w-4 h-4" /> {t('applicant.my_applications.view_cv')}
-                                        </button>
+                                        </button>}
 
                                         {WITHDRAWABLE.includes(app.status || 'new') && (
                                             <button

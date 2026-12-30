@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import RefundOrderDialog, { RefundOrder } from '@/components/admin/RefundOrderDialog';
 import { btnSmall, inputClass } from '@/components/ui/Dialog';
 import apiClient from '@/lib/api-client';
 import { useTranslation } from '@/store/useLanguageStore';
@@ -10,10 +11,10 @@ import { apiError } from '@/utils/download';
 import { formatCurrency, formatDateTimeShort } from '@/utils/format';
 
 const PAGE_SIZE = 20;
-const STATUSES = ['pending', 'paid', 'cancelled', 'expired'];
+const STATUSES = ['pending', 'paid', 'cancelled', 'expired', 'refunded', 'refund_requested'];
 
-interface Order {
-    order_code: string; status: string; amount: number; paid_amount?: number | null; plan_name?: string | null; plan_code?: string;
+interface Order extends RefundOrder {
+    plan_name?: string | null; plan_code?: string;
     payment_issue?: string | null; created_at: string; paid_at?: string | null; owner_type: string; owner_name?: string | null;
 }
 interface OrdersPage {
@@ -22,13 +23,15 @@ interface OrdersPage {
     data: Order[];
 }
 
-/** Payment orders and revenue, read-only: money was only visible in the database before. */
+/** Payment orders, revenue and refunds (the money itself is sent back by bank transfer). */
 export default function AdminOrdersPage() {
     const { t } = useTranslation();
     const [status, setStatus] = useState('');
     const [page, setPage] = useState(1);
     const [result, setResult] = useState<OrdersPage | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [refunding, setRefunding] = useState<Order | null>(null);
+    const [version, setVersion] = useState(0); // reloads the list after a refund
 
     useEffect(() => {
         let cancelled = false;
@@ -37,7 +40,7 @@ export default function AdminOrdersPage() {
             .catch(e => { if (!cancelled) toast.error(apiError(e, t('contact.orders.load_error'))); })
             .finally(() => { if (!cancelled) setIsLoading(false); });
         return () => { cancelled = true; };
-    }, [status, page, t]);
+    }, [status, page, version, t]);
 
     const money = (value?: number | null) => `${formatCurrency(value || 0)} ₫`;
     const pages = Math.max(1, Math.ceil((result?.total || 0) / PAGE_SIZE));
@@ -93,10 +96,17 @@ export default function AdminOrdersPage() {
                                 <td className={`${cell} font-mono`}>{o.order_code}</td>
                                 <td className={cell}>{o.owner_name || '-'}<br /><span className="text-xs text-text-muted">{t(o.owner_type === 'company' ? 'contact.orders.company' : 'contact.orders.applicant')}</span></td>
                                 <td className={cell}>{o.plan_name || o.plan_code}</td>
-                                <td className={`${cell} whitespace-nowrap text-right tabular-nums`}>{money(o.paid_amount ?? o.amount)}</td>
+                                <td className={`${cell} whitespace-nowrap text-right tabular-nums`}>
+                                    {money((o.paid_amount ?? o.amount) + (o.extra_amount || 0))}
+                                    {!!o.refunded_amount && <span className="block text-xs text-text-muted">{t('contact.orders.refunded_amount', { amount: money(o.refunded_amount) })}</span>}
+                                </td>
                                 <td className={cell}>
                                     {t(`contact.orders.${o.status}`)}
                                     {o.payment_issue && <span className="mt-1 flex items-start gap-1 text-xs"><AlertTriangle className="h-4 w-4 shrink-0 text-warning-600" /> {t(`contact.orders.issue.${o.payment_issue}`, undefined, o.payment_issue)}</span>}
+                                    {o.refund_request?.status === 'pending' && <span className="mt-1 block text-xs font-semibold">{t('contact.orders.refund_requested')}</span>}
+                                    {!!o.paid_amount && (o.paid_amount + (o.extra_amount || 0)) > (o.refunded_amount || 0) && (o.status !== 'refunded' || !!o.payment_issue) && (
+                                        <button type="button" onClick={() => setRefunding(o)} className={`${btnSmall} mt-2`}>{t('contact.orders.refund')}</button>
+                                    )}
                                 </td>
                                 <td className={cell}>{formatDateTimeShort(o.created_at)}</td>
                                 <td className={cell}>{o.paid_at ? formatDateTimeShort(o.paid_at) : '-'}</td>
@@ -105,6 +115,8 @@ export default function AdminOrdersPage() {
                     </tbody>
                 </table>
             </div>
+
+            {refunding && <RefundOrderDialog order={refunding} onClose={() => setRefunding(null)} onDone={() => { setRefunding(null); setIsLoading(true); setVersion(v => v + 1); }} />}
 
             {pages > 1 && (
                 <div className="flex items-center justify-end gap-2 text-sm">

@@ -13,10 +13,11 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { UserRole } from '@/types';
 import AssignJobModal from '@/components/jobs/AssignJobModal';
 import CloseJobDialog from '@/components/jobs/CloseJobDialog';
+import JobLimitNotice from '@/components/jobs/JobLimitNotice';
 import { UserPlus } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
-import { jobService } from '@/features/job/job.service';
+import { ActiveJobQuota, jobService } from '@/features/job/job.service';
 import { useDepartments } from '@/features/company/useDepartments';
 import { getJobBadgeConfig, getJobState, JOB_BADGE_CONFIG } from '@/utils/tier-colors';
 
@@ -165,7 +166,7 @@ export default function JobsListPage() {
     };
 
     // Số chiến dịch đang mở của cả công ty / giới hạn gói (cùng cách đếm với backend khi tạo job)
-    const [quota, setQuota] = useState<{ active_jobs: number; max_active_jobs: number } | null>(null);
+    const [quota, setQuota] = useState<ActiveJobQuota | null>(null);
     useEffect(() => {
         jobService.getActiveJobQuota().then(setQuota).catch(() => setQuota(null));
     }, [jobs]);
@@ -227,6 +228,7 @@ export default function JobsListPage() {
                 onSuccess={handleAssignSuccess}
             />
             {closing && <CloseJobDialog job={closing} onClose={() => setClosing(null)} onClosed={() => { setClosing(null); fetchJobs(); }} />}
+            <JobLimitNotice quota={quota} jobs={jobs} onChange={fetchJobs} />
             {/* KHỐI 1: HEADER & ACTIONS */}
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex-1">

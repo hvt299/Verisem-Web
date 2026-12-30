@@ -64,6 +64,9 @@ export enum AuditAction {
     USER_ROLE_UPDATED = "user_role_updated",
     USER_STATUS_UPDATED = "user_status_updated",
     USER_ANONYMIZED = "user_anonymized",
+    CONSENT_WITHDRAWN = "consent_withdrawn",
+    COMPANY_CLOSING = "company_closing",
+    ORDER_REFUNDED = "order_refunded",
     PASSWORD_RESET = "password_reset",
     LOGIN_FAILED = "login_failed",
 }

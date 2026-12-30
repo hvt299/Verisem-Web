@@ -62,6 +62,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
     const [clList, setClList] = useState<any[]>([]);
     const [selectedClId, setSelectedClId] = useState('');
     const [agreeRules, setAgreeRules] = useState(false);
+    const [keepProfile, setKeepProfile] = useState(false); // a separate choice, never ticked beforehand
     // Questions of the employer. `null` while they load: sending without them would be refused.
     const [questions, setQuestions] = useState<ScreeningQuestion[] | null>(null);
     const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -108,7 +109,8 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
             const res = await applicationService.applyForJob(jobId, {
                 cv_document_id: selectedCvId,
                 cover_letter_id: selectedClId || undefined,
-                answers: (questions || []).map(q => ({ question: q.question, answer: answers[q.question] || '' }))
+                answers: (questions || []).map(q => ({ question: q.question, answer: answers[q.question] || '' })),
+                keep_profile: keepProfile
             });
             toast.success(res.message || t('applicant.apply.success'));
             onClose();
@@ -262,6 +264,14 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                             ))}
                         </div>
                     )}
+
+                    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface p-4 text-sm text-text">
+                        <input type="checkbox" checked={keepProfile} onChange={e => setKeepProfile(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-primary-600" />
+                        <span>
+                            <span className="block font-semibold">{t('contact.retention.apply')}</span>
+                            <span className="mt-0.5 block text-xs text-text-muted">{t('contact.retention.apply_hint')}</span>
+                        </span>
+                    </label>
 
                     {/* Khối 3: Checkbox Cảnh báo */}
                     <div className="bg-amber-50/50 dark:bg-amber-500/10 p-4 rounded-xl border border-amber-200 dark:border-amber-900/30">

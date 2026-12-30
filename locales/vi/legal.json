@@ -56,8 +56,8 @@
               "text": "đơn ứng tuyển, trạng thái, lịch phỏng vấn, ghi chú và phiếu đánh giá của nhà tuyển dụng, trả lời câu hỏi sàng lọc, đề nghị làm việc, tin nhắn giữa bạn và nhà tuyển dụng, trả lời lời mời, việc bạn có đến nhận việc hay không, ngày đi làm, kết quả thử việc và danh sách giấy tờ đã nộp (chỉ tên giấy tờ), đánh giá công ty, báo cáo vi phạm. Doanh nghiệp có thể gắn nhãn nội bộ \"Không liên hệ nữa\" kèm lý do; bản sao dữ liệu cho biết công ty nào đã gắn nhãn và từ ngày nào, còn lý do thì bạn hỏi qua trang Hỗ trợ. Nhãn bị xóa khi bạn xóa tài khoản."
             },
             {
-              "label": "Doanh nghiệp:",
-              "text": "tên công ty, mã số thuế, giấy phép kinh doanh, tin tuyển dụng, đơn hàng và giao dịch chuyển khoản."
+              "label": "Doanh nghiệp và thanh toán:",
+              "text": "tên công ty, mã số thuế, giấy phép kinh doanh, tin tuyển dụng, đơn hàng và giao dịch chuyển khoản. Khi yêu cầu hoàn tiền: số tài khoản ngân hàng, bị xóa sau khi xử lý xong."
             },
             {
               "label": "Kỹ thuật:",
@@ -207,15 +207,19 @@
           "items": [
             {
               "label": "CV trong thư viện:",
-              "text": "lưu đến khi bạn xóa. CV chưa từng nộp được xóa cả tệp. CV đã nộp được gỡ khỏi thư viện, nhưng bản đã nộp vẫn được giữ cho doanh nghiệp."
+              "text": "lưu đến khi bạn xóa. CV chưa từng nộp được xóa cả tệp. CV đã nộp được gỡ khỏi thư viện, nhưng bản đã nộp vẫn được giữ cho doanh nghiệp đến khi đơn được ẩn danh."
             },
             {
               "label": "Đơn không được tuyển:",
-              "text": "phiên bản hiện tại chưa tự động xóa. Bạn có thể yêu cầu xóa qua trang Hỗ trợ."
+              "text": "với đơn nộp từ phiên bản này, hồ sơ được ẩn danh 30 ngày sau khi bị từ chối, được rút hoặc tin tuyển dụng kết thúc; 12 tháng nếu bạn cho phép công ty giữ lâu hơn khi nộp đơn. Bạn đổi lựa chọn ở trang Việc làm đã nộp. Đơn đã được tuyển không tự xóa. Đơn nộp trước đó và CV do công ty tự tải lên chưa tự xóa; bạn có thể yêu cầu xóa qua trang Hỗ trợ."
             },
             {
               "label": "Khi tài khoản ứng viên bị xóa:",
               "text": "tệp CV và nội dung trích xuất bị xóa, tên và thông tin liên hệ trong các đơn được ẩn, tin nhắn bị xóa, đơn đang mở được rút."
+            },
+            {
+              "label": "Khi doanh nghiệp ngừng dùng Verisem:",
+              "text": "tài khoản đóng sau 30 ngày. Sau 90 ngày, hồ sơ ứng viên của doanh nghiệp được ẩn danh và CV do doanh nghiệp tải lên bị xóa."
             },
             {
               "label": "Nhật ký thao tác:",
@@ -269,13 +273,17 @@
           "items": [
             {
               "label": "Tự thực hiện:",
-              "text": "sửa hồ sơ, xóa CV, rút đơn ứng tuyển, bật hoặc tắt chế độ cho nhà tuyển dụng tìm thấy, cho hoặc rút quyền liên hệ, giải thích cảnh báo trên CV; đổi email, mật khẩu, chọn email muốn nhận, tải bản sao dữ liệu và xóa tài khoản ở trang Tài khoản và dữ liệu."
+              "text": "sửa hồ sơ, xóa CV, rút đơn ứng tuyển, bật hoặc tắt chế độ cho nhà tuyển dụng tìm thấy, cho hoặc rút quyền liên hệ, giải thích cảnh báo trên CV; đổi email, mật khẩu, chọn email muốn nhận, tải bản sao dữ liệu, ngừng xử lý dữ liệu (rút lại sự đồng ý), xóa dữ liệu ứng tuyển và xóa tài khoản ở trang Tài khoản và dữ liệu."
             },
             {
               "label": "Gửi yêu cầu:",
-              "text": "rút lại sự đồng ý, hỏi về nhãn nội bộ của doanh nghiệp hoặc xem xét lại kết quả AI qua trang Hỗ trợ. Chúng tôi có thể cần xác minh bạn là chủ tài khoản."
+              "text": "hỏi về nhãn nội bộ của doanh nghiệp hoặc xem xét lại kết quả AI qua trang Hỗ trợ. Chúng tôi có thể cần xác minh bạn là chủ tài khoản."
             }
           ]
+        },
+        {
+          "type": "text",
+          "text": "Các nút trên có hiệu lực ngay. Với yêu cầu gửi qua trang Hỗ trợ, chúng tôi phản hồi trong 2 ngày làm việc, ngừng xử lý trong 15 ngày và xóa dữ liệu trong 20 ngày, trừ khi pháp luật cho phép thời hạn khác."
         },
         {
           "type": "text",
@@ -300,7 +308,7 @@
             },
             {
               "label": "Thay đổi:",
-              "text": "mỗi lần sửa, ngày phiên bản ở đầu trang được cập nhật. Thay đổi quan trọng về mục đích xử lý sẽ cần sự đồng ý mới."
+              "text": "mỗi lần sửa, ngày phiên bản ở đầu trang được cập nhật. Khi thêm mục đích, loại dữ liệu hoặc bên nhận dữ liệu, Verisem hỏi lại sự đồng ý lúc bạn đăng nhập. Thay đổi khác chỉ hiển thị thông báo."
             }
           ]
         }
@@ -390,7 +398,7 @@
             },
             {
               "label": "Ứng viên không được tuyển:",
-              "text": "xóa dữ liệu theo quy định của pháp luật, trừ khi có thỏa thuận khác với ứng viên."
+              "text": "Verisem tự ẩn danh đơn khi hết thời hạn nêu ở mục 7 của Chính sách Quyền riêng tư. Bản đã xuất ra ngoài Verisem do doanh nghiệp tự xóa."
             },
             {
               "label": "Đối xử công bằng:",
@@ -445,7 +453,32 @@
         },
         {
           "type": "text",
-          "text": "Yêu cầu hoàn tiền do chuyển nhầm, chuyển trùng hoặc dịch vụ không được cung cấp được xem xét từng trường hợp qua trang Hỗ trợ. Hệ thống chưa hoàn tiền tự động. Các quyền của người tiêu dùng theo pháp luật vẫn được giữ nguyên."
+          "text": "Khi gói hết hạn, tài khoản về gói miễn phí và dữ liệu được giữ. Nếu công ty còn nhiều tin mở hơn hạn mức, Verisem báo trước 14 ngày rồi đóng các tin vượt; HR Owner chọn tin giữ lại, nếu không thì các tin mới nhất được giữ."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "Chuyển thừa, chuyển trùng hoặc gói không được kích hoạt:",
+              "text": "hoàn toàn bộ khoản đó."
+            },
+            {
+              "label": "Trong 7 ngày và chưa dùng credit của đơn:",
+              "text": "hoàn 100% tiền gói."
+            },
+            {
+              "label": "Sau đó, với ứng viên:",
+              "text": "hoàn phần chưa dùng, theo tỷ lệ thấp hơn giữa thời gian còn lại và credit còn lại, làm tròn xuống nghìn đồng."
+            },
+            {
+              "label": "Sau đó, với doanh nghiệp:",
+              "text": "không hoàn, trừ khi dịch vụ không được cung cấp."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Bạn gửi yêu cầu ở Lịch sử giao dịch. Verisem trả lời trong 2 ngày làm việc và chuyển khoản trong 30 ngày. Khi tiền gói được hoàn, thời gian và credit còn lại của đơn đó kết thúc; credit đã dùng và credit tặng không quy ra tiền. Các quyền của người tiêu dùng theo pháp luật vẫn được giữ nguyên."
         }
       ]
     },
@@ -488,7 +521,11 @@
         },
         {
           "type": "text",
-          "text": "Bạn có thể ngừng sử dụng và xóa tài khoản trong phần hồ sơ cá nhân bất cứ lúc nào. Việc xử lý dữ liệu khi đó được nêu ở mục 7 của Chính sách Quyền riêng tư. Chủ tài khoản doanh nghiệp còn thành viên phải xóa họ khỏi công ty trước."
+          "text": "Bạn có thể ngừng sử dụng và xóa tài khoản ở trang Tài khoản và dữ liệu bất cứ lúc nào. Việc xử lý dữ liệu khi đó được nêu ở mục 7 của Chính sách Quyền riêng tư. Chủ tài khoản doanh nghiệp còn thành viên phải xóa họ khỏi công ty trước."
+        },
+        {
+          "type": "text",
+          "text": "HR Owner có thể cho công ty ngừng dùng Verisem trong Cài đặt: các tin đóng ngay, nhân sự có 30 ngày để xuất dữ liệu hoặc hủy yêu cầu, và dữ liệu ứng viên được ẩn danh sau 90 ngày. Khi Verisem ngừng cung cấp dịch vụ, chúng tôi báo trước ít nhất 30 ngày để bạn tải dữ liệu."
         }
       ]
     },
@@ -506,7 +543,7 @@
         },
         {
           "type": "text",
-          "text": "Khi Điều khoản thay đổi, ngày phiên bản ở đầu trang được cập nhật."
+          "text": "Khi Điều khoản thay đổi, ngày phiên bản ở đầu trang được cập nhật và tài khoản nhận thông báo khi đăng nhập."
         }
       ]
     }

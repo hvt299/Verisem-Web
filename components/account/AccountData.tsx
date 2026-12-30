@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Download, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import DataRights from '@/components/account/DataRights';
 import { btnPrimary, btnSecondary, inputClass, labelClass } from '@/components/ui/Dialog';
 import { applicationService } from '@/features/application/application.service';
 import { authService } from '@/features/auth/auth.service';
@@ -132,6 +133,7 @@ export default function AccountData() {
             <ChangeEmail email={user.email} />
             <EmailChoices kinds={isApplicant ? APPLICANT_EMAILS : HR_EMAILS} />
             <DownloadData isApplicant={isApplicant} />
+            {isApplicant && <DataRights />}
         </div>
     );
 }

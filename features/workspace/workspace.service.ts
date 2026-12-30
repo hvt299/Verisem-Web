@@ -45,6 +45,9 @@ export const workspaceService = {
     get: async (): Promise<Workspace> => (await apiClient.get(BASE)).data.data,
     setOfferApproval: async (enabled: boolean): Promise<{ message: string }> => (await apiClient.put(`${BASE}/offer-approval`, { enabled })).data,
     setJobApproval: async (enabled: boolean): Promise<{ message: string }> => (await apiClient.put(`${BASE}/job-approval`, { enabled })).data,
+    keepJobs: async (job_ids: string[]): Promise<{ message: string }> => (await apiClient.put(`${BASE}/kept-jobs`, { job_ids })).data,
+    closeCompany: async (): Promise<{ message: string; closes_at: string }> => (await apiClient.post(`${BASE}/closure`)).data,
+    keepCompany: async (): Promise<{ message: string }> => (await apiClient.delete(`${BASE}/closure`)).data,
     saveTemplate: async (body: { name: string; kind: TemplateKind; body: string }, id?: string): Promise<{ message: string }> =>
         (await (id ? apiClient.put(`${BASE}/templates/${id}`, body) : apiClient.post(`${BASE}/templates`, body))).data,
     deleteTemplate: async (id: string): Promise<{ message: string }> => (await apiClient.delete(`${BASE}/templates/${id}`)).data,

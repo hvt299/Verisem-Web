@@ -26,7 +26,8 @@
       "REFUND": "AI processing refund",
       "REFUND_AI_FAILURE": "Refund: AI unavailable",
       "APPLICANT_AI_CV_REVIEW": "AI Mentor CV suggestions",
-      "REFUND_APPLICANT_AI_CV_REVIEW": "AI Mentor refund: AI unavailable"
+      "REFUND_APPLICANT_AI_CV_REVIEW": "AI Mentor refund: AI unavailable",
+      "ORDER_REFUND": "Credits of a refunded order taken back"
     }
   },
   "checkout": {
@@ -58,7 +59,8 @@
       "paid": "Paid",
       "pending": "Awaiting payment",
       "expired": "Expired",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "refunded": "Refunded"
     },
     "title": "Order history",
     "col_time": "Time",
@@ -119,5 +121,26 @@
     "topup": "AI credit top-ups",
     "upgrade_now": "Upgrade now"
   },
-  "currency": "VND"
+  "currency": "VND",
+  "refund": {
+    "title": "Request refund",
+    "what": "What to refund",
+    "scope_extra": "Extra money: {amount}",
+    "scope_plan": "Plan price: {amount}",
+    "extra_hint": "Your plan does not change.",
+    "full_hint": "Full refund: no credit was used and it is within 7 days. The plan ends once refunded.",
+    "part_hint": "The unused part, by the time or credits left. The plan ends once refunded.",
+    "reason": "Reason",
+    "bank": "Bank",
+    "number": "Account number",
+    "holder": "Account holder",
+    "privacy": "Verisem answers within 2 working days and sends the money within 30 days. The bank details are deleted once the request is closed.",
+    "send": "Send request",
+    "error": "The request was not sent. Try again later.",
+    "reason_required": "Enter a reason of at least 5 characters",
+    "bank_required": "Enter the bank, account number and account holder",
+    "pending": "Refund pending",
+    "declined": "Not refunded: {reason}",
+    "paid_back": "{amount} refunded"
+  }
 }

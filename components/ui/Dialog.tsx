@@ -15,14 +15,15 @@ export const labelClass = 'mb-1.5 block text-sm font-semibold text-text';
 export default function Dialog({ title, subtitle, onClose, children, footer, wide = false }: {
     title: string;
     subtitle?: ReactNode;
-    onClose: () => void;
+    /** Left out when the dialog must be answered: no close button, no Escape. */
+    onClose?: () => void;
     children: ReactNode;
     footer?: ReactNode;
     wide?: boolean;
 }) {
     const { t } = useTranslation();
     useEffect(() => {
-        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose?.(); };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
     }, [onClose]);
@@ -35,9 +36,9 @@ export default function Dialog({ title, subtitle, onClose, children, footer, wid
                         <h3 className="text-base font-semibold">{title}</h3>
                         {subtitle && <div className="mt-0.5 text-sm text-text-muted">{subtitle}</div>}
                     </div>
-                    <button type="button" onClick={onClose} aria-label={t('contact.common.close')} className="shrink-0 rounded-lg p-1.5 text-text-muted hover:bg-surface-hover hover:text-text">
+                    {onClose && <button type="button" onClick={onClose} aria-label={t('contact.common.close')} className="shrink-0 rounded-lg p-1.5 text-text-muted hover:bg-surface-hover hover:text-text">
                         <X className="h-4 w-4" />
-                    </button>
+                    </button>}
                 </div>
                 <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
                 {footer && <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-border px-5 py-3">{footer}</div>}

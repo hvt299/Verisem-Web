@@ -39,6 +39,12 @@ export const authService = {
     confirmEmailChange: async (token: string): Promise<{ message: string }> =>
         (await apiClient.post('/auth/confirm-email-change', { token })).data,
 
+    acceptPolicy: async (purposes: string[]): Promise<{ message: string }> => (await apiClient.post('/auth/me/consents', { purposes })).data,
+    policySeen: async () => { await apiClient.post('/auth/me/policy-seen'); },
+    stopProcessing: async (): Promise<{ message: string }> => (await apiClient.post('/auth/me/processing/stop')).data,
+    resumeProcessing: async (purposes: string[]): Promise<{ message: string }> => (await apiClient.post('/auth/me/processing/resume', { purposes })).data,
+    eraseData: async (): Promise<{ message: string }> => (await apiClient.post('/auth/me/erase', undefined, { timeout: 120_000 })).data,
+
     deleteAccount: async () => {
         const response = await apiClient.delete('/auth/me/anonymize');
         return response.data;

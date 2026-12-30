@@ -3,6 +3,7 @@ import type { Onboarding } from '@/features/contact/contact.service';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
 import { UserRole } from '@/types';
+import { formatDate } from '@/utils/format';
 
 /** Offer waiting for the Owner, result of the hire, "do not contact": the same in the list and on the board. */
 export default function ApplicationBadges({ cv, onOpenOffer }: { cv: any; onOpenOffer: (cv: any) => void }) {
@@ -20,6 +21,7 @@ export default function ApplicationBadges({ cv, onOpenOffer }: { cv: any; onOpen
             )}
             {work?.result && <span className={badge} title={work.note || undefined}>{work.probation_result ? t(`contact.onboarding.probation.${work.probation_result}`) : t(`contact.onboarding.${work.result}`)}</span>}
             {!!missing && <span className={badge}>{t('contact.onboarding.missing', { count: missing })}</span>}
+            {cv.anonymize_at && <span className={badge} title={t('contact.retention.badge_hint')}>{t('contact.retention.badge', { date: formatDate(cv.anonymize_at) })}</span>}
             <DoNotContactBadge label={cv.do_not_contact} />
         </>
     );

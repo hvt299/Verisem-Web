@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Sidebar from '@/components/layout/Sidebar';
 import Header from '@/components/layout/Header';
+import PolicyGate from '@/components/account/PolicyGate';
 import NotificationToast from '@/components/shared/NotificationToast';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Hexagon } from 'lucide-react';
@@ -51,6 +52,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
             <div className="flex-1 flex flex-col h-full overflow-hidden">
                 <Header setIsMobileOpen={setIsMobileOpen} />
                 <main className="flex-1 p-4 md:p-8 overflow-y-auto overflow-x-hidden">
+                    <PolicyGate />
                     {children}
                 </main>
             </div>
