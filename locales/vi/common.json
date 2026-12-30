@@ -350,6 +350,7 @@
       "unknown": "Không xác định"
     },
     "job_badge": {
+      "draft": "Chưa đăng",
       "active": "Đang mở",
       "closed": "Đã đóng",
       "expired": "Hết hạn"

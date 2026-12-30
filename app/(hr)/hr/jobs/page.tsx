@@ -26,7 +26,7 @@ function JobCardItem({ job, deleteJob, onReopen, onRequestClose, isSelected, onT
 
     const state = getJobState(job);
     const isExpired = state === 'expired';
-    const statusBadge = getJobBadgeConfig(state === 'open', state === 'closed');
+    const statusBadge = getJobBadgeConfig(state);
     const hotBadge = JOB_BADGE_CONFIG.hot;
 
     const isOwner = user?.role === UserRole.HR_OWNER;
@@ -75,7 +75,7 @@ function JobCardItem({ job, deleteJob, onReopen, onRequestClose, isSelected, onT
                                 <Copy className="w-4 h-4" />
                             </Link>
                             {/* An expired job is reopened with a new deadline (edit page) */}
-                            {!job.is_suspended && !isExpired && (
+                            {!job.is_suspended && !isExpired && state !== 'draft' && (
                                 <button onClick={() => state === 'open' ? onRequestClose(job) : onReopen(job.id)} className="p-1.5 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-500/10 rounded-lg transition-colors" title={state === 'open' ? 'Đóng tin' : 'Mở lại tin'} aria-label={state === 'open' ? 'Đóng tin' : 'Mở lại tin'}>
                                     {state === 'open' ? <Lock className="w-4 h-4" /> : <LockOpen className="w-4 h-4" />}
                                 </button>
@@ -106,6 +106,12 @@ function JobCardItem({ job, deleteJob, onReopen, onRequestClose, isSelected, onT
                     <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {job.employment_type}</span>
                 </div>
             </Link>
+
+            {job.posting_request && (
+                <Link href={ROUTES.HR_JOB_DETAIL(job.id)} className="mb-4 inline-flex w-fit max-w-full rounded border border-warning-500 px-2 py-1 text-xs font-semibold text-text hover:border-warning-600">
+                    <span className="wrap-break-word min-w-0">{job.posting_request.status === 'returned' ? t('contact.posting.returned', { reason: job.posting_request.reason }) : t(isOwner ? 'contact.posting.badge_owner' : 'contact.posting.badge')}</span>
+                </Link>
+            )}
 
             {!!job.waiting_applications && (
                 <Link href={`${ROUTES.HR_JOB_DETAIL(job.id)}?waiting=1`} className="mb-4 inline-flex w-fit rounded border border-warning-500 px-2 py-1 text-xs font-semibold text-text hover:border-warning-600">

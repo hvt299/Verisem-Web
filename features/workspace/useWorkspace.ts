@@ -13,5 +13,6 @@ export function useWorkspace() {
         queryKey: WORKSPACE_KEY, queryFn: workspaceService.get, staleTime: 60_000,
         enabled: role === UserRole.HR_OWNER || role === UserRole.HR_MEMBER,
     });
-    return { ...query, needsApproval: role === UserRole.HR_MEMBER && !!query.data?.offer_approval };
+    const isMember = role === UserRole.HR_MEMBER;
+    return { ...query, needsApproval: isMember && !!query.data?.offer_approval, needsJobApproval: isMember && !!query.data?.job_approval };
 }

@@ -15,6 +15,8 @@ export interface Workspace {
     company_name: string;
     /** A member's offer waits for the Owner. */
     offer_approval: boolean;
+    /** A member's new job waits for the Owner. */
+    job_approval: boolean;
     message_templates: MessageTemplate[];
 }
 
@@ -42,6 +44,7 @@ const BASE = '/companies/workspace';
 export const workspaceService = {
     get: async (): Promise<Workspace> => (await apiClient.get(BASE)).data.data,
     setOfferApproval: async (enabled: boolean): Promise<{ message: string }> => (await apiClient.put(`${BASE}/offer-approval`, { enabled })).data,
+    setJobApproval: async (enabled: boolean): Promise<{ message: string }> => (await apiClient.put(`${BASE}/job-approval`, { enabled })).data,
     saveTemplate: async (body: { name: string; kind: TemplateKind; body: string }, id?: string): Promise<{ message: string }> =>
         (await (id ? apiClient.put(`${BASE}/templates/${id}`, body) : apiClient.post(`${BASE}/templates`, body))).data,
     deleteTemplate: async (id: string): Promise<{ message: string }> => (await apiClient.delete(`${BASE}/templates/${id}`)).data,

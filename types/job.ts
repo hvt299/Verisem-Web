@@ -121,6 +121,8 @@ export interface Job {
     /** HR-only: locked by an administrator, HR cannot reopen it. */
     is_suspended?: boolean | null;
     suspend_reason?: string | null;
+    /** HR-only: a member's draft that an Owner has to post, or returned with a reason. */
+    posting_request?: { status: 'pending' | 'returned'; reason: string | null; requested_by?: string } | null;
     /** HR-only: false while the semantic part of the score cannot be computed. */
     semantic_ready?: boolean;
     /** HR-only, job list: applications without an answer for 7 days or more. */

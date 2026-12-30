@@ -80,7 +80,7 @@ export const jobService = {
     /**
      * Tạo mới một chiến dịch tuyển dụng
      */
-    async createJob(payload: JobPayload): Promise<{ message: string; job_id: string }> {
+    async createJob(payload: JobPayload): Promise<{ message: string; job_id: string; pending_approval?: boolean }> {
         const response = await apiClient.post('/jobs/', payload);
         return response.data;
     },
@@ -102,9 +102,14 @@ export const jobService = {
     /**
      * Đóng tin (ngừng nhận hồ sơ, giữ nguyên ứng viên) hoặc mở lại tin
      */
-    async setJobStatus(jobId: string, status: 'open' | 'closed'): Promise<{ status: string; job_status: 'open' | 'closed'; message: string }> {
+    async setJobStatus(jobId: string, status: 'open' | 'closed'): Promise<{ status: string; job_status: 'open' | 'closed' | 'draft'; message: string }> {
         const response = await apiClient.patch(`/jobs/${jobId}/status`, { status });
         return response.data;
+    },
+
+    /** The Owner sends a member's draft back to be corrected. */
+    async returnJob(jobId: string, reason: string): Promise<{ message: string }> {
+        return (await apiClient.post(`/jobs/${jobId}/return`, { reason })).data;
     },
 
     /**

@@ -7,18 +7,21 @@ import { CSS } from '@dnd-kit/utilities';
 import { Mail, Phone, Eye, CheckCircle2, AlertTriangle, Users, GripVertical } from 'lucide-react';
 import { ApplicationStatus } from '@/types';
 import { KANBAN_COLUMNS } from '@/constants/application.constants';
+import ApplicationBadges from '@/components/jobs/detail/ApplicationBadges';
 import { getPenaltyReasons, hasRiskWarning } from '@/utils/score';
 
 interface CandidateKanbanProps {
     candidates: any[];
     onStatusChange: (appId: string, newStatus: string) => void;
     onPreviewCV: (url: string, filename: string) => void;
+    onOpenOffer: (cv: any) => void;
 }
 
-function CandidateCard({ cv, column, onPreviewCV }: {
+function CandidateCard({ cv, column, onPreviewCV, onOpenOffer }: {
     cv: any;
     column: (typeof KANBAN_COLUMNS)[number];
     onPreviewCV: (url: string, filename: string) => void;
+    onOpenOffer: (cv: any) => void;
 }) {
     const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
         id: cv.id,
@@ -38,12 +41,12 @@ function CandidateCard({ cv, column, onPreviewCV }: {
 
     return (
         <div ref={setNodeRef} style={style} {...listeners} {...attributes} className={`group relative bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 border-l-[3px] ${column.borderColor} shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-grab active:cursor-grabbing touch-none`}>
-            <CandidateCardContent cv={cv} score={score} isHigh={isHigh} isMed={isMed} hasPenalty={hasPenalty} breakdown={breakdown} onPreviewCV={onPreviewCV} />
+            <CandidateCardContent cv={cv} score={score} isHigh={isHigh} isMed={isMed} hasPenalty={hasPenalty} breakdown={breakdown} onPreviewCV={onPreviewCV} onOpenOffer={onOpenOffer} />
         </div>
     );
 }
 
-function CandidateCardContent({ cv, score, isHigh, isMed, hasPenalty, breakdown, onPreviewCV }: {
+function CandidateCardContent({ cv, score, isHigh, isMed, hasPenalty, breakdown, onPreviewCV, onOpenOffer }: {
     cv: any;
     score: number;
     isHigh: boolean;
@@ -51,6 +54,7 @@ function CandidateCardContent({ cv, score, isHigh, isMed, hasPenalty, breakdown,
     hasPenalty: boolean;
     breakdown: any;
     onPreviewCV: (url: string, filename: string) => void;
+    onOpenOffer: (cv: any) => void;
 }) {
     const filename = cv.filename || 'CV Không tên';
     const cInfo = cv.candidate_info || {};
@@ -90,6 +94,12 @@ function CandidateCardContent({ cv, score, isHigh, isMed, hasPenalty, breakdown,
                     </div>
                 </div>
             </div>
+
+            {(cv.offer_request || cv.onboarding || cv.do_not_contact) && (
+                <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-semibold">
+                    <ApplicationBadges cv={cv} onOpenOffer={onOpenOffer} />
+                </div>
+            )}
 
             {(email || phone) && (
                 <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 space-y-1.5">
@@ -149,10 +159,11 @@ function CandidateCardContent({ cv, score, isHigh, isMed, hasPenalty, breakdown,
     );
 }
 
-function KanbanColumn({ column, candidates, onPreviewCV }: {
+function KanbanColumn({ column, candidates, onPreviewCV, onOpenOffer }: {
     column: (typeof KANBAN_COLUMNS)[number];
     candidates: any[];
     onPreviewCV: (url: string, filename: string) => void;
+    onOpenOffer: (cv: any) => void;
 }) {
     const { setNodeRef, isOver } = useDroppable({ id: column.id });
     const Icon = column.icon;
@@ -186,7 +197,7 @@ function KanbanColumn({ column, candidates, onPreviewCV }: {
                 {candidates.length > 0 ? (
                     <div className="space-y-3">
                         {candidates.map(cv => (
-                            <CandidateCard key={cv.id} cv={cv} column={column} onPreviewCV={onPreviewCV} />
+                            <CandidateCard key={cv.id} cv={cv} column={column} onPreviewCV={onPreviewCV} onOpenOffer={onOpenOffer} />
                         ))}
                     </div>
                 ) : (
@@ -207,7 +218,7 @@ function KanbanColumn({ column, candidates, onPreviewCV }: {
     );
 }
 
-export default function CandidateKanban({ candidates, onStatusChange, onPreviewCV }: CandidateKanbanProps) {
+export default function CandidateKanban({ candidates, onStatusChange, onPreviewCV, onOpenOffer }: CandidateKanbanProps) {
     const [activeCv, setActiveCv] = useState<any | null>(null);
 
     const sensors = useSensors(
@@ -248,7 +259,7 @@ export default function CandidateKanban({ candidates, onStatusChange, onPreviewC
                         const columnCandidates = candidates.filter(c => (c.status || ApplicationStatus.NEW) === column.id);
 
                         return (
-                            <KanbanColumn key={column.id} column={column} candidates={columnCandidates} onPreviewCV={onPreviewCV} />
+                            <KanbanColumn key={column.id} column={column} candidates={columnCandidates} onPreviewCV={onPreviewCV} onOpenOffer={onOpenOffer} />
                         );
                     })}
                 </div>
@@ -265,6 +276,7 @@ export default function CandidateKanban({ candidates, onStatusChange, onPreviewC
                             hasPenalty={hasRiskWarning(activeCv.candidate_info, activeCv.ai_score?.score_breakdown)}
                             breakdown={activeCv.ai_score?.score_breakdown || {}}
                             onPreviewCV={onPreviewCV}
+                            onOpenOffer={onOpenOffer}
                         />
                     </div>
                 ) : null}

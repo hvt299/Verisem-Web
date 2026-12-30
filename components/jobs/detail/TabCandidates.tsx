@@ -364,7 +364,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
                 </div>
             ) : viewMode === 'kanban' ? (
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-900/50 sm:p-4">
-                    <CandidateKanban candidates={kanbanCandidates} onStatusChange={(id, status) => handleStatusChange(id, status, candidates.find(c => c.id === id))} onPreviewCV={(url, name) => handleViewCV({ id: candidates.find(c => c.cv_snapshot?.file_url === url || c.file_url === url)?.id, file_url: url, filename: name })} />
+                    <CandidateKanban candidates={kanbanCandidates} onOpenOffer={openOffer} onStatusChange={(id, status) => handleStatusChange(id, status, candidates.find(c => c.id === id))} onPreviewCV={(url, name) => handleViewCV({ id: candidates.find(c => c.cv_snapshot?.file_url === url || c.file_url === url)?.id, file_url: url, filename: name })} />
                 </div>
             ) : (
                 <div className="w-full">

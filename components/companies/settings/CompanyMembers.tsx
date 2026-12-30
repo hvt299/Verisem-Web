@@ -5,7 +5,7 @@ import { Mail, Loader2, UserCog, UserMinus, Search, Filter, ChevronLeft, Chevron
 import toast from 'react-hot-toast';
 import { UserRole } from '@/types';
 import { useQueryClient } from '@tanstack/react-query';
-import OfferApprovalSetting from './OfferApprovalSetting';
+import ApprovalSettings from './ApprovalSettings';
 import WaitingInvitations from './WaitingInvitations';
 import { INVITATIONS_KEY } from '@/features/workspace/useWorkspace';
 import { companyService } from '@/features/company/company.service';
@@ -181,7 +181,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
             )}
 
             {isOwnerUser && <WaitingInvitations />}
-            {isOwnerUser && <OfferApprovalSetting />}
+            {isOwnerUser && <ApprovalSettings />}
 
             {/* THANH TÌM KIẾM & BỘ LỌC QUYỀN (ĐỒNG BỘ VỚI ADMIN/SETTINGS) */}
             <div className="flex flex-col lg:flex-row gap-4 bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">

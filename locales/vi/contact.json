@@ -544,6 +544,22 @@
     "badge_owner": "Duyệt đề nghị",
     "returned": "Cần sửa đề nghị: {reason}"
   },
+  "posting": {
+    "setting": "Tin tuyển dụng mới phải được Owner duyệt",
+    "setting_hint": "Khi bật, tin mới do thành viên tạo chỉ hiện với ứng viên sau khi một Owner đăng. Sửa hoặc mở lại tin đã đăng thì không cần duyệt.",
+    "badge": "Tin đang chờ Owner duyệt",
+    "badge_owner": "Tin chờ bạn duyệt",
+    "returned": "Cần sửa tin: {reason}",
+    "from": "{name} gửi tin này để bạn duyệt",
+    "hidden": "Ứng viên chưa thấy tin này.",
+    "fix_hint": "Lưu tin sau khi sửa là tự gửi duyệt lại.",
+    "edit": "Sửa tin",
+    "post": "Đăng tin",
+    "ask_again": "Gửi duyệt lại",
+    "return_title": "Trả lại tin",
+    "reason_placeholder": "Ghi điều cần sửa, ví dụ: thiếu mức lương",
+    "error": "Không xử lý được tin này"
+  },
   "onboarding": {
     "title": "Kết quả nhận việc",
     "started": "Đã đi làm",

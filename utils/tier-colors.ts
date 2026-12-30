@@ -54,6 +54,13 @@ export const JOB_BADGE_CONFIG = {
         dot: "bg-rose-500"
     }, 'common.options.job_badge.closed', "Đã đóng"),
 
+    draft: localized({
+        bg: "bg-warning-50 dark:bg-warning-500/10",
+        text: "text-warning-700 dark:text-warning-500",
+        border: "border border-warning-500",
+        dot: "bg-warning-500"
+    }, 'common.options.job_badge.draft', "Chưa đăng"),
+
     expired: localized({
         bg: "bg-amber-100 dark:bg-amber-500/10",
         text: "text-amber-700 dark:text-amber-400",
@@ -70,18 +77,14 @@ export const JOB_BADGE_CONFIG = {
     },
 } as const;
 
+export type JobState = 'open' | 'closed' | 'expired' | 'draft';
+
 /** The state HR sees: the server's status first, then a deadline the hourly check has not handled yet. */
-export const getJobState = (job: { status?: string; deadline?: string }): 'open' | 'closed' | 'expired' => {
+export const getJobState = (job: { status?: string; deadline?: string }): JobState => {
+    if (job.status === 'draft') return 'draft';
     if (job.status === 'closed') return 'closed';
     if (job.status === 'expired') return 'expired';
     return job.deadline && new Date(job.deadline).getTime() < Date.now() ? 'expired' : 'open';
 };
 
-export const getJobBadgeConfig = (
-    isActive: boolean,
-    isClosed: boolean
-) => {
-    if (isActive) return JOB_BADGE_CONFIG.active;
-    if (isClosed) return JOB_BADGE_CONFIG.closed;
-    return JOB_BADGE_CONFIG.expired;
-};
+export const getJobBadgeConfig = (state: JobState) => JOB_BADGE_CONFIG[state === 'open' ? 'active' : state];

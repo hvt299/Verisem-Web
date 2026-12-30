@@ -1,6 +1,6 @@
 'use client';
 
-import { DoNotContactBadge } from '@/components/contact/DoNotContact';
+import ApplicationBadges from './ApplicationBadges';
 import ScreeningAnswers from '@/components/candidates/ScreeningAnswers';
 import { Mail, Phone, Clock, Lightbulb, AlertTriangle, Sparkles, MailOpen, Eye, FileText, Trash2, CalendarClock, ScrollText, MessageSquare, History, Download, HandCoins, UserCheck } from 'lucide-react';
 import { ApplicationStatus, UserRole } from '@/types';
@@ -90,13 +90,7 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                     <div className="mb-2 mt-1 flex flex-wrap gap-1.5 text-xs font-semibold">
                                         {(cv.waiting_days ?? 0) >= WAITING_WARNING_DAYS && <span className="rounded border border-warning-500 px-1.5 py-0.5 text-warning-700 dark:text-warning-500">{t('contact.waiting.badge', { days: cv.waiting_days })}</span>}
                                         {offer && <span className={`rounded border border-border px-1.5 py-0.5 ${offer.response === 'accepted' ? 'text-success-600' : offer.response === 'declined' ? 'text-error-600' : 'text-text-muted'}`}>{t(`contact.offer.badge_${offer.response || 'waiting'}`)}</span>}
-                                        {cv.offer_request && (
-                                            <button type="button" onClick={() => onOpenOffer(cv)} className="wrap-break-word max-w-full rounded border border-warning-500 px-1.5 py-0.5 text-left text-warning-700 underline-offset-2 hover:underline dark:text-warning-500">
-                                                {cv.offer_request.status === 'returned' ? t('contact.approval.returned', { reason: cv.offer_request.reason }) : t(isOwner ? 'contact.approval.badge_owner' : 'contact.approval.badge')}
-                                            </button>
-                                        )}
-                                        {cv.onboarding && <span className="rounded border border-border px-1.5 py-0.5 text-text" title={cv.onboarding.note || undefined}>{t(`contact.onboarding.${cv.onboarding.result}`)}</span>}
-                                        <DoNotContactBadge label={cv.do_not_contact} />
+                                        <ApplicationBadges cv={cv} onOpenOffer={onOpenOffer} />
                                     </div>
 
                                     <div className="space-y-1.5">

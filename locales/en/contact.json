@@ -544,6 +544,22 @@
     "badge_owner": "Approve the offer",
     "returned": "Offer to correct: {reason}"
   },
+  "posting": {
+    "setting": "New jobs need an Owner's approval",
+    "setting_hint": "When on, a new job written by a member is visible to applicants only after an Owner posts it. Editing or reopening a posted job needs no approval.",
+    "badge": "Job waiting for the Owner",
+    "badge_owner": "Job waiting for your approval",
+    "returned": "Job to correct: {reason}",
+    "from": "{name} sent this job for your approval",
+    "hidden": "Applicants cannot see this job yet.",
+    "fix_hint": "Saving the corrected job sends it for approval again.",
+    "edit": "Edit the job",
+    "post": "Post the job",
+    "ask_again": "Ask for approval again",
+    "return_title": "Return the job",
+    "reason_placeholder": "Say what to change, for example: the salary is missing",
+    "error": "The job could not be processed"
+  },
   "onboarding": {
     "title": "Start of work",
     "started": "Started work",

@@ -350,6 +350,7 @@
       "unknown": "Unknown"
     },
     "job_badge": {
+      "draft": "Not posted",
       "active": "Open",
       "closed": "Closed",
       "expired": "Expired"

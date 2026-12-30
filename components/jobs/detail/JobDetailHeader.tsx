@@ -44,7 +44,7 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onReopened, onRe
 
     const state = getJobState(jobInfo);
     const isExpired = state === 'expired';
-    const statusBadge = getJobBadgeConfig(state === 'open', state === 'closed');
+    const statusBadge = getJobBadgeConfig(state);
     const hotBadge = JOB_BADGE_CONFIG.hot;
 
     const handleShare = async () => {
@@ -120,10 +120,10 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onReopened, onRe
                                         <span>{isRescoring ? 'Đang chấm điểm...' : 'Chấm điểm lại toàn bộ CV'}</span>
                                     </button>
 
-                                    <button onClick={handleShare} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                    {state !== 'draft' && <button onClick={handleShare} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                                         <Share2 className="w-4 h-4 text-primary-500" />
                                         <span>Chia sẻ công việc</span>
-                                    </button>
+                                    </button>}
 
                                     <button onClick={() => handleExport('xlsx')} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                                         <Download className="w-4 h-4 text-emerald-500" />
@@ -142,7 +142,7 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onReopened, onRe
 
                                     {jobInfo.is_suspended ? (
                                         <p className="px-3 py-2.5 text-xs font-medium text-slate-500 dark:text-slate-400">Tin đang bị quản trị viên khóa. Gửi yêu cầu qua trang Hỗ trợ để mở lại.</p>
-                                    ) : isExpired ? (
+                                    ) : state === 'draft' ? null : isExpired ? (
                                         <Link href={ROUTES.HR_JOB_EDIT(jobInfo.id)} onClick={() => setIsMenuOpen(false)} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                                             <LockOpen className="w-4 h-4 text-slate-400" />
                                             <span>Gia hạn để mở lại</span>
@@ -230,7 +230,7 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onReopened, onRe
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-bold text-slate-500 dark:text-slate-400">
                         <div className="flex items-center gap-2">
                             <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                            <span>Đăng: {new Date(jobInfo.created_at || Date.now()).toLocaleDateString('vi-VN')}</span>
+                            <span>{state === 'draft' ? 'Tạo' : 'Đăng'}: {new Date(jobInfo.created_at || Date.now()).toLocaleDateString('vi-VN')}</span>
                         </div>
 
                         <span className="text-slate-300 dark:text-slate-600">→</span>

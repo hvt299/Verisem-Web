@@ -9,6 +9,7 @@ import JobDetailTabs from '@/components/jobs/detail/JobDetailTabs';
 import TabJobInfo from '@/components/jobs/detail/TabJobInfo';
 import TabAIConfig from '@/components/jobs/detail/TabAIConfig';
 import TabCandidates from '@/components/jobs/detail/TabCandidates';
+import PostingRequest from '@/components/jobs/detail/PostingRequest';
 import CloseJobDialog from '@/components/jobs/CloseJobDialog';
 import { btnSmall } from '@/components/ui/Dialog';
 import { getJobState } from '@/utils/tier-colors';
@@ -44,6 +45,8 @@ export default function JobLeaderboardPage() {
                 onReopened={() => setJobInfo({ ...jobInfo, status: 'open' as typeof jobInfo.status })}
                 onRequestClose={() => setIsClosing(true)}
             />
+
+            {jobInfo.posting_request && <PostingRequest job={jobInfo} onChanged={refetch} />}
 
             {/* H3: enough people hired, the job still takes applications */}
             {isFilled && (
