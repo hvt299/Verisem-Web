@@ -1,21 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { Sparkles, ArrowRight, FileCheck, Search } from 'lucide-react';
+import { ScanText, ArrowRight, FileCheck, Search } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
 
 export default function BlogCTA() {
     const { t } = useTranslation();
     return (
-        <div className="relative overflow-hidden rounded-3xl border border-blue-200/80 dark:border-blue-800/60 bg-linear-to-br from-blue-600 via-blue-700 to-indigo-800 p-6 sm:p-7 text-white shadow-xl shadow-blue-500/15 font-sans">
-            {/* Ambient Background Glows */}
-            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-cyan-400/20 blur-2xl" />
-            <div className="pointer-events-none absolute -left-10 -bottom-10 h-40 w-40 rounded-full bg-blue-400/20 blur-2xl" />
+        <div className="relative overflow-hidden rounded-3xl border border-blue-200/80 dark:border-blue-800/60 bg-blue-600 p-6 sm:p-7 text-white shadow-xl shadow-blue-500/15 font-sans">
 
             <div className="relative z-10 space-y-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 shadow-xs">
-                    <Sparkles className="h-6 w-6 text-cyan-300" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 border border-white/20 shadow-xs">
+                    <ScanText className="h-6 w-6 text-cyan-300" />
                 </div>
 
                 <div>

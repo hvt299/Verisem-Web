@@ -44,7 +44,7 @@ const heroSelectStyles = (isDark = false) => ({
     }),
     input: (base: any) => ({
         ...base,
-        color: isDark ? '#f8fafc' : '#0f172a',
+        color: isDark ? '#f7f5f0' : '#1c201d',
         margin: 0,
         padding: 0,
     }),
@@ -52,16 +52,16 @@ const heroSelectStyles = (isDark = false) => ({
         ...base,
         color:
             !state.data || state.data.value === 'all'
-                ? '#94a3b8'
+                ? '#8e8a7f'
                 : isDark
-                ? '#f8fafc'
-                : '#1e293b',
+                ? '#f7f5f0'
+                : '#2c312d',
         fontSize: '14px',
         fontWeight: 700,
     }),
     placeholder: (base: any) => ({
         ...base,
-        color: '#94a3b8',
+        color: '#8e8a7f',
         fontSize: '14px',
         fontWeight: 600,
     }),
@@ -70,10 +70,10 @@ const heroSelectStyles = (isDark = false) => ({
     }),
     dropdownIndicator: (base: any) => ({
         ...base,
-        color: '#94a3b8',
+        color: '#8e8a7f',
         padding: '0 4px',
         '&:hover': {
-            color: '#2563eb',
+            color: '#1f4d3a',
         },
     }),
     menu: (base: any) => ({
@@ -82,8 +82,8 @@ const heroSelectStyles = (isDark = false) => ({
         borderRadius: '1rem',
         overflow: 'hidden',
         padding: '6px',
-        backgroundColor: isDark ? '#0f172a' : '#ffffff',
-        border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
+        backgroundColor: isDark ? '#1c201d' : '#ffffff',
+        border: `1px solid ${isDark ? '#3d423e' : '#dedbd2'}`,
         boxShadow: isDark
             ? '0 20px 40px rgba(0,0,0,.5)'
             : '0 20px 40px rgba(15,23,42,.12)',
@@ -95,17 +95,17 @@ const heroSelectStyles = (isDark = false) => ({
     option: (base: any, state: any) => ({
         ...base,
         backgroundColor: state.isSelected
-            ? '#2563eb'
+            ? '#1f4d3a'
             : state.isFocused
             ? isDark
-                ? '#1e293b'
-                : '#eff6ff'
+                ? '#2c312d'
+                : '#eef4f0'
             : 'transparent',
         color: state.isSelected
             ? '#ffffff'
             : isDark
-            ? '#e2e8f0'
-            : '#1e293b',
+            ? '#dedbd2'
+            : '#2c312d',
         fontSize: '13px',
         fontWeight: 700,
         cursor: 'pointer',
@@ -160,7 +160,7 @@ export default function BlogSearchBar({
     return (
         <div className="w-full max-w-5xl mx-auto space-y-4 font-sans text-left">
             {/* 1. Thanh tìm kiếm chính phong cách Capsule (Chuẩn HeroSection trang chủ) */}
-            <div className="rounded-[1.75rem] md:rounded-full border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-2 shadow-card backdrop-blur-xl transition-all hover:shadow-xl hover:border-blue-500/40">
+            <div className="rounded-[1.75rem] md:rounded-full border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-2 shadow-card transition-all hover:shadow-xl hover:border-blue-500/40">
                 <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-0">
                     {/* Keyword Input */}
                     <div className="flex min-w-0 flex-[1.4] items-center px-4 py-2.5 md:px-5">
@@ -273,7 +273,7 @@ export default function BlogSearchBar({
 
             {/* 2. Khối Bộ Lọc Mở Rộng Chi Tiết (tham khảo trang jobs & companies) */}
             {showFilters && (
-                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 sm:p-6 shadow-sm backdrop-blur-md animate-in fade-in slide-in-from-top-3 duration-300 space-y-5">
+                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 sm:p-6 shadow-sm animate-in fade-in slide-in-from-top-3 duration-300 space-y-5">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                         <div className="flex items-center gap-2">
                             <SlidersHorizontal className="w-4 h-4 text-blue-600 dark:text-blue-400" />

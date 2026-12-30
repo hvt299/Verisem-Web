@@ -35,7 +35,7 @@ export const LatestJobItem = ({
             className="pointer-events-none absolute -inset-[150%] animate-border-beam"
             style={{
                 background:
-                    'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.15) 305deg, rgba(37, 99, 235, 0.7) 330deg, rgba(56, 189, 248, 0.2) 348deg, transparent 360deg)',
+                    'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.15) 305deg, rgba(31, 77, 58, 0.7) 330deg, rgba(56, 189, 248, 0.2) 348deg, transparent 360deg)',
             }}
         />
 
@@ -43,8 +43,7 @@ export const LatestJobItem = ({
             href={ROUTES.PUBLIC_JOB_DETAIL(job.id!)}
             className="relative z-10 flex h-full min-w-0 w-full rounded-[14.5px] bg-white p-5 transition-all duration-300 dark:bg-slate-900 overflow-hidden"
         >
-            <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-blue-500/5 blur-2xl transition-all group-hover/item:bg-blue-500/10" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-blue-400 via-sky-400 to-cyan-400 opacity-60" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-blue-400 opacity-60" />
 
             <div className="relative z-10 flex w-full min-w-0 gap-4">
                 <div className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 p-1.5 shadow-sm dark:border-slate-700 ${job.company_logo ? 'bg-white' : 'bg-slate-50 dark:bg-slate-800'}`}>
@@ -161,7 +160,7 @@ export default function LatestJobsSection() {
                                 <div className="min-w-0">
                                     <h2 className="truncate text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white md:text-2xl">
                                         {t('landing.latest_jobs.title_prefix', undefined, 'Việc Làm')}{' '}
-                                        <span className="bg-linear-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+                                        <span className="text-ink">
                                             {t('landing.latest_jobs.title_highlight', undefined, 'Mới Nhất')}
                                         </span>
                                     </h2>

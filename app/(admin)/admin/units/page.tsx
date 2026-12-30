@@ -247,7 +247,7 @@ export default function AdminUnitsPage() {
             </div>
         
             {editingUnit && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-in fade-in">
                     <div className="bg-white dark:bg-slate-900 w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh]">
                         <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800">
                             <h2 className="text-xl font-bold text-slate-800 dark:text-white">Chỉnh sửa Đơn vị Hành chính</h2>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Activity, Briefcase, FileText, Sparkles, Users, TrendingUp, TrendingDown, Loader2, Plus, ArrowUpRight, Circle, Radio, ChevronRight } from 'lucide-react';
+import { Activity, Briefcase, FileText, ScanText, Users, TrendingUp, TrendingDown, Loader2, Plus, ArrowUpRight, Circle, Radio, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import apiClient from '@/lib/api-client';
 import { APPLICATION_STATUS_CONFIG } from '@/constants/application.constants';
@@ -63,14 +63,12 @@ export default function OwnerDashboard({ currentTime }: { currentTime: string })
     return (
         <div className="w-full space-y-6 pb-10 min-h-[calc(100vh-100px)] animate-in fade-in slide-in-from-bottom-2 duration-500">
             <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_10px_40px_-20px_rgba(15,23,42,0.25)] dark:shadow-[0_10px_40px_-20px_rgba(0,0,0,0.7)]">
-                <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary-500/10 blur-3xl pointer-events-none" />
-                <div className="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-info-500/5 blur-3xl pointer-events-none" />
                 <div className="absolute inset-0 bg-linear-to-br from-primary-500/[0.07] via-transparent to-info-500/5 pointer-events-none" />
 
                 <div className="relative p-6 lg:p-8">
                     <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
                         <div className="flex items-start gap-4">
-                            <div className="hidden sm:flex relative w-14 h-14 rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 text-white items-center justify-center shadow-lg shadow-primary-600/25 shrink-0 overflow-hidden">
+                            <div className="hidden sm:flex relative w-14 h-14 rounded-2xl bg-primary-500 text-white items-center justify-center shadow-lg shadow-primary-600/25 shrink-0 overflow-hidden">
                                 <div className="absolute inset-0 bg-white/10 animate-pulse" />
                                 <Activity className="relative w-7 h-7" />
                             </div>
@@ -127,7 +125,7 @@ export default function OwnerDashboard({ currentTime }: { currentTime: string })
             </section>
 
             <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)]">
-                <div className="absolute inset-0 bg-linear-to-br from-primary-500/[0.035] via-transparent to-info-500/2.5 pointer-events-none" />
+                <div className="absolute inset-0 pointer-events-none" />
                 <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-primary-500/40 to-transparent" />
 
                 <div className="relative px-5 py-5 lg:px-6 border-b border-border">
@@ -161,14 +159,14 @@ export default function OwnerDashboard({ currentTime }: { currentTime: string })
                     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                         <StatCard index={0} title="Chiến dịch đang mở" value={stats.active_jobs?.value || 0} trend={stats.active_jobs} icon={Briefcase} color="text-info-600 dark:text-info-400" bg="bg-info-50 dark:bg-info-500/10" border="border-info-100 dark:border-info-500/20" />
                         <StatCard index={1} title="Tổng CV trong kho" value={stats.total_cvs?.value || 0} trend={stats.total_cvs} icon={FileText} color="text-primary-600 dark:text-primary-400" bg="bg-primary-50 dark:bg-primary-500/10" border="border-primary-100 dark:border-primary-500/20" />
-                        <StatCard index={2} title="CV chất lượng cao" value={stats.high_quality_cvs?.value || 0} trend={stats.high_quality_cvs} icon={Sparkles} color="text-warning-600 dark:text-warning-400" bg="bg-warning-50 dark:bg-warning-500/10" border="border-warning-100 dark:border-warning-500/20" />
+                        <StatCard index={2} title="CV chất lượng cao" value={stats.high_quality_cvs?.value || 0} trend={stats.high_quality_cvs} icon={ScanText} color="text-warning-600 dark:text-warning-400" bg="bg-warning-50 dark:bg-warning-500/10" border="border-warning-100 dark:border-warning-500/20" />
                         <StatCard index={3} title="Tổng chuyên viên HR" value={stats.total_hr?.value || 0} trend={stats.total_hr} icon={Users} color="text-success-600 dark:text-success-400" bg="bg-success-50 dark:bg-success-500/10" border="border-success-100 dark:border-success-500/20" />
                     </div>
                 </div>
             </section>
 
             <section className="relative rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)] overflow-hidden">
-                <div className="absolute inset-0 bg-linear-to-br from-primary-500/2.5 via-transparent to-info-500/2.5 pointer-events-none" />
+                <div className="absolute inset-0 pointer-events-none" />
 
                 <div className="relative px-6 py-5 border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
@@ -259,7 +257,7 @@ export default function OwnerDashboard({ currentTime }: { currentTime: string })
                                                 <td className="px-6 py-4">
                                                     <div className="flex items-center justify-end gap-3">
                                                         <div className="w-28 h-2 bg-background border border-border rounded-full overflow-hidden shadow-inner">
-                                                            <div className="h-full bg-linear-to-r from-info-500 to-primary-500 rounded-full transition-all duration-1000" style={{ width: `${progress}%` }} />
+                                                            <div className="h-full bg-info-500 rounded-full transition-all duration-1000" style={{ width: `${progress}%` }} />
                                                         </div>
                                                         <span className="text-xs font-black text-text w-9 text-right">{progress.toFixed(0)}%</span>
                                                     </div>
@@ -284,7 +282,7 @@ export default function OwnerDashboard({ currentTime }: { currentTime: string })
                 </section>
 
                 <section className="bg-card-bg rounded-3xl border border-border shadow-[0_10px_35px_-25px_rgba(15,23,42,0.35)] dark:shadow-[0_10px_35px_-25px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col">
-                    <div className="px-6 py-5 border-b border-border flex items-center gap-3 bg-linear-to-r frfrom-success-500/2.5o-transparent">
+                    <div className="px-6 py-5 border-b border-border flex items-center gap-3 frfrom-success-500/2.5o-transparent">
                         <div className="relative w-10 h-10 rounded-xl bg-success-50 dark:bg-success-500/10 border border-success-100 dark:border-success-500/20 flex items-center justify-center shadow-sm">
                             <Users className="w-5 h-5 text-success-600 dark:text-success-400" />
                             <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-success-500 animate-pulse" />
@@ -355,7 +353,6 @@ function StatCard({ index, title, value, icon: Icon, color, bg, border, trend }:
     return (
         <div className="group relative overflow-hidden bg-background/70 dark:bg-black/10 rounded-2xl border border-border shadow-[0_6px_22px_-16px_rgba(15,23,42,0.35)] dark:shadow-[0_6px_22px_-16px_rgba(0,0,0,0.8)] hover:shadow-[0_14px_30px_-16px_rgba(15,23,42,0.4)] dark:hover:shadow-[0_14px_30px_-16px_rgba(0,0,0,0.9)] hover:-translate-y-1 transition-all duration-300 animate-in fade-in slide-in-from-bottom-2" style={{ animationDelay: `${index * 80}ms`, animationFillMode: 'both' }}>
             <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-border to-transparent group-hover:via-primary-300 dark:group-hover:via-primary-700 transition-colors" />
-            <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full bg-primary-500/2.5 group-hover:bg-primary-500/[0.07] blur-2xl transition-colors duration-500" />
             <div className="absolute inset-y-0 left-0 w-0.5 bg-linear-to-b from-transparent via-primary-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
             <div className="relative p-5">

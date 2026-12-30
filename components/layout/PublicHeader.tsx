@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-    Hexagon,
     Search,
     Building2,
     LayoutDashboard,
@@ -12,7 +11,7 @@ import {
     X,
     ChevronDown,
     Layers,
-    Sparkles,
+    ScanText,
     BookOpen,
     Info,
     FileText,
@@ -34,6 +33,7 @@ import {
     TrendingUp,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import BrandLogo from '@/components/ui/BrandLogo';
 import { useEffect, useRef, useState } from 'react';
 import { UserRole } from '@/types';
 import { ROUTES } from '@/constants/routes';
@@ -292,7 +292,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
             href: '#',
             icon: Layers,
             children: [
-                { name: t('common.nav.features', undefined, 'Tính năng cốt lõi'), href: '/features', icon: Sparkles },
+                { name: t('common.nav.features', undefined, 'Tính năng cốt lõi'), href: '/features', icon: ScanText },
                 { name: t('common.nav.pricing', undefined, 'Bảng giá dịch vụ'), href: ROUTES.PRICING, icon: CreditCard },
             ],
         },
@@ -317,7 +317,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
         setIsLanguageOpen(false);
     };
 
-    const headerBg = isScrolled || isMobileMenuOpen ? 'bg-white/95 dark:bg-slate-900/95 border-slate-200 dark:border-slate-800 py-3 shadow-sm backdrop-blur-md' : 'bg-transparent border-transparent py-5';
+    const headerBg = isScrolled || isMobileMenuOpen ? 'bg-white/95 dark:bg-slate-900/95 border-slate-200 dark:border-slate-800 py-3 shadow-sm' : 'bg-transparent border-transparent py-5';
 
     return (
         <header className={`fixed top-0 z-50 w-full border-b font-sans transition-all duration-300 ${headerBg}`}>
@@ -328,31 +328,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                         href={ROUTES.HOME}
                         className="group relative z-50 flex items-center gap-2"
                     >
-                        {/* Logo Mark */}
-                        <div className="relative flex h-10 w-10 items-center justify-center">
-                            {/* Ambient glow */}
-                            <div className="absolute inset-0 rounded-xl bg-blue-500/20 blur-md transition-all duration-500 group-hover:bg-blue-500/35 group-hover:blur-lg" />
-
-                            {/* Main mark */}
-                            <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-blue-600 to-blue-800 shadow-md shadow-blue-500/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl group-hover:shadow-blue-600/30">
-                                {/* Subtle light sweep */}
-                                <span className="absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-all duration-700 group-hover:left-[130%]" />
-
-                                {/* Hexagon */}
-                                <Hexagon
-                                    className="relative z-10 h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110"
-                                    fill="currentColor"
-                                />
-                            </div>
-                        </div>
-
-                        {/* Wordmark */}
-                        <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                            VERI
-                            <span className="text-blue-600 transition-colors duration-300 group-hover:text-blue-500 dark:text-blue-400 dark:group-hover:text-blue-300">
-                                SEM
-                            </span>
-                        </span>
+                        <BrandLogo size={30} />
                     </Link>
 
                     {/* Desktop Navigation */}
@@ -373,7 +349,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                             <ChevronDown className="h-3.5 w-3.5 opacity-50 transition-transform duration-300 group-hover:rotate-180" />
                                             <span
                                                 className={cn(
-                                                    'absolute -bottom-1 left-0 h-0.5 w-9 origin-left scale-x-0 rounded-full bg-linear-to-r from-primary-600 to-primary-800 transition-transform duration-300 group-hover:scale-x-100',
+                                                    'absolute -bottom-1 left-0 h-0.5 w-9 origin-left scale-x-0 rounded-full bg-primary-600 transition-transform duration-300 group-hover:scale-x-100',
                                                     isJobsActive && 'scale-x-100'
                                                 )}
                                             />
@@ -476,7 +452,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                             <ChevronDown className="h-3.5 w-3.5 opacity-50 transition-transform duration-300 group-hover:rotate-180" />
                                             <span
                                                 className={cn(
-                                                    'absolute -bottom-1 left-0 h-0.5 w-9 origin-left scale-x-0 rounded-full bg-linear-to-r from-primary-600 to-primary-800 transition-transform duration-300 group-hover:scale-x-100',
+                                                    'absolute -bottom-1 left-0 h-0.5 w-9 origin-left scale-x-0 rounded-full bg-primary-600 transition-transform duration-300 group-hover:scale-x-100',
                                                     isCompaniesActive && 'scale-x-100'
                                                 )}
                                             />
@@ -573,7 +549,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
 
                                             <ChevronDown className="h-3.5 w-3.5 opacity-50 transition-transform duration-300 group-hover:rotate-180" />
 
-                                            <span className={cn('absolute -bottom-1 left-0 h-0.5 w-9 origin-left scale-x-0 rounded-full bg-linear-to-r from-primary-600 to-primary-800 transition-transform duration-300 group-hover:scale-x-100', isParentActive && 'scale-x-100')} />
+                                            <span className={cn('absolute -bottom-1 left-0 h-0.5 w-9 origin-left scale-x-0 rounded-full bg-primary-600 transition-transform duration-300 group-hover:scale-x-100', isParentActive && 'scale-x-100')} />
                                         </button>
 
                                         <div className="invisible absolute left-1/2 top-full mt-3 w-64 -translate-x-1/2 translate-y-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 z-50">
@@ -600,7 +576,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                                 <Link key={item.key} href={item.href} className={cn('group relative py-2 text-sm font-bold transition-colors', isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white')}>
                                     {item.name}
 
-                                    <span className={cn('absolute -bottom-1 left-0 h-0.5 w-9 origin-left scale-x-0 rounded-full bg-linear-to-r from-primary-600 to-primary-800 transition-transform duration-300 group-hover:scale-x-100', isActive && 'scale-x-100')} />
+                                    <span className={cn('absolute -bottom-1 left-0 h-0.5 w-9 origin-left scale-x-0 rounded-full bg-primary-600 transition-transform duration-300 group-hover:scale-x-100', isActive && 'scale-x-100')} />
                                 </Link>
                             );
                         })}
@@ -647,7 +623,7 @@ export default function PublicHeader({ isAuthenticated = false, user = null, isS
                     {isAuthenticated ? (
                         <div className="relative" ref={dropdownRef}>
                             <button onClick={() => setIsDropdownOpen((prev) => !prev)} className="group/profile flex items-center gap-2 rounded-full p-1 pr-2 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 md:gap-3" aria-expanded={isDropdownOpen} aria-haspopup="menu">
-                                <img src={user?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.full_name || 'User')}&background=0284c7&color=fff&bold=true`} alt="Avatar" className="h-9 w-9 rounded-full border-2 border-white object-cover shadow-sm dark:border-slate-700" referrerPolicy="no-referrer" />
+                                <img src={user?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.full_name || 'User')}&background=e4eee8&color=1f4d3a&bold=true`} alt="Avatar" className="h-9 w-9 rounded-full border-2 border-white object-cover shadow-sm dark:border-slate-700" referrerPolicy="no-referrer" />
 
                                 <div className="hidden flex-col items-start text-left md:flex">
                                     <div className="relative max-w-[130px] overflow-hidden whitespace-nowrap" title={user?.full_name || 'User'}>

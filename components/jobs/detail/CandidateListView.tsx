@@ -1,6 +1,6 @@
 'use client';
 
-import { Mail, Phone, Clock, Lightbulb, AlertTriangle, Sparkles, MailOpen, Eye, FileText, Trash2, CalendarClock } from 'lucide-react';
+import { Mail, Phone, Clock, Lightbulb, AlertTriangle, ScanText, MailOpen, Eye, FileText, Trash2, CalendarClock } from 'lucide-react';
 import { ApplicationStatus, UserRole } from '@/types';
 import { APPLICATION_STATUS_CONFIG, nextStatuses } from "@/constants/application.constants";
 import { useAuthStore } from '@/store/useAuthStore';
@@ -142,7 +142,7 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                                 <><span className="animate-spin w-3 h-3 border-2 border-primary-600 border-t-transparent rounded-full"></span>Đang phân tích...</>
                                             ) : (
                                                 <>
-                                                    <Sparkles className="w-3.5 h-3.5" />
+                                                    <ScanText className="w-3.5 h-3.5" />
                                                     {cv.ai_interview_questions ? 'Xem lại bộ câu hỏi phỏng vấn bằng AI' : 'Sinh câu hỏi AI phỏng vấn bằng (2 Credits)'}
                                                 </>
                                             )}

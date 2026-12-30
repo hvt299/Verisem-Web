@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
-import { Search, Sparkles, RefreshCw, Bookmark, BookmarkCheck, Send, MapPin, Briefcase, GraduationCap, CheckCircle2, XCircle, Lock, Info } from 'lucide-react';
+import { Search, ScanText, RefreshCw, Bookmark, BookmarkCheck, Send, MapPin, Briefcase, GraduationCap, CheckCircle2, XCircle, Lock, Info } from 'lucide-react';
 
 import { useJobList } from '@/features/job/useJob';
 import { candidateService, DiscoveredCandidate, DiscoveryResult } from '@/features/candidate/candidate.service';
@@ -129,7 +129,7 @@ export default function TalentDiscoveryPage() {
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex-1">
                     <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight flex items-center gap-2">
-                        <Sparkles className="w-6 h-6 text-primary-500" /> Săn ứng viên
+                        <ScanText className="w-6 h-6 text-primary-500" /> Săn ứng viên
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                         Tìm ứng viên đang mở hồ sơ cho nhà tuyển dụng, chấm điểm theo yêu cầu của chiến dịch. Email và số điện thoại chỉ hiện khi ứng viên nộp hồ sơ.

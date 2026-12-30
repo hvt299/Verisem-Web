@@ -27,18 +27,18 @@ export default function TalentPoolPage() {
 
     const customSelectStyles = {
         control: (base: any, state: any) => ({
-            ...base, background: 'transparent', borderColor: state.isFocused ? '#3b82f6' : (isDark ? '#334155' : '#e2e8f0'),
+            ...base, background: 'transparent', borderColor: state.isFocused ? '#3f7a5d' : (isDark ? '#3d423e' : '#dedbd2'),
             borderRadius: '0.75rem', padding: '4px', boxShadow: 'none', fontSize: '0.875rem'
         }),
         menu: (base: any) => ({
-            ...base, zIndex: 9999, fontSize: '0.875rem', backgroundColor: isDark ? '#1e293b' : '#ffffff',
-            border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`
+            ...base, zIndex: 9999, fontSize: '0.875rem', backgroundColor: isDark ? '#2c312d' : '#ffffff',
+            border: `1px solid ${isDark ? '#3d423e' : '#dedbd2'}`
         }),
         option: (base: any, state: any) => ({
-            ...base, cursor: 'pointer', backgroundColor: state.isFocused ? (isDark ? '#334155' : '#f1f5f9') : 'transparent',
-            color: isDark ? '#f8fafc' : '#1e293b'
+            ...base, cursor: 'pointer', backgroundColor: state.isFocused ? (isDark ? '#3d423e' : '#efede6') : 'transparent',
+            color: isDark ? '#f7f5f0' : '#2c312d'
         }),
-        singleValue: (base: any) => ({ ...base, color: isDark ? '#f8fafc' : '#1e293b' })
+        singleValue: (base: any) => ({ ...base, color: isDark ? '#f7f5f0' : '#2c312d' })
     };
 
     const {
@@ -443,7 +443,7 @@ export default function TalentPoolPage() {
 
             {/* MODAL: GHÉP CV VÀO JOB */}
             {showMapModal && (
-                <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in">
+                <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 animate-in fade-in">
                     <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 w-full max-w-2xl shadow-xl border border-slate-200 dark:border-slate-700">
                         <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2 flex items-center gap-2">
                             <FolderOutput className="w-5 h-5 text-primary-500" />

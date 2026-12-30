@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Briefcase, Users, FolderOpen, FileText, ClipboardCheck, Home, BarChart2, Settings, HelpCircle, ChevronLeft, ChevronRight, Hexagon, X, Building2, ShieldCheck, ArrowRightLeft, MessageSquare, Sliders, CreditCard, Star, Map, History, FileSignature, Bookmark, Heart, Mail, Send, Newspaper, Search, Flag } from "lucide-react";
+import { LayoutDashboard, Briefcase, Users, FolderOpen, FileText, ClipboardCheck, Home, BarChart2, Settings, HelpCircle, ChevronLeft, ChevronRight, X, Building2, ShieldCheck, ArrowRightLeft, MessageSquare, Sliders, CreditCard, Star, Map, History, FileSignature, Bookmark, Heart, Mail, Send, Newspaper, Search, Flag } from "lucide-react";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { useState } from "react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useHRViewStore } from "@/store/useHRViewStore";
@@ -249,13 +250,13 @@ export default function Sidebar({
         <>
             {isMobileOpen && (
                 <div
-                    className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm transition-opacity dark:bg-slate-950/50 md:hidden"
+                    className="fixed inset-0 z-40 bg-slate-900/40 transition-opacity dark:bg-slate-950/50 md:hidden"
                     onClick={() => setIsMobileOpen(false)}
                 />
             )}
 
             <aside
-                className={cn("fixed left-0 top-0 z-50 flex h-full shrink-0 flex-col border-r border-slate-200 bg-white shadow-[8px_0_30px_-20px_rgba(37,99,235,0.35)] transition-all duration-300 dark:border-slate-800 dark:bg-slate-900 dark:shadow-[8px_0_30px_-20px_rgba(37,99,235,0.28)] md:relative", isCollapsed ? "w-20" : "w-64", isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0")}
+                className={cn(isAdmin && "vs-nav-admin", "fixed left-0 top-0 z-50 flex h-full shrink-0 flex-col border-r border-slate-200 bg-surface transition-all duration-300 dark:border-slate-800 dark:bg-slate-900 md:relative", isCollapsed ? "w-20" : "w-64", isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0")}
             >
                 <div
                     className="flex h-20 shrink-0 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800/80"
@@ -270,32 +271,18 @@ export default function Sidebar({
                         }
                         className="group relative z-50 flex items-center gap-2"
                     >
-                        {/* Logo Mark */}
-                        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center">
-                            {/* Ambient glow */}
-                            <div className="absolute inset-0 rounded-xl bg-primary-500/20 blur-md transition-all duration-500 group-hover:bg-primary-500/35 group-hover:blur-lg" />
-
-                            {/* Main mark */}
-                            <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-primary-600 to-primary-800 shadow-md shadow-primary-500/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl group-hover:shadow-primary-600/30">
-                                {/* Subtle light sweep */}
-                                <span className="absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-all duration-700 group-hover:left-[130%]" />
-
-                                {/* Hexagon */}
-                                <Hexagon
-                                    className="relative z-10 h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110"
-                                    fill="currentColor"
-                                />
-                            </div>
-                        </div>
-
-                        {(!isCollapsed || isMobileOpen) && (
-                            <span className="whitespace-nowrap text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                                VERI
-                                <span className="text-primary-600 transition-colors duration-300 group-hover:text-primary-500 dark:text-primary-400 dark:group-hover:text-primary-300">
-                                    SEM
+                        <span className="flex flex-col items-start gap-1">
+                            <BrandLogo size={26} variant={!isCollapsed || isMobileOpen ? "lockup" : "mark"} />
+                            {(!isCollapsed || isMobileOpen) && (
+                                <span className="rounded-sm border border-line-strong px-1.5 text-[10px] font-semibold uppercase leading-4 tracking-[0.06em] text-ink-2">
+                                    {isAdmin
+                                        ? t('common.roles.admin', undefined, 'Quản trị viên')
+                                        : role === UserRole.APPLICANT
+                                            ? t('common.roles.applicant', undefined, 'Ứng viên')
+                                            : t('common.roles.hr', undefined, 'Nhà tuyển dụng')}
                                 </span>
-                            </span>
-                        )}
+                            )}
+                        </span>
                     </Link>
 
                     <button

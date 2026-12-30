@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Play, Sparkles } from 'lucide-react';
+import { ArrowRight, Play, ScanText } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
 
@@ -58,7 +58,7 @@ export default function BottomCTA() {
                     className="absolute inset-0 opacity-[0.015] dark:opacity-[0.025]"
                     style={{
                         backgroundImage:
-                            'linear-gradient(#64748b 1px, transparent 1px), linear-gradient(90deg, #64748b 1px, transparent 1px)',
+                            'linear-gradient(#6b706a 1px, transparent 1px), linear-gradient(90deg, #6b706a 1px, transparent 1px)',
                         backgroundSize: '48px 48px',
                     }}
                 />
@@ -86,8 +86,6 @@ export default function BottomCTA() {
                         }}
                     />
 
-                    {/* Decorative glow */}
-                    <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-72 -translate-x-1/2 rounded-full bg-primary-500/[0.035] blur-3xl dark:bg-primary-500/5" />
 
                     <div className="relative">
                         {/* Badge */}
@@ -98,7 +96,7 @@ export default function BottomCTA() {
                             transition={{ duration: 0.4 }}
                             className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary-100 bg-primary-50 px-3.5 py-1.5 text-xs font-bold text-primary-600 dark:border-primary-500/20 dark:bg-primary-500/10 dark:text-primary-400"
                         >
-                            <Sparkles className="h-3.5 w-3.5" />
+                            <ScanText className="h-3.5 w-3.5" />
                             {t('landing.cta.badge', undefined, 'Bắt đầu ngay hôm nay')}
                         </motion.div>
 

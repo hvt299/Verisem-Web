@@ -56,7 +56,7 @@ export default function ReportModal({ targetType, targetId, targetName, onClose 
     const field = 'w-full p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-700 dark:text-white outline-none focus:border-primary-500';
 
     return (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-90 flex items-center justify-center p-4" onClick={onClose}>
+        <div className="fixed inset-0 bg-slate-900/60 z-90 flex items-center justify-center p-4" onClick={onClose}>
             <form onSubmit={submit} onClick={(e) => e.stopPropagation()}
                 className="bg-white dark:bg-slate-800 rounded-3xl w-full max-w-lg shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
                 <div className="p-6 border-b border-slate-100 dark:border-slate-700 flex items-start justify-between gap-3">

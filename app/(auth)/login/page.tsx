@@ -92,7 +92,7 @@ export default function LoginPage() {
     return (
         <AuthShell variant="login">
             <div className="flex flex-col items-center mb-8 text-center transition-all">
-                <h1 className="text-2xl font-bold text-text">{t('auth.login.title', undefined, 'Chào mừng trở lại')}</h1>
+                <h1 className="text-2xl font-display font-medium text-text">{t('auth.login.title', undefined, 'Chào mừng trở lại')}</h1>
                 <p className="text-text-muted text-sm mt-1.5">{t('auth.login.subtitle', undefined, 'Đăng nhập để tiếp tục quản lý tuyển dụng')}</p>
             </div>
 

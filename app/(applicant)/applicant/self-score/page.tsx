@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Bot, FileText, Briefcase, AlertTriangle, CheckCircle2, XCircle, ChevronDown, Award, Sparkles, Target, Zap, GraduationCap, Activity, ArrowDown, Loader2 } from 'lucide-react';
+import { Bot, FileText, Briefcase, AlertTriangle, CheckCircle2, XCircle, ChevronDown, Award, ScanText, Target, Zap, GraduationCap, Activity, ArrowDown, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { applicationService } from '@/features/application/application.service';
@@ -209,7 +209,7 @@ export default function SelfScorePage() {
                                     </>
                                 ) : (
                                     <>
-                                        <Sparkles className="w-5 h-5" />
+                                        <ScanText className="w-5 h-5" />
                                         {t('applicant.self_score.start')}
                                     </>
                                 )}
@@ -239,7 +239,7 @@ export default function SelfScorePage() {
                                 <div className="w-20 h-28 sm:w-24 sm:h-32 bg-slate-50 dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center relative overflow-hidden">
                                     <FileText className="w-10 h-10 text-primary-500 mb-2" />
                                     <span className="text-[10px] font-bold text-slate-400">YOUR CV</span>
-                                    <div className="absolute top-0 left-0 w-full h-1 bg-primary-400 shadow-[0_0_15px_rgba(59,130,246,0.8)] animate-scan-laser" />
+                                    <div className="absolute top-0 left-0 w-full h-1 bg-primary-400 shadow-[0_0_15px_rgba(63, 122, 93,0.8)] animate-scan-laser" />
                                 </div>
                                 <div className="flex-1 h-1 bg-slate-100 dark:bg-slate-800 relative overflow-hidden rounded-full">
                                     <div className="absolute top-0 left-0 h-full w-1/3 bg-linear-to-r from-transparent via-primary-500 to-transparent animate-slide-right" />
@@ -393,7 +393,7 @@ export default function SelfScorePage() {
                                                 >
                                                     {isMentorLoading
                                                         ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> {t('applicant.self_score.analyzing')}</>
-                                                        : <><Sparkles className="w-3.5 h-3.5" /> {t('applicant.self_score.mentor_get', { cost: AI_MENTOR_COST })}</>}
+                                                        : <><ScanText className="w-3.5 h-3.5" /> {t('applicant.self_score.mentor_get', { cost: AI_MENTOR_COST })}</>}
                                                 </button>
                                             )}
                                         </div>
@@ -445,7 +445,7 @@ export default function SelfScorePage() {
                 <div className="mt-8 bg-white dark:bg-slate-900 rounded-3xl p-8 border border-primary-200 dark:border-primary-800/50 shadow-sm relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 transition-colors">
                     <div className="relative z-10">
                         <h3 className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-2 mb-2">
-                            <Sparkles className="w-6 h-6 text-warning-500" /> {t('applicant.self_score.upsell_title')}
+                            <ScanText className="w-6 h-6 text-warning-500" /> {t('applicant.self_score.upsell_title')}
                         </h3>
                         <p className="text-slate-600 dark:text-slate-400 text-sm max-w-2xl">
                             {t('applicant.self_score.upsell_before')}<strong className="text-slate-800 dark:text-slate-200">{unlockPlanName}</strong>{t('applicant.self_score.upsell_after')}

@@ -137,7 +137,7 @@ export default function RegisterPage() {
     return (
         <AuthShell variant="register">
             <div className="flex flex-col items-center mb-8 text-center transition-all">
-                <h1 className="text-2xl font-bold text-text">{t('auth.register.title', undefined, 'Tạo tài khoản mới')}</h1>
+                <h1 className="text-2xl font-display font-medium text-text">{t('auth.register.title', undefined, 'Tạo tài khoản mới')}</h1>
                 <p className="text-text-muted text-sm mt-1.5">{t('auth.register.subtitle', undefined, 'Hoàn tất hồ sơ để bắt đầu hành trình của bạn')}</p>
             </div>
 

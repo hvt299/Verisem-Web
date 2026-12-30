@@ -58,7 +58,7 @@ export default function SocialRoleModal({
     };
 
     return (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center z-50 p-4">
             <div className="bg-card-bg p-6 md:p-8 rounded-card w-full max-w-2xl shadow-2xl overflow-y-auto max-h-[90vh] border border-card-border custom-scrollbar">
 
                 <h3 className="text-2xl font-bold text-text text-center mb-2">{t('auth.social_role.welcome', undefined, 'Chào mừng người mới!')}</h3>

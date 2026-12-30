@@ -2,162 +2,370 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* =========================================================
+   VERISEM DESIGN SYSTEM TOKENS
+   Source of truth: design/design-system/project/tokens.json (workspace root).
+   Every text/background pair named in the tokens' usage notes meets WCAG AA
+   in both themes.
+   ========================================================= */
+
 @theme {
-  /* =========================
-     Brand Color
-     ========================= */
+  /* ---------- Tailwind palettes re-pointed to the Verisem identity ----------
+     The codebase uses slate-* / blue-* thousands of times; re-pointing the
+     palettes keeps every class working while the look follows the brand.
+     New code should use the semantic tokens further down instead. */
 
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
+  /* slate -> warm paper & ink neutrals */
+  --color-slate-50: #f7f5f0;
+  --color-slate-100: #efede6;
+  --color-slate-200: #dedbd2;
+  --color-slate-300: #c9c5ba;
+  --color-slate-400: #8e8a7f;
+  --color-slate-500: #6b706a;
+  --color-slate-600: #565c57;
+  --color-slate-700: #3d423e;
+  --color-slate-800: #2c312d;
+  --color-slate-900: #1c201d;
+  --color-slate-950: #141714;
 
-  --color-primary: #2563eb;
+  /* blue, green, emerald, teal -> moss (brand / verified) */
+  --color-blue-50: #eef4f0;
+  --color-blue-100: #e4eee8;
+  --color-blue-200: #c6dacd;
+  --color-blue-300: #9cc4ad;
+  --color-blue-400: #7fb89a;
+  --color-blue-500: #3f7a5d;
+  --color-blue-600: #1f4d3a;
+  --color-blue-700: #173c2d;
+  --color-blue-800: #122f23;
+  --color-blue-900: #0d241a;
+  --color-blue-950: #08170f;
+  --color-emerald-50: #eef4f0;
+  --color-emerald-100: #e4eee8;
+  --color-emerald-200: #c6dacd;
+  --color-emerald-300: #9cc4ad;
+  --color-emerald-400: #7fb89a;
+  --color-emerald-500: #3f7a5d;
+  --color-emerald-600: #1f4d3a;
+  --color-emerald-700: #173c2d;
+  --color-emerald-800: #122f23;
+  --color-emerald-900: #0d241a;
+  --color-emerald-950: #08170f;
+  --color-green-50: #eef4f0;
+  --color-green-100: #e4eee8;
+  --color-green-200: #c6dacd;
+  --color-green-300: #9cc4ad;
+  --color-green-400: #7fb89a;
+  --color-green-500: #3f7a5d;
+  --color-green-600: #1f4d3a;
+  --color-green-700: #173c2d;
+  --color-green-800: #122f23;
+  --color-green-900: #0d241a;
+  --color-green-950: #08170f;
 
-  /* =========================
-     Accent
-     ========================= */
+  /* indigo, violet, purple, sky, cyan -> ink blue (info / in review) */
+  --color-indigo-50: #eef2f7;
+  --color-indigo-100: #e8edf3;
+  --color-indigo-200: #cbd6e4;
+  --color-indigo-300: #a6b9d1;
+  --color-indigo-400: #8fb0d6;
+  --color-indigo-500: #4a6a91;
+  --color-indigo-600: #2f4a6b;
+  --color-indigo-700: #243a55;
+  --color-indigo-800: #1b2c41;
+  --color-indigo-900: #131f2e;
+  --color-indigo-950: #0c1520;
+  --color-violet-50: #eef2f7;
+  --color-violet-100: #e8edf3;
+  --color-violet-200: #cbd6e4;
+  --color-violet-300: #a6b9d1;
+  --color-violet-400: #8fb0d6;
+  --color-violet-500: #4a6a91;
+  --color-violet-600: #2f4a6b;
+  --color-violet-700: #243a55;
+  --color-violet-800: #1b2c41;
+  --color-violet-900: #131f2e;
+  --color-violet-950: #0c1520;
+  --color-purple-50: #eef2f7;
+  --color-purple-100: #e8edf3;
+  --color-purple-200: #cbd6e4;
+  --color-purple-300: #a6b9d1;
+  --color-purple-400: #8fb0d6;
+  --color-purple-500: #4a6a91;
+  --color-purple-600: #2f4a6b;
+  --color-purple-700: #243a55;
+  --color-purple-800: #1b2c41;
+  --color-purple-900: #131f2e;
+  --color-purple-950: #0c1520;
+  --color-sky-50: #eef2f7;
+  --color-sky-100: #e8edf3;
+  --color-sky-200: #cbd6e4;
+  --color-sky-300: #a6b9d1;
+  --color-sky-400: #8fb0d6;
+  --color-sky-500: #4a6a91;
+  --color-sky-600: #2f4a6b;
+  --color-sky-700: #243a55;
+  --color-sky-800: #1b2c41;
+  --color-sky-900: #131f2e;
+  --color-sky-950: #0c1520;
+  --color-cyan-50: #eef2f7;
+  --color-cyan-100: #e8edf3;
+  --color-cyan-200: #cbd6e4;
+  --color-cyan-300: #a6b9d1;
+  --color-cyan-400: #8fb0d6;
+  --color-cyan-500: #4a6a91;
+  --color-cyan-600: #2f4a6b;
+  --color-cyan-700: #243a55;
+  --color-cyan-800: #1b2c41;
+  --color-cyan-900: #131f2e;
+  --color-cyan-950: #0c1520;
 
-  --color-hot-50: #fff1f2;
-  --color-hot-100: #ffe4e6;
-  --color-hot-200: #fecdd3;
-  --color-hot-300: #fda4af;
-  --color-hot-400: #fb7185;
-  --color-hot-500: #f43f5e;
-  --color-hot-600: #e11d48;
-  --color-hot-700: #be123c;
+  /* rose, red, pink -> vermilion (risk / fraud / destructive only) */
+  --color-rose-50: #fdf3f1;
+  --color-rose-100: #fbe9e5;
+  --color-rose-200: #f5cdc5;
+  --color-rose-300: #eca597;
+  --color-rose-400: #f07a63;
+  --color-rose-500: #d9472f;
+  --color-rose-600: #c8341e;
+  --color-rose-700: #a52a17;
+  --color-rose-800: #842214;
+  --color-rose-900: #5e1a10;
+  --color-rose-950: #3a1c17;
+  --color-red-50: #fdf3f1;
+  --color-red-100: #fbe9e5;
+  --color-red-200: #f5cdc5;
+  --color-red-300: #eca597;
+  --color-red-400: #f07a63;
+  --color-red-500: #d9472f;
+  --color-red-600: #c8341e;
+  --color-red-700: #a52a17;
+  --color-red-800: #842214;
+  --color-red-900: #5e1a10;
+  --color-red-950: #3a1c17;
+  --color-pink-50: #fdf3f1;
+  --color-pink-100: #fbe9e5;
+  --color-pink-200: #f5cdc5;
+  --color-pink-300: #eca597;
+  --color-pink-400: #f07a63;
+  --color-pink-500: #d9472f;
+  --color-pink-600: #c8341e;
+  --color-pink-700: #a52a17;
+  --color-pink-800: #842214;
+  --color-pink-900: #5e1a10;
+  --color-pink-950: #3a1c17;
 
-  /* =========================
-     Semantic
-     ========================= */
+  /* amber, orange -> signal orange (needs attention / interview) */
+  --color-amber-50: #fff8f1;
+  --color-amber-100: #fff1e6;
+  --color-amber-200: #ffdcc0;
+  --color-amber-300: #ffbe8f;
+  --color-amber-400: #ff9a4d;
+  --color-amber-500: #ff7a1a;
+  --color-amber-600: #b8540b;
+  --color-amber-700: #a84a0c;
+  --color-amber-800: #7f390c;
+  --color-amber-900: #5a2a0c;
+  --color-amber-950: #3a2616;
+  --color-orange-50: #fff8f1;
+  --color-orange-100: #fff1e6;
+  --color-orange-200: #ffdcc0;
+  --color-orange-300: #ffbe8f;
+  --color-orange-400: #ff9a4d;
+  --color-orange-500: #ff7a1a;
+  --color-orange-600: #b8540b;
+  --color-orange-700: #a84a0c;
+  --color-orange-800: #7f390c;
+  --color-orange-900: #5a2a0c;
+  --color-orange-950: #3a2616;
 
-  --color-success-50: #ecfdf5;
-  --color-success-100: #d1fae5;
-  --color-success-500: #10b981;
-  --color-success-600: #059669;
-  --color-success-700: #047857;
+  /* ---------- Brand scale (primary = moss) ---------- */
+  --color-primary-50: #eef4f0;
+  --color-primary-100: #e4eee8;
+  --color-primary-200: #c6dacd;
+  --color-primary-300: #9cc4ad;
+  --color-primary-400: #7fb89a;
+  --color-primary-500: #3f7a5d;
+  --color-primary-600: #1f4d3a;
+  --color-primary-700: #173c2d;
+  --color-primary-800: #122f23;
+  --color-primary-900: #0d241a;
+  --color-primary: #1f4d3a;
 
-  --color-warning-50: #fffbeb;
-  --color-warning-100: #fef3c7;
-  --color-warning-500: #f59e0b;
-  --color-warning-600: #d97706;
-  --color-warning-700: #b45309;
+  --color-hot-50: #fff8f1;
+  --color-hot-100: #fff1e6;
+  --color-hot-200: #ffdcc0;
+  --color-hot-300: #ffbe8f;
+  --color-hot-400: #ff9a4d;
+  --color-hot-500: #ff7a1a;
+  --color-hot-600: #b8540b;
+  --color-hot-700: #a84a0c;
 
-  --color-error-50: #fef2f2;
-  --color-error-100: #fee2e2;
-  --color-error-500: #ef4444;
-  --color-error-600: #dc2626;
-  --color-error-700: #b91c1c;
+  /* ---------- Semantic scales ---------- */
+  --color-success-50: #eef4f0;
+  --color-success-100: #e4eee8;
+  --color-success-500: #3f7a5d;
+  --color-success-600: #1f4d3a;
+  --color-success-700: #173c2d;
+  --color-warning-50: #fff8f1;
+  --color-warning-100: #fff1e6;
+  --color-warning-500: #ff7a1a;
+  --color-warning-600: #b8540b;
+  --color-warning-700: #a84a0c;
+  --color-error-50: #fdf3f1;
+  --color-error-100: #fbe9e5;
+  --color-error-500: #d9472f;
+  --color-error-600: #c8341e;
+  --color-error-700: #a52a17;
+  --color-info-50: #eef2f7;
+  --color-info-100: #e8edf3;
+  --color-info-500: #4a6a91;
+  --color-info-600: #2f4a6b;
+  --color-info-700: #243a55;
 
-  --color-info-50: #f0f9ff;
-  --color-info-100: #e0f2fe;
-  --color-info-500: #0ea5e9;
-  --color-info-600: #0284c7;
-  --color-info-700: #0369a1;
-
-  /* =========================
-     Surface / Neutral
-     ========================= */
-
+  /* ---------- Verisem semantic tokens (use these in new code) ---------- */
+  --color-paper: #f7f5f0;
   --color-surface: #ffffff;
-  --color-surface-hover: #f8fafc;
+  --color-surface-sunken: #efede6;
+  --color-surface-hover: #efede6;
+  --color-background: #f7f5f0;
+  --color-inverse: #1a1f1c;
+  --color-on-inverse: #eceae3;
+  --color-line: #dedbd2;
+  --color-line-strong: #8e8a7f;
+  --color-border: #dedbd2;
+  --color-border-hover: #8e8a7f;
+  --color-ink: #1a1f1c;
+  --color-ink-2: #565c57;
+  --color-ink-3: #6b706a;
+  --color-text: #1a1f1c;
+  --color-text-muted: #565c57;
+  --color-text-subtle: #6b706a;
+  --color-moss: #1f4d3a;
+  --color-moss-hover: #173c2d;
+  --color-on-moss: #ffffff;
+  --color-moss-soft: #e4eee8;
+  --color-highlight: #e8f55a;
+  --color-on-highlight: #1a1f1c;
+  --color-highlight-soft: #f4fab8;
+  --color-signal: #ff7a1a;
+  --color-on-signal: #1a1f1c;
+  --color-signal-ink: #a84a0c;
+  --color-signal-soft: #fff1e6;
+  --color-risk: #c8341e;
+  --color-on-risk: #ffffff;
+  --color-risk-soft: #fbe9e5;
+  --color-info: #2f4a6b;
+  --color-info-soft: #e8edf3;
 
-  --color-background: #f8fafc;
-
-  --color-border: #e2e8f0;
-  --color-border-hover: #cbd5e1;
-
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-text-subtle: #94a3b8;
-
-  /* =========================
-     Component
-     ========================= */
-
+  /* ---------- Component ---------- */
   --color-card-bg: #ffffff;
-  --color-card-border: #e2e8f0;
-  --color-card-hover: #cbd5e1;
-
-  --color-button-primary-bg: #2563eb;
-  --color-button-primary-hover: #1d4ed8;
+  --color-card-border: #dedbd2;
+  --color-card-hover: #8e8a7f;
+  --color-button-primary-bg: #1f4d3a;
+  --color-button-primary-hover: #173c2d;
   --color-button-primary-text: #ffffff;
-
-  --color-badge-hot-bg: #f43f5e;
-  --color-badge-hot-text: #ffffff;
-
-  --color-badge-success-bg: #d1fae5;
-  --color-badge-success-text: #047857;
-
-  --color-badge-warning-bg: #fef3c7;
-  --color-badge-warning-text: #b45309;
-
-  --color-badge-error-bg: #fee2e2;
-  --color-badge-error-text: #b91c1c;
-
+  --color-badge-hot-bg: #ff7a1a;
+  --color-badge-hot-text: #1a1f1c;
+  --color-badge-success-bg: #e4eee8;
+  --color-badge-success-text: #1f4d3a;
+  --color-badge-warning-bg: #fff1e6;
+  --color-badge-warning-text: #a84a0c;
+  --color-badge-error-bg: #fbe9e5;
+  --color-badge-error-text: #c8341e;
   --color-input-bg: #ffffff;
-  --color-input-border: #cbd5e1;
-  --color-input-focus: #2563eb;
+  --color-input-border: #8e8a7f;
+  --color-input-focus: #1f4d3a;
 
-  /* =========================
-     Shadow
-     ========================= */
+  /* ---------- Shadow: borders first; shadows only for things that float ---------- */
+  --shadow-2xs: 0 1px rgb(26 31 28 / 0.04);
+  --shadow-xs: 0 1px 2px rgb(26 31 28 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(26 31 28 / 0.05);
+  --shadow-md: 0 2px 6px rgb(26 31 28 / 0.06);
+  --shadow-lg: 0 4px 12px rgb(26 31 28 / 0.08);
+  --shadow-xl: 0 8px 24px rgb(26 31 28 / 0.10);
+  --shadow-2xl: 0 16px 40px rgb(26 31 28 / 0.14);
+  --shadow-card: none;
+  --shadow-card-hover: 0 4px 12px rgb(26 31 28 / 0.08);
+  --shadow-hot: none;
+  --shadow-modal: 0 16px 40px rgb(26 31 28 / 0.16);
+  --shadow-dropdown: 0 4px 12px rgb(26 31 28 / 0.10);
 
-  --shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.08);
-  --shadow-card-hover: 0 20px 40px -15px rgb(15 23 42 / 0.15);
-  --shadow-hot: 0 20px 40px -15px rgb(244 63 94 / 0.25);
-  --shadow-modal: 0 25px 50px -12px rgb(15 23 42 / 0.25);
-  --shadow-dropdown: 0 10px 25px -5px rgb(15 23 42 / 0.15);
-
-  /* =========================
-     Radius
-     ========================= */
-
-  --radius-button: 0.75rem;
-  --radius-card: 1.25rem;
-  --radius-modal: 1.5rem;
+  /* ---------- Radius: 8px is the largest corner in the system ---------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  --radius-4xl: 8px;
+  --radius-button: 6px;
+  --radius-card: 8px;
+  --radius-modal: 8px;
   --radius-pill: 9999px;
 
-  /* =========================
-     Typography
-     ========================= */
+  /* ---------- Typography ---------- */
+  --font-sans: var(--font-be-vietnam), "Be Vietnam Pro", system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  /* Hierarchy comes from size and ink, not weight: nothing above 600 except bold */
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
 
-  --font-sans: var(--font-be-vietnam), "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-be-vietnam), "Be Vietnam Pro", monospace;
-  --font-serif: var(--font-be-vietnam), "Be Vietnam Pro", serif;
+  --animate-loading-bar: loading-bar 1.2s ease-in-out infinite;
+}
+
+@keyframes loading-bar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
 }
 
 
 /* =========================================================
-   DARK THEME
+   DARK THEME ("ink")
    ========================================================= */
 
 .dark {
-  --color-surface: #0f172a;
-  --color-surface-hover: #1e293b;
-
-  --color-background: #020617;
-
-  --color-border: #1e293b;
-  --color-border-hover: #334155;
-
-  --color-text: #f8fafc;
-  --color-text-muted: #94a3b8;
-  --color-text-subtle: #64748b;
-
-  --color-card-bg: #0f172a;
-  --color-card-border: #1e293b;
-  --color-card-hover: #334155;
-
-  --color-input-bg: #0f172a;
-  --color-input-border: #1e293b;
-  --color-input-focus: #3b82f6;
+  --color-paper: #141714;
+  --color-background: #141714;
+  --color-surface: #1c201d;
+  --color-surface-sunken: #101310;
+  --color-surface-hover: #101310;
+  --color-inverse: #eceae3;
+  --color-on-inverse: #1a1f1c;
+  --color-line: #2c312d;
+  --color-line-strong: #6a706b;
+  --color-border: #2c312d;
+  --color-border-hover: #6a706b;
+  --color-ink: #eceae3;
+  --color-ink-2: #a3a9a2;
+  --color-ink-3: #8a908a;
+  --color-text: #eceae3;
+  --color-text-muted: #a3a9a2;
+  --color-text-subtle: #8a908a;
+  --color-moss: #7fb89a;
+  --color-moss-hover: #95c6ac;
+  --color-on-moss: #141714;
+  --color-moss-soft: #1f3329;
+  --color-on-highlight: #141714;
+  --color-highlight-soft: #33381a;
+  --color-signal: #ff9a4d;
+  --color-on-signal: #141714;
+  --color-signal-ink: #ff9a4d;
+  --color-signal-soft: #3a2616;
+  --color-risk: #f07a63;
+  --color-on-risk: #141714;
+  --color-risk-soft: #3a1c17;
+  --color-info: #8fb0d6;
+  --color-info-soft: #1c2633;
+  --color-card-bg: #1c201d;
+  --color-card-border: #2c312d;
+  --color-card-hover: #6a706b;
+  --color-input-bg: #1c201d;
+  --color-input-border: #6a706b;
+  --color-input-focus: #7fb89a;
 }
 
 
@@ -166,11 +374,48 @@
    ========================================================= */
 
 body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" 0;
   transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
+/* Keyboard focus: 2px solid ring, 2px gap. In the base layer so that utilities
+   (outline-none, focus:ring-*, a field's own focus-within style) still win. */
+@layer base {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 2px;
+  }
+  button, input, optgroup, select, textarea { font-family: inherit; }
+}
+
+::selection {
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+}
+
+/* Signature: highlighter mark under evidence and key words */
+.vs-hl {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 -0.45em 0 var(--color-highlight);
+  padding: 0 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.dark .vs-hl {
+  box-shadow: inset 0 -0.45em 0 rgb(232 245 90 / 0.35);
+}
+
+/* Numbers that get compared: tabular mono */
+.vs-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
 
 /* =========================================================
    FLOATING BUTTON
@@ -186,7 +431,6 @@ body {
   position: relative;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
   transition: 0.25s ease;
-  animation: floating-bounce 3s ease-in-out infinite;
 }
 
 .floating-btn:hover {
@@ -261,41 +505,41 @@ body {
    ========================================================= */
 
 .dark .ck-editor__editable_inline {
-  background-color: #0f172a !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
+  background-color: #1c201d !important;
+  color: #eceae3 !important;
+  border-color: #2c312d !important;
   min-height: 150px;
 
-  border-bottom-left-radius: 0.75rem !important;
-  border-bottom-right-radius: 0.75rem !important;
+  border-bottom-left-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
 }
 
 .ck-editor__editable_inline {
   min-height: 150px;
 
-  border-bottom-left-radius: 0.75rem !important;
-  border-bottom-right-radius: 0.75rem !important;
+  border-bottom-left-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
 }
 
 .dark .ck.ck-toolbar {
-  background-color: #1e293b !important;
-  border-color: #334155 !important;
+  background-color: #101310 !important;
+  border-color: #2c312d !important;
 
-  border-top-left-radius: 0.75rem !important;
-  border-top-right-radius: 0.75rem !important;
+  border-top-left-radius: 8px !important;
+  border-top-right-radius: 8px !important;
 }
 
 .dark .ck.ck-button {
-  color: #cbd5e1 !important;
+  color: #a3a9a2 !important;
 }
 
 .dark .ck.ck-button:hover {
-  background-color: #334155 !important;
+  background-color: #2c312d !important;
 }
 
 .dark .ck.ck-button.ck-on {
-  background-color: #475569 !important;
-  color: #f8fafc !important;
+  background-color: #3d423e !important;
+  color: #eceae3 !important;
 }
 
 @keyframes fadeInScale {
@@ -364,200 +608,42 @@ body {
 }
 
 /* =========================================================
-   ENFORCE BE VIETNAM PRO EVERYWHERE (GHI ĐÈ TOÀN DIỆN)
+   FONTS
+   Be Vietnam Pro is the UI face (set on body). font-display (Newsreader) and
+   font-mono (JetBrains Mono) are opt-in utilities, so nothing forces a family here.
    ========================================================= */
 
-*,
-*::before,
-*::after {
-  font-family: var(--font-be-vietnam), "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-}
-
-html,
-body,
-button,
-input,
-optgroup,
-select,
-textarea,
-pre,
-code,
-kbd,
-samp,
-h1, h2, h3, h4, h5, h6,
-p, span, a, label, li, td, th {
-  font-family: var(--font-be-vietnam), "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-}
-
-.ck,
-.ck-content,
-.ck-editor__editable,
-.ck-editor__editable * {
-  font-family: var(--font-be-vietnam), "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+.ck, .ck-content, .ck-editor__editable, .ck-editor__editable * {
+  font-family: var(--font-sans) !important;
 }
 
 /* =========================================================
-   Blog Article Rich Content Typography Styling
+   Blog article rich content (editorial: Newsreader headings, ink text)
    ========================================================= */
-.blog-content {
-  color: #334155;
-  font-size: 1.0625rem;
-  line-height: 1.85;
-}
-
-:is(.dark *) .blog-content {
-  color: #cbd5e1;
-}
-
-.blog-content p {
-  margin-top: 1.25rem;
-  margin-bottom: 1.25rem;
-  line-height: 1.85;
-}
-
+.blog-content { color: var(--color-ink); font-size: 1.0625rem; line-height: 1.8; }
+.blog-content p { margin: 1.25rem 0; }
 .blog-content h2 {
-  font-size: 1.625rem;
-  font-weight: 900;
-  letter-spacing: -0.025em;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  color: #0f172a;
-  scroll-margin-top: 7rem;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
+  font-family: var(--font-display); font-size: 1.75rem; line-height: 1.2; font-weight: 500;
+  letter-spacing: -0.01em; margin: 2.5rem 0 1rem; color: var(--color-ink); scroll-margin-top: 7rem;
 }
-
-:is(.dark *) .blog-content h2 {
-  color: #ffffff;
-}
-
-.blog-content h2::before {
-  content: "";
-  display: inline-block;
-  width: 4px;
-  height: 1.25em;
-  border-radius: 9999px;
-  background: linear-gradient(to bottom, #2563eb, #3b82f6);
-  flex-shrink: 0;
-}
-
 .blog-content h3 {
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  color: #1e293b;
-  scroll-margin-top: 6rem;
+  font-size: 1.25rem; line-height: 1.4; font-weight: 600; margin: 2rem 0 0.75rem;
+  color: var(--color-ink); scroll-margin-top: 6rem;
 }
-
-:is(.dark *) .blog-content h3 {
-  color: #f8fafc;
-}
-
-.blog-content ul {
-  list-style-type: none !important;
-  margin-top: 1.25rem;
-  margin-bottom: 1.5rem;
-  padding-left: 0.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.blog-content ul li {
-  position: relative;
-  padding-left: 1.75rem;
-  line-height: 1.75;
-}
-
-.blog-content ul li::before {
-  content: "";
-  position: absolute;
-  left: 0.25rem;
-  top: 0.65em;
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: #2563eb;
-}
-
-:is(.dark *) .blog-content ul li::before {
-  background-color: #60a5fa;
-}
-
-.blog-content ol {
-  list-style-type: decimal !important;
-  margin-top: 1.25rem;
-  margin-bottom: 1.5rem;
-  padding-left: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.blog-content strong {
-  font-weight: 800;
-  color: #0f172a;
-}
-
-:is(.dark *) .blog-content strong {
-  color: #ffffff;
-}
-
-.blog-content em {
-  font-style: italic;
-  color: #1e293b;
-}
-
-:is(.dark *) .blog-content em {
-  color: #e2e8f0;
-}
-
+.blog-content ul { list-style: none !important; margin: 1.25rem 0 1.5rem; padding-left: 0.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.blog-content ul li { position: relative; padding-left: 1.5rem; line-height: 1.75; }
+.blog-content ul li::before { content: ""; position: absolute; left: 0.25rem; top: 0.7em; width: 6px; height: 6px; border-radius: 1px; background-color: var(--color-moss); }
+.blog-content ol { list-style-type: decimal !important; margin: 1.25rem 0 1.5rem; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.blog-content strong { font-weight: 600; color: var(--color-ink); }
+.blog-content em { font-style: italic; }
+.blog-content mark { background: transparent; color: inherit; box-shadow: inset 0 -0.45em 0 var(--color-highlight); }
 .blog-content blockquote {
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  padding: 1rem 1.25rem;
-  border-left: 4px solid #2563eb;
-  border-radius: 0.75rem;
-  background-color: rgba(37, 99, 235, 0.05);
-  font-style: italic;
-  color: #1e293b;
+  margin: 1.5rem 0; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 2px solid var(--color-line-strong);
+  font-family: var(--font-display); font-size: 1.2rem; line-height: 1.6; color: var(--color-ink-2);
 }
-
-:is(.dark *) .blog-content blockquote {
-  background-color: rgba(37, 99, 235, 0.1);
-  color: #e2e8f0;
-}
-
-.blog-content a {
-  color: #2563eb;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-weight: 700;
-  transition: color 0.15s ease;
-}
-
-.blog-content a:hover {
-  color: #1d4ed8;
-}
-
-:is(.dark *) .blog-content a {
-  color: #60a5fa;
-}
-
-:is(.dark *) .blog-content a:hover {
-  color: #93c5fd;
-}
-
-.blog-content img {
-  border-radius: 1.25rem;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
-}
-
+.blog-content a { color: var(--color-moss); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.blog-content a:hover { color: var(--color-moss-hover); }
+.blog-content img { border-radius: 8px; margin: 2rem 0; border: 1px solid var(--color-line); }
 
 /* =========================================================
    COMPANY LOGO MARQUEE (home page "trusted by")
@@ -582,4 +668,31 @@ p, span, a, label, li, td, th {
   .company-marquee-track {
     animation: none;
   }
+}
+
+/* =========================================================
+   ADMIN NAVIGATION (light theme): inverse ink panel
+   Admins get the one inverse surface in the product, so elevated rights are
+   always visible. Palette variables are re-pointed inside the panel only.
+   ========================================================= */
+.vs-nav-admin:not(:is(.dark *)) {
+  --color-surface: #1a1f1c;
+  --color-ink: #eceae3;
+  --color-ink-2: #c9c5ba;
+  --color-line-strong: #8e8a7f;
+  --color-slate-50: #232824;
+  --color-slate-100: #2c312d;
+  --color-slate-200: #3d423e;
+  --color-slate-300: #565c57;
+  --color-slate-400: #a3a9a2;
+  --color-slate-500: #a3a9a2;
+  --color-slate-600: #c9c5ba;
+  --color-slate-700: #dedbd2;
+  --color-slate-800: #efede6;
+  --color-slate-900: #f7f5f0;
+  /* active item: highlighter on ink */
+  --color-primary-50: #e8f55a;
+  --color-primary-600: #1a1f1c;
+  --color-primary-700: #1a1f1c;
+  border-color: #1a1f1c;
 }

@@ -26,7 +26,7 @@ export default function DowngradeBlockedModal({ info, onClose }: DowngradeBlocke
     const periodEnd = info.current_period_end ? new Date(info.current_period_end).toLocaleDateString(language === 'EN' ? 'en-US' : 'vi-VN') : null;
 
     return (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-200 flex items-center justify-center p-4 animate-in fade-in" onClick={onClose}>
+        <div className="fixed inset-0 bg-slate-900/60 z-200 flex items-center justify-center p-4 animate-in fade-in" onClick={onClose}>
             <div
                 role="dialog"
                 aria-modal="true"

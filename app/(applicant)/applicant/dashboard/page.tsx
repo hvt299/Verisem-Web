@@ -58,14 +58,12 @@ export default function ApplicantOverviewPage() {
         <main className="w-full min-w-0">
             <div className="w-full space-y-6 pb-10 min-h-[calc(100vh-100px)] animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_10px_40px_-20px_rgba(15,23,42,0.25)] dark:shadow-[0_10px_40px_-20px_rgba(0,0,0,0.7)]">
-                    <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary-500/10 blur-3xl pointer-events-none" />
-                    <div className="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-info-500/5 blur-3xl pointer-events-none" />
                     <div className="absolute inset-0 bg-linear-to-brrom-primary-500/[0.07] via-transparent to-info-500/5 pointer-events-none" />
 
                     <div className="relative p-6 lg:p-8">
                         <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
                             <div className="flex items-start gap-4">
-                                <div className="hidden sm:flex relative w-14 h-14 rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 text-white items-center justify-center shadow-lg shadow-primary-600/25 shrink-0 overflow-hidden">
+                                <div className="hidden sm:flex relative w-14 h-14 rounded-2xl bg-primary-500 text-white items-center justify-center shadow-lg shadow-primary-600/25 shrink-0 overflow-hidden">
                                     <div className="absolute inset-0 bg-white/10 animate-pulse" />
                                     <svg className="relative w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -110,7 +108,7 @@ export default function ApplicantOverviewPage() {
                 </section>
 
                 <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)]">
-                    <div className="absolute inset-0 bg-linear-to-br from-primary-500/[0.035] via-transparent to-info-500/2.5 pointer-events-none" />
+                    <div className="absolute inset-0 pointer-events-none" />
                     <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-primary-500/40 to-transparent" />
 
                     <div className="relative p-4 lg:p-5">
@@ -119,7 +117,7 @@ export default function ApplicantOverviewPage() {
                 </section>
 
                 <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)]">
-                    <div className="absolute inset-0 bg-linear-to-br from-primary-500/[0.035] via-transparent to-success-500/2.5 pointer-events-none" />
+                    <div className="absolute inset-0 pointer-events-none" />
                     <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-primary-500/40 to-transparent" />
 
                     <div className="relative px-5 py-5 lg:px-6 border-b border-border">

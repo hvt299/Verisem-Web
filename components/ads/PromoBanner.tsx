@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/store/useLanguageStore';
-import { Sparkles, X, ArrowRight, ExternalLink, ShieldCheck, Award } from 'lucide-react';
+import { ScanText, X, ArrowRight, ExternalLink, ShieldCheck, Award } from 'lucide-react';
 
 interface PromoBannerProps {
     variant?: 'ribbon' | 'native-card' | 'sidebar' | 'right-rail';
@@ -44,11 +44,11 @@ export default function PromoBanner({
     // 1. Hero Slim Ribbon Banner (Nằm trên đầu trang Jobs hoặc dưới thanh tìm kiếm)
     if (variant === 'ribbon') {
         return (
-            <div className={`relative overflow-hidden rounded-2xl border border-blue-200/90 bg-gradient-to-r from-blue-50/80 via-white to-blue-50/40 p-4 sm:p-5 shadow-sm transition-all hover:border-blue-300 hover:shadow-md dark:border-blue-900/50 dark:bg-gradient-to-r dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/40 backdrop-blur-md ${className}`}>
+            <div className={`relative overflow-hidden rounded-2xl border border-blue-200/90 bg-gradient-to-r from-blue-50/80 via-white to-blue-50/40 p-4 sm:p-5 shadow-sm transition-all hover:border-blue-300 hover:shadow-md dark:border-blue-900/50 dark:bg-gradient-to-r dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/40 ${className}`}>
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3.5 min-w-0">
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-md shadow-blue-500/25">
-                            <Sparkles className="h-5 w-5 animate-pulse" />
+                            <ScanText className="h-5 w-5 animate-pulse" />
                         </div>
                         <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">

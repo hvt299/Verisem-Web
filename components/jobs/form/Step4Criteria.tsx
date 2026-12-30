@@ -23,10 +23,10 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
     const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
     const asyncSelectStyles = {
         control: (base: any) => ({ ...base, background: 'transparent', borderColor: 'transparent', boxShadow: 'none', minHeight: '36px', '&:hover': { borderColor: 'transparent' } }),
-        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDark ? '#1e293b' : '#ffffff', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}` }),
-        option: (base: any, state: any) => ({ ...base, cursor: 'pointer', fontSize: '13px', backgroundColor: state.isFocused ? (isDark ? '#334155' : '#eff6ff') : 'transparent', color: isDark ? '#f8fafc' : '#1e293b' }),
-        singleValue: (base: any) => ({ ...base, color: isDark ? '#f8fafc' : '#1e293b', fontSize: '13px', fontWeight: 600 }),
-        input: (base: any) => ({ ...base, color: isDark ? '#f8fafc' : '#1e293b', margin: 0, padding: 0 }),
+        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDark ? '#2c312d' : '#ffffff', border: `1px solid ${isDark ? '#3d423e' : '#dedbd2'}` }),
+        option: (base: any, state: any) => ({ ...base, cursor: 'pointer', fontSize: '13px', backgroundColor: state.isFocused ? (isDark ? '#3d423e' : '#eef4f0') : 'transparent', color: isDark ? '#f7f5f0' : '#2c312d' }),
+        singleValue: (base: any) => ({ ...base, color: isDark ? '#f7f5f0' : '#2c312d', fontSize: '13px', fontWeight: 600 }),
+        input: (base: any) => ({ ...base, color: isDark ? '#f7f5f0' : '#2c312d', margin: 0, padding: 0 }),
         placeholder: (base: any) => ({ ...base, fontSize: '13px' })
     };
 

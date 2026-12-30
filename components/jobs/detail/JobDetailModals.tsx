@@ -1,6 +1,6 @@
 'use client';
 
-import { FileText, Sparkles, X, Target, CheckCircle2, Eye, MessageSquareText } from 'lucide-react';
+import { FileText, ScanText, X, Target, CheckCircle2, Eye, MessageSquareText } from 'lucide-react';
 import InterviewEmailModal from '@/components/candidates/InterviewEmailModal';
 import CandidateSkillsModal from '@/components/candidates/CandidateSkillsModal';
 import DocumentViewer from '@/components/shared/DocumentViewer';
@@ -155,7 +155,7 @@ export default function JobDetailModals({
                 3. AI INTERVIEW QUESTIONS
             ========================================================= */}
             {interviewQuestions && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
                     <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/20 dark:border-slate-700 dark:bg-slate-900">
 
                         {/* Header */}
@@ -163,7 +163,7 @@ export default function JobDetailModals({
                             <div className="flex items-start justify-between gap-4 px-6 py-5">
                                 <div className="flex items-start gap-3">
                                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400">
-                                        <Sparkles className="h-5 w-5" />
+                                        <ScanText className="h-5 w-5" />
                                     </div>
 
                                     <div>

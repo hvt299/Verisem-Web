@@ -1,7 +1,7 @@
 'use client';
 
 import { useAuthStore } from '@/store/useAuthStore';
-import { Lock, Sparkles, ArrowRight } from 'lucide-react';
+import { Lock, ScanText, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { UserRole } from '@/types';
 import { cn } from '@/utils/utils';
@@ -52,7 +52,7 @@ export default function ProFeatureLock({
     };
 
     return (
-        <div className="absolute inset-0 z-5 flex flex-col items-center justify-center p-6 text-center backdrop-blur-sm bg-white/50 dark:bg-slate-900/60 rounded-3xl">
+        <div className="absolute inset-0 z-5 flex flex-col items-center justify-center p-6 text-center bg-white/50 dark:bg-slate-900/60 rounded-3xl">
             <div className="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700 max-w-md w-full relative overflow-hidden animate-in zoom-in-95 duration-300">
 
                 <div
@@ -95,7 +95,7 @@ export default function ProFeatureLock({
                         themeColors.buttonStyle
                     )}
                 >
-                    <Sparkles className="w-4 h-4" />
+                    <ScanText className="w-4 h-4" />
                     {t('common.ui.pro_lock.button')}
                     <ArrowRight className="w-4 h-4" />
                 </Link>

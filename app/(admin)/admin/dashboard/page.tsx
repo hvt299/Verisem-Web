@@ -48,7 +48,7 @@ export default function AdminDashboardPage() {
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8 min-h-[calc(100vh-100px)]">
             <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)]">
-                <div className="absolute inset-0 bg-linear-to-br from-primary-500/5 via-transparent to-info-500/[0.035] pointer-events-none" />
+                <div className="absolute inset-0 pointer-events-none" />
                 <div className="absolute top-0 left-10 right-10 h-px bg-linear-to-r from-transparent via-primary-500/40 to-transparent" />
 
                 <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 p-6 md:p-8">
@@ -72,7 +72,7 @@ export default function AdminDashboardPage() {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-4 rounded-2xl bg-background/70 dark:bg-black/10 border border-border p-3 pr-5 shadow-sm backdrop-blur-xl shrink-0">
+                    <div className="flex items-center gap-4 rounded-2xl bg-background/70 dark:bg-black/10 border border-border p-3 pr-5 shadow-sm shrink-0">
                         <div className="w-12 h-12 rounded-xl bg-success-50 dark:bg-success-500/10 border border-success-100 dark:border-success-500/20 flex items-center justify-center">
                             <Server className="w-5 h-5 text-success-600 dark:text-success-400" />
                         </div>
@@ -88,7 +88,7 @@ export default function AdminDashboardPage() {
             </section>
 
             <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)]">
-                <div className="absolute inset-0 bg-linear-to-br frfrom-primary-500/2.5ia-transparent to-info-500/2 pointer-events-none" />
+                <div className="absolute inset-0 frfrom-primary-500/2.5ia-transparent pointer-events-none" />
 
                 <div className="relative px-5 py-5 lg:px-6 border-b border-border">
                     <div className="flex items-center gap-3">
@@ -113,7 +113,7 @@ export default function AdminDashboardPage() {
                 </div>
             </section>
             <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)]">
-                <div className="absolute inset-0 bg-linear-to-br from-warning-500/2 via-transparent to-primary-500/2 pointer-events-none" />
+                <div className="absolute inset-0 pointer-events-none" />
 
                 <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 lg:p-6 border-b border-border">
                     <div className="flex items-center gap-3">

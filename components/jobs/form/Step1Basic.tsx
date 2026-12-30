@@ -60,15 +60,15 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
         control: (base: any, state: any) => ({
             ...base,
             minHeight: '52px',
-            background: isDark ? '#0f172a' : '#f8fafc',
-            borderColor: state.isFocused ? '#3b82f6' : isDark ? '#334155' : '#e2e8f0',
+            background: isDark ? '#1c201d' : '#f7f5f0',
+            borderColor: state.isFocused ? '#3f7a5d' : isDark ? '#3d423e' : '#dedbd2',
             borderRadius: '0.75rem',
             padding: '2px 6px',
-            boxShadow: state.isFocused ? '0 0 0 1px #3b82f6' : 'none',
+            boxShadow: state.isFocused ? '0 0 0 1px #3f7a5d' : 'none',
             fontSize: '0.875rem',
             transition: 'all 150ms ease',
             '&:hover': {
-                borderColor: state.isFocused ? '#3b82f6' : isDark ? '#475569' : '#cbd5e1',
+                borderColor: state.isFocused ? '#3f7a5d' : isDark ? '#565c57' : '#c9c5ba',
             },
         }),
 
@@ -76,8 +76,8 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
             ...base,
             zIndex: 9999,
             fontSize: '0.875rem',
-            backgroundColor: isDark ? '#1e293b' : '#ffffff',
-            border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
+            backgroundColor: isDark ? '#2c312d' : '#ffffff',
+            border: `1px solid ${isDark ? '#3d423e' : '#dedbd2'}`,
             borderRadius: '0.75rem',
             overflow: 'hidden',
             boxShadow: isDark ? '0 10px 30px rgba(0,0,0,0.35)' : '0 10px 30px rgba(15,23,42,0.12)',
@@ -87,25 +87,25 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
             ...base,
             cursor: 'pointer',
             padding: '10px 12px',
-            backgroundColor: state.isSelected ? (isDark ? '#1d4ed8' : '#eff6ff') : state.isFocused ? (isDark ? '#334155' : '#f1f5f9') : 'transparent',
-            color: state.isSelected ? (isDark ? '#ffffff' : '#1d4ed8') : isDark ? '#f8fafc' : '#1e293b',
+            backgroundColor: state.isSelected ? (isDark ? '#173c2d' : '#eef4f0') : state.isFocused ? (isDark ? '#3d423e' : '#efede6') : 'transparent',
+            color: state.isSelected ? (isDark ? '#ffffff' : '#173c2d') : isDark ? '#f7f5f0' : '#2c312d',
             fontWeight: state.isSelected ? 700 : 500,
         }),
 
         singleValue: (base: any) => ({
             ...base,
-            color: isDark ? '#f8fafc' : '#1e293b',
+            color: isDark ? '#f7f5f0' : '#2c312d',
             fontWeight: 500,
         }),
 
         placeholder: (base: any) => ({
             ...base,
-            color: isDark ? '#64748b' : '#94a3b8',
+            color: isDark ? '#6b706a' : '#8e8a7f',
         }),
 
         input: (base: any) => ({
             ...base,
-            color: isDark ? '#f8fafc' : '#1e293b',
+            color: isDark ? '#f7f5f0' : '#2c312d',
         }),
 
         indicatorSeparator: () => ({
@@ -114,17 +114,17 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
 
         dropdownIndicator: (base: any) => ({
             ...base,
-            color: isDark ? '#64748b' : '#94a3b8',
+            color: isDark ? '#6b706a' : '#8e8a7f',
             '&:hover': {
-                color: isDark ? '#94a3b8' : '#64748b',
+                color: isDark ? '#8e8a7f' : '#6b706a',
             },
         }),
 
         clearIndicator: (base: any) => ({
             ...base,
-            color: isDark ? '#64748b' : '#94a3b8',
+            color: isDark ? '#6b706a' : '#8e8a7f',
             '&:hover': {
-                color: '#ef4444',
+                color: '#d9472f',
             },
         }),
     };

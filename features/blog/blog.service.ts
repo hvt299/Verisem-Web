@@ -189,7 +189,7 @@ export function getSmartBlogAuthor(post: BlogPost): BlogAuthor {
 
     return {
         name: post.author_name || tr('public_pages.blog.fallback.author_name', undefined, 'Ban Biên Tập Verisem'),
-        avatar_url: post.author_avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(post.author_name || 'Verisem Editorial')}&background=0284c7&color=fff&bold=true`,
+        avatar_url: post.author_avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(post.author_name || 'Verisem Editorial')}&background=e4eee8&color=1f4d3a&bold=true`,
         role: post.author_role || roleMap[post.category] || tr('public_pages.blog.fallback.author_role', undefined, 'Ban Biên Tập Chuyên môn'),
         bio: post.author_bio || tr('public_pages.blog.fallback.author_bio', undefined, 'Đội ngũ cố vấn và chuyên gia của Verisem, chuyên nghiên cứu phương pháp tối ưu hóa tuyển dụng và kết nối nhân tài ứng dụng công nghệ AI.'),
     };

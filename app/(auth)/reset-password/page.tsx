@@ -71,7 +71,7 @@ function ResetPasswordContent() {
     if (!token) {
         return (
             <div className="text-center">
-                <h1 className="mb-2 text-2xl font-bold text-error-600 dark:text-error-500">
+                <h1 className="mb-2 text-2xl font-display font-medium text-error-600 dark:text-error-500">
                     {t('auth.reset_password.invalid_token_title', undefined, 'Lỗi xác thực')}
                 </h1>
 
@@ -96,7 +96,7 @@ function ResetPasswordContent() {
                     <ShieldCheck className="h-6 w-6 text-button-primary-text" />
                 </div>
 
-                <h1 className="text-2xl font-bold text-text">
+                <h1 className="text-2xl font-display font-medium text-text">
                     {t('auth.reset_password.title', undefined, 'Tạo mật khẩu mới')}
                 </h1>
 

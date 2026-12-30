@@ -47,8 +47,7 @@ export const HotJobItem = ({
                 href={ROUTES.PUBLIC_JOB_DETAIL(job.id!)}
                 className="relative z-10 flex h-full min-w-0 w-full rounded-[14.5px] bg-white p-5 transition-all duration-300 dark:bg-slate-900 overflow-hidden"
             >
-                <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-orange-500/10 blur-2xl transition-all group-hover/item:bg-orange-500/20" />
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-orange-400 via-orange-500 to-rose-500 opacity-70" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-orange-400 opacity-70" />
 
                 <div className="relative z-10 flex w-full min-w-0 gap-4">
                     <div className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 p-1.5 shadow-sm dark:border-slate-700 ${job.company_logo ? 'bg-white' : 'bg-slate-50 dark:bg-slate-800'}`}>
@@ -162,7 +161,7 @@ export default function HotJobsSection() {
 
                                 {/* Flame */}
                                 <motion.div
-                                    className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-orange-400 to-rose-500 text-white shadow-lg shadow-orange-500/25"
+                                    className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-400 text-white shadow-lg shadow-orange-500/25"
                                     animate={{
                                         scale: [1, 1.05, 0.98, 1.04, 1],
                                         rotate: [0, -2, 2, -1, 0]
@@ -192,7 +191,7 @@ export default function HotJobsSection() {
                                 <div className="min-w-0">
                                     <h2 className="truncate text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white md:text-2xl">
                                         {t('landing.hot_jobs.title_prefix', undefined, 'Việc Làm')}{' '}
-                                        <span className="bg-linear-to-r from-orange-400 via-orange-500 to-rose-500 bg-clip-text text-transparent">
+                                        <span className="text-ink">
                                             {t('landing.hot_jobs.title_highlight', undefined, 'Hot')}
                                         </span>
                                     </h2>

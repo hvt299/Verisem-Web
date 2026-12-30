@@ -1,6 +1,6 @@
 'use client';
 
-import { Sparkles, Loader2, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { ScanText, Loader2, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
 
@@ -62,7 +62,7 @@ export default function BillingLedger({ transactions, isLoading }: BillingLedger
             <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h3 className="text-lg font-black text-slate-800 dark:text-white flex items-center gap-2">
-                        <Sparkles className="w-5 h-5 text-amber-500" /> {t('billing.ledger.title')}
+                        <ScanText className="w-5 h-5 text-amber-500" /> {t('billing.ledger.title')}
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
                         {t('billing.ledger.subtitle')}

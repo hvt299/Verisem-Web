@@ -1,9 +1,8 @@
 'use client';
 
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { BookOpen, Loader2, ChevronLeft, ChevronRight, Sparkles, Flame, RefreshCw } from 'lucide-react';
+import { BookOpen, Loader2, ChevronLeft, ChevronRight, ScanText, Flame, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 import PublicHeader from '@/components/layout/PublicHeader';
 import PublicFooter from '@/components/layout/PublicFooter';
@@ -187,33 +186,8 @@ export default function BlogPage() {
 
             {/* Khối Hero Banner: Đồng bộ hình ảnh mờ & hào quang chuẩn như trang chủ và jobs */}
             <div className="relative pt-32 pb-20 md:pt-40 md:pb-28 border-b border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-950">
-                {/* Background image */}
-                <div className="absolute inset-0">
-                    <Image
-                        src="/images/blog-bg.jpg"
-                        alt=""
-                        fill
-                        priority
-                        sizes="100vw"
-                        className="object-cover object-center opacity-[0.22] dark:opacity-[0.22]"
-                    />
 
-                    {/* Light mode overlay */}
-                    <div className="absolute inset-0 bg-linear-to-b from-background/45 via-background/70 to-background/95 dark:hidden" />
 
-                    {/* Dark mode overlay */}
-                    <div className="absolute inset-0 hidden bg-linear-to-b from-[#020617]/55 dark:block" />
-
-                    {/* Dark mode color tint */}
-                    <div className="absolute inset-0 hidden bg-blue-950/20 mix-blend-multiply dark:block" />
-                </div>
-
-                {/* Primary glow */}
-                <div className="absolute left-1/2 top-[-12%] h-130 w-205 -translate-x-1/2 rounded-full bg-blue-500/10 blur-[140px] dark:bg-blue-500/10 pointer-events-none" />
-
-                {/* Soft side glows */}
-                <div className="absolute left-[-15%] top-[20%] h-105 w-105 rounded-full bg-blue-400/4.5 blur-[120px] dark:bg-blue-500/6 pointer-events-none" />
-                <div className="absolute right-[-15%] top-[30%] h-105 w-105 rounded-full bg-cyan-300/4 blur-[120px] dark:bg-cyan-500/5 pointer-events-none" />
 
                 {/* Bottom fade */}
                 <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-background via-background/65 to-transparent pointer-events-none" />
@@ -223,8 +197,8 @@ export default function BlogPage() {
                         <BookOpen className="w-8 h-8" />
                     </div>
 
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight mb-4">
-                        {t('public_pages.blog.hero.title_prefix', undefined, 'Cẩm nang')}{' '}<span className="text-transparent bg-clip-text bg-linear-to-r from-primary-600 to-primary-400">{t('public_pages.blog.hero.title_highlight', undefined, 'Nghề nghiệp')}</span>
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-slate-900 dark:text-white tracking-tight mb-4">
+                        {t('public_pages.blog.hero.title_prefix', undefined, 'Cẩm nang')}{' '}<span className="vs-hl">{t('public_pages.blog.hero.title_highlight', undefined, 'Nghề nghiệp')}</span>
                     </h1>
 
                     <p className="text-slate-600 dark:text-slate-400 font-medium text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -321,7 +295,7 @@ export default function BlogPage() {
                                     className="pointer-events-none absolute -inset-[150%] animate-border-beam"
                                     style={{
                                         background:
-                                            'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.25) 305deg, rgba(37, 99, 235, 0.85) 330deg, rgba(56, 189, 248, 0.3) 348deg, transparent 360deg)',
+                                            'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.25) 305deg, rgba(31, 77, 58, 0.85) 330deg, rgba(56, 189, 248, 0.3) 348deg, transparent 360deg)',
                                     }}
                                 />
 
@@ -345,7 +319,7 @@ export default function BlogPage() {
 
                                         <div className="absolute top-4 left-4 flex items-center gap-2">
                                             <span className="flex items-center gap-1.5 px-3 py-1 bg-blue-600 text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-md">
-                                                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                                                <ScanText className="w-3.5 h-3.5 text-amber-300" />
                                                 {t('public_pages.blog.status.featured_badge', undefined, 'Bài viết tiêu điểm')}
                                             </span>
                                             <span

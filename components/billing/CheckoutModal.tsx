@@ -125,7 +125,7 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
     };
 
     return (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-200 flex items-center justify-center p-4 animate-in fade-in">
+        <div className="fixed inset-0 bg-slate-900/60 z-200 flex items-center justify-center p-4 animate-in fade-in">
             <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-4xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
 
                 {/* Header */}

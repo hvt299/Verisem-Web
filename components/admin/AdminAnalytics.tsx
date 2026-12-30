@@ -79,7 +79,7 @@ export default function AdminAnalytics({ charts }: AdminAnalyticsProps) {
 
     return (
         <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)]">
-            <div className="absolute inset-0 bg-linear-to-br from-primary-500/2.5 via-transparent to-info-500/2 pointer-events-none" />
+            <div className="absolute inset-0 pointer-events-none" />
 
             <div className="relative px-5 py-5 lg:px-6 border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="flex items-center gap-3">
@@ -105,15 +105,15 @@ export default function AdminAnalytics({ charts }: AdminAnalyticsProps) {
                             <ResponsiveContainer width="100%" height="100%">
                                 <AreaChart data={growthTrend} margin={{ top: 5, right: 5, bottom: 5, left: -20 }}>
                                     <defs>
-                                        <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} /><stop offset="95%" stopColor="#3b82f6" stopOpacity={0} /></linearGradient>
-                                        <linearGradient id="colorCompanies" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#10b981" stopOpacity={0.3} /><stop offset="95%" stopColor="#10b981" stopOpacity={0} /></linearGradient>
+                                        <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#3f7a5d" stopOpacity={0.3} /><stop offset="95%" stopColor="#3f7a5d" stopOpacity={0} /></linearGradient>
+                                        <linearGradient id="colorCompanies" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#3f7a5d" stopOpacity={0.3} /><stop offset="95%" stopColor="#3f7a5d" stopOpacity={0} /></linearGradient>
                                     </defs>
                                     <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} opacity={0.5} />
                                     <XAxis dataKey="date" stroke="var(--color-text-subtle)" fontSize={11} tickLine={false} axisLine={false} />
                                     <YAxis stroke="var(--color-text-subtle)" fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} />
                                     <RechartsTooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} />
-                                    <Area type="monotone" dataKey="users" name="Người dùng mới" stroke="#3b82f6" fillOpacity={1} fill="url(#colorUsers)" strokeWidth={2} />
-                                    <Area type="monotone" dataKey="companies" name="Doanh nghiệp mới" stroke="#10b981" fillOpacity={1} fill="url(#colorCompanies)" strokeWidth={2} />
+                                    <Area type="monotone" dataKey="users" name="Người dùng mới" stroke="#3f7a5d" fillOpacity={1} fill="url(#colorUsers)" strokeWidth={2} />
+                                    <Area type="monotone" dataKey="companies" name="Doanh nghiệp mới" stroke="#3f7a5d" fillOpacity={1} fill="url(#colorCompanies)" strokeWidth={2} />
                                 </AreaChart>
                             </ResponsiveContainer>
                         ) : <EmptyChartState message="Chưa có dữ liệu" />}
@@ -146,7 +146,7 @@ export default function AdminAnalytics({ charts }: AdminAnalyticsProps) {
                                     <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11 }} />
                                     <YAxis axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11 }} allowDecimals={false} />
                                     <RechartsTooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} cursor={{ fill: 'var(--color-border)', opacity: 0.2 }} />
-                                    <Area type="monotone" dataKey="jobs" name="Việc làm mới" stroke="#ec4899" fillOpacity={0.15} fill="#ec4899" strokeWidth={3} />
+                                    <Area type="monotone" dataKey="jobs" name="Việc làm mới" stroke="#a84a0c" fillOpacity={0.15} fill="#a84a0c" strokeWidth={3} />
                                 </AreaChart>
                             </ResponsiveContainer>
                         ) : <EmptyChartState message="Chưa có dữ liệu" />}
@@ -271,7 +271,7 @@ export default function AdminAnalytics({ charts }: AdminAnalyticsProps) {
                                     <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11 }} />
                                     <YAxis axisLine={false} tickLine={false} tick={{ fill: 'var(--color-text-subtle)', fontSize: 11 }} allowDecimals={false} />
                                     <RechartsTooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} />
-                                    <Line type="monotone" dataKey="tickets" name="Tickets Mới" stroke="#f43f5e" strokeWidth={3} activeDot={{ r: 6 }} dot={{ r: 3, fill: '#f43f5e', strokeWidth: 0 }} />
+                                    <Line type="monotone" dataKey="tickets" name="Tickets Mới" stroke="#d9472f" strokeWidth={3} activeDot={{ r: 6 }} dot={{ r: 3, fill: '#d9472f', strokeWidth: 0 }} />
                                 </LineChart>
                             </ResponsiveContainer>
                         ) : <EmptyChartState message="Chưa có dữ liệu" />}

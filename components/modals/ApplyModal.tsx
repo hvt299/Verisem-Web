@@ -104,7 +104,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
         <div className="fixed inset-0 z-100 flex items-center justify-center px-4 pt-4 pb-20 sm:p-0">
             {/* Backdrop */}
             <div
-                className="fixed inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm transition-opacity animate-in fade-in"
+                className="fixed inset-0 bg-slate-900/60 dark:bg-black/80 transition-opacity animate-in fade-in"
                 onClick={!isSubmitting ? onClose : undefined}
             />
 

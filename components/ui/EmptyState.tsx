@@ -23,7 +23,6 @@ export function EmptyState({ icon: Icon, title, description, action, className, 
     return (
         <div className={`flex flex-col items-center justify-center p-12 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl bg-slate-50/50 dark:bg-slate-900/20 ${className || ''}`}>
             <div className="relative mb-6">
-                <div className="absolute inset-0 bg-blue-100 dark:bg-blue-900/30 blur-2xl rounded-full scale-150 animate-pulse" />
                 <div className={`relative bg-white dark:bg-slate-800 p-5 rounded-3xl shadow-xl shadow-blue-500/10 border border-slate-100 dark:border-slate-700 ${animationClass}`}>
                     <Icon className={`w-12 h-12 text-blue-500 dark:text-blue-400 ${iconClassName || ''}`} strokeWidth={1.5} />
                 </div>

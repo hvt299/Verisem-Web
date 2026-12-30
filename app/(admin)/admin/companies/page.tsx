@@ -102,22 +102,22 @@ export default function AdminCompaniesPage() {
 
     const customSelectStyles = {
         control: (base: any, state: any) => ({
-            ...base, backgroundColor: isDarkMode ? '#0f172a' : '#f8fafc',
-            borderColor: state.isFocused ? '#3b82f6' : (isDarkMode ? '#334155' : '#e2e8f0'),
+            ...base, backgroundColor: isDarkMode ? '#1c201d' : '#f7f5f0',
+            borderColor: state.isFocused ? '#3f7a5d' : (isDarkMode ? '#3d423e' : '#dedbd2'),
             borderRadius: '0.75rem', minHeight: '42px', padding: '0 4px',
-            boxShadow: state.isFocused ? '0 0 0 1px #3b82f6' : 'none', fontSize: '0.875rem',
+            boxShadow: state.isFocused ? '0 0 0 1px #3f7a5d' : 'none', fontSize: '0.875rem',
         }),
-        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDarkMode ? '#1e293b' : '#ffffff', fontSize: '0.875rem' }),
+        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDarkMode ? '#2c312d' : '#ffffff', fontSize: '0.875rem' }),
         option: (base: any, state: any) => ({
             ...base, cursor: 'pointer',
-            backgroundColor: state.isFocused ? (isDarkMode ? '#334155' : '#eff6ff') : 'transparent',
-            color: isDarkMode ? '#e2e8f0' : '#334155'
+            backgroundColor: state.isFocused ? (isDarkMode ? '#3d423e' : '#eef4f0') : 'transparent',
+            color: isDarkMode ? '#dedbd2' : '#3d423e'
         }),
-        singleValue: (base: any) => ({ ...base, color: isDarkMode ? '#e2e8f0' : '#334155' }),
-        input: (base: any) => ({ ...base, color: isDarkMode ? '#e2e8f0' : '#334155' }),
-        multiValue: (base: any) => ({ ...base, backgroundColor: isDarkMode ? '#334155' : '#e2e8f0', borderRadius: '0.5rem' }),
-        multiValueLabel: (base: any) => ({ ...base, color: isDarkMode ? '#f8fafc' : '#1e293b', fontWeight: 'bold' }),
-        multiValueRemove: (base: any) => ({ ...base, ':hover': { backgroundColor: '#ef4444', color: 'white', borderRadius: '0 0.5rem 0.5rem 0' } }),
+        singleValue: (base: any) => ({ ...base, color: isDarkMode ? '#dedbd2' : '#3d423e' }),
+        input: (base: any) => ({ ...base, color: isDarkMode ? '#dedbd2' : '#3d423e' }),
+        multiValue: (base: any) => ({ ...base, backgroundColor: isDarkMode ? '#3d423e' : '#dedbd2', borderRadius: '0.5rem' }),
+        multiValueLabel: (base: any) => ({ ...base, color: isDarkMode ? '#f7f5f0' : '#2c312d', fontWeight: 'bold' }),
+        multiValueRemove: (base: any) => ({ ...base, ':hover': { backgroundColor: '#d9472f', color: 'white', borderRadius: '0 0.5rem 0.5rem 0' } }),
     };
 
     if (isLoading) return <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" /></div>;
@@ -313,7 +313,7 @@ export default function AdminCompaniesPage() {
 
             {/* MODAL TỪ CHỐI KYC */}
             {showRejectModal && (
-                <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in">
+                <div className="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 animate-in fade-in">
                     <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 w-full max-w-sm shadow-xl border border-slate-200 dark:border-slate-700">
                         <h3 className="text-lg font-black text-slate-800 dark:text-white flex items-center gap-2 mb-4">
                             <AlertCircle className="w-5 h-5 text-error-500" /> Lý do từ chối KYC
@@ -335,7 +335,7 @@ export default function AdminCompaniesPage() {
 
             {/* MODAL CẤU HÌNH DOANH NGHIỆP DÀNH CHO ADMIN */}
             {editingCompany && (
-                <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in">
+                <div className="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 animate-in fade-in">
                     <div className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh]">
                         <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800">
                             <h2 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
@@ -393,7 +393,7 @@ export default function AdminCompaniesPage() {
 
             {/* MODAL XÁC NHẬN LƯU CẤU HÌNH CÔNG TY */}
             {showConfirmSave && editingCompany && (
-                <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-100 flex items-center justify-center p-4 animate-in fade-in">
+                <div className="fixed inset-0 bg-slate-900/60 z-100 flex items-center justify-center p-4 animate-in fade-in">
                     <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 w-full max-w-md shadow-xl border border-slate-200 dark:border-slate-700">
                         <h3 className="text-lg font-black text-slate-800 dark:text-white mb-2 flex items-center gap-2">
                             <AlertCircle className="w-5 h-5 text-warning-500" /> Xác nhận lưu thay đổi

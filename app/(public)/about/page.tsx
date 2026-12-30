@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { Users, Target, Zap, ShieldCheck, TrendingUp, Award, Rocket, Code2, HeartHandshake } from 'lucide-react';
-import Image from 'next/image';
 import { systemService } from '@/features/system/system.service';
 
 import PublicHeader from '@/components/layout/PublicHeader';
@@ -62,33 +61,8 @@ export default function AboutPage() {
 
             {/* Khối Hero Banner Tích hợp Background Image & Glows */}
             <div className="relative pt-32 pb-24 md:pt-40 md:pb-32 border-b border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-950">
-                {/* Background image */}
-                <div className="absolute inset-0">
-                    <Image
-                        src="/images/about-bg.jpg"
-                        alt=""
-                        fill
-                        priority
-                        sizes="100vw"
-                        className="object-cover object-center opacity-[0.22] dark:opacity-[0.22]"
-                    />
 
-                    {/* Light mode overlay */}
-                    <div className="absolute inset-0 bg-linear-to-b from-background/45 via-background/70 to-background/95 dark:hidden" />
 
-                    {/* Dark mode overlay */}
-                    <div className="absolute inset-0 hidden bg-linear-to-b from-[#020617]/55 dark:block" />
-
-                    {/* Dark mode color tint */}
-                    <div className="absolute inset-0 hidden bg-blue-950/20 mix-blend-multiply dark:block" />
-                </div>
-
-                {/* Primary glow */}
-                <div className="absolute left-1/2 top-[-12%] h-130 w-205 -translate-x-1/2 rounded-full bg-blue-500/10 blur-[140px] dark:bg-blue-500/10 pointer-events-none" />
-
-                {/* Soft side glows */}
-                <div className="absolute left-[-15%] top-[20%] h-105 w-105 rounded-full bg-blue-400/4.5 blur-[120px] dark:bg-blue-500/6 pointer-events-none" />
-                <div className="absolute right-[-15%] top-[30%] h-105 w-105 rounded-full bg-cyan-300/4 blur-[120px] dark:bg-cyan-500/5 pointer-events-none" />
 
                 {/* Bottom fade */}
                 <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-background via-background/65 to-transparent pointer-events-none" />
@@ -97,8 +71,8 @@ export default function AboutPage() {
                     <div className="w-16 h-16 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xs border border-blue-100 dark:border-blue-900/50">
                         <Rocket className="w-8 h-8" />
                     </div>
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight mb-4">
-                        {t('public_pages.about.hero.title_prefix', undefined, 'Giới thiệu về')}{' '}<span className="text-transparent bg-clip-text bg-linear-to-r from-primary-600 to-primary-400">{t('public_pages.about.hero.title_brand', undefined, 'Verisem')}</span>
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-slate-900 dark:text-white tracking-tight mb-4">
+                        {t('public_pages.about.hero.title_prefix', undefined, 'Giới thiệu về')}{' '}<span className="vs-hl">{t('public_pages.about.hero.title_brand', undefined, 'Verisem')}</span>
                     </h1>
                     <p className="text-slate-600 dark:text-slate-400 font-medium text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
                         {t('public_pages.about.hero.desc', undefined, 'Ứng dụng xử lý ngôn ngữ tự nhiên (NLP) và toán học vector vào tuyển dụng thực tế, kết nối ứng viên và doanh nghiệp một cách minh bạch, hiệu quả.')}

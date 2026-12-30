@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Bookmark, Mail, Phone, Calendar, Search, ChevronLeft, ChevronRight, Trash2, Send, Lock, Sparkles, CheckCircle2, EyeOff } from 'lucide-react';
+import { Bookmark, Mail, Phone, Calendar, Search, ChevronLeft, ChevronRight, Trash2, Send, Lock, ScanText, CheckCircle2, EyeOff } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ROUTES } from '@/constants/routes';
 import { candidateService, HuntedCandidate } from '@/features/candidate/candidate.service';
@@ -81,7 +81,7 @@ export default function SavedProfilesPage() {
                         <span className="text-primary-600 dark:text-primary-400">{profiles.length}</span> ứng viên
                     </div>
                     <Link href={ROUTES.HR_TALENT_DISCOVERY} className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-bold">
-                        <Sparkles className="w-4 h-4" /> Săn ứng viên
+                        <ScanText className="w-4 h-4" /> Săn ứng viên
                     </Link>
                 </div>
             </div>

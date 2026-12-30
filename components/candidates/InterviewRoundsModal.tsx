@@ -70,7 +70,7 @@ export default function InterviewRoundsModal({ application, onClose }: {
 
     return (
         <>
-            <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-90 flex items-center justify-center p-4 animate-in fade-in duration-200">
+            <div className="fixed inset-0 bg-slate-900/60 z-90 flex items-center justify-center p-4 animate-in fade-in duration-200">
                 <div className="bg-white dark:bg-slate-800 rounded-3xl w-full max-w-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col max-h-[90vh]">
                     <div className="p-6 border-b border-slate-100 dark:border-slate-700 flex items-start justify-between shrink-0">
                         <div>

@@ -40,7 +40,7 @@ export default function CandidateSkillsModal({
     const otherSkills = Object.entries(skillExp).filter(([skill]) => !evaluatedSkillNames.has(skill.toLowerCase()));
 
     return (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 dark:bg-black/80 backdrop-blur-sm p-4 sm:p-6 animate-in fade-in">
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 dark:bg-black/80 p-4 sm:p-6 animate-in fade-in">
             <div className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-border bg-card-bg shadow-2xl animate-in zoom-in-95">
 
                 {/* Header */}

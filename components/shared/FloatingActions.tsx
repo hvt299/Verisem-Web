@@ -30,7 +30,7 @@ export default function FloatingActions() {
 
     return (
         <div className="fixed bottom-5 right-1 z-50 sm:bottom-6 sm:right-3">
-            <div className="flex w-14 flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-xl shadow-slate-900/10 backdrop-blur-md dark:border-slate-700/80 dark:bg-slate-900/95 dark:shadow-black/20">
+            <div className="flex w-14 flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-xl shadow-slate-900/10 dark:border-slate-700/80 dark:bg-slate-900/95 dark:shadow-black/20">
                 {/* Scroll To Top */}
                 <button
                     type="button"
@@ -54,7 +54,7 @@ export default function FloatingActions() {
                     href="/support"
                     title={t('common.ui.support')}
                     aria-label={t('common.ui.support')}
-                    className="group relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-primary-600 to-primary-800 text-white shadow-md shadow-primary-500/25 transition-all duration-300 hover:scale-[1.04] hover:shadow-lg hover:shadow-primary-500/30"
+                    className="group relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-primary-600 text-white shadow-md shadow-primary-500/25 transition-all duration-300 hover:scale-[1.04] hover:shadow-lg hover:shadow-primary-500/30"
                 >
                     <span className="absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-all duration-700 group-hover:left-[130%]" />
 

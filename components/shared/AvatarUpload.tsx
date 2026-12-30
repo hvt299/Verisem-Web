@@ -63,7 +63,7 @@ export default function AvatarUpload({ value, onChange, size = 'xl', className =
     };
 
     const containerSize = SIZE_MAP[size];
-    const displayAvatar = value || (fallbackName ? `https://ui-avatars.com/api/?name=${encodeURIComponent(fallbackName)}&background=0284c7&color=fff&bold=true` : undefined);
+    const displayAvatar = value || (fallbackName ? `https://ui-avatars.com/api/?name=${encodeURIComponent(fallbackName)}&background=e4eee8&color=1f4d3a&bold=true` : undefined);
 
     return (
         <div className={`relative group inline-block ${containerSize} ${className}`}>

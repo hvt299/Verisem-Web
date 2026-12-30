@@ -72,7 +72,7 @@ export default function BlogGallery({ images, title: titleProp }: BlogGalleryPro
                                 <Maximize2 className="w-4 h-4" />
                             </span>
                         </div>
-                        <span className="absolute bottom-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900/70 text-white backdrop-blur-xs">
+                        <span className="absolute bottom-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900/70 text-white">
                             {t('public_pages.blog.gallery.image_label', { index: `0${idx + 1}` })}
                         </span>
                     </div>
@@ -84,7 +84,7 @@ export default function BlogGallery({ images, title: titleProp }: BlogGalleryPro
                 <div
                     role="dialog"
                     aria-modal="true"
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 animate-in fade-in duration-200"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 animate-in fade-in duration-200"
                     onClick={() => setLightboxIndex(null)}
                 >
                     {/* Nút Đóng */}
@@ -98,7 +98,7 @@ export default function BlogGallery({ images, title: titleProp }: BlogGalleryPro
                     </button>
 
                     {/* Vị trí ảnh hiện tại */}
-                    <div className="absolute top-5 left-1/2 -translate-x-1/2 text-xs font-bold text-white/80 bg-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-xs">
+                    <div className="absolute top-5 left-1/2 -translate-x-1/2 text-xs font-bold text-white/80 bg-white/10 px-3.5 py-1.5 rounded-full">
                         {lightboxIndex + 1} / {images.length}
                     </div>
 

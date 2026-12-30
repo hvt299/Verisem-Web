@@ -40,7 +40,7 @@ function VerifyContent() {
                     particleCount: 150,
                     spread: 70,
                     origin: { y: 0.6 },
-                    colors: ['#3b82f6', '#10b981', '#f59e0b', '#ec4899']
+                    colors: ['#3f7a5d', '#3f7a5d', '#ff7a1a', '#a84a0c']
                 });
             } catch (error: any) {
                 setStatus('error');
@@ -60,7 +60,7 @@ function VerifyContent() {
                 <>
                     <Loader2 className="mb-6 h-16 w-16 animate-spin text-primary-500" />
 
-                    <h1 className="text-2xl font-bold text-text">
+                    <h1 className="text-2xl font-display font-medium text-text">
                         {t('auth.verify.loading_title', undefined, 'Đang xử lý...')}
                     </h1>
 
@@ -74,7 +74,7 @@ function VerifyContent() {
                         <CheckCircle2 className="h-10 w-10" />
                     </div>
 
-                    <h1 className="text-2xl font-bold text-text">
+                    <h1 className="text-2xl font-display font-medium text-text">
                         {t('auth.verify.success_title', undefined, 'Tuyệt vời!')}
                     </h1>
 
@@ -97,7 +97,7 @@ function VerifyContent() {
                         <XCircle className="h-10 w-10" />
                     </div>
 
-                    <h1 className="text-2xl font-bold text-text">
+                    <h1 className="text-2xl font-display font-medium text-text">
                         {t('auth.verify.error_title', undefined, 'Rất tiếc!')}
                     </h1>
 

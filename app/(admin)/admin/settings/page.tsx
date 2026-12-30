@@ -271,7 +271,7 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
 
             {/* MODAL XÁC NHẬN CHO USER */}
             {confirmAction && (
-                <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-100 flex items-center justify-center p-4 animate-in fade-in">
+                <div className="fixed inset-0 bg-slate-900/60 z-100 flex items-center justify-center p-4 animate-in fade-in">
                     <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 w-full max-w-md shadow-xl border border-slate-200 dark:border-slate-700">
                         <h3 className="text-lg font-black text-slate-800 dark:text-white mb-2 flex items-center gap-2">
                             <AlertCircle className="w-5 h-5 text-warning-500" /> Xác nhận thao tác

@@ -43,7 +43,7 @@ export default function PoolLabelsModal({ row, onClose, onSave }: PoolLabelsModa
     const choices = Array.from(new Set([...PRESET_POOL_TAGS, ...tags]));
 
     return (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in">
+        <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 animate-in fade-in">
             <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 w-full max-w-lg shadow-xl border border-slate-200 dark:border-slate-700">
                 <div className="flex items-start justify-between mb-1">
                     <h3 className="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">

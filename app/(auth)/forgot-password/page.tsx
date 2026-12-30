@@ -45,7 +45,7 @@ export default function ForgotPasswordPage() {
                                 <KeyRound className="h-6 w-6 text-button-primary-text" />
                             </div>
 
-                            <h1 className="text-2xl font-bold text-text">
+                            <h1 className="text-2xl font-display font-medium text-text">
                                 {t('auth.forgot_password.title', undefined, 'Quên mật khẩu?')}
                             </h1>
 
@@ -89,7 +89,7 @@ export default function ForgotPasswordPage() {
                             <CheckCircle2 className="h-10 w-10" />
                         </div>
 
-                        <h1 className="text-2xl font-bold text-text">
+                        <h1 className="text-2xl font-display font-medium text-text">
                             {t('auth.forgot_password.check_email_title', undefined, 'Kiểm tra Email')}
                         </h1>
 

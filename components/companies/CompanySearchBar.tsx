@@ -13,23 +13,23 @@ export const customSelectStyles = (isDark: boolean) => ({
         ...base,
         minHeight: '46px',
         borderRadius: '0.85rem',
-        backgroundColor: isDark ? '#0f172a' : '#f8fafc',
-        borderColor: state.isFocused ? '#2563eb' : isDark ? '#334155' : '#e2e8f0',
-        boxShadow: state.isFocused ? '0 0 0 2px rgba(37,99,235,.2)' : 'none',
-        '&:hover': { borderColor: '#2563eb' }
+        backgroundColor: isDark ? '#1c201d' : '#f7f5f0',
+        borderColor: state.isFocused ? '#1f4d3a' : isDark ? '#3d423e' : '#dedbd2',
+        boxShadow: state.isFocused ? '0 0 0 2px rgba(31, 77, 58,.2)' : 'none',
+        '&:hover': { borderColor: '#1f4d3a' }
     }),
     menu: (base: any) => ({
         ...base,
-        backgroundColor: isDark ? '#0f172a' : '#ffffff',
+        backgroundColor: isDark ? '#1c201d' : '#ffffff',
         borderRadius: '0.85rem',
-        border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
+        border: `1px solid ${isDark ? '#3d423e' : '#dedbd2'}`,
         overflow: 'hidden',
         zIndex: 9999,
         boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
     }),
     menuList: (base: any) => ({
         ...base,
-        backgroundColor: isDark ? '#0f172a' : '#ffffff',
+        backgroundColor: isDark ? '#1c201d' : '#ffffff',
         padding: '6px',
     }),
     option: (base: any, state: any) => ({
@@ -38,20 +38,20 @@ export const customSelectStyles = (isDark: boolean) => ({
         cursor: 'pointer',
         borderRadius: '0.5rem',
         margin: '2px 0',
-        backgroundColor: state.isSelected ? '#2563eb' : state.isFocused ? (isDark ? '#1e293b' : '#eff6ff') : 'transparent',
-        color: state.isSelected ? 'white' : isDark ? '#e2e8f0' : '#334155',
+        backgroundColor: state.isSelected ? '#1f4d3a' : state.isFocused ? (isDark ? '#2c312d' : '#eef4f0') : 'transparent',
+        color: state.isSelected ? 'white' : isDark ? '#dedbd2' : '#3d423e',
         fontSize: '13px',
         fontWeight: 600,
     }),
     singleValue: (base: any) => ({
         ...base,
-        color: isDark ? '#f8fafc' : '#1e293b',
+        color: isDark ? '#f7f5f0' : '#2c312d',
         fontWeight: 600,
         fontSize: '13px'
     }),
     placeholder: (base: any) => ({
         ...base,
-        color: '#94a3b8',
+        color: '#8e8a7f',
         fontWeight: 500,
         fontSize: '13px'
     }),

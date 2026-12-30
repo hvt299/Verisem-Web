@@ -1,11 +1,10 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { motion, Variants } from 'framer-motion';
 import { useTheme } from 'next-themes';
-import { Sparkles, Search, MapPin, Briefcase, ChevronDown } from 'lucide-react';
+import { ScanText, Search, MapPin, Briefcase, ChevronDown } from 'lucide-react';
 import Typewriter from '@/components/ui/Typewriter';
 import Select from 'react-select';
 import { INDUSTRIES, GROUPED_INDUSTRIES } from '@/constants/job.constants';
@@ -103,7 +102,7 @@ const heroSelectStyles = (isDark = false) => ({
     }),
     input: (base: any) => ({
         ...base,
-        color: isDark ? '#f8fafc' : '#0f172a',
+        color: isDark ? '#f7f5f0' : '#1c201d',
         margin: 0,
         padding: 0,
     }),
@@ -111,16 +110,16 @@ const heroSelectStyles = (isDark = false) => ({
         ...base,
         color:
             !state.data || state.data.value === ''
-                ? '#94a3b8'
+                ? '#8e8a7f'
                 : isDark
-                    ? '#f8fafc'
-                    : '#334155',
+                    ? '#f7f5f0'
+                    : '#3d423e',
         fontSize: '14px',
         fontWeight: 500,
     }),
     placeholder: (base: any) => ({
         ...base,
-        color: '#94a3b8',
+        color: '#8e8a7f',
         fontSize: '14px',
         fontWeight: 500,
     }),
@@ -129,7 +128,7 @@ const heroSelectStyles = (isDark = false) => ({
     }),
     dropdownIndicator: (base: any) => ({
         ...base,
-        color: '#94a3b8',
+        color: '#8e8a7f',
     }),
     menu: (base: any) => ({
         ...base,
@@ -137,8 +136,8 @@ const heroSelectStyles = (isDark = false) => ({
         borderRadius: '1rem',
         overflow: 'hidden',
         padding: '8px',
-        backgroundColor: isDark ? '#0f172a' : '#ffffff',
-        border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
+        backgroundColor: isDark ? '#1c201d' : '#ffffff',
+        border: `1px solid ${isDark ? '#3d423e' : '#dedbd2'}`,
         boxShadow: isDark
             ? '0 20px 40px rgba(0,0,0,.35)'
             : '0 20px 40px rgba(15,23,42,.12)',
@@ -150,17 +149,17 @@ const heroSelectStyles = (isDark = false) => ({
     option: (base: any, state: any) => ({
         ...base,
         backgroundColor: state.isSelected
-            ? '#2563eb'
+            ? '#1f4d3a'
             : state.isFocused
                 ? isDark
-                    ? '#1e293b'
-                    : '#eff6ff'
+                    ? '#2c312d'
+                    : '#eef4f0'
                 : 'transparent',
         color: state.isSelected
             ? '#fff'
             : isDark
-                ? '#e2e8f0'
-                : '#334155',
+                ? '#dedbd2'
+                : '#3d423e',
         fontSize: '14px',
         fontWeight: 500,
         cursor: 'pointer',
@@ -285,185 +284,29 @@ export default function HeroSection({
     };
 
     return (
-        <section className="relative isolate z-30 flex min-h-[105vh] items-center overflow-visible border-b border-slate-200 bg-background px-4 pb-24 pt-28 transition-colors dark:border-slate-800 sm:px-6 sm:pb-28 sm:pt-32 md:min-h-[108vh] md:pb-32 md:pt-36">
-            {/* Background */}
-            <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-                {/* Background image */}
-                <div className="absolute inset-0">
-                    <Image
-                        src="/images/hero-bg.jpg"
-                        alt=""
-                        fill
-                        priority
-                        sizes="100vw"
-                        className="object-cover object-center opacity-[0.22] dark:opacity-[0.22]"
-                    />
-
-                    {/* Light mode overlay */}
-                    <div className="absolute inset-0 bg-linear-to-b from-background/45 via-background/70 to-background/95 dark:hidden" />
-
-                    {/* Dark mode overlay */}
-                    <div className="absolute inset-0 hidden bg-linear-to-b from-[#020617]/55 dark:block" />
-
-                    {/* Dark mode color tint */}
-                    <div className="absolute inset-0 hidden bg-blue-950/20 mix-blend-multiply dark:block" />
-                </div>
-
-
-                {/* Primary glow */}
-                <div className="absolute left-1/2 top-[-12%] h-130 w-205 -translate-x-1/2 rounded-full bg-primary-500/10 blur-[140px] dark:bg-primary-500/10" />
-
-                {/* Soft side glows */}
-                <div className="absolute left-[-15%] top-[20%] h-105 w-105 rounded-full bg-primary-400/4.5 blur-[120px] dark:bg-primary-500/6" />
-
-                <div className="absolute right-[-15%] top-[30%] h-105 w-105 rounded-full bg-blue-300/4 blur-[120px] dark:bg-blue-500/5" />
-
-                {/* Bottom fade */}
-                <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-background via-background/65 to-transparent" />
-            </div>
-
+        <section className="relative isolate z-30 flex min-h-[88vh] items-center overflow-visible border-b border-line bg-paper px-4 pb-20 pt-28 transition-colors sm:px-6 sm:pb-24 sm:pt-32 md:pt-36">
             <motion.div
                 initial="hidden"
                 animate="visible"
                 variants={staggerContainer}
                 className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center text-center"
             >
-                {/* Badge */}
+                {/* Eyebrow: what the product does, stated plainly */}
                 <motion.div
                     variants={fadeUp}
-                    className="group relative mb-7 inline-flex items-center gap-3 overflow-hidden rounded-2xl border border-primary-200/80 bg-white/75 px-3 py-2 shadow-card backdrop-blur-xl transition-all duration-500 hover:-translate-y-0.5 hover:scale-[1.015] hover:border-primary-300 hover:shadow-[0_12px_35px_rgb(37_99_235/0.16)] dark:border-primary-800/70 dark:bg-slate-900/70 dark:hover:border-primary-600/70 dark:hover:shadow-[0_12px_35px_rgb(37_99_235/0.18)]"
+                    className="mb-7 inline-flex items-center gap-2 rounded-sm border border-line-strong bg-surface px-2.5 py-1 text-xs font-medium text-ink-2"
                 >
-                    {/* Soft glow */}
-                    <motion.div
-                        animate={{
-                            opacity: [0.15, 0.35, 0.15],
-                        }}
-                        transition={{
-                            duration: 2.5,
-                            repeat: Infinity,
-                            ease: 'easeInOut',
-                        }}
-                        className="pointer-events-none absolute inset-0 rounded-2xl bg-linear-to-r from-primary-500/0 via-primary-500/8 to-primary-500/0"
-                    />
-
-                    {/* Icon */}
-                    <div className="relative flex h-8 w-8 shrink-0 items-center justify-center">
-                        <motion.span
-                            animate={{
-                                scale: [1, 1.5, 1],
-                                opacity: [0.3, 0, 0.3],
-                            }}
-                            transition={{
-                                duration: 2,
-                                repeat: Infinity,
-                                ease: 'easeOut',
-                            }}
-                            className="absolute inset-0 rounded-full bg-primary-500/30"
-                        />
-
-                        <motion.span
-                            animate={{
-                                scale: [1, 1.08, 1],
-                                boxShadow: [
-                                    '0 4px 12px rgb(37 99 235 / 0.25)',
-                                    '0 6px 18px rgb(37 99 235 / 0.4)',
-                                    '0 4px 12px rgb(37 99 235 / 0.25)',
-                                ],
-                            }}
-                            transition={{
-                                duration: 1.8,
-                                repeat: Infinity,
-                                ease: 'easeInOut',
-                            }}
-                            className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-linear-to-br from-primary-500 to-primary-700 text-white dark:from-primary-400 dark:to-primary-600"
-                        >
-                            <Sparkles className="h-3.5 w-3.5" />
-                        </motion.span>
-                    </div>
-
-                    {/* Content */}
-                    <div className="relative flex flex-col items-start pr-1">
-                        <div className="flex items-center gap-2">
-                            <span className="text-[9px] font-black uppercase tracking-[0.18em] text-primary-500 dark:text-primary-400">
-                                AI Recruiting
-                            </span>
-
-                            <span className="h-1 w-1 rounded-full bg-primary-400" />
-
-                            <motion.span
-                                animate={{ opacity: [0.5, 1, 0.5] }}
-                                transition={{
-                                    duration: 1.8,
-                                    repeat: Infinity,
-                                }}
-                                className="text-[9px] font-bold uppercase tracking-wider text-success-600 dark:text-success-500"
-                            >
-                                Live
-                            </motion.span>
-                        </div>
-
-                        <motion.span
-                            animate={{ opacity: [0.82, 1, 0.82] }}
-                            transition={{
-                                duration: 2.5,
-                                repeat: Infinity,
-                                ease: 'easeInOut',
-                            }}
-                            className="text-xs font-black tracking-tight text-slate-700 dark:text-slate-100 sm:text-[13px]"
-                        >
-                            {t('landing.hero.badge', undefined, 'Nền tảng Tuyển dụng AI thế hệ mới')}
-                        </motion.span>
-                    </div>
-
-                    {/* Shine chạy hết badge */}
-                    <motion.div
-                        animate={{
-                            x: ['-180%', '380%'],
-                        }}
-                        transition={{
-                            duration: 2.4,
-                            repeat: Infinity,
-                            repeatDelay: 2,
-                            ease: 'easeInOut',
-                        }}
-                        className="pointer-events-none absolute inset-y-0 left-0 w-16 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/70 to-transparent dark:via-primary-300/15"
-                    />
-
-                    {/* Decorative dots */}
-                    <motion.div
-                        animate={{
-                            y: [0, -3, 0],
-                            opacity: [0.3, 1, 0.3],
-                        }}
-                        transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            delay: 0.3,
-                        }}
-                        className="absolute right-2 top-1 h-1 w-1 rounded-full bg-primary-400"
-                    />
-
-                    <motion.div
-                        animate={{
-                            y: [0, 3, 0],
-                            opacity: [0.2, 0.8, 0.2],
-                        }}
-                        transition={{
-                            duration: 2.4,
-                            repeat: Infinity,
-                            delay: 0.8,
-                        }}
-                        className="absolute bottom-1 right-8 h-1 w-1 rounded-full bg-primary-300"
-                    />
+                    <ScanText className="h-3.5 w-3.5 text-moss" aria-hidden="true" />
+                    {t('landing.hero.badge', undefined, 'Nền tảng Tuyển dụng AI thế hệ mới')}
                 </motion.div>
 
-                {/* Heading */}
+                {/* Heading: editorial face, one highlighter mark */}
                 <motion.h1
                     variants={fadeUp}
-                    className="max-w-5xl text-4xl font-black leading-[1.15] tracking-tight text-text dark:text-white sm:text-5xl md:text-6xl lg:text-7xl"
+                    className="max-w-5xl font-display text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-ink sm:text-5xl md:text-6xl lg:text-7xl"
                 >
                     {t('landing.hero.heading_prefix', undefined, 'Khám phá cơ hội cho')} <br className="hidden sm:block" />
-                    <span className="text-primary-600 dark:text-primary-400">
+                    <span className="vs-hl">
                         <Typewriter words={heroWords} />
                     </span>
                 </motion.h1>
@@ -471,7 +314,7 @@ export default function HeroSection({
                 {/* Description */}
                 <motion.p
                     variants={fadeUp}
-                    className="mt-5 max-w-xl text-sm font-medium leading-6 text-text-muted dark:text-slate-400 sm:text-base"
+                    className="mt-6 max-w-xl text-base leading-7 text-ink-2"
                 >
                     {t('landing.hero.subtitle', undefined, 'AI giúp kết nối đúng ứng viên với đúng công việc, giảm thao tác thủ công và rút ngắn thời gian tuyển dụng.')}
                 </motion.p>
@@ -481,7 +324,7 @@ export default function HeroSection({
                     variants={fadeUp}
                     className="relative mt-8 w-full max-w-5xl"
                 >
-                    <div className="rounded-[1.75rem] border border-slate-200 bg-surface/90 p-2 shadow-card backdrop-blur-xl dark:border-slate-800 dark:bg-surface/80 md:rounded-full">
+                    <div className="rounded-lg border border-line-strong bg-surface p-2 transition-[border-color,box-shadow] duration-150 focus-within:border-moss focus-within:shadow-[0_0_0_1px_var(--color-moss)]">
                         <div className="flex flex-col md:flex-row md:items-center">
                             {/* Keyword */}
                             <div className="flex min-w-0 flex-[1.35] items-center px-4 py-2.5 md:px-5">

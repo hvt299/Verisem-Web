@@ -21,7 +21,7 @@ export default function QuickStatsCards({ applications }: QuickStatsCardsProps) 
 
     return (
         <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)]">
-            <div className="absolute inset-0 bg-linear-to-br from-primary-500/[0.035] via-transparent to-info-500/2.5 pointer-events-none" />
+            <div className="absolute inset-0 pointer-events-none" />
             <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-primary-500/40 to-transparent" />
 
             <div className="relative px-5 py-5 lg:px-6 border-b border-border">
@@ -132,7 +132,6 @@ function StatCard({
         >
             <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-border to-transparent group-hover:via-primary-300 dark:group-hover:via-primary-700 transition-colors" />
 
-            <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full bg-primary-500/2.5 group-hover:bg-primary-500/[0.07] blur-2xl transition-colors duration-500" />
 
             <div className={`absolute inset-y-0 left-0 w-0.5 bg-linear-to-b from-transparent via-current to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${color}`} />
 
@@ -170,7 +169,6 @@ function LibraryCard() {
         >
             <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-border to-transparent group-hover:via-info-300 dark:group-hover:via-info-700 transition-colors" />
 
-            <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full bg-info-500/[0.035] group-hover:bg-info-500/8 blur-2xl transition-colors duration-500" />
 
             <div className="absolute inset-y-0 left-0 w-0.5 bg-linear-to-b from-transparent via-info-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 

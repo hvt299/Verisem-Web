@@ -50,14 +50,12 @@ export default function MemberWorkspace({ currentTime }: { currentTime: string }
     return (
         <div className="w-full space-y-6 pb-10 min-h-[calc(100vh-100px)] animate-in fade-in slide-in-from-bottom-2 duration-500">
             <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_10px_40px_-20px_rgba(15,23,42,0.25)] dark:shadow-[0_10px_40px_-20px_rgba(0,0,0,0.7)]">
-                <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary-500/10 blur-3xl pointer-events-none" />
-                <div className="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-info-500/5 blur-3xl pointer-events-none" />
                 <div className="absolute inset-0 bg-linear-to-br from-primary-500/[0.07] via-transparent toto-info-500/5ointer-events-none" />
 
                 <div className="relative p-6 lg:p-8">
                     <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
                         <div className="flex items-start gap-4">
-                            <div className="hidden sm:flex relative w-14 h-14 rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 text-white items-center justify-center shadow-lg shadow-primary-600/25 shrink-0 overflow-hidden">
+                            <div className="hidden sm:flex relative w-14 h-14 rounded-2xl bg-primary-500 text-white items-center justify-center shadow-lg shadow-primary-600/25 shrink-0 overflow-hidden">
                                 <div className="absolute inset-0 bg-white/10 animate-pulse" />
                                 <Activity className="relative w-7 h-7" />
                             </div>
@@ -99,7 +97,7 @@ export default function MemberWorkspace({ currentTime }: { currentTime: string }
             </section>
 
             <section className="relative overflow-hidden rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)]">
-                <div className="absolute inset-0 bg-linear-to-br from-primary-500/[0.035] via-transparent to-info-500/2.5 pointer-events-none" />
+                <div className="absolute inset-0 pointer-events-none" />
                 <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-primary-500/40 to-transparent" />
 
                 <div className="relative px-5 py-5 lg:px-6 border-b border-border">
@@ -140,7 +138,7 @@ export default function MemberWorkspace({ currentTime }: { currentTime: string }
             </section>
 
             <section className="relative rounded-3xl border border-border bg-card-bg shadow-[0_12px_40px_-24px_rgba(15,23,42,0.3)] dark:shadow-[0_12px_40px_-24px_rgba(0,0,0,0.8)] overflow-hidden">
-                <div className="absolute inset-0 bg-linear-to-br from-primary-500/2.5 via-transparent to-info-500/2.5 pointer-events-none" />
+                <div className="absolute inset-0 pointer-events-none" />
 
                 <div className="relative px-6 py-5 border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
@@ -240,7 +238,7 @@ export default function MemberWorkspace({ currentTime }: { currentTime: string }
                                             <td className="px-6 py-4">
                                                 <div className="flex items-center justify-end gap-3">
                                                     <div className="w-28 h-2 bg-background border border-border rounded-full overflow-hidden shadow-inner">
-                                                        <div className="h-full bg-linear-to-r from-info-500 to-primary-500 rounded-full transition-all duration-1000" style={{ width: `${progress}%` }} />
+                                                        <div className="h-full bg-info-500 rounded-full transition-all duration-1000" style={{ width: `${progress}%` }} />
                                                     </div>
                                                     <span className="text-xs font-black text-text w-9 text-right">{progress.toFixed(0)}%</span>
                                                 </div>
@@ -389,8 +387,7 @@ function MemberStatCard({ index, title, value, icon: Icon, color, bg, border, hi
     return (
         <div className={`group relative overflow-hidden bg-background/70 dark:bg-black/10 rounded-2xl border ${highlight ? 'border-error-300 dark:border-error-500/40' : 'border-border'} shadow-[0_6px_22px_-16px_rgba(15,23,42,0.35)] dark:shadow-[0_6px_22px_-16px_rgba(0,0,0,0.8)] hover:shadow-[0_14px_30px_-16px_rgba(15,23,42,0.4)] dark:hover:shadow-[0_14px_30px_-16px_rgba(0,0,0,0.9)] hover:-translate-y-1 transition-all duration-300 animate-in fade-in slide-in-from-bottom-2`} style={{ animationDelay: `${index * 80}ms`, animationFillMode: 'both' }}>
             <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-border to-transparent group-hover:via-primary-300 dark:group-hover:via-primary-700 transition-colors" />
-            <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full bg-primary-500/2.5 group-hover:bg-primary-500/[0.07] blur-2xl transition-colors duration-500" />
-            {highlight && <div className="absolute inset-y-0 left-0 w-0.5 bg-linear-to-b from-error-500/0 via-error-500 to-error-500/0" />}
+            {highlight && <div className="absolute inset-y-0 left-0 w-0.5 bg-error-500/0" />}
 
             <div className="relative p-5">
                 <div className="flex items-start justify-between gap-3">

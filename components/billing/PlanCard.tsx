@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckCircle2, Zap, Loader2, Sparkles, Crown } from 'lucide-react';
+import { CheckCircle2, Zap, Loader2, ScanText, Crown } from 'lucide-react';
 import { cn } from '@/utils/utils';
 import { useTranslation } from '@/store/useLanguageStore';
 
@@ -79,7 +79,7 @@ export default function PlanCard({ plan, isCurrentPlan, isProcessing, onSubscrib
                             ? "bg-linear-to-r from-blue-600 to-indigo-600 text-white"
                             : "bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-700"
                 )}>
-                    {tierLevel === 3 ? <Crown className="w-3 h-3" /> : tierLevel === 2 ? <Sparkles className="w-3 h-3" /> : <Zap className="w-3 h-3" />}
+                    {tierLevel === 3 ? <Crown className="w-3 h-3" /> : tierLevel === 2 ? <ScanText className="w-3 h-3" /> : <Zap className="w-3 h-3" />}
                     {plan.badge}
                 </div>
             ) : null}

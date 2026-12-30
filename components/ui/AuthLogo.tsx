@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Hexagon, Sun, Moon, ChevronDown, Check } from 'lucide-react';
+import { Sun, Moon, ChevronDown, Check } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import BrandLogo from '@/components/ui/BrandLogo';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
 import { cn } from '@/utils/utils';
@@ -59,31 +60,7 @@ export default function AuthLogo() {
                     className="group relative z-50 flex items-center gap-2 pointer-events-auto focus:outline-hidden"
                     title={t('common.header.home', undefined, 'Trang chủ Verisem')}
                 >
-                    {/* Logo Mark */}
-                    <div className="relative flex h-10 w-10 items-center justify-center">
-                        {/* Ambient glow */}
-                        <div className="absolute inset-0 rounded-xl bg-blue-500/20 blur-md transition-all duration-500 group-hover:bg-blue-500/35 group-hover:blur-lg" />
-
-                        {/* Main mark */}
-                        <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-blue-600 to-blue-800 shadow-md shadow-blue-500/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl group-hover:shadow-blue-600/30">
-                            {/* Subtle light sweep */}
-                            <span className="absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-all duration-700 group-hover:left-[130%]" />
-
-                            {/* Hexagon */}
-                            <Hexagon
-                                className="relative z-10 h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110"
-                                fill="currentColor"
-                            />
-                        </div>
-                    </div>
-
-                    {/* Wordmark */}
-                    <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                        VERI
-                        <span className="text-blue-600 transition-colors duration-300 group-hover:text-blue-500 dark:text-blue-400 dark:group-hover:text-blue-300">
-                            SEM
-                        </span>
-                    </span>
+                    <BrandLogo size={30} />
                 </Link>
 
                 {/* Cụm điều khiển: Dark/Light Mode & Ngôn ngữ (bám sát PublicHeader, nền trong suốt) */}

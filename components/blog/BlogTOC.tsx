@@ -113,7 +113,7 @@ export default function BlogTOC({ htmlContent }: BlogTOCProps) {
     return (
         <nav
             aria-label={t('public_pages.blog.toc.title', undefined, 'Mục lục bài viết')}
-            className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 shadow-xs backdrop-blur-md font-sans"
+            className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 shadow-xs font-sans"
         >
             <div className="flex items-center gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">

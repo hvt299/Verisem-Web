@@ -22,20 +22,20 @@ export default function CompanyBasicInfo({ company, setCompany }: { company: any
 
     const customSelectStyles = {
         control: (base: any, state: any) => ({
-            ...base, backgroundColor: isDarkMode ? '#0f172a' : '#f8fafc',
-            borderColor: state.isFocused ? '#3b82f6' : (isDarkMode ? '#334155' : '#e2e8f0'),
+            ...base, backgroundColor: isDarkMode ? '#1c201d' : '#f7f5f0',
+            borderColor: state.isFocused ? '#3f7a5d' : (isDarkMode ? '#3d423e' : '#dedbd2'),
             borderRadius: '0.75rem', minHeight: '42px', padding: '0 4px',
-            boxShadow: state.isFocused ? '0 0 0 1px #3b82f6' : 'none', fontSize: '0.875rem',
+            boxShadow: state.isFocused ? '0 0 0 1px #3f7a5d' : 'none', fontSize: '0.875rem',
         }),
-        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDarkMode ? '#1e293b' : '#ffffff', fontSize: '0.875rem' }),
+        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDarkMode ? '#2c312d' : '#ffffff', fontSize: '0.875rem' }),
         option: (base: any, state: any) => ({
             ...base, cursor: 'pointer',
-            backgroundColor: state.isFocused ? (isDarkMode ? '#334155' : '#eff6ff') : 'transparent',
-            color: isDarkMode ? '#e2e8f0' : '#334155'
+            backgroundColor: state.isFocused ? (isDarkMode ? '#3d423e' : '#eef4f0') : 'transparent',
+            color: isDarkMode ? '#dedbd2' : '#3d423e'
         }),
-        multiValue: (base: any) => ({ ...base, backgroundColor: isDarkMode ? '#334155' : '#e2e8f0', borderRadius: '0.5rem' }),
-        multiValueLabel: (base: any) => ({ ...base, color: isDarkMode ? '#f8fafc' : '#1e293b', fontWeight: 'bold' }),
-        multiValueRemove: (base: any) => ({ ...base, ':hover': { backgroundColor: '#ef4444', color: 'white', borderRadius: '0 0.5rem 0.5rem 0' } }),
+        multiValue: (base: any) => ({ ...base, backgroundColor: isDarkMode ? '#3d423e' : '#dedbd2', borderRadius: '0.5rem' }),
+        multiValueLabel: (base: any) => ({ ...base, color: isDarkMode ? '#f7f5f0' : '#2c312d', fontWeight: 'bold' }),
+        multiValueRemove: (base: any) => ({ ...base, ':hover': { backgroundColor: '#d9472f', color: 'white', borderRadius: '0 0.5rem 0.5rem 0' } }),
     };
 
     const handleLookupTax = async () => {

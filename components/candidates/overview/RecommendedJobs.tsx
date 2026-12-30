@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Sparkles, MapPin, DollarSign, Building2, ChevronRight, Briefcase } from 'lucide-react';
+import { ScanText, MapPin, DollarSign, Building2, ChevronRight, Briefcase } from 'lucide-react';
 import apiClient from '@/lib/api-client';
 import { formatSalaryRange } from '@/utils/format';
 import { ROUTES } from '@/constants/routes';
@@ -39,7 +39,7 @@ export default function RecommendedJobs({ profile }: RecommendedJobsProps) {
         <div className="bg-card-bg rounded-3xl border border-border shadow-sm flex flex-col h-full overflow-hidden">
             <div className="p-6 border-b border-border bg-linear-to-r from-primary-50 to-transparent dark:from-primary-900/10 dark:to-transparent">
                 <div className="flex items-center gap-2 mb-1">
-                    <Sparkles className="w-5 h-5 text-warning-500 fill-warning-500" />
+                    <ScanText className="w-5 h-5 text-warning-500 fill-warning-500" />
                     <h2 className="text-lg font-black text-text">{t('applicant.overview.recommended.title')}</h2>
                 </div>
                 <p className="text-xs font-medium text-text-muted">{t('applicant.overview.recommended.subtitle')}</p>

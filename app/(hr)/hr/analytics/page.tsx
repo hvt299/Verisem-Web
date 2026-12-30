@@ -409,7 +409,7 @@ export default function AnalyticsPage() {
                                             <RechartsTooltip cursor={{ fill: 'transparent' }} contentStyle={{ borderRadius: '12px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-card-bg)', boxShadow: 'var(--shadow-dropdown)', fontWeight: 'bold', color: 'var(--color-text)' }} itemStyle={{ color: "var(--color-text)", fontWeight: "bold" }} />
                                             <Bar dataKey="value" name="Tần suất" radius={[0, 4, 4, 0]} barSize={18} fill="var(--color-primary-500)">
                                                 {skillsData.map((_: any, index: number) => {
-                                                    const barColors = ['#3b82f6', '#6366f1', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#ec4899'];
+                                                    const barColors = ['#3f7a5d', '#2f4a6b', '#2f4a6b', '#8fb0d6', '#3f7a5d', '#ff7a1a', '#a84a0c'];
                                                     return <Cell key={`bar-cell-${index}`} fill={barColors[index % barColors.length]} />;
                                                 })}
                                             </Bar>
@@ -430,7 +430,6 @@ export default function AnalyticsPage() {
 function ChartEmptyState({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
     return (
         <div className="relative flex flex-col items-center justify-center text-center px-6 py-8 w-full h-full animate-in fade-in duration-500">
-            <div className="absolute w-32 h-32 rounded-full bg-primary-500/[0.035] dark:bg-primary-500/5 blur-2xl" />
             <div className="relative w-14 h-14 rounded-2xl bg-background border border-border shadow-sm flex items-center justify-center text-text-subtle mb-4">
                 {icon}
             </div>

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { jobService } from '@/features/job/job.service';
 import apiClient from '@/lib/api-client';
 import { Job, Company } from '@/types';
-import { Building2, MapPin, Briefcase, ChevronLeft, UploadCloud, Loader2, DollarSign, Clock, GraduationCap, CheckCircle2, Star, FileText, Zap, Flame, CalendarDays, Users, Share2, Timer, UserCheck, XCircle, Heart, Globe, ExternalLink, Send, Eye, Sparkles, ArrowUpRight, Flag } from 'lucide-react';
+import { Building2, MapPin, Briefcase, ChevronLeft, UploadCloud, Loader2, DollarSign, Clock, GraduationCap, CheckCircle2, Star, FileText, Zap, Flame, CalendarDays, Users, Share2, Timer, UserCheck, XCircle, Heart, Globe, ExternalLink, Send, Eye, ScanText, ArrowUpRight, Flag } from 'lucide-react';
 import ReportModal from '@/components/modals/ReportModal';
 import toast from 'react-hot-toast';
 import PublicHeader from '@/components/layout/PublicHeader';
@@ -161,8 +161,6 @@ export default function PublicJobDetailPage() {
                 </button>
 
                 <section className="relative overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl shadow-sm mb-8">
-                    <div className="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
-                    <div className="absolute -bottom-32 -left-24 w-80 h-80 rounded-full bg-indigo-500/5 blur-3xl pointer-events-none" />
 
                     <div className="relative z-10 p-6 md:p-10">
                         <div className="flex flex-col lg:flex-row justify-between items-start gap-8">
@@ -190,7 +188,7 @@ export default function PublicJobDetailPage() {
                                     </span>
                                 </div>
 
-                                <h1 className="text-3xl md:text-4xl lg:text-[3.25rem] font-black text-slate-900 dark:text-white mb-7 leading-[1.1] tracking-tight max-w-4xl">{job.title}</h1>
+                                <h1 className="text-3xl md:text-4xl lg:text-[3.25rem] font-display font-medium text-slate-900 dark:text-white mb-7 leading-[1.1] tracking-tight max-w-4xl">{job.title}</h1>
 
                                 <div className="flex flex-wrap items-center gap-x-5 gap-y-4 text-sm font-semibold text-slate-600 dark:text-slate-300">
                                     <span className="flex items-center gap-2.5">
@@ -240,7 +238,7 @@ export default function PublicJobDetailPage() {
                     <div className="relative z-10 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 px-6 md:px-10 py-4">
                         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                             <span className="inline-flex items-center gap-2">
-                                <Sparkles className="w-4 h-4 text-amber-500" />
+                                <ScanText className="w-4 h-4 text-amber-500" />
                                 {t('jobs.details.opportunity_tag') || 'Cơ hội việc làm dành cho ứng viên phù hợp'}
                             </span>
 
@@ -519,7 +517,7 @@ export default function PublicJobDetailPage() {
                 </div>
             </main>
 
-            <div className="lg:hidden fixed bottom-0 left-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 p-3.5 z-50 shadow-[0_-8px_30px_-10px_rgba(0,0,0,0.18)] flex items-center gap-3">
+            <div className="lg:hidden fixed bottom-0 left-0 w-full bg-white/95 dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-800 p-3.5 z-50 shadow-[0_-8px_30px_-10px_rgba(0,0,0,0.18)] flex items-center gap-3">
                 <button type="button" onClick={handleSaveJob} className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-colors ${isSaved ? 'bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/20 text-rose-500' : 'bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-rose-500 border-slate-200 dark:border-slate-700'}`}>
                     <Heart className={`w-5 h-5 ${isSaved ? 'fill-rose-500 text-rose-500' : ''}`} />
                 </button>

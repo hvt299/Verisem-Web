@@ -107,7 +107,6 @@ export default function PublicCompanyDetailPage() {
                 <div className="flex-1 flex flex-col items-center justify-center px-4">
                     <div className="flex flex-col items-center justify-center">
                         <div className="relative mb-5">
-                            <div className="absolute inset-0 rounded-full bg-blue-500/20 blur-xl animate-pulse" />
                             <Loader2 className="relative w-12 h-12 animate-spin text-blue-600 dark:text-blue-400" />
                         </div>
                         <p className="text-sm font-bold text-slate-500 dark:text-slate-400">{t('common.status.loading') || 'Đang tải hồ sơ doanh nghiệp...'}</p>
@@ -138,7 +137,7 @@ export default function PublicCompanyDetailPage() {
                     {t('companies.title') || 'Danh sách công ty'}
                 </button>
 
-                <div className="relative mb-8 overflow-hidden rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/20">
+                <div className="relative mb-8 overflow-hidden rounded-3xl bg-white dark:bg-[#1a1f1c] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/20">
                     <div className="relative h-52 md:h-72 overflow-hidden bg-slate-100 dark:bg-slate-900">
                         {company.banner_url ? (
                             <>
@@ -146,9 +145,7 @@ export default function PublicCompanyDetailPage() {
                                 <div className="absolute inset-0 bg-linear-to-t from-black/45 via-black/5 to-transparent" />
                             </>
                         ) : (
-                            <div className="relative flex items-center justify-center w-full h-full overflow-hidden bg-linear-to-br from-blue-50 via-slate-100 to-indigo-50 dark:from-blue-950/30 dark:via-slate-900 dark:to-indigo-950/20">
-                                <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blue-400/20 dark:bg-blue-500/10 blur-3xl" />
-                                <div className="absolute -bottom-32 -right-20 w-96 h-96 rounded-full bg-indigo-400/20 dark:bg-indigo-500/10 blur-3xl" />
+                            <div className="relative flex items-center justify-center w-full h-full overflow-hidden bg-blue-50 dark:bg-blue-950/30">
                                 <div className="absolute inset-0 opacity-40 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[18px_18px]" />
                                 <Building2 className="relative z-10 w-20 h-20 text-slate-300 dark:text-slate-700" />
                             </div>
@@ -163,7 +160,7 @@ export default function PublicCompanyDetailPage() {
                                 </div>
 
                                 <div className="z-10 flex-1 min-w-0 w-full pt-1 md:pt-0 mb-1 text-center md:text-left">
-                                    <h1 className="mb-3 text-2xl md:text-4xl leading-tight font-black tracking-tight text-slate-900 dark:text-white wrap-break-word">
+                                    <h1 className="mb-3 text-2xl md:text-4xl leading-tight font-display font-medium tracking-tight text-slate-900 dark:text-white wrap-break-word">
                                         {company.name}
                                         <ShieldCheck className="inline-block ml-2 -mt-1 w-6 h-6 md:w-8 md:h-8 text-emerald-500 align-middle" />
                                     </h1>
@@ -204,7 +201,7 @@ export default function PublicCompanyDetailPage() {
                             const validGallery = (company.gallery_urls || []).filter((u: string) => Boolean(u && u.trim()));
                             if (validGallery.length === 0) return null;
                             return (
-                                <section className="overflow-hidden rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
+                                <section className="overflow-hidden rounded-3xl bg-white dark:bg-[#1a1f1c] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
                                     <div className="px-6 md:px-8 pt-6 md:pt-7">
                                         <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
                                             <h3 className="flex items-center gap-2.5 text-base md:text-lg font-black text-slate-900 dark:text-white">
@@ -235,7 +232,7 @@ export default function PublicCompanyDetailPage() {
                         })()}
 
                         {company.benefits && company.benefits.length > 0 && (
-                            <section className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
+                            <section className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#1a1f1c] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
                                 <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
                                     <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
                                         <Zap className="w-5 h-5" />
@@ -253,7 +250,7 @@ export default function PublicCompanyDetailPage() {
                             </section>
                         )}
 
-                        <section className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
+                        <section className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#1a1f1c] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
                             <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
                                 <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
                                     <FileText className="w-5 h-5" />
@@ -270,7 +267,7 @@ export default function PublicCompanyDetailPage() {
                             )}
                         </section>
 
-                        <section className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
+                        <section className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#1a1f1c] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
                             <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
                                 <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
                                     <CheckCircle2 className="w-5 h-5" />
@@ -297,7 +294,7 @@ export default function PublicCompanyDetailPage() {
                     </div>
 
                     <aside className="lg:sticky lg:top-28 space-y-7 h-fit">
-                        <section className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
+                        <section className="p-6 rounded-3xl bg-white dark:bg-[#1a1f1c] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
                             <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
                                 <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
                                     <Building2 className="w-4 h-4" />
@@ -403,7 +400,7 @@ export default function PublicCompanyDetailPage() {
                             </div>
                         </section>
 
-                        <section className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
+                        <section className="p-6 rounded-3xl bg-white dark:bg-[#1a1f1c] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
                             <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
                                 <div className="flex items-center gap-2">
                                     <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">

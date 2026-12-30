@@ -7,25 +7,25 @@ import { BriefcaseBusiness, BrainCircuit, CalendarCheck, CheckCircle2, ArrowRigh
 
 const colorStyles = {
     blue: {
-        solid: '#3b82f6',
+        solid: '#3f7a5d',
         text: 'text-blue-600 dark:text-blue-400',
         soft: 'bg-blue-50 dark:bg-blue-500/10',
         border: 'border-blue-200 dark:border-blue-500/30',
-        shadow: 'rgba(59,130,246,0.42)',
+        shadow: 'rgba(63, 122, 93,0.42)',
     },
     violet: {
-        solid: '#8b5cf6',
+        solid: '#2f4a6b',
         text: 'text-violet-600 dark:text-violet-400',
         soft: 'bg-violet-50 dark:bg-violet-500/10',
         border: 'border-violet-200 dark:border-violet-500/30',
-        shadow: 'rgba(139,92,246,0.42)',
+        shadow: 'rgba(47, 74, 107,0.42)',
     },
-    emerald: {
-        solid: '#10b981',
-        text: 'text-emerald-600 dark:text-emerald-400',
-        soft: 'bg-emerald-50 dark:bg-emerald-500/10',
-        border: 'border-emerald-200 dark:border-emerald-500/30',
-        shadow: 'rgba(16,185,129,0.42)',
+    signal: {
+        solid: '#a84a0c',
+        text: 'text-amber-700 dark:text-amber-400',
+        soft: 'bg-amber-50 dark:bg-amber-500/10',
+        border: 'border-amber-200 dark:border-amber-500/30',
+        shadow: 'rgba(168, 74, 12,0.42)',
     },
 } as const;
 
@@ -63,7 +63,7 @@ export default function WorkflowSection() {
             title: t('landing.workflow.step3_title', undefined, 'Kết nối ứng viên'),
             desc: t('landing.workflow.step3_desc', undefined, 'HR nhanh chóng xác định ứng viên nổi bật, gửi lời mời và lên lịch phỏng vấn.'),
             icon: CalendarCheck,
-            color: 'emerald' as const,
+            color: 'signal' as const,
             stats: [
                 t('landing.workflow.step3_stat1', undefined, 'Xếp hạng ứng viên'),
                 t('landing.workflow.step3_stat2', undefined, 'Mời phỏng vấn'),
@@ -101,8 +101,6 @@ export default function WorkflowSection() {
         >
             {/* Background */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                {/* Center glow */}
-                <div className="absolute left-1/2 -top-30 h-125 w-225 -translate-x-1/2 rounded-full bg-blue-500/[0.035] blur-3xl dark:bg-blue-500/4.5" />
 
                 {/* Left ambient */}
                 <motion.div
@@ -139,7 +137,7 @@ export default function WorkflowSection() {
                     className="absolute inset-0 opacity-[0.022] dark:opacity-[0.03]"
                     style={{
                         backgroundImage:
-                            'linear-gradient(#64748b 1px, transparent 1px), linear-gradient(90deg, #64748b 1px, transparent 1px)',
+                            'linear-gradient(#6b706a 1px, transparent 1px), linear-gradient(90deg, #6b706a 1px, transparent 1px)',
                         backgroundSize: '48px 48px',
                     }}
                 />
@@ -211,7 +209,7 @@ export default function WorkflowSection() {
                             }}
                             style={{
                                 background:
-                                    'linear-gradient(90deg, #3b82f6 0%, #8b5cf6 50%, #10b981 100%)',
+                                    'linear-gradient(90deg, #3f7a5d 0%, #2f4a6b 50%, #3f7a5d 100%)',
                             }}
                         />
 
@@ -271,7 +269,7 @@ interface WorkflowStepItem {
     title: string;
     desc: string;
     icon: React.ElementType;
-    color: 'blue' | 'violet' | 'emerald';
+    color: 'blue' | 'violet' | 'signal';
     stats: string[];
 }
 
@@ -377,7 +375,7 @@ function WorkflowStep({
                             animate={{
                                 color: isActive
                                     ? styles.solid
-                                    : '#94a3b8',
+                                    : '#8e8a7f',
                             }}
                             transition={{
                                 duration: 0.45,
@@ -393,7 +391,7 @@ function WorkflowStep({
                         animate={{
                             backgroundColor: isActive
                                 ? styles.solid
-                                : '#94a3b8',
+                                : '#8e8a7f',
                             scale: isActive ? 1.1 : 0.95,
                             boxShadow: isActive
                                 ? `0 5px 18px ${styles.shadow}`
@@ -432,7 +430,7 @@ function WorkflowStep({
                     animate={{
                         backgroundColor: isActive
                             ? styles.solid
-                            : '#cbd5e1',
+                            : '#c9c5ba',
                         opacity: isActive ? 1 : 0.35,
                         scaleX: isActive ? 1 : 0.35,
                     }}
@@ -448,7 +446,7 @@ function WorkflowStep({
                             animate={{
                                 color: isActive
                                     ? styles.solid
-                                    : '#94a3b8',
+                                    : '#8e8a7f',
                             }}
                             transition={{
                                 duration: 0.45,
@@ -467,7 +465,7 @@ function WorkflowStep({
                             animate={{
                                 color: isActive
                                     ? styles.solid
-                                    : '#cbd5e1',
+                                    : '#c9c5ba',
                                 opacity: isActive ? 0.8 : 0.3,
                             }}
                             transition={{
@@ -492,7 +490,7 @@ function WorkflowStep({
                             animate={{
                                 color: isActive
                                     ? undefined
-                                    : '#94a3b8',
+                                    : '#8e8a7f',
                                 opacity: isActive ? 1 : 0.55,
                             }}
                             transition={{
@@ -503,7 +501,7 @@ function WorkflowStep({
                                 animate={{
                                     color: isActive
                                         ? styles.solid
-                                        : '#94a3b8',
+                                        : '#8e8a7f',
                                 }}
                                 transition={{
                                     duration: 0.45,
@@ -528,7 +526,7 @@ function WorkflowStep({
                         animate={{
                             backgroundColor: isActive
                                 ? styles.solid
-                                : '#cbd5e1',
+                                : '#c9c5ba',
                             opacity: isActive ? 0.7 : 0.35,
                         }}
                         transition={{

@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useTheme } from 'next-themes';
-import { Search, SlidersHorizontal, X, Flame, ChevronDown, Check, Sparkles } from 'lucide-react';
+import { Search, SlidersHorizontal, X, Flame, ChevronDown, Check, ScanText } from 'lucide-react';
 import Select from 'react-select';
 import { INDUSTRIES, GROUPED_INDUSTRIES, JOB_LEVELS, EMPLOYMENT_TYPES, WORK_MODES, SALARY_RANGES, EXPERIENCE_RANGES } from '@/constants/job.constants';
 import AsyncSelect from 'react-select/async';
@@ -14,25 +14,25 @@ export const customSelectStyles = (isDark: boolean) => ({
         ...base,
         minHeight: '46px',
         borderRadius: '0.85rem',
-        backgroundColor: isDark ? '#0f172a' : '#f8fafc',
+        backgroundColor: isDark ? '#1c201d' : '#f7f5f0',
         borderColor: state.isFocused
-            ? '#2563eb'
+            ? '#1f4d3a'
             : isDark
-                ? '#334155'
-                : '#e2e8f0',
+                ? '#3d423e'
+                : '#dedbd2',
         boxShadow: state.isFocused
-            ? '0 0 0 2px rgba(37,99,235,.2)'
+            ? '0 0 0 2px rgba(31, 77, 58,.2)'
             : 'none',
         '&:hover': {
-            borderColor: '#2563eb'
+            borderColor: '#1f4d3a'
         }
     }),
 
     menu: (base: any) => ({
         ...base,
-        backgroundColor: isDark ? '#0f172a' : '#ffffff',
+        backgroundColor: isDark ? '#1c201d' : '#ffffff',
         borderRadius: '0.85rem',
-        border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
+        border: `1px solid ${isDark ? '#3d423e' : '#dedbd2'}`,
         overflow: 'hidden',
         zIndex: 9999,
         boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
@@ -40,7 +40,7 @@ export const customSelectStyles = (isDark: boolean) => ({
 
     menuList: (base: any) => ({
         ...base,
-        backgroundColor: isDark ? '#0f172a' : '#ffffff',
+        backgroundColor: isDark ? '#1c201d' : '#ffffff',
         padding: '6px',
     }),
 
@@ -51,68 +51,68 @@ export const customSelectStyles = (isDark: boolean) => ({
         borderRadius: '0.5rem',
         margin: '2px 0',
         backgroundColor: state.isSelected
-            ? '#2563eb'
+            ? '#1f4d3a'
             : state.isFocused
-                ? isDark ? '#1e293b' : '#eff6ff'
+                ? isDark ? '#2c312d' : '#eef4f0'
                 : 'transparent',
         color: state.isSelected
             ? 'white'
             : isDark
-                ? '#e2e8f0'
-                : '#334155',
+                ? '#dedbd2'
+                : '#3d423e',
         fontSize: '13px',
         fontWeight: 600,
     }),
 
     singleValue: (base: any) => ({
         ...base,
-        color: isDark ? '#f8fafc' : '#1e293b',
+        color: isDark ? '#f7f5f0' : '#2c312d',
         fontWeight: 600,
         fontSize: '13px'
     }),
 
     input: (base: any) => ({
         ...base,
-        color: isDark ? '#f8fafc' : '#1e293b',
+        color: isDark ? '#f7f5f0' : '#2c312d',
     }),
 
     placeholder: (base: any) => ({
         ...base,
-        color: '#94a3b8',
+        color: '#8e8a7f',
         fontWeight: 500,
         fontSize: '13px'
     }),
 
     noOptionsMessage: (base: any) => ({
         ...base,
-        color: isDark ? '#94a3b8' : '#64748b',
+        color: isDark ? '#8e8a7f' : '#6b706a',
     }),
 
     loadingMessage: (base: any) => ({
         ...base,
-        color: isDark ? '#94a3b8' : '#64748b',
+        color: isDark ? '#8e8a7f' : '#6b706a',
     }),
 
     multiValue: (base: any) => ({
         ...base,
-        backgroundColor: isDark ? '#1e3a8a' : '#eff6ff',
+        backgroundColor: isDark ? '#1e3a8a' : '#eef4f0',
         borderRadius: '6px',
-        border: `1px solid ${isDark ? '#1d4ed8' : '#bfdbfe'}`,
+        border: `1px solid ${isDark ? '#173c2d' : '#c6dacd'}`,
     }),
 
     multiValueLabel: (base: any) => ({
         ...base,
-        color: isDark ? '#bfdbfe' : '#1d4ed8',
+        color: isDark ? '#c6dacd' : '#173c2d',
         fontWeight: 600,
         fontSize: '12px'
     }),
 
     multiValueRemove: (base: any) => ({
         ...base,
-        color: isDark ? '#93c5fd' : '#2563eb',
+        color: isDark ? '#9cc4ad' : '#1f4d3a',
         '&:hover': {
-            backgroundColor: isDark ? '#1e40af' : '#dbeafe',
-            color: '#dc2626'
+            backgroundColor: isDark ? '#122f23' : '#e4eee8',
+            color: '#c8341e'
         }
     }),
 });
@@ -294,7 +294,7 @@ export default function JobSearchBar({
                     onClick={() => onFiltersChange({ ...filters, jobType: 'hot', isHot: true })}
                     className={`inline-flex items-center justify-center gap-1 py-2 text-xs font-bold rounded-lg transition-all ${
                         filters.jobType === 'hot' || filters.isHot === true
-                            ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-xs font-black'
+                            ? 'bg-orange-500 text-white shadow-xs font-black'
                             : 'text-orange-600 dark:text-orange-400 hover:text-orange-700'
                     }`}
                 >

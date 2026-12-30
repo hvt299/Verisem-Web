@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ShieldCheck, ChevronRight, AlertCircle, UserRound, Sparkles } from 'lucide-react';
+import { ShieldCheck, ChevronRight, AlertCircle, UserRound, ScanText } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
 
@@ -29,16 +29,13 @@ export default function ProfileHealthCard({ user, profile }: ProfileHealthCardPr
     return (
         <div className="group relative overflow-hidden rounded-2xl border border-border bg-card-bg shadow-sm hover:shadow-md dark:shadow-black/20 dark:hover:shadow-black/30 transition-all duration-300">
             <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-border to-transparent group-hover:via-primary-400 dark:group-hover:via-primary-500 transition-colors duration-500" />
-            <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-primary-500/6 dark:bg-primary-500/8 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-28 left-1/3 w-72 h-72 rounded-full bg-info-500/[0.035] dark:bg-info-500/4.5 blur-3xl pointer-events-none" />
-            <div className="absolute inset-0 bg-linear-to-br from-primary-500/[0.035] via-transparent to-info-500/2.5 pointer-events-none" />
+            <div className="absolute inset-0 pointer-events-none" />
 
             <div className="relative p-6 lg:p-8">
                 <div className="flex flex-col lg:flex-row items-center lg:items-start gap-6">
                     <div className="relative shrink-0">
-                        <div className="absolute -inset-1 rounded-full bg-linear-to-br from-primary-400/30 to-info-400/20 blur-sm" />
                         <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full p-1 border-2 border-primary-100 dark:border-primary-500/20 bg-card-bg shadow-lg shadow-primary-500/10">
-                            <img src={user?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.full_name || 'User')}&background=random`} alt="Avatar" className="w-full h-full rounded-full object-cover" referrerPolicy="no-referrer" />
+                            <img src={user?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.full_name || 'User')}&background=e4eee8&color=1f4d3a`} alt="Avatar" className="w-full h-full rounded-full object-cover" referrerPolicy="no-referrer" />
                         </div>
                         <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-success-500 border-4 border-card-bg shadow-sm" />
                     </div>
@@ -72,13 +69,13 @@ export default function ProfileHealthCard({ user, profile }: ProfileHealthCardPr
                                 </div>
 
                                 <span className={`inline-flex items-center gap-1.5 w-fit px-2.5 py-1.5 rounded-lg text-xs font-black border shadow-sm ${isComplete ? 'text-success-600 dark:text-success-400 bg-success-50 dark:bg-success-500/10 border-success-100 dark:border-success-500/20' : 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 border-primary-100 dark:border-primary-500/20'}`}>
-                                    <Sparkles className="w-3.5 h-3.5" />
+                                    <ScanText className="w-3.5 h-3.5" />
                                     {score}%
                                 </span>
                             </div>
 
                             <div className="w-full h-2.5 bg-background border border-border rounded-full overflow-hidden shadow-inner">
-                                <div className={`h-full rounded-full transition-all duration-1000 ${isComplete ? 'bg-linear-to-r from-success-500 to-emerald-400' : 'bg-linear-to-r from-primary-500 to-info-500'}`} style={{ width: `${score}%` }} />
+                                <div className={`h-full rounded-full transition-all duration-1000 ${isComplete ? 'bg-success-500' : 'bg-primary-500'}`} style={{ width: `${score}%` }} />
                             </div>
 
                             {score < 100 ? (
@@ -95,7 +92,7 @@ export default function ProfileHealthCard({ user, profile }: ProfileHealthCardPr
                                 </div>
                             ) : (
                                 <div className="flex items-center gap-2 text-xs font-bold text-success-600 dark:text-success-400 mt-4 text-left">
-                                    <Sparkles className="w-4 h-4 shrink-0" />
+                                    <ScanText className="w-4 h-4 shrink-0" />
                                     {t('applicant.overview.health.complete')}
                                 </div>
                             )}

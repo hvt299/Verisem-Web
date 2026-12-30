@@ -97,7 +97,6 @@ export default function ApplicantBillingPage() {
 
             {/* TRẠNG THÁI */}
             <div className="bg-primary-50/50 dark:bg-primary-900/10 border-2 border-primary-200 dark:border-primary-800/50 rounded-3xl p-8 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 blur-3xl rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
                 <div className="relative z-5 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                     <div>
                         <p className="text-slate-500 dark:text-slate-400 font-bold text-xs uppercase tracking-wider mb-1">{t('billing.applicant.current_plan')}</p>
@@ -143,7 +142,7 @@ export default function ApplicantBillingPage() {
                     <h3 className="text-lg font-black text-slate-800 dark:text-white tracking-tight">{t('billing.applicant.choose_title')}</h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{t('billing.applicant.choose_subtitle')}</p>
                 </div>
-                <div className="inline-flex items-center p-1 bg-white/90 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs backdrop-blur-md">
+                <div className="inline-flex items-center p-1 bg-white/90 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
                     <button
                         onClick={() => setCycleFilter('monthly')}
                         className={`px-4 sm:px-5 py-2 text-xs sm:text-sm rounded-xl font-bold transition-all cursor-pointer ${

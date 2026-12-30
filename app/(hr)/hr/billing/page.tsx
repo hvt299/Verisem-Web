@@ -164,7 +164,7 @@ export default function HrBillingPage() {
                     <h3 className="text-lg font-black text-slate-800 dark:text-white tracking-tight">Chọn gói dịch vụ phù hợp</h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Linh hoạt nâng cấp hoặc bổ sung credit theo nhu cầu tuyển dụng thực tế.</p>
                 </div>
-                <div className="inline-flex items-center p-1 bg-white/90 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs backdrop-blur-md">
+                <div className="inline-flex items-center p-1 bg-white/90 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
                     <button
                         onClick={() => setCycleFilter('monthly')}
                         className={`px-4 sm:px-5 py-2 text-xs sm:text-sm rounded-xl font-bold transition-all cursor-pointer ${

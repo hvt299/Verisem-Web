@@ -46,7 +46,7 @@ export default function DocumentViewer({ url, filename, candidate, jobTitle, onC
     const formattedDate = appliedDate ? new Date(appliedDate).toLocaleDateString(language === 'EN' ? 'en-US' : 'vi-VN') : t('applicant.common.unknown');
 
     return (
-        <div className="fixed inset-0 z-250 flex bg-slate-900/90 dark:bg-black/90 backdrop-blur-md p-4 sm:p-6 gap-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-250 flex bg-slate-900/90 dark:bg-black/90 p-4 sm:p-6 gap-4 animate-in fade-in duration-200">
 
             {/* CỘT TRÁI: IFRAME HIỂN THỊ CV */}
             <div className="flex-1 flex flex-col bg-slate-100 dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-700">
@@ -215,7 +215,7 @@ export default function DocumentViewer({ url, filename, candidate, jobTitle, onC
                             <div className="space-y-3">
                                 <h4 className="text-xs font-black text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                                     <Lightbulb className="w-4 h-4 text-warning-500" /> {t('applicant.viewer.highlights')}
-                                    <span className="px-1.5 py-0.5 rounded-sm text-[9px] font-black bg-linear-to-r from-amber-500 to-orange-500 text-white uppercase tracking-widest shadow-sm ml-1">Pro</span>
+                                    <span className="px-1.5 py-0.5 rounded-sm text-[9px] font-black bg-amber-500 text-white uppercase tracking-widest shadow-sm ml-1">Pro</span>
                                 </h4>
                                 <div className="bg-warning-50/50 dark:bg-slate-800/50 p-5 rounded-2xl border border-warning-100 dark:border-slate-800">
                                     <ul className="list-disc pl-4 space-y-2.5 text-xs font-medium text-slate-600 dark:text-slate-400 italic leading-relaxed">

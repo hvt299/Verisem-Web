@@ -31,13 +31,12 @@ export default function FaqSection() {
         >
             {/* Background decoration */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div className="absolute left-1/2 top-0 h-64 w-175 -translate-x-1/2 rounded-full bg-primary-500/2.5 blur-3xl dark:bg-primary-500/4" />
 
                 <div
                     className="absolute inset-0 opacity-[0.018] dark:opacity-[0.025]"
                     style={{
                         backgroundImage:
-                            'linear-gradient(#64748b 1px, transparent 1px), linear-gradient(90deg, #64748b 1px, transparent 1px)',
+                            'linear-gradient(#6b706a 1px, transparent 1px), linear-gradient(90deg, #6b706a 1px, transparent 1px)',
                         backgroundSize: '48px 48px',
                     }}
                 />
@@ -51,7 +50,7 @@ export default function FaqSection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.45 }}
-                        className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1.5 text-xs font-bold text-slate-500 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400"
+                        className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1.5 text-xs font-bold text-slate-500 shadow-sm dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400"
                     >
                         <HelpCircle className="h-3.5 w-3.5 text-primary-500" />
                         {t('landing.faq.badge', undefined, 'Giải đáp thắc mắc')}

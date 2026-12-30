@@ -68,8 +68,8 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
                 }
 
                 .jd-rich-editor .ck.ck-button.ck-on {
-                    background: rgb(59 130 246 / 0.12) !important;
-                    color: rgb(37 99 235) !important;
+                    background: rgb(63 122 93 / 0.12) !important;
+                    color: rgb(31 77 58) !important;
                 }
 
                 .jd-rich-editor .ck.ck-editor__main > .ck-editor__editable {

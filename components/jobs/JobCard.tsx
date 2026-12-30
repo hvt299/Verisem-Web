@@ -132,7 +132,7 @@ export default function JobCard({ job, viewMode }: JobCardProps) {
                     className="pointer-events-none absolute -inset-[150%] animate-border-beam"
                     style={{
                         background:
-                            'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.15) 305deg, rgba(37, 99, 235, 0.7) 330deg, rgba(56, 189, 248, 0.2) 348deg, transparent 360deg)',
+                            'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.15) 305deg, rgba(31, 77, 58, 0.7) 330deg, rgba(56, 189, 248, 0.2) 348deg, transparent 360deg)',
                     }}
                 />
             )}

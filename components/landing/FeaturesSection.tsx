@@ -176,7 +176,7 @@ function ScoringAnimation() {
 
                             <div className="relative h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                                 <motion.div
-                                    className="absolute inset-y-0 left-0 rounded-full bg-linear-to-r from-blue-500 to-cyan-400"
+                                    className="absolute inset-y-0 left-0 rounded-full bg-blue-500"
                                     initial={{ width: 0 }}
                                     animate={{ width: `${score}%` }}
                                     transition={{

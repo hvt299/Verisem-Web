@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Check, ChevronDown, Globe, Hexagon, Moon, Sun } from 'lucide-react';
+import { Check, ChevronDown, Globe, Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import BrandLogo from '@/components/ui/BrandLogo';
 import { useEffect, useRef, useState } from 'react';
 
 import { ROUTES } from '@/constants/routes';
@@ -63,25 +64,7 @@ export default function PublicFooter() {
                         className="group flex w-fit items-center gap-2 cursor-pointer"
                         aria-label={t('common.footer.back_to_top', undefined, 'Về đầu trang')}
                     >
-                        <div className="relative flex h-10 w-10 items-center justify-center">
-                            <div className="absolute inset-0 rounded-xl bg-blue-500/20 blur-md transition-all duration-500 group-hover:bg-blue-500/35 group-hover:blur-lg" />
-
-                            <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-blue-600 to-blue-800 shadow-md shadow-blue-500/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl group-hover:shadow-blue-600/30">
-                                <span className="absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-all duration-700 group-hover:left-[130%]" />
-
-                                <Hexagon
-                                    className="relative z-10 h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110"
-                                    fill="currentColor"
-                                />
-                            </div>
-                        </div>
-
-                        <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                            VERI
-                            <span className="text-blue-600 transition-colors duration-300 group-hover:text-blue-500 dark:text-blue-400 dark:group-hover:text-blue-300">
-                                SEM
-                            </span>
-                        </span>
+                        <BrandLogo size={30} />
                     </button>
 
                     <p className="max-w-md text-sm font-medium leading-relaxed text-slate-500 dark:text-slate-400">

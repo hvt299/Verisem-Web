@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, notFound, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
     Calendar,
     Clock,
@@ -12,7 +11,7 @@ import {
     Loader2,
     Share2,
     Bookmark,
-    Sparkles,
+    ScanText,
     CheckCircle2,
     BookOpen,
     ArrowRight,
@@ -159,23 +158,12 @@ export default function BlogDetailPage() {
                             alt=""
                             className="w-full h-full object-cover object-center opacity-25 dark:opacity-20 blur-[1px]"
                         />
-                    ) : (
-                        <Image
-                            src="/images/blog-bg.jpg"
-                            alt=""
-                            fill
-                            priority
-                            sizes="100vw"
-                            className="object-cover object-center opacity-[0.22] dark:opacity-[0.22]"
-                        />
-                    )}
+                    ) : null}
                     <div className="absolute inset-0 bg-linear-to-b from-background/45 via-background/70 to-background/95 dark:hidden" />
-                    <div className="absolute inset-0 hidden bg-linear-to-b from-[#020617]/55 dark:block" />
+                    <div className="absolute inset-0 hidden bg-linear-to-b from-[#141714]/55 dark:block" />
                     <div className="absolute inset-0 hidden bg-blue-950/20 mix-blend-multiply dark:block" />
                 </div>
 
-                {/* Primary glow */}
-                <div className="absolute left-1/2 top-[-12%] h-130 w-205 -translate-x-1/2 rounded-full bg-blue-500/10 blur-[140px] dark:bg-blue-500/10 pointer-events-none" />
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
                     {/* Breadcrumbs & Nút quay lại */}
@@ -251,7 +239,7 @@ export default function BlogDetailPage() {
                     </div>
 
                     {/* Tiêu đề chính H1 */}
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.15] max-w-4xl mb-6">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-medium text-slate-900 dark:text-white tracking-tight leading-[1.15] max-w-4xl mb-6">
                         {post.title}
                     </h1>
 
@@ -303,7 +291,7 @@ export default function BlogDetailPage() {
                         <div className="rounded-3xl border border-blue-200 dark:border-blue-800/80 bg-blue-50/60 dark:bg-blue-950/30 p-6 sm:p-7 shadow-xs">
                             <div className="flex items-center gap-2 mb-3.5">
                                 <div className="p-1.5 rounded-xl bg-blue-600 text-white shadow-xs">
-                                    <Sparkles className="w-4 h-4 text-amber-300" />
+                                    <ScanText className="w-4 h-4 text-amber-300" />
                                 </div>
                                 <h3 className="text-sm font-black text-blue-950 dark:text-blue-100 uppercase tracking-wider">
                                     {t('public_pages.blog.detail.key_takeaways', undefined, 'Điểm cốt lõi cần nhớ')}
@@ -422,7 +410,7 @@ export default function BlogDetailPage() {
 
                         {/* Bài viết được quan tâm nhiều nhất (Trending Widget) */}
                         {trendingPosts.length > 0 && (
-                            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 sm:p-6 shadow-xs backdrop-blur-md">
+                            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 sm:p-6 shadow-xs">
                                 <div className="flex items-center gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
                                     <div className="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400">
                                         <Flame className="w-4 h-4" />

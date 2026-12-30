@@ -49,7 +49,7 @@ export default function CandidateListView({ candidates, selectedIds, onToggleSel
                             </button>
 
                             <div className="relative shrink-0">
-                                <div className="w-16 h-16 rounded-2xl flex items-center justify-center font-black text-2xl bg-linear-to-br from-primary-100 to-primary-200 text-primary-700 border border-primary-200 dark:from-primary-900/40 dark:to-primary-800/40 dark:border-primary-700/50 shadow-sm">
+                                <div className="w-16 h-16 rounded-2xl flex items-center justify-center font-black text-2xl bg-primary-100 text-primary-700 border border-primary-200 dark:bg-primary-900/40 dark:border-primary-700/50 shadow-sm">
                                     {cleanName.charAt(0).toUpperCase()}
                                 </div>
                                 {hasRedFlag && (

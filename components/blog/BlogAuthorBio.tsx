@@ -11,7 +11,7 @@ interface BlogAuthorBioProps {
 export default function BlogAuthorBio({ author }: BlogAuthorBioProps) {
     const { t } = useTranslation();
     return (
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 sm:p-7 shadow-xs backdrop-blur-md font-sans">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 sm:p-7 shadow-xs font-sans">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
                 <div className="relative shrink-0">
                     <img

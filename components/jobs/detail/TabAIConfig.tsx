@@ -72,7 +72,7 @@ export default function TabAIConfig({ jobInfo }: TabAIConfigProps) {
 
                 <div className={`relative w-full rounded-3xl overflow-hidden ${!canCustomizeAI ? 'min-h-90 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-10 flex flex-col justify-center' : ''}`}>
                     {!canCustomizeAI && (
-                        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 sm:p-8 bg-white/60 dark:bg-slate-900/80 backdrop-blur-md">
+                        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 sm:p-8 bg-white/60 dark:bg-slate-900/80">
                             <div className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 p-2 sm:p-4">
                                 <ProFeatureLock
                                     title="Mở khóa Tinh chỉnh AI"

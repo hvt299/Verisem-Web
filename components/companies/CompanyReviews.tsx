@@ -143,7 +143,7 @@ export default function CompanyReviews({ companyId, onSummary }: {
     const box = 'w-full p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-700 dark:text-white outline-none focus:border-primary-500 resize-none';
 
     return (
-        <section className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
+        <section className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#1a1f1c] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
             <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-500">
                     <MessageSquareQuote className="w-5 h-5" />

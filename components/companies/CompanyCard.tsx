@@ -156,7 +156,7 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                 className="pointer-events-none absolute -inset-[150%] animate-border-beam"
                 style={{
                     background:
-                        'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.15) 305deg, rgba(37, 99, 235, 0.7) 330deg, rgba(56, 189, 248, 0.2) 348deg, transparent 360deg)',
+                        'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.15) 305deg, rgba(31, 77, 58, 0.7) 330deg, rgba(56, 189, 248, 0.2) 348deg, transparent 360deg)',
                 }}
             />
 
@@ -174,7 +174,6 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                     </div>
                 ) : (
                     <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-30 dark:opacity-20">
-                        <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-400/20 blur-3xl" />
                     </div>
                 )}
 

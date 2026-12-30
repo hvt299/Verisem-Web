@@ -142,7 +142,6 @@ function AnalyticsCard({ children, large = false }: { children: React.ReactNode;
     return (
         <div className={`group relative bg-card-bg rounded-2xl border border-border overflow-hidden flex flex-col shadow-sm hover:shadow-md dark:shadow-black/20 dark:hover:shadow-black/30 transition-all duration-300 ${large ? '' : 'min-h-87.5'}`}>
             <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-border to-transparent group-hover:via-primary-400 dark:group-hover:via-primary-500 transition-colors duration-500 pointer-events-none" />
-            <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-primary-500/2.5 dark:bg-primary-500/[0.035] blur-3xl pointer-events-none" />
             {children}
         </div>
     );
@@ -166,7 +165,6 @@ function AnalyticsHeader({ icon, iconClassName, title, description }: { icon: Re
 function ChartEmptyState({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
     return (
         <div className="relative flex flex-col items-center justify-center text-center px-6 py-8 w-full h-full animate-in fade-in duration-500">
-            <div className="absolute w-32 h-32 rounded-full bg-primary-500/[0.035] dark:bg-primary-500/5 blur-2xl" />
 
             <div className="relative w-14 h-14 rounded-2xl bg-background border border-border shadow-sm flex items-center justify-center text-text-subtle mb-4">{icon}</div>
 

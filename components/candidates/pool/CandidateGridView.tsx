@@ -95,7 +95,7 @@ export default function CandidateGridView({ candidates, selectedIds, onToggleSel
                         {/* Profile Info */}
                         <div className="p-5 flex flex-col items-center text-center -mt-2">
                             <div className="relative mb-4">
-                                <div className="w-20 h-20 rounded-3xl flex items-center justify-center font-black text-3xl bg-linear-to-br from-primary-100 to-primary-200 text-primary-700 border-4 border-white dark:border-slate-900 dark:from-primary-900/40 dark:to-primary-800/40 shadow-md">
+                                <div className="w-20 h-20 rounded-3xl flex items-center justify-center font-black text-3xl bg-primary-100 text-primary-700 border-4 border-white dark:border-slate-900 dark:bg-primary-900/40 shadow-md">
                                     {cleanName.charAt(0).toUpperCase()}
                                 </div>
                                 {hasRedFlag && (

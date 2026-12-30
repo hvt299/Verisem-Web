@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Calendar, Clock, Eye, Bookmark, Share2, ArrowRight, BookOpen, Sparkles, Flame } from 'lucide-react';
+import { Calendar, Clock, Eye, Bookmark, Share2, ArrowRight, BookOpen, ScanText, Flame } from 'lucide-react';
 import toast from 'react-hot-toast';
 import {
     BlogPost,
@@ -70,7 +70,7 @@ export default function BlogCard({ post, viewMode = 'grid' }: BlogCardProps) {
                 className="pointer-events-none absolute -inset-[150%] animate-border-beam"
                 style={{
                     background:
-                        'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.15) 305deg, rgba(37, 99, 235, 0.7) 330deg, rgba(56, 189, 248, 0.2) 348deg, transparent 360deg)',
+                        'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.15) 305deg, rgba(31, 77, 58, 0.7) 330deg, rgba(56, 189, 248, 0.2) 348deg, transparent 360deg)',
                 }}
             />
 
@@ -96,7 +96,7 @@ export default function BlogCard({ post, viewMode = 'grid' }: BlogCardProps) {
 
                             {/* Badge Danh mục đè lên ảnh */}
                             <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                                <span className={`px-2.5 py-1 ${categoryStyle.badge} text-[11px] font-black uppercase tracking-wider rounded-lg shadow-xs backdrop-blur-md`}>
+                                <span className={`px-2.5 py-1 ${categoryStyle.badge} text-[11px] font-black uppercase tracking-wider rounded-lg shadow-xs`}>
                                     {categoryLabel}
                                 </span>
                                 {post.is_hot && (
@@ -199,7 +199,7 @@ export default function BlogCard({ post, viewMode = 'grid' }: BlogCardProps) {
 
                             {/* Badges */}
                             <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-                                <span className={`px-2.5 py-1 ${categoryStyle.badge} text-[11px] font-black uppercase tracking-wider rounded-lg shadow-sm backdrop-blur-md`}>
+                                <span className={`px-2.5 py-1 ${categoryStyle.badge} text-[11px] font-black uppercase tracking-wider rounded-lg shadow-sm`}>
                                     {categoryLabel}
                                 </span>
                                 {post.is_hot && (

@@ -5,7 +5,7 @@ import Sidebar from '@/components/layout/Sidebar';
 import Header from '@/components/layout/Header';
 import NotificationToast from '@/components/shared/NotificationToast';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Hexagon } from 'lucide-react';
+import BrandLogo from '@/components/ui/BrandLogo';
 import { useTranslation } from '@/store/useLanguageStore';
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
@@ -25,15 +25,10 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         return (
             <div className="flex h-screen flex-col items-center justify-center bg-slate-50 dark:bg-slate-900">
                 <div className="relative flex flex-col items-center">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-primary-500/20 blur-xl rounded-full animate-pulse" />
-                    <div className="relative w-16 h-16 flex items-center justify-center mb-6">
-                        <div className="absolute inset-0 border-4 border-slate-200 dark:border-slate-800 rounded-2xl" />
-                        <div className="absolute inset-0 border-4 border-primary-600 rounded-2xl border-t-transparent border-b-transparent animate-spin" />
-                        <Hexagon className="w-8 h-8 text-primary-600 animate-pulse" fill="currentColor" />
+                    <BrandLogo size={36} />
+                    <div className="mt-6 h-1 w-32 overflow-hidden rounded-xs bg-surface-sunken" aria-hidden="true">
+                        <div className="h-full w-1/3 bg-primary animate-loading-bar" />
                     </div>
-                    <h2 className="text-lg font-black text-slate-800 dark:text-white tracking-tight">
-                        VERI<span className="text-primary-600 dark:text-primary-400">SEM</span>
-                    </h2>
                     <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-2 animate-pulse">
                         {t('common.ui.checking_session')}
                     </p>

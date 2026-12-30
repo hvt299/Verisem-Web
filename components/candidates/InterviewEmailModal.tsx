@@ -92,7 +92,7 @@ export default function InterviewEmailModal({ isOpen, onClose, onConfirm, candid
     const labelCls = 'flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 mb-2';
 
     return (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-100 flex items-center justify-center p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 bg-slate-900/60 z-100 flex items-center justify-center p-4 animate-in fade-in duration-200">
             <div className="bg-white dark:bg-slate-800 rounded-3xl w-full max-w-lg shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col max-h-[90vh]">
 
                 <div className="bg-purple-50 dark:bg-purple-500/10 p-6 border-b border-purple-100 dark:border-purple-500/20 relative shrink-0">

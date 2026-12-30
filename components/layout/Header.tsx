@@ -118,7 +118,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
     };
 
     return (
-        <header className="sticky top-0 z-25 flex h-20 items-center justify-between border-b border-slate-200 bg-white/95 px-4 font-sans shadow-sm backdrop-blur-md transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900/95 md:px-8">
+        <header className="sticky top-0 z-25 flex h-20 items-center justify-between border-b border-slate-200 bg-white/95 px-4 font-sans shadow-sm transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900/95 md:px-8">
             {/* LEFT */}
             <div className="flex items-center gap-4">
                 {/* Mobile Menu */}
@@ -176,7 +176,7 @@ export default function Header({ setIsMobileOpen }: HeaderProps) {
                 {/* Profile */}
                 <div className="relative" ref={dropdownRef}>
                     <button type="button" onClick={() => setIsDropdownOpen((prev) => !prev)} className="group/profile flex items-center gap-2 rounded-full p-1 pr-2 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 md:gap-3" aria-expanded={isDropdownOpen} aria-haspopup="menu">
-                        <img src={user?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.full_name || 'User')}&background=0284c7&color=fff&bold=true`} alt="Avatar" className="h-9 w-9 rounded-full border-2 border-white object-cover shadow-sm dark:border-slate-700" referrerPolicy="no-referrer" />
+                        <img src={user?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.full_name || 'User')}&background=e4eee8&color=1f4d3a&bold=true`} alt="Avatar" className="h-9 w-9 rounded-full border-2 border-white object-cover shadow-sm dark:border-slate-700" referrerPolicy="no-referrer" />
 
                         <div className="hidden flex-col items-start text-left md:flex">
                             <div className="relative max-w-[130px] overflow-hidden whitespace-nowrap" title={user?.full_name || 'User'}>

@@ -129,10 +129,10 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
 
     const asyncSelectStyles = {
         control: (base: any) => ({ ...base, background: 'transparent', borderColor: 'transparent', boxShadow: 'none', minHeight: '40px', '&:hover': { borderColor: 'transparent' } }),
-        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDark ? '#1e293b' : '#ffffff', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}` }),
-        option: (base: any, state: any) => ({ ...base, cursor: 'pointer', fontSize: '14px', backgroundColor: state.isFocused ? (isDark ? '#334155' : '#eff6ff') : 'transparent', color: isDark ? '#f8fafc' : '#1e293b' }),
-        singleValue: (base: any) => ({ ...base, color: isDark ? '#f8fafc' : '#1e293b', fontSize: '14px', fontWeight: 600 }),
-        input: (base: any) => ({ ...base, color: isDark ? '#f8fafc' : '#1e293b', margin: 0, padding: 0 }),
+        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDark ? '#2c312d' : '#ffffff', border: `1px solid ${isDark ? '#3d423e' : '#dedbd2'}` }),
+        option: (base: any, state: any) => ({ ...base, cursor: 'pointer', fontSize: '14px', backgroundColor: state.isFocused ? (isDark ? '#3d423e' : '#eef4f0') : 'transparent', color: isDark ? '#f7f5f0' : '#2c312d' }),
+        singleValue: (base: any) => ({ ...base, color: isDark ? '#f7f5f0' : '#2c312d', fontSize: '14px', fontWeight: 600 }),
+        input: (base: any) => ({ ...base, color: isDark ? '#f7f5f0' : '#2c312d', margin: 0, padding: 0 }),
         placeholder: (base: any) => ({ ...base, fontSize: '14px' })
     };
 
@@ -291,7 +291,7 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
                     </div>
 
                     {!canCustomizeAI && (
-                        <div className="absolute inset-0 z-20 flex items-center justify-center p-4 sm:p-8 bg-white/60 dark:bg-slate-900/80 backdrop-blur-md">
+                        <div className="absolute inset-0 z-20 flex items-center justify-center p-4 sm:p-8 bg-white/60 dark:bg-slate-900/80">
                             <div className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 p-2 sm:p-4">
                                 <ProFeatureLock
                                     title="Mở khóa tinh chỉnh AI"

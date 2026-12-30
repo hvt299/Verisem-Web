@@ -159,7 +159,7 @@ function KanbanColumn({ column, candidates, onPreviewCV }: {
 
     return (
         <section className={`w-85 shrink-0 h-full flex flex-col rounded-2xl border ${isOver ? column.columnHover : 'border-slate-200 dark:border-slate-700'} ${column.columnBg} transition-all duration-200 snap-start overflow-hidden`}>
-            <header className="shrink-0 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-b border-slate-200/80 dark:border-slate-700/80 px-4 py-3">
+            <header className="shrink-0 bg-white/80 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-700/80 px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                         <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${column.color}`}>
