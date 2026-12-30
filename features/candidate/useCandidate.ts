@@ -60,6 +60,7 @@ export function useTalentPool() {
         for (let i = 0; i < validFiles.length; i++) {
             const formData = new FormData();
             formData.append('file', validFiles[i]);
+            formData.append('consent_confirmed', 'true'); // the page asks for it before the upload
             setUploadProgress(prev => ({ ...prev, current: i + 1 }));
 
             try {

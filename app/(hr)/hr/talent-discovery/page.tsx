@@ -10,6 +10,8 @@ import { candidateService, DiscoveredCandidate, DiscoveryResult } from '@/featur
 import { useCredits } from '@/hooks/useCredits';
 import { useAuthStore } from '@/store/useAuthStore';
 import { ROUTES } from '@/constants/routes';
+import InviteModal from '@/components/contact/InviteModal';
+import { useTranslation } from '@/store/useLanguageStore';
 
 const DISCOVERY_COST = 5;
 
@@ -33,6 +35,7 @@ const formatSalary = (min?: number | null, max?: number | null) => {
  * và chấm điểm bằng cùng engine với đơn ứng tuyển. Kết quả không có email/SĐT.
  */
 export default function TalentDiscoveryPage() {
+    const { t } = useTranslation();
     const { jobs, isLoading: jobsLoading } = useJobList();
     const { checkCredits, invalidateCredits } = useCredits();
     const { savedProfileIds, toggleSavedProfile } = useAuthStore();
@@ -44,6 +47,7 @@ export default function TalentDiscoveryPage() {
     const [isLoadingLast, setIsLoadingLast] = useState(false);
     const [locked, setLocked] = useState(false);
     const [busyId, setBusyId] = useState<string | null>(null);
+    const [inviting, setInviting] = useState<DiscoveredCandidate | null>(null);
 
     useEffect(() => {
         if (!jobId && openJobs.length > 0) setJobId(openJobs[0].id);
@@ -96,7 +100,7 @@ export default function TalentDiscoveryPage() {
                 await candidateService.removeHuntedCandidate(row.applicant_user_id);
                 toast.success('Đã bỏ lưu');
             } else {
-                await candidateService.saveHuntedCandidate(row.applicant_user_id);
+                await candidateService.saveHuntedCandidate(row.applicant_user_id, jobId);
                 toast.success('Đã lưu vào Ứng viên săn được');
             }
             if (savedProfileIds.includes(row.applicant_user_id) === row.is_saved) toggleSavedProfile(row.applicant_user_id);
@@ -108,18 +112,10 @@ export default function TalentDiscoveryPage() {
         }
     };
 
-    const invite = async (row: DiscoveredCandidate) => {
-        setBusyId(row.applicant_user_id);
-        try {
-            await candidateService.inviteCandidate(row.applicant_user_id, jobId);
-            toast.success(`Đã gửi lời mời tới ${row.full_name}`);
-            if (!row.is_saved && !savedProfileIds.includes(row.applicant_user_id)) toggleSavedProfile(row.applicant_user_id);
-            updateRow(row.applicant_user_id, { invited: true, is_saved: true });
-        } catch (error) {
-            toast.error(apiDetail(error) || 'Không gửi được lời mời');
-        } finally {
-            setBusyId(null);
-        }
+    const onInvited = (row: DiscoveredCandidate) => {
+        if (!row.is_saved && !savedProfileIds.includes(row.applicant_user_id)) toggleSavedProfile(row.applicant_user_id);
+        updateRow(row.applicant_user_id, { invited: true, is_saved: true });
+        setInviting(null);
     };
 
     const rows = result?.results || [];
@@ -132,7 +128,7 @@ export default function TalentDiscoveryPage() {
                         <Sparkles className="w-6 h-6 text-primary-500" /> Săn ứng viên
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                        Tìm ứng viên đang mở hồ sơ cho nhà tuyển dụng, chấm điểm theo yêu cầu của chiến dịch. Email và số điện thoại chỉ hiện khi ứng viên nộp hồ sơ.
+                        Tìm ứng viên đang mở hồ sơ cho nhà tuyển dụng, chấm điểm theo yêu cầu của chiến dịch. Email và số điện thoại chỉ hiện khi ứng viên nộp hồ sơ hoặc đồng ý cho liên hệ.
                     </p>
                 </div>
                 <Link href={ROUTES.HR_SAVED_PROFILES} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
@@ -243,9 +239,9 @@ export default function TalentDiscoveryPage() {
                                                 : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
                                             {row.is_saved ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />} {row.is_saved ? 'Đã lưu' : 'Lưu'}
                                         </button>
-                                        <button onClick={() => invite(row)} disabled={busyId === row.applicant_user_id || row.invited || row.already_applied}
+                                        <button onClick={() => setInviting(row)} disabled={busyId === row.applicant_user_id || row.invited || row.already_applied}
                                             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-primary-600 hover:bg-primary-700 text-white disabled:opacity-50 disabled:cursor-not-allowed">
-                                            <Send className="w-4 h-4" /> {row.invited ? 'Đã mời' : 'Mời ứng tuyển'}
+                                            <Send className="w-4 h-4" /> {row.invitation_response ? t(`contact.hunted.${row.invitation_response}`) : row.invited ? 'Đã mời' : 'Mời ứng tuyển'}
                                         </button>
                                     </div>
                                 </div>
@@ -253,6 +249,11 @@ export default function TalentDiscoveryPage() {
                         </div>
                     )}
                 </>
+            )}
+
+            {inviting && (
+                <InviteModal applicantId={inviting.applicant_user_id} name={inviting.full_name} jobs={openJobs} jobId={jobId}
+                    onClose={() => setInviting(null)} onInvited={() => onInvited(inviting)} />
             )}
         </div>
     );

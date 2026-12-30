@@ -1,14 +1,20 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { Bookmark, Mail, Phone, Calendar, Search, ChevronLeft, ChevronRight, Trash2, Send, Lock, Sparkles, CheckCircle2, EyeOff } from 'lucide-react';
+import { Bookmark, Mail, Phone, Calendar, Search, ChevronLeft, ChevronRight, Trash2, Send, Lock, Sparkles, CheckCircle2, EyeOff, FileText } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ROUTES } from '@/constants/routes';
 import { tr } from '@/lib/i18n-label';
 import { candidateService, HuntedCandidate } from '@/features/candidate/candidate.service';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
+import { useJobList } from '@/features/job/useJob';
+import InviteModal from '@/components/contact/InviteModal';
+import { btnSmall } from '@/components/ui/Dialog';
+
+/** An unanswered invitation may be repeated after this many days (REINVITE_AFTER_DAYS in the API). */
+const REINVITE_AFTER_MS = 14 * 24 * 60 * 60 * 1000;
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
@@ -33,13 +39,21 @@ export default function SavedProfilesPage() {
     const [searchTerm, setSearchTerm] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
     const pageSize = 9;
+    const { jobs } = useJobList();
+    const [inviting, setInviting] = useState<HuntedCandidate | null>(null);
+    const [now] = useState(() => Date.now());
 
-    useEffect(() => {
-        candidateService.getHuntedCandidates()
-            .then(setProfiles)
-            .catch(() => toast.error(tr('hr.saved_profiles.load_error')))
-            .finally(() => setIsLoading(false));
-    }, []);
+    const invitableJobs = (profile: HuntedCandidate) => jobs.filter(job => {
+        if (job.status !== 'open') return false;
+        const sent = profile.invitations.find(i => i.job_id === job.id);
+        return !sent || (!sent.response && now - new Date(sent.invited_at).getTime() >= REINVITE_AFTER_MS);
+    });
+
+    const loadProfiles = useCallback(() => candidateService.getHuntedCandidates()
+        .then(setProfiles)
+        .catch(() => toast.error(tr('hr.saved_profiles.load_error')))
+        .finally(() => setIsLoading(false)), []);
+    useEffect(() => { loadProfiles(); }, [loadProfiles]);
 
     const handleUnsave = async (applicantId: string) => {
         try {
@@ -135,14 +149,24 @@ export default function SavedProfilesPage() {
                                 </div>
 
                                 <div className="flex flex-col gap-1.5 mb-4 px-1 text-sm text-slate-600 dark:text-slate-400">
-                                    {profile.has_applied ? (
+                                    {profile.has_applied || profile.contact_allowed ? (
                                         <>
-                                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600"><CheckCircle2 className="w-3.5 h-3.5" /> {t('hr.saved_profiles.has_applied')}</span>
+                                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600"><CheckCircle2 className="w-3.5 h-3.5" /> {t(profile.has_applied ? 'hr.saved_profiles.has_applied' : 'contact.hunted.agreed')}</span>
                                             {profile.email && <span className="flex items-center gap-2 truncate" title={profile.email}><Mail className="w-4 h-4 shrink-0 text-slate-400" /> <span className="truncate">{profile.email}</span></span>}
                                             {profile.phone && <span className="flex items-center gap-2"><Phone className="w-4 h-4 shrink-0 text-slate-400" /> {profile.phone}</span>}
                                         </>
                                     ) : (
                                         <span className="flex items-center gap-2 text-xs text-slate-400"><Lock className="w-3.5 h-3.5" /> {t('hr.saved_profiles.contact_locked')}</span>
+                                    )}
+                                    {profile.shared_cv?.file_url && (
+                                        <a href={profile.shared_cv.file_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-primary-600 hover:underline"><FileText className="w-4 h-4 shrink-0" /> {t('contact.hunted.open_cv')}</a>
+                                    )}
+                                    {profile.match && (
+                                        <div className="space-y-1 text-xs">
+                                            <p className="font-semibold">{t('contact.hunted.score', { score: Math.round(profile.match.total_score), job: profile.match.job_title || t('hr.saved_profiles.campaign') })}</p>
+                                            {profile.match.matched_skills.length > 0 && <p>{t('contact.hunted.matched', { skills: profile.match.matched_skills.join(', ') })}</p>}
+                                            {profile.match.missing_skills.length > 0 && <p>{t('contact.hunted.missing', { skills: profile.match.missing_skills.join(', ') })}</p>}
+                                        </div>
                                     )}
                                     {!profile.is_searchable && (
                                         <span className="flex items-center gap-2 text-xs text-amber-600"><EyeOff className="w-3.5 h-3.5" /> {t('hr.saved_profiles.not_searchable')}</span>
@@ -154,15 +178,24 @@ export default function SavedProfilesPage() {
                                     {profile.invitations.length > 0 ? (
                                         <div className="space-y-1">
                                             {profile.invitations.map(inv => (
-                                                <div key={inv.job_id} className="flex items-center gap-2 text-xs text-slate-500">
+                                                <div key={inv.job_id} className="text-xs text-slate-500">
+                                                <div className="flex items-center gap-2">
                                                     <Send className="w-3.5 h-3.5 text-primary-500 shrink-0" />
                                                     <span className="truncate">{t('hr.saved_profiles.invited', { job: inv.job_title || t('hr.saved_profiles.campaign') })}</span>
                                                     <span className="text-slate-400 shrink-0">{new Date(inv.invited_at).toLocaleDateString(dateLocale)}</span>
                                                 </div>
+                                                <p className="pl-5.5 font-semibold text-text">{t(`contact.hunted.${inv.response?.status || 'no_answer'}`)}</p>
+                                                {inv.message && <p className="wrap-break-word pl-5.5">{t('contact.hunted.message', { text: inv.message })}</p>}
+                                                </div>
                                             ))}
                                         </div>
                                     ) : (
-                                        <span className="italic text-slate-400 text-sm">{t('hr.saved_profiles.not_invited')}</span>
+                                        <p className="italic text-slate-400 text-sm">{t('hr.saved_profiles.not_invited')}</p>
+                                    )}
+                                    {profile.is_searchable && (
+                                        <button type="button" onClick={() => invitableJobs(profile).length ? setInviting(profile) : toast.error(t('contact.hunted.none_left'))} className={`${btnSmall} mt-3 w-fit`}>
+                                            <Send className="h-3.5 w-3.5" /> {t('contact.hunted.invite')}
+                                        </button>
                                     )}
                                 </div>
                             </div>
@@ -173,6 +206,11 @@ export default function SavedProfilesPage() {
                 <div className="text-center py-16 text-slate-400 text-sm font-medium">
                     {profiles.length === 0 ? t('hr.saved_profiles.empty') : t('hr.saved_profiles.no_match')}
                 </div>
+            )}
+
+            {inviting && (
+                <InviteModal applicantId={inviting.applicant_user_id} name={inviting.full_name} jobs={invitableJobs(inviting)} onClose={() => setInviting(null)}
+                    onInvited={() => { setInviting(null); loadProfiles(); }} />
             )}
 
             {totalPages > 1 && (

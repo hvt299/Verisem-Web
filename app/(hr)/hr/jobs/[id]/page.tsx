@@ -50,6 +50,8 @@ export default function JobLeaderboardPage() {
                             candidates={candidates}
                             setCandidates={setCandidates}
                             jobTitle={jobInfo.title}
+                            jobId={jobId}
+                            semanticReady={jobInfo.semantic_ready !== false}
                         />
                     )}
 

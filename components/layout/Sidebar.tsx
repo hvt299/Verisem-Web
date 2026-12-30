@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Briefcase, Users, FolderOpen, FileText, ClipboardCheck, Home, BarChart2, Settings, HelpCircle, ChevronLeft, ChevronRight, Hexagon, X, Building2, ShieldCheck, ArrowRightLeft, MessageSquare, Sliders, CreditCard, Star, Map, History, FileSignature, Bookmark, Heart, Mail, Send, Newspaper, Search, Flag } from "lucide-react";
+import { CalendarClock, MailOpen, Receipt, LayoutDashboard, Briefcase, Users, FolderOpen, FileText, ClipboardCheck, Home, BarChart2, Settings, HelpCircle, ChevronLeft, ChevronRight, Hexagon, X, Building2, ShieldCheck, ArrowRightLeft, MessageSquare, Sliders, CreditCard, Star, Map, History, FileSignature, Bookmark, Heart, Mail, Send, Newspaper, Search, Flag } from "lucide-react";
 import { useState } from "react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useHRViewStore } from "@/store/useHRViewStore";
@@ -68,6 +68,11 @@ export default function Sidebar({
             href: ROUTES.HR_CANDIDATES
         },
         {
+            name: t('contact.nav.interviews'),
+            icon: CalendarClock,
+            href: ROUTES.HR_INTERVIEWS
+        },
+        {
             name: "Săn ứng viên",
             icon: Search,
             href: ROUTES.HR_TALENT_DISCOVERY,
@@ -106,6 +111,7 @@ export default function Sidebar({
         { name: "Phân tích hệ thống", icon: BarChart2, href: ROUTES.ADMIN_ANALYTICS },
         { name: "Cấu hình hệ thống", icon: Sliders, href: ROUTES.ADMIN_SYSTEM_SETTINGS },
         { name: "Gói cước & Thanh toán", icon: CreditCard, href: ROUTES.ADMIN_SUBSCRIPTIONS },
+        { name: t('contact.nav.orders'), icon: Receipt, href: ROUTES.ADMIN_ORDERS },
         { name: "Kỹ năng (Skills)", icon: Star, href: ROUTES.ADMIN_SKILLS },
         { name: "Đơn vị hành chính", icon: Map, href: ROUTES.ADMIN_UNITS },
         { name: "Lịch sử hoạt động", icon: History, href: ROUTES.ADMIN_AUDIT_LOGS }
@@ -131,6 +137,11 @@ export default function Sidebar({
             name: t('common.sidebar.applicant.applications'),
             icon: FileText,
             href: ROUTES.APPLICANT_APPLICATIONS
+        },
+        {
+            name: t('contact.nav.invitations'),
+            icon: MailOpen,
+            href: ROUTES.APPLICANT_INVITATIONS
         },
         {
             name: t('common.sidebar.applicant.saved_jobs'),

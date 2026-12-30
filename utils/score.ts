@@ -118,3 +118,9 @@ export const getPenaltyReasons = (cvInfo: any, breakdown: any, aiScore?: any): s
         ? reasons.join(' + ')
         : tr('common.score.below_criteria');
 };
+
+/** The warnings HR would see on this CV whatever the job, or null. */
+export const getCvWarning = (cvInfo: any): string | null => {
+    const text = getPenaltyReasons(cvInfo, {});
+    return text === tr('common.score.below_criteria') ? null : text;
+};

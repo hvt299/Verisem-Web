@@ -1,5 +1,6 @@
 'use client';
 
+import AccountSecurity from '@/components/shared/AccountSecurity';
 import ProfileForm from '@/components/shared/ProfileForm';
 import { useTranslation } from '@/store/useLanguageStore';
 
@@ -15,6 +16,7 @@ export default function ProfilePage() {
             </div>
 
             <ProfileForm />
+            <AccountSecurity />
         </div>
     );
 }

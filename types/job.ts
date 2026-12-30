@@ -86,7 +86,15 @@ export interface AiWeights {
     education: number;
 }
 
+/** How fast a company answers; null until there is enough data. */
+export interface CompanyResponse {
+    typical_days: number;
+    response_rate: number;
+    sample: number;
+}
+
 export interface Job {
+    company_response?: CompanyResponse | null;
     id: string;
     slug?: string;
     title: string;
@@ -99,6 +107,11 @@ export interface Job {
     department_id?: string | null;
     /** HR-only: locked by an administrator, HR cannot reopen it. */
     is_suspended?: boolean | null;
+    suspend_reason?: string | null;
+    /** HR-only: false while the semantic part of the score cannot be computed. */
+    semantic_ready?: boolean;
+    /** HR-only, job list: applications without an answer for 7 days or more. */
+    waiting_applications?: number;
 
     is_hot?: boolean;
     is_hot_until?: string;

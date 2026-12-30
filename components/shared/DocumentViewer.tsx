@@ -115,7 +115,7 @@ export default function DocumentViewer({ url, filename, candidate, jobTitle, onC
                                 {displayName.charAt(0).toUpperCase()}
                             </div>
                             <div className="pt-1">
-                                <h2 className="text-lg font-black text-slate-800 dark:text-white leading-tight mb-1">{candidate.candidate_info?.full_name || displayName}</h2>
+                                <h2 className="text-lg font-black text-slate-800 dark:text-white leading-tight mb-1">{candidate.candidate_name || cInfo.full_name || displayName}</h2>
                                 <div className="space-y-1.5 mt-2 text-sm font-medium text-slate-600 dark:text-slate-400">
                                     {cInfo.email && <div className="flex items-center gap-2 truncate"><Mail className="w-4 h-4 shrink-0 text-slate-400" /> {cInfo.email}</div>}
                                     {cInfo.phone && <div className="flex items-center gap-2 truncate"><Phone className="w-4 h-4 shrink-0 text-slate-400" /> {cInfo.phone}</div>}
@@ -204,6 +204,7 @@ export default function DocumentViewer({ url, filename, candidate, jobTitle, onC
                                         <div className="text-xs text-error-700 dark:text-error-400 leading-relaxed font-medium">
                                             <strong className="block font-black mb-1">{t('applicant.self_score.risk_warning', { points: candidate.ai_score.score_breakdown?.penalty_score })}</strong>
                                             {getPenaltyReasons(cInfo, candidate.ai_score.score_breakdown, candidate.ai_score)}
+                                            {candidate.cv_snapshot?.warning_reply?.text && <span className="mt-1.5 block text-text">{t('contact.warning.candidate_says', { text: candidate.cv_snapshot.warning_reply.text })}</span>}
                                         </div>
                                     </div>
                                 )}

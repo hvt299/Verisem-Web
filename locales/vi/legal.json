@@ -53,7 +53,7 @@
             },
             {
               "label": "Quá trình tuyển dụng:",
-              "text": "đơn ứng tuyển, trạng thái, lịch phỏng vấn, ghi chú của nhà tuyển dụng, đánh giá công ty, báo cáo vi phạm."
+              "text": "đơn ứng tuyển, trạng thái, lịch phỏng vấn, ghi chú và phiếu đánh giá của nhà tuyển dụng, đề nghị làm việc, tin nhắn giữa bạn và nhà tuyển dụng, trả lời lời mời, đánh giá công ty, báo cáo vi phạm."
             },
             {
               "label": "Doanh nghiệp:",
@@ -180,11 +180,11 @@
           "items": [
             {
               "label": "Khi bạn ứng tuyển:",
-              "text": "doanh nghiệp đó nhận tệp CV, thông tin liên hệ, điểm và cảnh báo; doanh nghiệp có thể xét hồ sơ cho vị trí khác của họ."
+              "text": "doanh nghiệp đó nhận tệp CV, thông tin liên hệ, điểm, cảnh báo và lời giải thích của bạn về cảnh báo; doanh nghiệp có thể xét hồ sơ cho vị trí khác của họ."
             },
             {
               "label": "Khi bạn bật tìm kiếm:",
-              "text": "nhà tuyển dụng thấy họ tên, tiêu đề hồ sơ, nơi ở, mức lương mong muốn, số năm kinh nghiệm, học vấn, kỹ năng và điểm; không thấy tệp CV, email và số điện thoại cho đến khi bạn ứng tuyển."
+              "text": "nhà tuyển dụng thấy họ tên, tiêu đề hồ sơ, nơi ở, mức lương mong muốn, số năm kinh nghiệm, học vấn, kỹ năng và điểm; không thấy tệp CV, email và số điện thoại cho đến khi bạn ứng tuyển hoặc bấm cho phép liên hệ ở trang Lời mời ứng tuyển. Bạn chọn có chia sẻ CV chính hay không và rút lại được tại trang đó."
             },
             {
               "label": "CV do doanh nghiệp tải lên:",
@@ -215,7 +215,7 @@
             },
             {
               "label": "Khi tài khoản ứng viên bị xóa:",
-              "text": "tệp CV và nội dung trích xuất bị xóa, tên và thông tin liên hệ trong các đơn được ẩn, đơn đang mở được rút."
+              "text": "tệp CV và nội dung trích xuất bị xóa, tên và thông tin liên hệ trong các đơn được ẩn, tin nhắn bị xóa, đơn đang mở được rút."
             },
             {
               "label": "Nhật ký thao tác:",
@@ -269,11 +269,11 @@
           "items": [
             {
               "label": "Tự thực hiện:",
-              "text": "sửa hồ sơ, xóa CV, rút đơn ứng tuyển, bật hoặc tắt chế độ cho nhà tuyển dụng tìm thấy."
+              "text": "sửa hồ sơ, xóa CV, rút đơn ứng tuyển, bật hoặc tắt chế độ cho nhà tuyển dụng tìm thấy, cho hoặc rút quyền liên hệ, giải thích cảnh báo trên CV, đổi mật khẩu, xóa tài khoản."
             },
             {
               "label": "Gửi yêu cầu:",
-              "text": "xóa tài khoản, nhận bản sao dữ liệu, rút lại sự đồng ý hoặc xem xét lại kết quả AI qua trang Hỗ trợ. Chúng tôi có thể cần xác minh bạn là chủ tài khoản."
+              "text": "nhận bản sao dữ liệu, rút lại sự đồng ý hoặc xem xét lại kết quả AI qua trang Hỗ trợ. Chúng tôi có thể cần xác minh bạn là chủ tài khoản."
             }
           ]
         },
@@ -488,7 +488,7 @@
         },
         {
           "type": "text",
-          "text": "Bạn có thể ngừng sử dụng và yêu cầu xóa tài khoản bất cứ lúc nào. Việc xử lý dữ liệu khi đó được nêu ở mục 7 của Chính sách Quyền riêng tư. Chủ tài khoản doanh nghiệp còn thành viên phải chuyển quyền trước khi xóa."
+          "text": "Bạn có thể ngừng sử dụng và xóa tài khoản trong phần hồ sơ cá nhân bất cứ lúc nào. Việc xử lý dữ liệu khi đó được nêu ở mục 7 của Chính sách Quyền riêng tư. Chủ tài khoản doanh nghiệp còn thành viên phải xóa họ khỏi công ty trước."
         }
       ]
     },

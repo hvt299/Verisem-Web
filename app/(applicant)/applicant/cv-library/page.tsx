@@ -4,6 +4,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { useState, useEffect } from 'react';
 import { UploadCloud, FileText, Trash2, Eye, Clock, GraduationCap, Briefcase, ChevronRight, Zap, Search, ChevronLeft, Activity, AlertTriangle, Mail, Phone, GitCommitHorizontal, Globe } from 'lucide-react';
 import toast from 'react-hot-toast';
+import CvWarning from '@/components/applications/CvWarning';
 import DocumentViewer from '@/components/shared/DocumentViewer';
 import CandidateSkillsModal from '@/components/candidates/CandidateSkillsModal';
 import { useMyCvLibrary } from '@/features/application/useApplication';
@@ -14,7 +15,7 @@ import { useTranslation } from '@/store/useLanguageStore';
 export default function CVLibraryPage() {
     const { t, language } = useTranslation();
     const locale = language === 'EN' ? 'en-US' : 'vi-VN';
-    const { cvs, isLoading, isUploading, uploadProgress, uploadFiles, deleteCV, addCVUrl } = useMyCvLibrary();
+    const { cvs, isLoading, isUploading, uploadProgress, uploadFiles, deleteCV, addCVUrl, setPrimary, setWarningReply } = useMyCvLibrary();
 
     // Lấy thông tin sức chứa CV theo gói
     const { data: myPlanRes } = useSubscription();
@@ -189,6 +190,11 @@ export default function CVLibraryPage() {
                                                     {displayName}
                                                 </h4>
                                                 <p className="text-xs text-slate-500 font-medium truncate mt-0.5" title={cv.filename}>{cv.filename}</p>
+                                                {cv.is_primary ? (
+                                                    <span className="mt-1.5 inline-block rounded border border-primary-600 px-1.5 py-0.5 text-xs font-semibold text-primary-600">{t('contact.cv.primary')}</span>
+                                                ) : (
+                                                    <button type="button" onClick={() => setPrimary(cv.id)} className="mt-1.5 text-xs font-semibold text-primary-600 hover:underline">{t('contact.cv.set_primary')}</button>
+                                                )}
                                                 <p className="text-[11px] font-bold text-slate-400 flex items-center gap-1.5 mt-2">
                                                     <Clock className="w-3.5 h-3.5" />
                                                     {cv.created_at ? new Date(cv.created_at).toLocaleDateString(locale) : t('applicant.common.unknown')}
@@ -197,7 +203,7 @@ export default function CVLibraryPage() {
                                         </div>
 
                                         {/* Thông tin phân tích AI */}
-                                        <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 flex-1 border border-slate-100 dark:border-slate-800">
+                                        <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-800">
                                             <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                                                 <Zap className="w-3.5 h-3.5 text-amber-500" /> {t('applicant.cv_library.ai_analysis')}
                                             </p>
@@ -264,8 +270,10 @@ export default function CVLibraryPage() {
                                             </div>
                                         </div>
 
+                                        <CvWarning cv={cv} onReplied={text => setWarningReply(cv.id, text)} />
+
                                         {/* Footer Hành động */}
-                                        <div className="mt-5 flex justify-between items-center px-1">
+                                        <div className="mt-auto pt-5 flex justify-between items-center px-1">
                                             <button
                                                 onClick={() => setPreviewDocument({ url: cv.file_url || '', filename: displayName })}
                                                 className="flex items-center gap-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"

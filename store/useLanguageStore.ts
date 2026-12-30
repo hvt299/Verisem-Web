@@ -24,6 +24,8 @@ import viBilling from '../locales/vi/billing.json';
 import enBilling from '../locales/en/billing.json';
 import viHr from '../locales/vi/hr.json';
 import enHr from '../locales/en/hr.json';
+import viContact from '../locales/vi/contact.json';
+import enContact from '../locales/en/contact.json';
 
 export type { LanguageCode };
 
@@ -39,6 +41,7 @@ const dictionaries: Record<LanguageCode, Record<string, any>> = {
         applicant: viApplicant,
         billing: viBilling,
         hr: viHr,
+        contact: viContact,
     },
     EN: {
         common: enCommon,
@@ -51,6 +54,7 @@ const dictionaries: Record<LanguageCode, Record<string, any>> = {
         applicant: enApplicant,
         billing: enBilling,
         hr: enHr,
+        contact: enContact,
     },
 };
 

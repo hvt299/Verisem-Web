@@ -3,13 +3,16 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Building2, MapPin, Briefcase, Calendar, Edit2, Share2, MoreHorizontal, Flame, Eye, Users, Bookmark, RefreshCw, Download, Lock, LockOpen } from 'lucide-react';
+import { ArrowLeft, Building2, MapPin, Briefcase, Calendar, Edit2, Share2, MoreHorizontal, Flame, Eye, Users, Bookmark, RefreshCw, Download, FolderDown, Lock, LockOpen } from 'lucide-react';
 import { Job } from '@/types';
 import apiClient from '@/lib/api-client';
 import toast from 'react-hot-toast';
 import { ROUTES } from '@/constants/routes';
 import { JOB_BADGE_CONFIG, getJobBadgeConfig, getJobState } from '@/utils/tier-colors';
 import { setJobStatusWithToast } from '@/features/job/useJob';
+import { downloadFile } from '@/utils/download';
+import { downloadCvZip } from '@/features/job/downloadCvs';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface JobDetailHeaderProps {
     jobInfo: Job;
@@ -19,6 +22,7 @@ interface JobDetailHeaderProps {
 
 export default function JobDetailHeader({ jobInfo, companyInfo, onStatusChanged }: JobDetailHeaderProps) {
     const router = useRouter();
+    const { t } = useTranslation();
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isRescoring, setIsRescoring] = useState(false);
@@ -66,22 +70,8 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onStatusChanged 
     const handleExport = async (format: 'xlsx' | 'csv') => {
         if (!jobInfo?.id) return;
         setIsMenuOpen(false);
-        try {
-            const res = await apiClient.get(`/jobs/${jobInfo.id}/export`, { params: { format }, responseType: 'blob' });
-            const url = URL.createObjectURL(res.data as Blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `verisem_${(jobInfo.title || 'job').replace(/[^\p{L}\p{N}]+/gu, '_')}_ung_vien.${format}`;
-            a.click();
-            URL.revokeObjectURL(url);
-        } catch (error: any) {
-            let detail = 'Không xuất được danh sách ứng viên.';
-            const data = error?.response?.data;
-            if (data instanceof Blob) {
-                try { detail = JSON.parse(await data.text())?.detail || detail; } catch { /* keep default */ }
-            }
-            toast.error(detail);
-        }
+        await downloadFile({ url: `/jobs/${jobInfo.id}/export`, params: { format } }, 'Không xuất được danh sách ứng viên.',
+            `verisem_${(jobInfo.title || 'job').replace(/[^\p{L}\p{N}]+/gu, '_')}_ung_vien.${format}`);
     };
 
     const fullAddress = jobInfo.location?.country && jobInfo.location.country !== 'Việt Nam'
@@ -139,6 +129,11 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onStatusChanged 
                                         <span>Tải file CSV</span>
                                     </button>
 
+                                    <button onClick={() => { setIsMenuOpen(false); downloadCvZip(jobInfo.id, jobInfo.title); }} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                        <FolderDown className="w-4 h-4 text-slate-400" />
+                                        <span>{t('contact.download.all_cvs')}</span>
+                                    </button>
+
                                     {jobInfo.is_suspended ? (
                                         <p className="px-3 py-2.5 text-xs font-medium text-slate-500 dark:text-slate-400">Tin đang bị quản trị viên khóa. Gửi yêu cầu qua trang Hỗ trợ để mở lại.</p>
                                     ) : isExpired ? (
@@ -158,6 +153,12 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onStatusChanged 
                     </div>
                 </div>
             </div>
+
+            {jobInfo.is_suspended && (
+                <p role="status" className="mx-5 mt-4 rounded-lg border border-error-500 px-4 py-3 text-sm text-text sm:mx-6">
+                    {t('contact.job.suspended', { reason: jobInfo.suspend_reason || t('contact.job.no_reason') })}
+                </p>
+            )}
 
             {/* =====================================================
                 MAIN JOB INFO

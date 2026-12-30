@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import {
     Search, GraduationCap, Briefcase, UploadCloud, FolderOutput,
-    LayoutList, LayoutGrid, X, Trash2, CheckSquare, ChevronLeft, ChevronRight, Activity, Layers, Tag
+    LayoutList, LayoutGrid, X, Trash2, CheckSquare, ChevronLeft, ChevronRight, Activity, Layers, Tag, Download
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import Select from 'react-select';
@@ -13,6 +13,11 @@ import CandidateListView from '@/components/candidates/pool/CandidateListView';
 import CandidateGridView from '@/components/candidates/pool/CandidateGridView';
 import CandidateSkillsModal from '@/components/candidates/CandidateSkillsModal';
 import DocumentViewer from '@/components/shared/DocumentViewer';
+import { btnSmall } from '@/components/ui/Dialog';
+import { useAuthStore } from '@/store/useAuthStore';
+import { useTranslation } from '@/store/useLanguageStore';
+import { UserRole } from '@/types';
+import { downloadFile } from '@/utils/download';
 import PoolLabelsModal from '@/components/candidates/pool/PoolLabelsModal';
 
 import { CV, PoolCandidate } from '@/types';
@@ -22,6 +27,10 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 
 export default function TalentPoolPage() {
+    const { t } = useTranslation();
+    const { user } = useAuthStore();
+    const [hasConsent, setHasConsent] = useState(false);
+    const [isExporting, setIsExporting] = useState(false);
     const { theme } = useTheme();
     const isDark = theme === "dark";
 
@@ -88,8 +97,15 @@ export default function TalentPoolPage() {
     };
 
     const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        await uploadFiles(e.target.files);
+        if (!hasConsent) toast.error(t('contact.pool.consent_required')); // dropped, not picked
+        else await uploadFiles(e.target.files);
         e.target.value = '';
+    };
+
+    const exportAll = async () => {
+        setIsExporting(true);
+        await downloadFile({ url: '/companies/export/candidates' }, t('contact.download.error'));
+        setIsExporting(false);
     };
 
     const handleToggleSelect = (cvId: string) => {
@@ -229,9 +245,19 @@ export default function TalentPoolPage() {
                 </div>
             </div>
 
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <label className="flex items-start gap-2 text-sm text-text">
+                    <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-primary-600" checked={hasConsent} onChange={e => setHasConsent(e.target.checked)} />
+                    {t('contact.pool.consent')}
+                </label>
+                {user?.role === UserRole.HR_OWNER && (
+                    <button type="button" onClick={exportAll} disabled={isExporting} className={btnSmall}><Download className="h-3.5 w-3.5" /> {t('contact.pool.export')}</button>
+                )}
+            </div>
+
             {/* KHU VỰC UPLOAD CHUNG */}
             <div className="bg-primary-50/50 dark:bg-primary-900/10 border-2 border-dashed border-primary-200 dark:border-primary-800/50 rounded-3xl p-6 text-center relative hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all group">
-                <input type="file" multiple accept=".pdf,.docx" onChange={handleFileUpload} disabled={isUploading} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed" />
+                <input type="file" multiple accept=".pdf,.docx" onChange={handleFileUpload} onClick={e => { if (!hasConsent) { e.preventDefault(); toast.error(t('contact.pool.consent_required')); } }} disabled={isUploading} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed" />
                 {isUploading ? (
                     <div className="flex flex-col items-center justify-center space-y-3">
                         <div className="relative w-12 h-12">

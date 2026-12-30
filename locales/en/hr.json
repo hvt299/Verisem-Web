@@ -60,7 +60,7 @@
     "saved_on": "Saved on: {date}",
     "unsave": "Remove",
     "has_applied": "Has applied to your company",
-    "contact_locked": "Email and phone appear once the candidate applies",
+    "contact_locked": "Email and phone appear once the candidate applies or agrees to be contacted",
     "not_searchable": "The candidate has turned off recruiter search",
     "expected_salary": "Expected salary:",
     "invited": "Invited to: {job}",

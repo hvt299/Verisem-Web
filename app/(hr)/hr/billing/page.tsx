@@ -234,7 +234,7 @@ export default function HrBillingPage() {
             <OrderHistory orders={orders} isLoading={isOrdersLoading} />
 
             {/* NHẬT KÝ SỬ DỤNG CREDIT AI */}
-            <BillingLedger transactions={transactions} isLoading={isTxLoading} />
+            <BillingLedger transactions={transactions} isLoading={isTxLoading} showUser />
 
 
             <DowngradeBlockedModal info={downgradeBlocked} onClose={() => setDowngradeBlocked(null)} />

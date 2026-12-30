@@ -1,4 +1,6 @@
 import apiClient from '@/lib/api-client';
+import type { CandidateResponse } from '@/features/contact/contact.service';
+import { formatDateTimeShort } from '@/utils/format';
 
 export type InterviewRoundStatus = 'scheduled' | 'completed' | 'cancelled' | 'no_show';
 
@@ -20,6 +22,30 @@ export interface InterviewRound {
     candidate_name?: string;
     job_title?: string | null;
     application_status?: string;
+    candidate_response?: CandidateResponse | null;
+    /** User ids of the interviewers who sent their scorecard. */
+    feedback_by?: string[];
+}
+
+export interface InterviewConflict {
+    id: string;
+    scheduled_time: string;
+    duration_minutes: number;
+    round_name?: string;
+    job_title?: string | null;
+    same_candidate: boolean;
+    interviewer_names: string[];
+}
+
+export interface RoundCandidate {
+    candidate_name: string;
+    cv: { name?: string; file_url?: string | null };
+    cover_letter?: { name?: string; file_url?: string | null } | null;
+    years_of_experience?: number | null;
+    education_level?: string | null;
+    matched_skills: string[];
+    missing_skills: string[];
+    job: { id?: string; title?: string };
 }
 
 export interface InterviewScheduleInput {
@@ -55,6 +81,12 @@ export const interviewService = {
         const res = await apiClient.patch(`/interviews/${interviewId}`, data);
         return res.data;
     },
+    conflicts: async (params: { start: string; duration_minutes: number; interviewers: string; application_id?: string; exclude_id?: string }): Promise<InterviewConflict[]> => {
+        const res = await apiClient.get('/interviews/conflicts', { params });
+        return res.data?.data || [];
+    },
+    /** What the panel needs to prepare: CV, letter and job, without contact details. */
+    candidate: async (interviewId: string): Promise<RoundCandidate> => (await apiClient.get(`/interviews/${interviewId}/candidate`)).data.data,
 };
 
 export const ROUND_STATUS_LABELS: Record<InterviewRoundStatus, string> = {
@@ -74,5 +106,4 @@ export const isoToLocalInput = (iso: string) => {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
 
-export const formatRoundTime = (iso: string) =>
-    new Date(iso).toLocaleString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+export const formatRoundTime = formatDateTimeShort;

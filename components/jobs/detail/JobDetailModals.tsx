@@ -58,6 +58,7 @@ export default function JobDetailModals({
                     isOpen={!!emailModalData}
                     onClose={() => setEmailModalData(null)}
                     candidateName={emailModalData.filename || 'Ứng viên'}
+                    applicationId={emailModalData.appId}
                     onConfirm={(data) =>
                         executeStatusUpdate(
                             emailModalData.appId,

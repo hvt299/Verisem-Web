@@ -6,6 +6,7 @@ import Image from 'next/image';
 
 import PublicHeader from '@/components/layout/PublicHeader';
 import PublicFooter from '@/components/layout/PublicFooter';
+import MyRequests from '@/components/support/MyRequests';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
 import apiClient from '@/lib/api-client';
@@ -278,6 +279,8 @@ export default function SupportPage() {
                         )}
                     </div>
                 </div>
+
+                {isAuthenticated && <MyRequests refreshKey={successData?.ticket_number} />}
 
                 {/* Thông tin liên hệ nhanh (3 Cards) */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

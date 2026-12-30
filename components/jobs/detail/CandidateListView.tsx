@@ -1,6 +1,6 @@
 'use client';
 
-import { Mail, Phone, Clock, Lightbulb, AlertTriangle, Sparkles, MailOpen, Eye, FileText, Trash2, CalendarClock, ScrollText } from 'lucide-react';
+import { Mail, Phone, Clock, Lightbulb, AlertTriangle, Sparkles, MailOpen, Eye, FileText, Trash2, CalendarClock, ScrollText, MessageSquare, History, Download, HandCoins } from 'lucide-react';
 import { ApplicationStatus, UserRole } from '@/types';
 import { APPLICATION_STATUS_CONFIG, nextStatuses } from "@/constants/application.constants";
 import { useAuthStore } from '@/store/useAuthStore';
@@ -23,9 +23,18 @@ interface CandidateListViewProps {
     onToggleInsightExpand: (id: string) => void;
     onViewSkills: (cv: any) => void;
     onGenerateQuestions: (cv: any) => void;
+    selectedIds: string[];
+    onToggleSelected: (id: string) => void;
+    onOpenMessages: (cv: any) => void;
+    onOpenHistory: (cv: any) => void;
+    onEditOffer: (cv: any) => void;
+    onDownloadCV: (cv: any) => void;
 }
 
-export default function CandidateListView({ candidates, expandedInsights, isGeneratingInterview, onStatusChange, onToggleView, onViewCV, onViewLetter, onAddNote, onRemoveFromJob, onToggleInsightExpand, onViewSkills, onGenerateQuestions, onOpenRounds }: CandidateListViewProps) {
+const WAITING_WARNING_DAYS = 7;
+const iconButton = 'relative rounded-lg p-2 text-text-muted transition-colors hover:bg-surface-hover hover:text-text';
+
+export default function CandidateListView({ candidates, expandedInsights, isGeneratingInterview, onStatusChange, onToggleView, onViewCV, onViewLetter, onAddNote, onRemoveFromJob, onToggleInsightExpand, onViewSkills, onGenerateQuestions, onOpenRounds, selectedIds, onToggleSelected, onOpenMessages, onOpenHistory, onEditOffer, onDownloadCV }: CandidateListViewProps) {
     const { t, language } = useTranslation();
     const isOwner = useAuthStore(s => s.user?.role) === UserRole.HR_OWNER;
     const { data: plansRes } = useSubscriptionPlans('hr');
@@ -43,6 +52,8 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                 const notes = cv.notes || [];
                 const isViewed = cv.is_viewed;
                 const filename = snapshot.filename || cv.filename || t('hr.candidate_list.unnamed_cv');
+                const name = cv.candidate_name || filename;
+                const offer = cv.status === ApplicationStatus.OFFERED ? cv.offer_detail : null;
 
                 const aiSentences = cv.ai_score?.top_contributing_sentences || [];
                 const isExpanded = expandedInsights[cv.id];
@@ -57,9 +68,10 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                             {/* CỘT 1: THÔNG TIN CƠ BẢN */}
                             <div className="xl:col-span-4 flex items-start gap-4">
                                 <div className="flex flex-col items-center gap-2 shrink-0">
+                                    <input type="checkbox" className="h-4 w-4 accent-primary-600" checked={selectedIds.includes(cv.id)} onChange={() => onToggleSelected(cv.id)} aria-label={t('contact.bulk.select_one', { name })} />
                                     <div className="relative">
                                         <div className={`w-14 h-14 rounded-full border-2 flex items-center justify-center font-black text-2xl shrink-0 transition-colors ${isViewed ? 'bg-slate-100 text-slate-400 border-slate-200 dark:bg-slate-800 dark:border-slate-700' : 'bg-primary-50 text-primary-600 border-primary-200 dark:bg-primary-900/30 dark:border-primary-800'}`}>
-                                            {filename.charAt(0).toUpperCase()}
+                                            {name.charAt(0).toUpperCase()}
                                         </div>
                                     </div>
                                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap shrink-0 transition-colors ${isViewed ? 'bg-slate-100 text-slate-500 dark:bg-slate-800' : 'bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-400'}`}>
@@ -68,7 +80,12 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                 </div>
 
                                 <div className="flex-1 min-w-0">
-                                    <h3 className="font-bold text-slate-800 dark:text-white mb-2 leading-tight group-hover:text-primary-600 transition-colors" title={filename}>{filename}</h3>
+                                    <h3 className="font-bold text-slate-800 dark:text-white leading-tight group-hover:text-primary-600 transition-colors" title={name}>{name}</h3>
+                                    {name !== filename && <p className="mt-0.5 truncate text-xs text-text-muted" title={filename}>{filename}</p>}
+                                    <div className="mb-2 mt-1 flex flex-wrap gap-1.5 text-xs font-semibold">
+                                        {(cv.waiting_days ?? 0) >= WAITING_WARNING_DAYS && <span className="rounded border border-warning-500 px-1.5 py-0.5 text-warning-700 dark:text-warning-500">{t('contact.waiting.badge', { days: cv.waiting_days })}</span>}
+                                        {offer && <span className={`rounded border border-border px-1.5 py-0.5 ${offer.response === 'accepted' ? 'text-success-600' : offer.response === 'declined' ? 'text-error-600' : 'text-text-muted'}`}>{t(`contact.offer.badge_${offer.response || 'waiting'}`)}</span>}
+                                    </div>
 
                                     <div className="space-y-1.5">
                                         {cInfo.email && <a href={`mailto:${cInfo.email}`} className="text-xs text-slate-500 hover:text-primary-600 flex items-center gap-1.5 truncate"><Mail className="w-3.5 h-3.5 shrink-0" /><span className="truncate">{cInfo.email}</span></a>}
@@ -135,6 +152,7 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                             <p className="text-[10px] text-rose-600 dark:text-rose-400 leading-relaxed">
                                                 <strong className="block font-bold">{t('hr.candidate_list.risk_warning', { points: breakdown.penalty_score || 0 })}</strong>
                                                 {getPenaltyReasons(cInfo, breakdown, cv.ai_score)}
+                                                {snapshot.warning_reply?.text && <span className="mt-1 block text-text">{t('contact.warning.candidate_says', { text: snapshot.warning_reply.text })}</span>}
                                             </p>
                                         </div>
                                     )}
@@ -163,6 +181,27 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                 <div className="flex flex-wrap items-center justify-end gap-1 mt-0 xl:mt-auto">
                                     <button onClick={() => onToggleView(cv)} className={`p-2 rounded-lg transition-colors ${isViewed ? 'text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800' : 'text-primary-500 hover:text-primary-700 hover:bg-primary-50 dark:hover:bg-primary-900/30'}`} title={isViewed ? t('hr.candidate_list.mark_unread') : t('hr.candidate_list.mark_read')}>
                                         {isViewed ? <MailOpen className="w-4 h-4" /> : <Mail className="w-4 h-4" />}
+                                    </button>
+
+                                    {(cv.applicant_user_id) && (
+                                        <button onClick={() => onOpenMessages(cv)} className={iconButton} title={t('contact.messages.title')} aria-label={t('contact.messages.title')}>
+                                            <MessageSquare className="w-4 h-4" />
+                                            {cv.unread_messages > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-error-600 px-1 text-[10px] font-semibold text-white">{cv.unread_messages}</span>}
+                                        </button>
+                                    )}
+
+                                    {cv.status === ApplicationStatus.OFFERED && (
+                                        <button onClick={() => onEditOffer(cv)} className={iconButton} title={t('contact.offer.edit_title')} aria-label={t('contact.offer.edit_title')}>
+                                            <HandCoins className="w-4 h-4" />
+                                        </button>
+                                    )}
+
+                                    <button onClick={() => onOpenHistory(cv)} className={iconButton} title={t('contact.history.title')} aria-label={t('contact.history.title')}>
+                                        <History className="w-4 h-4" />
+                                    </button>
+
+                                    <button onClick={() => onDownloadCV(cv)} className={iconButton} title={t('contact.download.one_cv')} aria-label={t('contact.download.one_cv')}>
+                                        <Download className="w-4 h-4" />
                                     </button>
 
                                     <button onClick={() => onViewCV(cv)} className="p-2 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/30 rounded-lg transition-colors" title={t('hr.candidate_list.open_cv')}>

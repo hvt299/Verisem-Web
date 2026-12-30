@@ -2,14 +2,18 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { FileText, Building2, Calendar, Eye, ExternalLink, Briefcase, ChevronRight, Search, ChevronLeft, Undo2, CalendarClock } from 'lucide-react';
+import { FileText, Building2, Calendar, Eye, ExternalLink, Briefcase, ChevronRight, Search, ChevronLeft, Undo2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import apiClient from '@/lib/api-client';
 import StatusBadge from '@/components/ui/StatusBadge';
 import DocumentViewer from '@/components/shared/DocumentViewer';
+import OnQueryParam from '@/components/shared/OnQueryParam';
+import ApplicationUpdates from '@/components/applications/ApplicationUpdates';
+import MessageThread from '@/components/contact/MessageThread';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
+import { useUIStore } from '@/store/useUIStore';
 
 export default function MyApplicationsPage() {
     const { t, language } = useTranslation();
@@ -23,8 +27,15 @@ export default function MyApplicationsPage() {
     const [searchTerm, setSearchTerm] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
     const pageSize = 9;
+    const [threadId, setThreadId] = useState<string | null>(null);
+    const { openApplyModal, isApplyModalOpen } = useUIStore();
 
+    const patchApp = (id: string, patch: Record<string, unknown>) =>
+        setApplications(prev => prev.map(a => a.id === id ? { ...a, ...patch } : a));
+
+    // Reloads when the apply form closes: applying again changes the card.
     useEffect(() => {
+        if (isApplyModalOpen) return;
         const fetchApplications = async () => {
             try {
                 const res = await apiClient.get('/apply/my-applications');
@@ -37,7 +48,7 @@ export default function MyApplicationsPage() {
             }
         };
         fetchApplications();
-    }, []);
+    }, [isApplyModalOpen]);
 
     useEffect(() => {
         setCurrentPage(1);
@@ -52,7 +63,8 @@ export default function MyApplicationsPage() {
         try {
             await apiClient.post(`/apply/applications/${app.id}/withdraw`);
             setApplications(prev => prev.map(a => a.id === app.id ? {
-                ...a, status: 'withdrawn',
+                ...a, status: 'withdrawn', waiting_days: null, can_nudge: false,
+                can_reapply: a.job_status === 'open' && !a.reapplied_count,
                 interviews: (a.interviews || []).map((r: any) => r.status === 'scheduled' ? { ...r, status: 'cancelled' } : r),
             } : a));
             toast.success(t('applicant.my_applications.withdraw_done'));
@@ -137,12 +149,15 @@ export default function MyApplicationsPage() {
                                     </div>
 
                                     {/* Status Badge */}
-                                    <div className="mb-4">
+                                    <div className="mb-4 flex flex-wrap items-center gap-2">
                                         <StatusBadge status={app.status || 'new'} />
+                                        {app.job_status && app.job_status !== 'open' && (
+                                            <span className="text-xs font-semibold text-text-muted">{t(app.job_status === 'deleted' ? 'contact.app.job_removed' : 'contact.app.job_closed')}</span>
+                                        )}
                                     </div>
 
                                     {/* Thông tin chi tiết */}
-                                    <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 flex-1 border border-slate-100 dark:border-slate-800 space-y-3">
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 space-y-3">
                                         <div className="flex items-center gap-2.5 text-sm">
                                             <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
                                             <span className="font-semibold text-slate-700 dark:text-slate-200">
@@ -166,27 +181,13 @@ export default function MyApplicationsPage() {
                                                 </span>
                                             </div>
                                         )}
-                                        {(app.interviews || []).filter((r: any) => r.status === 'scheduled').map((r: any) => (
-                                            <div key={r.id} className="pt-3 border-t border-slate-200 dark:border-slate-700 text-sm space-y-1">
-                                                <p className="flex items-center gap-2.5 font-bold text-purple-700 dark:text-purple-300">
-                                                    <CalendarClock className="w-4 h-4 shrink-0" />
-                                                    {t('applicant.my_applications.interview_at', {
-                                                        round: r.round_name,
-                                                        time: new Date(r.scheduled_time).toLocaleString(language === 'EN' ? 'en-US' : 'vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-                                                    })}
-                                                </p>
-                                                {r.location && <p className="pl-6.5 text-xs text-slate-500 dark:text-slate-400">{r.location}</p>}
-                                                {r.meeting_url && /^https?:\/\//i.test(r.meeting_url) && (
-                                                    <a href={r.meeting_url} target="_blank" rel="noopener noreferrer" className="pl-6.5 text-xs font-bold text-primary-600 hover:underline block truncate">
-                                                        {t('applicant.my_applications.interview_join')}
-                                                    </a>
-                                                )}
-                                            </div>
-                                        ))}
                                     </div>
 
+                                    <ApplicationUpdates app={app} onChange={patch => patchApp(app.id, patch)} onOpenMessages={() => setThreadId(app.id)}
+                                        onReapply={() => openApplyModal(app.job_id, app.job_title)} />
+
                                     {/* Footer Hành động */}
-                                    <div className="mt-5 flex justify-between items-center px-1">
+                                    <div className="mt-auto pt-5 flex justify-between items-center px-1">
                                         <button
                                             onClick={() => setPreviewDocument({ url: cvSnapshot.file_url || '', filename: cvSnapshot.display_name || 'CV' })}
                                             className="flex items-center gap-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
@@ -257,6 +258,12 @@ export default function MyApplicationsPage() {
                         {t('applicant.my_applications.find_jobs')} <ChevronRight className="w-4 h-4" />
                     </Link>
                 </div>
+            )}
+
+            <OnQueryParam name="messages" onValue={setThreadId} />
+            {threadId && applications.some(a => a.id === threadId) && (
+                <MessageThread side="applicant" applicationId={threadId} name={applications.find(a => a.id === threadId)?.company_name || ''}
+                    onClose={() => setThreadId(null)} onRead={count => patchApp(threadId, { unread_messages: 0, message_count: count })} />
             )}
 
             {/* Document Viewer */}

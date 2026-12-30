@@ -53,7 +53,7 @@
             },
             {
               "label": "Recruitment process:",
-              "text": "applications, statuses, interview schedules, recruiter notes, company reviews and violation reports."
+              "text": "applications, statuses, interview schedules, recruiter notes and scorecards, job offers, messages between you and the employer, answers to invitations, company reviews and violation reports."
             },
             {
               "label": "Employers:",
@@ -180,11 +180,11 @@
           "items": [
             {
               "label": "When you apply:",
-              "text": "that employer receives your CV file, contact details, score and warnings, and may consider you for its other openings."
+              "text": "that employer receives your CV file, contact details, score, warnings and your explanation of a warning, and may consider you for its other openings."
             },
             {
               "label": "When you turn on search:",
-              "text": "recruiters see your name, headline, location, expected salary, years of experience, education, skills and score, but not your CV file, email or phone number until you apply."
+              "text": "recruiters see your name, headline, location, expected salary, years of experience, education, skills and score, but not your CV file, email or phone number until you apply or allow contact on the Job invitations page. You choose whether to share your main CV, and you can withdraw this on the same page."
             },
             {
               "label": "CVs uploaded by employers:",
@@ -215,7 +215,7 @@
             },
             {
               "label": "When a candidate account is deleted:",
-              "text": "CV files and extracted content are deleted, the name and contact details in applications are hidden, and open applications are withdrawn."
+              "text": "CV files and extracted content are deleted, the name and contact details in applications are hidden, messages are deleted, and open applications are withdrawn."
             },
             {
               "label": "Activity logs:",
@@ -269,11 +269,11 @@
           "items": [
             {
               "label": "Do it yourself:",
-              "text": "edit your profile, delete CVs, withdraw applications, and turn employer search on or off."
+              "text": "edit your profile, delete CVs, withdraw applications, turn employer search on or off, give or withdraw contact permission, explain a warning on your CV, change your password and delete your account."
             },
             {
               "label": "Send a request:",
-              "text": "account deletion, a copy of your data, withdrawal of consent or review of an AI result through the Support page. We may need to verify that you own the account."
+              "text": "a copy of your data, withdrawal of consent or review of an AI result through the Support page. We may need to verify that you own the account."
             }
           ]
         },
@@ -488,7 +488,7 @@
         },
         {
           "type": "text",
-          "text": "You can stop using the service and request account deletion at any time. Section 7 of the Privacy Policy explains what happens to your data. A company owner whose company still has members must transfer ownership first."
+          "text": "You can stop using the service and delete your account in your profile at any time. Section 7 of the Privacy Policy explains what happens to your data. A company owner whose company still has members must remove them from the company first."
         }
       ]
     },

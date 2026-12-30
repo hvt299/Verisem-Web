@@ -15,6 +15,7 @@ import { Company, Job } from '@/types';
 import { INDUSTRIES } from '@/constants/job.constants';
 import { COMPANY_SIZES } from '@/constants/company.constants';
 import { ROUTES } from '@/constants/routes';
+import ResponseSpeed from '@/components/companies/ResponseSpeed';
 import { applicationService } from '@/features/application/application.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
@@ -346,6 +347,8 @@ export default function PublicCompanyDetailPage() {
                                         </div>
                                     </div>
                                 )}
+
+                                <ResponseSpeed value={company.company_response} />
 
                                 {companyLocation && (
                                     <div className="flex items-start gap-3 pt-1">

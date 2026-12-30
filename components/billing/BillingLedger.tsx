@@ -7,6 +7,8 @@ import { currentLocale } from '@/lib/i18n-label';
 interface BillingLedgerProps {
     transactions: any[];
     isLoading: boolean;
+    /** Company ledger: who spent the credits. */
+    showUser?: boolean;
 }
 
 // Action codes with a label in locales/*/billing.json (billing.ledger.actions.<code>)
@@ -54,7 +56,8 @@ const formatAction = (actionType: string, t: Translate) => {
     return actionType;
 };
 
-export default function BillingLedger({ transactions, isLoading }: BillingLedgerProps) {
+export default function BillingLedger({ transactions, isLoading, showUser = false }: BillingLedgerProps) {
+    const columns = showUser ? 5 : 4;
     const { t, language } = useTranslation();
     const locale = language === 'EN' ? 'en-US' : 'vi-VN';
     return (
@@ -75,13 +78,14 @@ export default function BillingLedger({ transactions, isLoading }: BillingLedger
                         <tr>
                             <th className="p-4 pl-6">{t('billing.ledger.col_time')}</th>
                             <th className="p-4">{t('billing.ledger.col_action')}</th>
+                            {showUser && <th className="p-4">{t('contact.billing.user')}</th>}
                             <th className="p-4 text-center">{t('billing.ledger.col_change')}</th>
                             <th className="p-4 text-center pr-6">{t('billing.ledger.col_balance')}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {isLoading ? (
-                            <tr><td colSpan={4} className="p-8 text-center text-slate-500"><Loader2 className="w-6 h-6 animate-spin mx-auto" /></td></tr>
+                            <tr><td colSpan={columns} className="p-8 text-center text-slate-500"><Loader2 className="w-6 h-6 animate-spin mx-auto" /></td></tr>
                         ) : transactions.length > 0 ? (
                             transactions.map((tx: any) => {
                                 // credit_cost < 0 hoặc delta > 0 là cộng credit
@@ -109,6 +113,7 @@ export default function BillingLedger({ transactions, isLoading }: BillingLedger
                                                 <span>{formatAction(action, t)}</span>
                                             </div>
                                         </td>
+                                        {showUser && <td className="p-4 text-sm text-slate-600 dark:text-slate-300">{tx.actor_name || t('contact.billing.system')}</td>}
                                         <td className="p-4 text-center">
                                             <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-black ${
                                                 isAddition 
@@ -125,7 +130,7 @@ export default function BillingLedger({ transactions, isLoading }: BillingLedger
                                 );
                             })
                         ) : (
-                            <tr><td colSpan={4} className="p-8 text-center text-slate-500 font-medium">{t('billing.ledger.empty')}</td></tr>
+                            <tr><td colSpan={columns} className="p-8 text-center text-slate-500 font-medium">{t('billing.ledger.empty')}</td></tr>
                         )}
                     </tbody>
                 </table>

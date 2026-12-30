@@ -46,6 +46,8 @@ export interface CV {
     extracted_skills: SkillMatch[];
 
     is_primary: boolean;
+    /** The applicant's explanation of a warning on this CV; HR reads it. */
+    warning_reply?: { text: string; at: string } | null;
     parsing_status: ParsingStatus;
     parsing_error?: string;
 

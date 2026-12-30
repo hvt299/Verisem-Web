@@ -106,7 +106,7 @@ export default function CompanySettingsSection({ user }: { user: any }) {
             {activeTab === 'info' && (
                 <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-slate-700 space-y-8 animate-in fade-in">
 
-                    <CompanyStatusBanner status={company.status} />
+                    <CompanyStatusBanner status={company.status} reason={company.rejection_reason} />
 
                     <CompanyBrandAssets company={company} setCompany={setCompany} />
 

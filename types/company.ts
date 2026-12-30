@@ -1,5 +1,5 @@
 import { CompanyStatus } from "./common";
-import { LocationDetail } from "./job";
+import { CompanyResponse, LocationDetail } from "./job";
 
 export interface KYCDocument {
     document_type: string;
@@ -41,6 +41,7 @@ export interface Company {
     verified_at?: string;
     verified_by_admin_id?: string;
 
+    company_response?: CompanyResponse | null;
     view_count: number;
     avg_rating: number;
     review_count: number;

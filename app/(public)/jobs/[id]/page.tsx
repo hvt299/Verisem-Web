@@ -19,6 +19,7 @@ import { formatSalaryRange, getDeadlineCountdown } from '@/utils/format';
 import { INDUSTRIES } from '@/constants/job.constants';
 import { COMPANY_SIZES } from '@/constants/company.constants';
 import { ROUTES } from '@/constants/routes';
+import ResponseSpeed from '@/components/companies/ResponseSpeed';
 import { applicationService } from '@/features/application/application.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
@@ -143,6 +144,8 @@ export default function PublicJobDetailPage() {
     }
 
     const isExpired = Boolean(job.deadline && new Date(job.deadline).getTime() < Date.now());
+    const isClosed = job.status !== 'open';
+    const applyLabel = isClosed ? t('contact.public.closed') : isExpired ? (t('jobs.details.expired') || 'Đã hết hạn') : (t('jobs.details.apply_button') || 'Ứng tuyển ngay');
     const viewCount = Number(job.view_count || 0);
     const companySize = COMPANY_SIZES.find((size) => size.value === company?.size)?.label || (t('companies.card.updating') || 'Đang cập nhật');
     const industryLabel = INDUSTRIES.find((item) => item.value === job.industry)?.label || job.industry || (t('companies.card.updating') || 'Đang cập nhật');
@@ -217,9 +220,9 @@ export default function PublicJobDetailPage() {
                             </div>
 
                             <div className="hidden lg:flex flex-col gap-3 shrink-0 w-52">
-                                <button onClick={handleApplyClick} disabled={isExpired} className="w-full py-4 bg-blue-500 hover:bg-blue-600 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white font-black rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 transition-all hover:-translate-y-0.5">
+                                <button onClick={handleApplyClick} disabled={isExpired || isClosed} className="w-full py-4 bg-blue-500 hover:bg-blue-600 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white font-black rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 transition-all hover:-translate-y-0.5">
                                     <UploadCloud className="w-5 h-5" />
-                                    {isExpired ? (t('jobs.details.expired') || 'Đã hết hạn') : (t('jobs.details.apply_button') || 'Ứng tuyển ngay')}
+                                    {applyLabel}
                                 </button>
 
                                 <div className="flex gap-2">
@@ -244,7 +247,8 @@ export default function PublicJobDetailPage() {
                                 {t('jobs.details.opportunity_tag') || 'Cơ hội việc làm dành cho ứng viên phù hợp'}
                             </span>
 
-                            {!isExpired && job.deadline && (
+                            {isClosed && <span className="text-text">{t('contact.public.job_closed')}</span>}
+                            {!isExpired && !isClosed && job.deadline && (
                                 <span className="inline-flex items-center gap-2 text-rose-500">
                                     <Timer className="w-4 h-4" />
                                     {getDeadlineCountdown(job.deadline)}
@@ -428,6 +432,8 @@ export default function PublicJobDetailPage() {
                                         </div>
                                     </div>
 
+                                    <ResponseSpeed value={job.company_response} />
+
                                     <div className="flex items-center justify-between gap-3 pt-2">
                                         {company?.website && (
                                             <a href={company.website} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-primary-600 transition-colors">
@@ -528,9 +534,9 @@ export default function PublicJobDetailPage() {
                     <Share2 className="w-5 h-5" />
                 </button>
 
-                <button onClick={handleApplyClick} disabled={isExpired} className="flex-1 h-12 bg-blue-500 hover:bg-blue-600 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-black rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 transition-all">
+                <button onClick={handleApplyClick} disabled={isExpired || isClosed} className="flex-1 h-12 bg-blue-500 hover:bg-blue-600 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-black rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 transition-all">
                     <Send className="w-5 h-5" />
-                    {isExpired ? (t('jobs.details.expired') || 'Đã hết hạn') : (t('jobs.details.apply_button') || 'Ứng tuyển ngay')}
+                    {applyLabel}
                 </button>
             </div>
 

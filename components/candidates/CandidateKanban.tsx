@@ -54,7 +54,7 @@ function CandidateCardContent({ cv, score, isHigh, isMed, hasPenalty, breakdown,
 }) {
     const filename = cv.filename || 'CV Không tên';
     const cInfo = cv.candidate_info || {};
-    const cleanName = cInfo.full_name || filename.split('-TopCV')[0].replace(/-/g, ' ');
+    const cleanName = cv.candidate_name || cInfo.full_name || filename.split('-TopCV')[0].replace(/-/g, ' ');
     const email = cInfo.email;
     const phone = cInfo.phone;
     const skills = cv.ai_score?.matched_skills || [];

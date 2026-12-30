@@ -27,6 +27,7 @@ export const ROUTES = {
     APPLICANT_SAVED_COMPANIES: '/applicant/saved-companies',
     APPLICANT_SETTINGS: '/applicant/settings',
     APPLICANT_BILLING: '/applicant/billing',
+    APPLICANT_INVITATIONS: '/applicant/invitations',
     APPLICANT_NOTIFICATIONS: '/applicant/notifications',
 
     // HR
@@ -35,6 +36,7 @@ export const ROUTES = {
     HR_JOB_CREATE: '/hr/jobs/create',
     HR_JOB_EDIT: (id: string) => `/hr/jobs/edit/${id}`,
     HR_JOB_DETAIL: (id: string) => `/hr/jobs/${id}`,
+    HR_INTERVIEWS: '/hr/interviews',
     HR_CANDIDATES: '/hr/candidates',
     HR_SAVED_PROFILES: '/hr/saved-profiles',
     HR_TALENT_DISCOVERY: '/hr/talent-discovery',
@@ -55,6 +57,7 @@ export const ROUTES = {
     ADMIN_REPORTS: '/admin/reports',
     ADMIN_SETTINGS: '/admin/settings',
     ADMIN_SYSTEM_SETTINGS: '/admin/system-settings',
+    ADMIN_ORDERS: '/admin/orders',
     ADMIN_SUBSCRIPTIONS: '/admin/subscriptions',
     ADMIN_SKILLS: '/admin/skills',
     ADMIN_UNITS: '/admin/units',

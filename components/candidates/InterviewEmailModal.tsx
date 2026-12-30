@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { companyService } from '@/features/company/company.service';
 import { InterviewScheduleInput, localInputToIso } from '@/features/interview/interview.service';
 import { useAuthStore } from '@/store/useAuthStore';
+import ScheduleConflicts from '@/components/candidates/ScheduleConflicts';
 
 interface InterviewEmailModalProps {
     isOpen: boolean;
@@ -15,6 +16,8 @@ interface InterviewEmailModalProps {
     /** Thêm vòng cho đơn đã ở "Phỏng vấn": lịch là bắt buộc. */
     mode?: 'status' | 'add_round';
     defaultRoundName?: string;
+    /** Cảnh báo khi ứng viên hoặc người phỏng vấn trùng lịch */
+    applicationId?: string;
 }
 
 interface Member { id: string; full_name?: string; email?: string; is_verified?: boolean }
@@ -23,7 +26,7 @@ interface Member { id: string; full_name?: string; email?: string; is_verified?:
  * Lên lịch một vòng phỏng vấn (P3 nhóm 3). Mỗi vòng là một bản ghi lịch phỏng vấn riêng
  * (thời gian thật, thời lượng, hội đồng), thay cho ô thời gian gõ tự do trước đây.
  */
-export default function InterviewEmailModal({ isOpen, onClose, onConfirm, candidateName, mode = 'status', defaultRoundName }: InterviewEmailModalProps) {
+export default function InterviewEmailModal({ isOpen, onClose, onConfirm, candidateName, mode = 'status', defaultRoundName, applicationId }: InterviewEmailModalProps) {
     const { user } = useAuthStore();
     const [withSchedule, setWithSchedule] = useState(true);
     const [sendEmail, setSendEmail] = useState(true);
@@ -158,6 +161,8 @@ export default function InterviewEmailModal({ isOpen, onClose, onConfirm, candid
                                     ))}
                                 </div>
                             </div>
+
+                            <ScheduleConflicts start={formData.scheduled_time} duration={Number(formData.duration_minutes) || 60} interviewers={formData.interviewers} applicationId={applicationId} />
 
                             <div>
                                 <label className={labelCls}><MessageSquare className="w-4 h-4 text-purple-500" /> Lời nhắn cho ứng viên</label>

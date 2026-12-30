@@ -1,10 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { CalendarClock, CalendarX, CheckCircle2, Loader2, MapPin, Link as LinkIcon, Plus, UserX, Users, X, Clock } from 'lucide-react';
+import { CalendarClock, CalendarX, CheckCircle2, Loader2, MapPin, Link as LinkIcon, Plus, UserX, Users, X, Clock, ClipboardList } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ApplicationStatus } from '@/types';
 import InterviewEmailModal from '@/components/candidates/InterviewEmailModal';
+import ScheduleConflicts from '@/components/candidates/ScheduleConflicts';
+import ScorecardModal from '@/components/candidates/ScorecardModal';
+import { CandidateAnswer } from '@/components/candidates/CandidateAnswer';
+import { useTranslation } from '@/store/useLanguageStore';
 import {
     InterviewRound, ROUND_STATUS_LABELS, formatRoundTime, interviewService, isoToLocalInput, localInputToIso,
 } from '@/features/interview/interview.service';
@@ -27,6 +31,8 @@ export default function InterviewRoundsModal({ application, onClose }: {
     application: { id: string; status?: string; name: string };
     onClose: () => void;
 }) {
+    const { t } = useTranslation();
+    const [scoring, setScoring] = useState<InterviewRound | null>(null);
     const [rounds, setRounds] = useState<InterviewRound[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [busyId, setBusyId] = useState<string | null>(null);
@@ -60,7 +66,7 @@ export default function InterviewRoundsModal({ application, onClose }: {
     };
 
     const cancel = (round: InterviewRound) => {
-        const reason = window.prompt('Lý do hủy vòng phỏng vấn (không bắt buộc):');
+        const reason = window.prompt('Lý do hủy vòng phỏng vấn (ứng viên sẽ thấy, có thể để trống):');
         if (reason === null) return;
         const sendEmail = window.confirm('Gửi email báo hủy cho ứng viên?');
         act(round, { status: 'cancelled', cancel_reason: reason || undefined, send_email: sendEmail }, 'Đã hủy vòng phỏng vấn');
@@ -108,12 +114,23 @@ export default function InterviewRoundsModal({ application, onClose }: {
                                             {r.location && <p className="text-xs text-slate-500 flex items-center gap-1.5 mt-1"><MapPin className="w-3.5 h-3.5" /> {r.location}</p>}
                                             {r.meeting_url && <p className="text-xs text-slate-500 flex items-center gap-1.5 mt-1 truncate"><LinkIcon className="w-3.5 h-3.5 shrink-0" /> <span className="truncate">{r.meeting_url}</span></p>}
                                             {!!r.interviewer_names?.length && <p className="text-xs text-slate-500 flex items-center gap-1.5 mt-1"><Users className="w-3.5 h-3.5" /> {r.interviewer_names.join(', ')}</p>}
-                                            {r.status === 'cancelled' && r.cancel_reason && <p className="text-xs text-slate-400 mt-1">Lý do hủy: {r.cancel_reason}</p>}
+                                            {r.status === 'cancelled' && r.cancel_reason && <p className="text-xs text-slate-400 mt-1">Lý do hủy: {t(`contact.interview.cancel_codes.${r.cancel_reason}`, undefined, r.cancel_reason)}</p>}
+                                            {open && <CandidateAnswer response={r.candidate_response} />}
                                         </div>
                                         <span className={`shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg ${STATUS_STYLE[r.status]}`}>
                                             {open && isPast ? 'Chờ cập nhật kết quả' : ROUND_STATUS_LABELS[r.status]}
                                         </span>
                                     </div>
+
+                                    {(r.status === 'completed' || (open && isPast)) && (
+                                        <button onClick={() => setScoring(r)} className="mt-3 px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg flex items-center gap-1 hover:border-primary-300">
+                                            <ClipboardList className="w-3.5 h-3.5" /> {t('contact.scorecard.open', { submitted: r.feedback_by?.length || 0, expected: r.interviewers.length })}
+                                        </button>
+                                    )}
+
+                                    {open && rescheduling?.id === r.id && (
+                                        <div className="mt-3"><ScheduleConflicts start={rescheduling.value} duration={r.duration_minutes} interviewers={r.interviewers} applicationId={r.application_id} excludeId={r.id} /></div>
+                                    )}
 
                                     {open && (
                                         rescheduling?.id === r.id ? (
@@ -160,6 +177,7 @@ export default function InterviewRoundsModal({ application, onClose }: {
                     mode="add_round"
                     defaultRoundName={`Vòng ${rounds.length + 1}`}
                     candidateName={application.name}
+                    applicationId={application.id}
                     onClose={() => setAdding(false)}
                     onConfirm={async ({ send_email, interview_schedule }) => {
                         if (!interview_schedule) return;
@@ -174,6 +192,8 @@ export default function InterviewRoundsModal({ application, onClose }: {
                     }}
                 />
             )}
+
+            {scoring && <ScorecardModal roundId={scoring.id} title={`${application.name} · ${scoring.round_name}`} onClose={() => setScoring(null)} onSaved={load} />}
         </>
     );
 }

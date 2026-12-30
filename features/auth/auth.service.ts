@@ -27,6 +27,16 @@ export const authService = {
         return response.data;
     },
 
+    changePassword: async (current_password: string, new_password: string) => {
+        const response = await apiClient.patch('/auth/change-password', { current_password, new_password });
+        return response.data;
+    },
+
+    deleteAccount: async () => {
+        const response = await apiClient.delete('/auth/me/anonymize');
+        return response.data;
+    },
+
     verifyAccount: async (token: string) => {
         const response = await apiClient.get(`/auth/verify?token=${token}`);
         return response.data;

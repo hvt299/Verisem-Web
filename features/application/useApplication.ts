@@ -3,6 +3,8 @@ import { applicationService } from './application.service';
 import { Job, CV, Application, Notification, NotificationReadStatus } from '@/types';
 import toast from 'react-hot-toast';
 import { useLanguageStore } from '@/store/useLanguageStore';
+import { contactService } from '@/features/contact/contact.service';
+import { apiError } from '@/utils/download';
 
 /**
  * Hook quản lý Trang Khám phá Việc làm (Apply Page)
@@ -195,7 +197,20 @@ export function useMyCvLibrary() {
         }
     };
 
-    return { cvs, isLoading, isUploading, uploadProgress, uploadFiles, deleteCV, addCVUrl };
+    const setPrimary = async (cvId: string) => {
+        try {
+            await contactService.setPrimaryCv(cvId);
+            setCvs(prev => prev.map(cv => ({ ...cv, is_primary: cv.id === cvId })));
+            toast.success(useLanguageStore.getState().t('contact.cv.primary_done'));
+        } catch (error) {
+            toast.error(apiError(error, useLanguageStore.getState().t('contact.cv.primary_error')));
+        }
+    };
+
+    const setWarningReply = (cvId: string, text: string) =>
+        setCvs(prev => prev.map(cv => cv.id === cvId ? { ...cv, warning_reply: { text, at: new Date().toISOString() } } : cv));
+
+    return { cvs, isLoading, isUploading, uploadProgress, uploadFiles, deleteCV, addCVUrl, setPrimary, setWarningReply };
 }
 
 /**

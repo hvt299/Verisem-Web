@@ -11,6 +11,7 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from '@/store/useLanguageStore';
+import { getCvWarning } from '@/utils/score';
 
 interface ApplyModalProps {
     jobId: string;
@@ -64,7 +65,9 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
             try {
                 const res = await apiClient.get('/apply/library');
                 const cvData = res.data?.data || res.data || [];
-                setCvList(Array.isArray(cvData) ? cvData : []);
+                const cvs = Array.isArray(cvData) ? cvData : [];
+                setCvList(cvs);
+                setSelectedCvId(prev => prev || cvs.find((cv: any) => cv.is_primary)?.id || '');
             } catch (error) {
             } finally {
                 setIsLoadingCvs(false);
@@ -80,6 +83,8 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
         fetchCVs();
         fetchCLs();
     }, []);
+
+    const selectedCvWarning = getCvWarning(cvList.find(cv => cv.id === selectedCvId)?.candidate_info);
 
     const handleSubmit = async () => {
         if (!selectedCvId) return toast.error(t('applicant.apply.select_cv_error'));
@@ -165,7 +170,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                                 >
                                     <option value="" disabled>{t('applicant.apply.select_cv')}</option>
                                     {cvList.map(cv => (
-                                        <option key={cv.id} value={cv.id}>{cv.display_name || cv.filename}</option>
+                                        <option key={cv.id} value={cv.id}>{cv.display_name || cv.filename}{cv.is_primary ? ` (${t('contact.cv.primary')})` : ''}</option>
                                     ))}
                                 </select>
                                 <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
@@ -180,6 +185,11 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                                     {t('applicant.apply.open_cv_library')}
                                 </a>
                             </div>
+                        )}
+                        {selectedCvWarning && (
+                            <p className="flex items-start gap-2 rounded-lg border border-warning-500 p-3 text-xs text-text">
+                                <AlertTriangle className="h-4 w-4 shrink-0 text-warning-600" /> {t('contact.cv.apply_warning', { reason: selectedCvWarning })}
+                            </p>
                         )}
                     </div>
 

@@ -96,6 +96,10 @@ export const formatDateTimeGMT7 = (
     }).format(value);
 };
 
+/** 'T2, 05/01/2027, 14:00' in the UI language. */
+export const formatDateTimeShort = (value: string | Date): string =>
+    new Date(value).toLocaleString(currentLocale(), { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
 export const formatOverviewDate = (date: Date): string =>
     date.toLocaleDateString(currentLocale(), {
         weekday: 'long',

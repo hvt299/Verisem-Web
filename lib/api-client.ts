@@ -22,6 +22,11 @@ apiClient.interceptors.response.use(
         // Bỏ qua nếu là request từ Server Side (Next.js)
         if (typeof window === 'undefined') return Promise.reject(error);
 
+        // A file download (responseType "blob") gets its JSON error as a blob: read it here once
+        if (error.response?.data instanceof Blob) {
+            try { error.response.data = JSON.parse(await error.response.data.text()); } catch { /* not JSON */ }
+        }
+
         const status = error.response?.status;
         const errorDetail = error.response?.data?.detail;
 

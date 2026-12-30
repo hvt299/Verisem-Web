@@ -20,6 +20,8 @@ export interface DiscoveredCandidate {
     already_applied: boolean;
     is_saved: boolean;
     invited: boolean;
+    /** The candidate's answer to the invitation to this job. */
+    invitation_response?: 'contact_allowed' | 'declined' | null;
 }
 
 export interface DiscoveryResult {
@@ -30,7 +32,7 @@ export interface DiscoveryResult {
     results: DiscoveredCandidate[] | null;
 }
 
-/** Ứng viên săn được (đã lưu). Email/SĐT chỉ có khi ứng viên đã nộp đơn vào công ty. */
+/** Ứng viên săn được (đã lưu). Email/SĐT chỉ có khi ứng viên đã nộp đơn vào công ty hoặc đồng ý cho liên hệ. */
 export interface HuntedCandidate {
     id: string;
     applicant_user_id: string;
@@ -44,7 +46,12 @@ export interface HuntedCandidate {
     email: string | null;
     phone: string | null;
     notes?: string | null;
-    invitations: { job_id: string; job_title?: string; invited_at: string }[];
+    /** The candidate agreed to be contacted: e-mail and phone are filled in. */
+    contact_allowed?: boolean;
+    shared_cv?: { name?: string; file_url?: string } | null;
+    /** Score and skills of the scan that found them. */
+    match?: { job_id: string; job_title?: string; total_score: number; matched_skills: string[]; missing_skills: string[] } | null;
+    invitations: { job_id: string; job_title?: string; invited_at: string; message?: string | null; response?: { status: 'contact_allowed' | 'declined'; at: string } | null }[];
     created_at?: string;
 }
 
@@ -124,8 +131,9 @@ export const candidateService = {
         return response.data;
     },
 
-    async saveHuntedCandidate(applicantUserId: string): Promise<void> {
-        await apiClient.post('/cv/talent-pool/bookmark', { applicant_user_id: applicantUserId });
+    /** jobId: keeps the score and skills found for that job with the saved candidate */
+    async saveHuntedCandidate(applicantUserId: string, jobId?: string): Promise<void> {
+        await apiClient.post('/cv/talent-pool/bookmark', { applicant_user_id: applicantUserId, job_id: jobId });
     },
 
     async removeHuntedCandidate(applicantUserId: string): Promise<void> {
@@ -133,8 +141,8 @@ export const candidateService = {
     },
 
     /** Mời ứng tuyển: thông báo + email kèm link tới job */
-    async inviteCandidate(applicantUserId: string, jobId: string): Promise<{ status: string, message: string }> {
-        const response = await apiClient.post('/cv/talent-pool/invite', { applicant_user_id: applicantUserId, job_id: jobId });
+    async inviteCandidate(applicantUserId: string, jobId: string, message?: string): Promise<{ status: string, message: string }> {
+        const response = await apiClient.post('/cv/talent-pool/invite', { applicant_user_id: applicantUserId, job_id: jobId, message });
         return response.data;
     }
 };

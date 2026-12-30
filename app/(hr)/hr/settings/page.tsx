@@ -6,6 +6,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { UserRole } from '@/types';
 
 // Import các sub-components đã được tách
+import AccountSecurity from '@/components/shared/AccountSecurity';
 import ProfileForm from '@/components/shared/ProfileForm';
 import CompanySettingsSection from '@/components/companies/settings/CompanySettingsSection';
 
@@ -49,7 +50,10 @@ export default function SettingsPage() {
             {/* CONTENT RENDER TÙY THEO TAB */}
             <div className="w-full">
                 {mainTab === 'personal' ? (
-                    <ProfileForm />
+                    <div className="space-y-8">
+                        <ProfileForm />
+                        <AccountSecurity />
+                    </div>
                 ) : isOwner ? (
                     <CompanySettingsSection user={user} />
                 ) : null}

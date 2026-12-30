@@ -14,11 +14,13 @@ import { UserRole } from '@/types';
 import AssignJobModal from '@/components/jobs/AssignJobModal';
 import { UserPlus } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
+import { useTranslation } from '@/store/useLanguageStore';
 import { jobService } from '@/features/job/job.service';
 import { useDepartments } from '@/features/company/useDepartments';
 import { getJobBadgeConfig, getJobState, JOB_BADGE_CONFIG } from '@/utils/tier-colors';
 
 function JobCardItem({ job, deleteJob, onChangeStatus, isSelected, onToggleSelect, user, onOpenAssign }: { job: any, deleteJob: (id: string) => void, onChangeStatus: (id: string, status: 'open' | 'closed') => void, isSelected: boolean, onToggleSelect: (id: string) => void, user: any, onOpenAssign: (id: string, currentIds: string[]) => void }) {
+    const { t } = useTranslation();
     const applicantCount = job.num_applications || 0;
 
     const state = getJobState(job);
@@ -100,6 +102,12 @@ function JobCardItem({ job, deleteJob, onChangeStatus, isSelected, onToggleSelec
                     <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {job.employment_type}</span>
                 </div>
             </Link>
+
+            {!!job.waiting_applications && (
+                <Link href={`${ROUTES.HR_JOB_DETAIL(job.id)}?waiting=1`} className="mb-4 inline-flex w-fit rounded border border-warning-500 px-2 py-1 text-xs font-semibold text-text hover:border-warning-600">
+                    {t('contact.waiting.job', { count: job.waiting_applications })}
+                </Link>
+            )}
 
             {/* Footer Stats */}
             <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between mt-auto">
