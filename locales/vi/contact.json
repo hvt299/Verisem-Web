@@ -53,7 +53,8 @@
     "no_job": "Chưa có tin nào đang mở",
     "message": "Lời nhắn của bạn (không bắt buộc)",
     "placeholder": "Vì sao công việc này hợp với ứng viên?",
-    "hint": "Ứng viên có thể nộp hồ sơ, đồng ý cho bạn xem e-mail và số điện thoại, hoặc từ chối. Bạn nhận thông báo khi họ trả lời."
+    "hint": "Ứng viên có thể nộp hồ sơ, đồng ý cho bạn xem e-mail và số điện thoại, hoặc từ chối. Bạn nhận thông báo khi họ trả lời.",
+    "choose_job": "Chọn tin tuyển dụng"
   },
   "result": {
     "rejected_title": "Từ chối ứng viên",
@@ -796,5 +797,14 @@
     "step_3": "Sau 30 ngày: tài khoản của mọi nhân sự bị khóa.",
     "step_4": "Sau 90 ngày: hồ sơ ứng viên được ẩn danh và CV công ty tải lên bị xóa. Hóa đơn vẫn được giữ.",
     "banner": "Công ty ngừng dùng Verisem từ ngày {date}. Hãy xuất dữ liệu cần giữ trước ngày này."
+  },
+  "job_card": {
+    "applicants": "Ứng viên",
+    "waiting": "Chờ trả lời",
+    "deadline": "Hạn nộp",
+    "no_deadline": "Không hạn",
+    "posting": "Chờ duyệt đăng",
+    "job_edit": "Chờ duyệt sửa",
+    "returned": "Cần sửa lại"
   }
 }

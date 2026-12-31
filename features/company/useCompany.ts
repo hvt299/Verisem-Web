@@ -8,14 +8,16 @@ import toast from 'react-hot-toast';
 export function useAdminCompanies() {
     const [companies, setCompanies] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [hasError, setHasError] = useState(false);
 
     const fetchCompanies = useCallback(async () => {
         setIsLoading(true);
+        setHasError(false);
         try {
             const data = await companyService.getAdminCompanies();
             setCompanies(data);
         } catch (error) {
-            toast.error('Không thể tải danh sách công ty');
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -52,7 +54,7 @@ export function useAdminCompanies() {
         }
     };
 
-    return { companies, isLoading, verifyCompany, updateCompany, refetch: fetchCompanies };
+    return { companies, isLoading, hasError, verifyCompany, updateCompany, refetch: fetchCompanies };
 }
 
 /**

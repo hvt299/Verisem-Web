@@ -6,9 +6,10 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { PublicJobsQuery, PublicJobsSort } from '@/features/job/job.service';
 import { usePublicJobsPage } from '@/features/job/usePublicJobsPage';
-import JobSearchBar from '@/components/jobs/JobSearchBar';
+import JobSearchBar, { useJobFilterChips } from '@/components/jobs/JobSearchBar';
+import ResultsBar from '@/components/filters/ResultsBar';
 import JobCard from '@/components/jobs/JobCard';
-import { Loader2, LayoutGrid, List, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import PublicHeader from '@/components/layout/PublicHeader';
 import PageHero from '@/components/layout/PageHero';
@@ -17,8 +18,15 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
 import JobShelf from '@/components/jobs/JobShelf';
 import { ROUTES } from '@/constants/routes';
-import { companyService } from '@/features/company/company.service';
+import { DEADLINE_SOON_DAYS } from '@/utils/format';
+import LoadError from '@/components/ui/LoadError';
+import { CardListSkeleton } from '@/components/ui/Skeletons';
 import PromoBanner from '@/components/ads/PromoBanner';
+
+const NO_FILTERS = {
+    provinceCodes: [] as string[], districtCodes: [] as string[], wardCodes: [] as string[], foreignLocation: '', workMode: '', jobLevel: '', employmentType: '',
+    salaryRange: '', experienceRange: '', isHot: false, jobType: 'all', skills: [] as string[], company: '', industry: '', education: '', deadlineSoon: false,
+};
 
 export default function PublicJobsPage() {
     const router = useRouter();
@@ -45,7 +53,7 @@ export default function PublicJobsPage() {
     };
 
     const handleClearFilters = () => {
-        clearFilters();
+        setFilters(NO_FILTERS); // the keyword has its own button
         if (typeof window !== 'undefined' && window.scrollY > 350) {
             scrollToResults();
         }
@@ -59,7 +67,7 @@ export default function PublicJobsPage() {
     const [isScrolled, setIsScrolled] = useState(false);
 
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
-    const [sortBy, setSortBy] = useState<PublicJobsSort>('newest');
+    const [sortBy, setSortBy] = useState<PublicJobsSort>('featured');
     const [hotSort, setHotSort] = useState<PublicJobsSort>('newest');
     const [latestSort, setLatestSort] = useState<PublicJobsSort>('newest');
 
@@ -85,10 +93,9 @@ export default function PublicJobsPage() {
         skills: [] as string[],
         company: searchParams.get('company') || '',
         industry: searchParams.get('industry') || '',
-        education: ''
+        education: '',
+        deadlineSoon: searchParams.get('deadline') === 'soon',
     });
-
-    const [filterOptions, setFilterOptions] = useState({ companies: [] as string[] });
 
     // Lắng nghe thay đổi của searchParams khi người dùng click từ Mega Menu hoặc liên kết ngoài
     useEffect(() => {
@@ -116,6 +123,7 @@ export default function PublicJobsPage() {
             isHot: jt === 'hot',
             salaryRange: sal,
             company: comp,
+            deadlineSoon: searchParams.get('deadline') === 'soon',
         }));
     }, [searchParams]);
 
@@ -123,19 +131,6 @@ export default function PublicJobsPage() {
         const handleScroll = () => setIsScrolled(window.scrollY > 50);
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    useEffect(() => {
-        const fetchInitialData = async () => {
-            try {
-                const companyList = await companyService.getAllPublicCompanies();
-                const companies = [...new Set(companyList.map(c => c.name).filter(Boolean))] as string[];
-                setFilterOptions({ companies });
-            } catch (error) {
-                console.error('Không thể tải bộ lọc việc làm:', error);
-            }
-        };
-        fetchInitialData();
     }, []);
 
     // P3-1d: filtering, sorting and paging run on the server. Values keep the URL format; header
@@ -155,6 +150,7 @@ export default function PublicJobsPage() {
         salary: filters.salaryRange || undefined,
         experience: filters.experienceRange || undefined,
         skills: filters.skills.join(',') || undefined,
+        deadline_within: filters.deadlineSoon ? DEADLINE_SOON_DAYS : undefined,
         sort: sortBy,
     }), [debouncedSearch, filters, sortBy]);
 
@@ -173,17 +169,13 @@ export default function PublicJobsPage() {
         { value: 'salary_high', label: t('landing.latest_jobs.sort_salary') },
     ];
 
-    const activeFiltersCount = Object.entries(filters).filter(([key, value]) => {
-        if (key === 'jobType') return value === 'hot' || value === 'normal';
-        if (key === 'isHot') return false;
-        if (Array.isArray(value)) return value.length > 0;
-        return value !== '' && value !== false;
-    }).length + (searchQuery ? 1 : 0);
+    const chips = useJobFilterChips(filters, handleFiltersChange);
+    const sortOptions = (['featured', 'newest', 'deadline_soon', 'salary_high', 'salary_low'] as const).map(value => ({ value, label: t(`jobs.sort.${value}`) }));
 
     const clearFilters = () => {
-        setFilters({ provinceCodes: [], districtCodes: [], wardCodes: [], foreignLocation: '', workMode: '', jobLevel: '', employmentType: '', salaryRange: '', experienceRange: '', isHot: false, jobType: 'all', skills: [], company: '', industry: '', education: '' });
+        setFilters(NO_FILTERS);
         setSearchQuery('');
-        setSortBy('newest');
+        setSortBy('featured');
     };
 
     return (
@@ -215,20 +207,20 @@ export default function PublicJobsPage() {
                     />
 
                     {/* ================= LAYOUT 25% - 75% ================= */}
-                    <div id="results-section" className="flex flex-col lg:flex-row gap-8 items-start scroll-mt-28">
+                    <div id="results-section" className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start scroll-mt-28">
 
                     {/* CỘT TRÁI (25%): Bộ lọc dính (Sticky Sidebar) */}
-                    <aside className="w-full lg:w-1/4 shrink-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto pr-1 pb-4 [scrollbar-width:thin] scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
+                    <aside className="w-full lg:w-72 shrink-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1 lg:pb-4 [scrollbar-width:thin] scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
                         <JobSearchBar
                             searchQuery={searchQuery}
                             onSearchChange={setSearchQuery}
                             filters={filters}
                             onFiltersChange={handleFiltersChange}
-                            filterOptions={filterOptions}
                             onClearFilters={handleClearFilters}
-                            activeFiltersCount={activeFiltersCount}
+                            activeFiltersCount={chips.length}
+                            total={results.total}
                         />
-                                            <div className="mt-6">
+                        <div className="mt-6 hidden lg:block">
                             <PromoBanner
                                 variant="sidebar"
                                 title={t('common.promo.hr_service_title', undefined, 'Dịch vụ Tuyển dụng Doanh nghiệp')}
@@ -241,45 +233,20 @@ export default function PublicJobsPage() {
                     </aside>
 
                     {/* CỘT PHẢI (75%): Kết quả lọc */}
-                    <div className="w-full lg:w-3/4 flex flex-col gap-6">
+                    <div className="w-full min-w-0 lg:flex-1 flex flex-col gap-6">
 
                         {/* Header điều hướng (ViewMode, Sort) */}
-                        <div className="flex flex-col sm:flex-row items-center justify-between text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm gap-4">
-                            <span className="font-semibold text-slate-800 dark:text-slate-200">
-                                {t('jobs.found_results', { count: results.total }, `Tìm thấy ${results.total} vị trí phù hợp`)}
-                            </span>
-
-                            <div className="flex items-center gap-4">
-                                {activeFiltersCount > 0 && (
-                                    <button onClick={clearFilters} className="text-rose-600 dark:text-rose-400 font-semibold hover:underline hidden md:block">
-                                        {t('jobs.filters.clear_count', { count: activeFiltersCount }, `Xóa (${activeFiltersCount}) bộ lọc`)}
-                                    </button>
-                                )}
-                                <div className="flex items-center gap-2 border-r border-slate-200 dark:border-slate-700 pr-4">
-                                    <label className="font-semibold hidden sm:block">{t('jobs.sort.label', undefined, 'Sắp xếp:')}</label>
-                                    <select value={sortBy} onChange={(e) => setSortBy(e.target.value as PublicJobsSort)} className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-white text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer">
-                                        <option value="newest">{t('jobs.sort.newest', undefined, 'Mới nhất')}</option>
-                                        <option value="oldest">{t('jobs.sort.oldest', undefined, 'Cũ nhất')}</option>
-                                        <option value="salary_high">{t('jobs.sort.salary_high', undefined, 'Lương cao nhất')}</option>
-                                        <option value="salary_low">{t('jobs.sort.salary_low', undefined, 'Lương thấp nhất')}</option>
-                                    </select>
-                                </div>
-                                <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-                                    <button onClick={() => setViewMode('grid')} className={`p-1.5 rounded-lg flex items-center justify-center transition-all ${viewMode === 'grid' ? 'bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-300' : 'text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`} title={t('jobs.grid_view', undefined, 'Lưới')}>
-                                        <LayoutGrid className="w-5 h-5" />
-                                    </button>
-                                    <button onClick={() => setViewMode('list')} className={`p-1.5 rounded-lg flex items-center justify-center transition-all ${viewMode === 'list' ? 'bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-300' : 'text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`} title={t('jobs.list_view', undefined, 'Danh sách')}>
-                                        <List className="w-5 h-5" />
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                        <ResultsBar
+                            summary={isLoading || results.hasError ? '' : t('jobs.result_count', { count: results.total })}
+                            chips={chips}
+                            sort={sortBy} sortOptions={sortOptions} onSort={setSortBy}
+                            view={viewMode} onView={setViewMode}
+                        />
 
                         {isLoading ? (
-                            <div className="flex flex-col items-center justify-center py-20 text-blue-500 dark:text-blue-400">
-                                <Loader2 className="w-10 h-10 animate-spin mb-4" />
-                                <p className="text-slate-500 dark:text-slate-400 font-medium">{t('jobs.loading_jobs', undefined, 'Đang tải việc làm...')}</p>
-                            </div>
+                            <CardListSkeleton label={t('jobs.loading_jobs')} grid={viewMode === 'grid'} columns="grid-cols-1 xl:grid-cols-2" />
+                        ) : results.hasError ? (
+                            <LoadError onRetry={results.retry} />
                         ) : results.jobs.length === 0 ? (
                             <EmptyState
                                 art="search"

@@ -194,7 +194,11 @@
       "button": "Nâng cấp để mở khóa"
     },
     "scroll_top": "Lên đầu trang",
-    "support": "Hỗ trợ"
+    "support": "Hỗ trợ",
+    "loading": "Đang tải dữ liệu",
+    "load_error": "Chưa tải được dữ liệu",
+    "load_error_hint": "Kết nối có thể bị gián đoạn. Dữ liệu của bạn vẫn còn nguyên.",
+    "retry": "Thử lại"
   },
   "sidebar": {
     "hr": {
@@ -248,7 +252,8 @@
       "applicant": "Không gian ứng viên",
       "owner": "Quản lý doanh nghiệp",
       "member": "Chuyên viên tuyển dụng"
-    }
+    },
+    "admin_tag": "Quản trị"
   },
   "notifications": {
     "all_read_done": "Đã đánh dấu tất cả thông báo là đã đọc",
@@ -478,5 +483,18 @@
     "toggle_password": "Hiện hoặc ẩn mật khẩu",
     "upload_files": "Chọn tệp từ máy",
     "select_candidate": "Chọn hồ sơ {name}"
+  },
+  "filters": {
+    "title": "Bộ lọc",
+    "clear": "Xóa",
+    "more": "Thêm bộ lọc",
+    "less": "Thu gọn",
+    "show": "Xem {count} kết quả",
+    "active": "Bộ lọc đang chọn",
+    "remove": "Bỏ lọc {name}",
+    "sort": "Sắp xếp",
+    "view": "Kiểu xem",
+    "view_grid": "Dạng lưới",
+    "view_list": "Dạng danh sách"
   }
 }

@@ -2,13 +2,10 @@
   "title": "Khám phá việc làm",
   "subtitle": "Tìm việc phù hợp với kỹ năng và mức lương bạn muốn.",
   "search_placeholder": "Chức danh, kỹ năng, công ty",
-  "found_results": "Tìm thấy {count} vị trí phù hợp",
   "no_results": "Không tìm thấy việc làm phù hợp với tiêu chí lọc.",
   "filters": {
     "hot_jobs": "Việc làm HOT",
-    "filter_button": "Bộ lọc chi tiết",
     "clear_all": "Xóa bộ lọc",
-    "clear_count": "Xóa ({count})",
     "job_type_all": "Tất cả việc",
     "job_type_hot": "Việc HOT",
     "job_type_normal": "Việc thường",
@@ -20,7 +17,11 @@
     "industry": "Ngành nghề",
     "skills": "Kỹ năng chuyên môn",
     "all": "Tất cả",
-    "company": "Doanh nghiệp"
+    "company": "Doanh nghiệp",
+    "job_type": "Loại tin",
+    "deadline": "Hạn nộp",
+    "deadline_soon": "Sắp hết hạn",
+    "deadline_soon_days": "Còn {days} ngày trở xuống"
   },
   "card": {
     "hot": "Nổi bật",
@@ -31,14 +32,15 @@
     "applied": "Đã ứng tuyển",
     "anonymous": "Nhà tuyển dụng ẩn danh",
     "nationwide": "Toàn quốc",
-    "negotiable": "Thỏa thuận"
+    "negotiable": "Thỏa thuận",
+    "deadline_on": "Hạn {date}"
   },
   "sort": {
-    "label": "Sắp xếp:",
     "newest": "Mới nhất",
-    "oldest": "Cũ nhất",
     "salary_high": "Lương cao nhất",
-    "salary_low": "Lương thấp nhất"
+    "salary_low": "Lương thấp nhất",
+    "featured": "Nổi bật trước",
+    "deadline_soon": "Sắp hết hạn"
   },
   "levels": {
     "label": "Cấp bậc",
@@ -119,8 +121,6 @@
   "hero_subtitle": "{count} tin tuyển dụng. Lọc theo nơi làm việc, mức lương và kinh nghiệm để thấy tin hợp với bạn.",
   "hero_subtitle_thousands": "Lọc theo nơi làm việc, mức lương và kinh nghiệm để thấy tin hợp với bạn.",
   "loading_jobs": "Đang tải việc làm...",
-  "grid_view": "Lưới",
-  "list_view": "Danh sách",
   "all_companies": "Tất cả doanh nghiệp",
   "save_job_success": "Đã lưu việc làm thành công.",
   "unsave_job_success": "Đã bỏ lưu việc làm.",
@@ -130,10 +130,10 @@
   "job_data_not_ready": "Dữ liệu công việc chưa sẵn sàng, vui lòng thử lại",
   "chips": {
     "salary_all": "Tất cả",
-    "salary_under_10m": "< 10 triệu",
+    "salary_under_10m": "Dưới 10 triệu",
     "salary_10_20m": "10 - 20 triệu",
     "salary_20_30m": "20 - 30 triệu",
-    "salary_over_30m": "> 30 triệu",
+    "salary_over_30m": "Trên 30 triệu",
     "salary_negotiable": "Thỏa thuận",
     "work_mode_all": "Tất cả",
     "work_mode_office": "Văn phòng",
@@ -141,14 +141,15 @@
     "work_mode_remote": "Từ xa",
     "level_all": "Tất cả",
     "exp_all": "Tất cả",
-    "exp_none": "Không Y/C",
+    "exp_none": "Không yêu cầu",
     "exp_1_2": "1 - 2 năm",
     "exp_3_5": "3 - 5 năm",
-    "exp_over_5": "> 5 năm"
+    "exp_over_5": "Trên 5 năm",
+    "exp_chip": "Kinh nghiệm: {range}"
   },
   "skills_input": {
     "label": "Kỹ năng chuyên môn",
-    "placeholder": "Gõ kỹ năng (React, Python, AWS...)",
+    "placeholder": "Ví dụ: React, Python",
     "not_found": "Không tìm thấy kỹ năng",
     "type_keyword": "Gõ từ khóa..."
   },
@@ -158,5 +159,6 @@
     "active": "Đang mở",
     "closed": "Đã đóng",
     "expired": "Hết hạn"
-  }
+  },
+  "result_count": "{count} việc làm"
 }

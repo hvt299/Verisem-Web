@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { MapPin, Briefcase, Heart, Building2, Timer } from 'lucide-react';
 import { Job } from '@/types';
-import { formatSalaryRange, getDeadlineCountdown } from '@/utils/format';
+import DeadlineText from '@/components/jobs/DeadlineText';
+import { formatSalaryRange } from '@/utils/format';
 import toast from 'react-hot-toast';
 import { useUIStore } from '@/store/useUIStore';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -137,7 +138,6 @@ export default function JobCard({ job, viewMode }: JobCardProps) {
         </button>
     );
     const salary = <span className="font-semibold text-success-700 dark:text-success-400">{formatSalaryRange(job.salary, language)}</span>;
-    const deadline = <span className="whitespace-nowrap text-xs text-text-muted">{job.deadline ? getDeadlineCountdown(job.deadline, language) : t('jobs.card.deadline_unlimited')}</span>;
 
     return (
         <article className={cn('rounded-2xl border border-border bg-surface p-4 sm:p-5', isClosedOrExpired ? 'opacity-75' : 'card-hover', isGrid && 'flex h-full flex-col')}>
@@ -188,7 +188,7 @@ export default function JobCard({ job, viewMode }: JobCardProps) {
                     {skills.length > 3 && <span className="text-xs text-text-muted">+{skills.length - 3}</span>}
                 </div>
                 <div className={cn('flex items-center gap-2.5', isGrid && 'w-full justify-between border-t border-border pt-3.5')}>
-                    {deadline}
+                    <DeadlineText deadline={job.deadline} ended={isClosedOrExpired} />
                     <span className="flex items-center gap-2">{applyButton}{saveButton}</span>
                 </div>
             </div>

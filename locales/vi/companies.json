@@ -1,21 +1,17 @@
 {
   "title": "Khám phá công ty đang tuyển",
   "subtitle": "Tìm hiểu văn hóa doanh nghiệp và cơ hội nghề nghiệp tại hàng trăm tổ chức uy tín tại Việt Nam.",
-  "search_placeholder": "Tìm kiếm công ty theo tên, mã số thuế...",
-  "found_results": "Tìm thấy {count} doanh nghiệp",
+  "search_placeholder": "Tên, mã số thuế, địa chỉ",
   "no_results": "Không tìm thấy công ty phù hợp với tiêu chí lọc.",
   "no_results_desc": "Thử thay đổi từ khóa tìm kiếm hoặc xóa các điều kiện lọc hiện tại.",
   "clear_filters": "Xóa toàn bộ bộ lọc",
   "sort": {
-    "label": "Sắp xếp:",
     "rating": "Đánh giá cao",
     "views": "Nhiều lượt xem",
     "newest": "Mới gia nhập"
   },
   "filter": {
-    "title": "Bộ lọc công ty",
     "industry": "Lĩnh vực hoạt động",
-    "all_industries": "Tất cả ngành nghề",
     "size": "Quy mô nhân sự",
     "location": "Trụ sở & Khu vực"
   },
@@ -62,18 +58,8 @@
   "save_company_error": "Có lỗi xảy ra khi lưu công ty.",
   "save_company_applicant_only": "Vui lòng đăng nhập với tư cách ứng viên để lưu công ty",
   "chips": {
-    "size_all": "Tất cả quy mô",
-    "size_1_50": "1 - 50",
-    "size_51_200": "51 - 200",
-    "size_201_1000": "201 - 1000",
-    "size_1000_plus": "1000+ nhân sự",
-    "ind_it": "CNTT / Phần mềm",
-    "ind_marketing": "Marketing / PR",
-    "ind_finance": "Tài chính / ngân hàng",
-    "ind_sales": "Kinh doanh"
+    "size_all": "Tất cả quy mô"
   },
-  "grid_view": "Lưới",
-  "list_view": "Danh sách",
   "details": {
     "follow_applicant_only": "Vui lòng đăng nhập với tư cách ứng viên để theo dõi công ty",
     "unfollow_success": "Đã bỏ theo dõi công ty.",
@@ -89,9 +75,6 @@
   "title_prefix": "Tìm hiểu",
   "title_highlight": "công ty",
   "anonymous": "Công ty ẩn danh",
-  "filters": {
-    "clear_count": "Xóa ({count}) bộ lọc"
-  },
   "reviews": {
     "title": "Đánh giá từ ứng viên",
     "subtitle": "Về trải nghiệm tuyển dụng, chỉ từ ứng viên đã phỏng vấn hoặc nhận kết quả tại công ty",
@@ -122,5 +105,6 @@
     "show_more": "Xem thêm đánh giá",
     "edited": "đã sửa",
     "report": "Báo cáo đánh giá"
-  }
+  },
+  "result_count": "{count} công ty"
 }

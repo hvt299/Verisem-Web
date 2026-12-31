@@ -128,6 +128,14 @@ export const getPasswordStrength = (pass: string) => {
     return { score, color: 'bg-success-500', label: tr('common.format.password_strong') };
 };
 
+/** A deadline this close is "closing soon": the filter of /jobs and the countdown on the cards. */
+export const DEADLINE_SOON_DAYS = 14;
+
+export const isDeadlineSoon = (deadline?: string | Date): boolean => {
+    const left = deadline ? new Date(deadline).getTime() - Date.now() : -1;
+    return left >= 0 && left <= DEADLINE_SOON_DAYS * 86_400_000;
+};
+
 export const getDeadlineCountdown = (deadline?: string | Date, lang: 'VI' | 'EN' = 'VI'): string => {
     if (!deadline) return lang === 'EN' ? 'No deadline' : 'Không thời hạn';
 
@@ -143,4 +151,10 @@ export const formatSubscriptionDate = (date?: string) => {
     if (!date) return tr('common.format.forever');
 
     return new Date(date).toLocaleDateString(currentLocale());
+};
+
+/** "31/01". Written by hand: the browser gives "31-01" for Vietnamese when there is no year. */
+export const formatDayMonth = (value: string | Date): string => {
+    const date = new Date(value);
+    return `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}`;
 };

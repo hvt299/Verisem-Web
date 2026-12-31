@@ -1,14 +1,11 @@
 {
   "title": "Explore Jobs",
   "subtitle": "Find work that fits your skills and the pay you want.",
-  "search_placeholder": "Search by job title, skill, or company...",
-  "found_results": "Found {count} matching positions",
+  "search_placeholder": "Job title, skill, company",
   "no_results": "No jobs found matching your filter criteria.",
   "filters": {
     "hot_jobs": "HOT Jobs",
-    "filter_button": "Detailed Filters",
     "clear_all": "Clear Filters",
-    "clear_count": "Clear ({count})",
     "job_type_all": "All Jobs",
     "job_type_hot": "HOT Jobs",
     "job_type_normal": "Standard Jobs",
@@ -20,7 +17,11 @@
     "industry": "Industry",
     "skills": "Key Skills",
     "all": "All",
-    "company": "Company"
+    "company": "Company",
+    "job_type": "Listing type",
+    "deadline": "Deadline",
+    "deadline_soon": "Closing soon",
+    "deadline_soon_days": "{days} days left or fewer"
   },
   "card": {
     "hot": "Featured",
@@ -31,14 +32,15 @@
     "applied": "Applied",
     "anonymous": "Confidential Employer",
     "nationwide": "Nationwide",
-    "negotiable": "Negotiable"
+    "negotiable": "Negotiable",
+    "deadline_on": "Until {date}"
   },
   "sort": {
-    "label": "Sort by:",
     "newest": "Newest",
-    "oldest": "Oldest",
     "salary_high": "Highest Salary",
-    "salary_low": "Lowest Salary"
+    "salary_low": "Lowest Salary",
+    "featured": "Featured first",
+    "deadline_soon": "Closing soon"
   },
   "levels": {
     "label": "Job Level",
@@ -119,8 +121,6 @@
   "hero_subtitle": "{count} vacancies. Filter by place, pay and experience to find the ones that fit you.",
   "hero_subtitle_thousands": "Filter by place, pay and experience to find the ones that fit you.",
   "loading_jobs": "Loading jobs...",
-  "grid_view": "Grid",
-  "list_view": "List",
   "all_companies": "All Companies",
   "save_job_success": "Job saved successfully.",
   "unsave_job_success": "Job unsaved successfully.",
@@ -144,11 +144,12 @@
     "exp_none": "No Exp",
     "exp_1_2": "1 - 2 yrs",
     "exp_3_5": "3 - 5 yrs",
-    "exp_over_5": "> 5 yrs"
+    "exp_over_5": "> 5 yrs",
+    "exp_chip": "Experience: {range}"
   },
   "skills_input": {
     "label": "Key Skills",
-    "placeholder": "Type skills (React, Python, AWS...)",
+    "placeholder": "e.g. React, Python",
     "not_found": "No skills found",
     "type_keyword": "Type keyword..."
   },
@@ -158,5 +159,6 @@
     "active": "Active",
     "closed": "Closed",
     "expired": "Expired"
-  }
+  },
+  "result_count": "{count} jobs"
 }

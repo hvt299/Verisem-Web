@@ -23,14 +23,16 @@ export function useTalentPool() {
     const [candidates, setCandidates] = useState<PoolCandidate[]>([]);
     const [jobs, setJobs] = useState<Job[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [hasError, setHasError] = useState(false);
     const [isUploading, setIsUploading] = useState(false);
     const [isMapping, setIsMapping] = useState(false);
     const [newVersions, setNewVersions] = useState<NewCvVersion[]>([]);
     const [uploadProgress, setUploadProgress] = useState({ current: 0, total: 0 });
 
-    /** silent: tải lại mà không thay cả trang bằng vòng xoay (sau khi xóa) */
+    /** silent: tải lại mà không thay cả trang bằng skeleton (sau khi xóa) */
     const fetchData = useCallback(async (silent: boolean = false) => {
         if (!silent) setIsLoading(true);
+        setHasError(false);
         try {
             const [cvData, jobData] = await Promise.all([
                 candidateService.getCandidatePool(),
@@ -39,7 +41,8 @@ export function useTalentPool() {
             setCandidates(cvData);
             setJobs(jobData.filter(j => j.status === JobStatus.OPEN));
         } catch (error) {
-            toast.error("Lỗi khi tải dữ liệu hệ thống");
+            if (silent) toast.error("Lỗi khi tải dữ liệu hệ thống");
+            else setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -208,6 +211,7 @@ export function useTalentPool() {
         savePoolLabels,
         jobs,
         isLoading,
+        hasError,
         isUploading,
         uploadProgress,
         isMapping,

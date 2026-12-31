@@ -17,7 +17,8 @@ export function usePublicJobsPage(query: Omit<PublicJobsQuery, 'page' | 'page_si
     const key = JSON.stringify(query);
     const [pageState, setPageState] = useState({ key, page: 1 });
     const page = pageState.key === key ? pageState.page : 1;
-    const requestKey = `${key}|${page}|${pageSize}`;
+    const [attempt, setAttempt] = useState(0);
+    const requestKey = `${key}|${page}|${pageSize}|${attempt}`;
 
     const [loaded, setLoaded] = useState<Loaded | null>(null);
 
@@ -41,6 +42,7 @@ export function usePublicJobsPage(query: Omit<PublicJobsQuery, 'page' | 'page_si
         page,
         setPage,
         isLoading: loaded?.requestKey !== requestKey,
+        retry: () => setAttempt(n => n + 1),
         hasError: loaded !== null && loaded.data === null,
     };
 }

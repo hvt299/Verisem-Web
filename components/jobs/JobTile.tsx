@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { Building2, MapPin } from 'lucide-react';
 import { Job } from '@/types';
-import { formatSalaryRange, getDeadlineCountdown } from '@/utils/format';
+import DeadlineText from '@/components/jobs/DeadlineText';
+import { formatSalaryRange } from '@/utils/format';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
 
@@ -35,7 +36,7 @@ export default function JobTile({ job }: { job: TileJob }) {
                     {place && <><MapPin className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{place}</span></>}
                 </span>
                 <span className="flex shrink-0 items-center gap-2">
-                    {job.deadline && getDeadlineCountdown(job.deadline, language)}
+                    {job.deadline && <DeadlineText deadline={job.deadline} ended={!!job.status && job.status !== 'open'} />}
                     {job.is_hot && <span className="rounded bg-badge-hot-bg px-1.5 py-0.5 text-[11px] font-semibold text-badge-hot-text">{t('jobs.card.hot')}</span>}
                 </span>
             </div>

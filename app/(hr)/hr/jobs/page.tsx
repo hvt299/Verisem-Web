@@ -4,8 +4,8 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
-    Plus, Search, Edit2, Trash2, Briefcase, Calendar,
-    MapPin, Filter, Clock, Users, ArrowUpRight, Flame,
+    Plus, Search, Edit2, Trash2, Briefcase,
+    MapPin, Filter, Clock, Flame,
     CheckSquare, X, ChevronLeft, ChevronRight, Check, Activity, Copy, Lock, LockOpen
 } from 'lucide-react';
 import { useJobList } from '@/features/job/useJob';
@@ -21,6 +21,9 @@ import { useTranslation } from '@/store/useLanguageStore';
 import { ActiveJobQuota, jobService } from '@/features/job/job.service';
 import { useDepartments } from '@/features/company/useDepartments';
 import { getJobBadgeConfig, getJobState, JOB_BADGE_CONFIG } from '@/utils/tier-colors';
+import { CardListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import DepartmentPicker from '@/components/pickers/DepartmentPicker';
 
 function JobCardItem({ job, deleteJob, onReopen, onRequestClose, isSelected, onToggleSelect, user, onOpenAssign }: { job: any, deleteJob: (id: string) => void, onReopen: (id: string) => void, onRequestClose: (job: any) => void, isSelected: boolean, onToggleSelect: (id: string) => void, user: any, onOpenAssign: (id: string, currentIds: string[]) => void }) {
     const { t } = useTranslation();
@@ -33,13 +36,21 @@ function JobCardItem({ job, deleteJob, onReopen, onRequestClose, isSelected, onT
 
     const isOwner = user?.role === UserRole.HR_OWNER;
     const canManage = isOwner || (job.assigned_hr_ids || []).includes(user?.id);
+    const waiting = job.waiting_applications || 0;
+
+    // One short label on the status line; the whole sentence is its tooltip and is on the job page.
+    const pending = job.posting_request || job.edit_request;
+    const kind = job.posting_request ? 'posting' : 'job_edit';
+    const request = !pending ? null : pending.status === 'returned'
+        ? { short: t('contact.job_card.returned'), full: t(`contact.${kind}.returned`, { reason: pending.reason || '' }) }
+        : { short: t(`contact.job_card.${kind}`), full: t(`contact.${kind}.${isOwner ? 'badge_owner' : 'badge'}`) };
 
     return (
         <div className={`bg-white dark:bg-slate-900 p-5 rounded-3xl border transition-all flex flex-col group relative overflow-hidden shadow-sm hover:shadow-md ${isSelected ? 'border-primary-500 ring-1 ring-primary-500' : 'border-slate-200 dark:border-slate-800 hover:border-primary-400 dark:hover:border-primary-600'}`}>
 
             {/* Status Header & Hot Badge & Checkbox */}
-            <div className="flex justify-between items-start mb-4">
-                <div className="flex items-center gap-3">
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
+                <div className="flex max-w-full min-w-0 items-center gap-3">
                     <button
                         onClick={() => onToggleSelect(job.id)}
                         className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors z-10 ${isSelected
@@ -48,9 +59,9 @@ function JobCardItem({ job, deleteJob, onReopen, onRequestClose, isSelected, onT
                             }`}>
                         {isSelected && <Check className="w-3.5 h-3.5" />}
                     </button>
-                    <div className="flex items-center gap-2">
+                    <div className="flex min-w-0 items-center gap-2 whitespace-nowrap">
                         <span
-                            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold ${statusBadge.bg} ${statusBadge.text} ${statusBadge.border}`}
+                            className={`flex shrink-0 items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold ${statusBadge.bg} ${statusBadge.text} ${statusBadge.border}`}
                         >
                             <span className={`w-1.5 h-1.5 rounded-full ${statusBadge.dot}`} />
                             {statusBadge.label}
@@ -58,16 +69,22 @@ function JobCardItem({ job, deleteJob, onReopen, onRequestClose, isSelected, onT
 
                         {job.is_hot && (
                             <span
-                                className={`flex items-center gap-1 ${hotBadge.bg} ${hotBadge.text} ${hotBadge.border} px-2.5 py-1 rounded-md text-[11px] font-bold ${hotBadge.glow}`}
+                                className={`flex shrink-0 items-center gap-1 ${hotBadge.bg} ${hotBadge.text} ${hotBadge.border} px-2.5 py-1 rounded-md text-[11px] font-bold ${hotBadge.glow}`}
                             >
                                 <Flame className="w-3 h-3" />
                                 {hotBadge.label}
                             </span>
                         )}
+
+                        {request && (
+                            <Link href={ROUTES.HR_JOB_DETAIL(job.id)} title={request.full} className="min-w-0 truncate rounded-md border border-warning-500 px-2 py-0.5 text-[11px] font-semibold text-text hover:border-warning-600">
+                                {request.short}
+                            </Link>
+                        )}
                     </div>
                 </div>
 
-                <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute right-4 top-4 z-10 flex gap-1 rounded-lg bg-surface opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:static pointer-coarse:opacity-100">
                     {canManage && (
                         <>
                             <Link href={ROUTES.HR_JOB_EDIT(job.id)} className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-500/10 rounded-lg transition-colors" title="Chỉnh sửa">
@@ -109,54 +126,31 @@ function JobCardItem({ job, deleteJob, onReopen, onRequestClose, isSelected, onT
                 </div>
             </Link>
 
-            {job.posting_request && (
-                <Link href={ROUTES.HR_JOB_DETAIL(job.id)} className="mb-4 inline-flex w-fit max-w-full rounded border border-warning-500 px-2 py-1 text-xs font-semibold text-text hover:border-warning-600">
-                    <span className="wrap-break-word min-w-0">{job.posting_request.status === 'returned' ? t('contact.posting.returned', { reason: job.posting_request.reason }) : t(isOwner ? 'contact.posting.badge_owner' : 'contact.posting.badge')}</span>
-                </Link>
-            )}
-
-            {job.edit_request && (
-                <Link href={ROUTES.HR_JOB_DETAIL(job.id)} className="mb-4 inline-flex w-fit max-w-full rounded border border-warning-500 px-2 py-1 text-xs font-semibold text-text hover:border-warning-600">
-                    <span className="wrap-break-word min-w-0">{job.edit_request.status === 'returned' ? t('contact.job_edit.returned', { reason: job.edit_request.reason || '' }) : t(isOwner ? 'contact.job_edit.badge_owner' : 'contact.job_edit.badge')}</span>
-                </Link>
-            )}
-
-            {!!job.waiting_applications && (
-                <Link href={`${ROUTES.HR_JOB_DETAIL(job.id)}?waiting=1`} className="mb-4 inline-flex w-fit rounded border border-warning-500 px-2 py-1 text-xs font-semibold text-text hover:border-warning-600">
-                    {t('contact.waiting.job', { count: job.waiting_applications })}
-                </Link>
-            )}
-
-            {/* Footer Stats */}
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between mt-auto">
-                <div className="flex items-center gap-4">
-                    <div className="flex flex-col">
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mb-0.5">Ứng viên</span>
-                        <span className="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-1">
-                            <Users className="w-3.5 h-3.5 text-primary-500 dark:text-primary-400" />
-                            {applicantCount}
-                        </span>
-                    </div>
-                    <div className="w-px h-6 bg-slate-200 dark:bg-slate-700" />
-                    <div className="flex flex-col">
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mb-0.5">Hạn nộp</span>
-                        <span className={`text-sm font-bold flex items-center gap-1 ${isExpired ? 'text-amber-700 dark:text-amber-400' : 'text-slate-800 dark:text-white'}`}>
-                            <Calendar className="w-3.5 h-3.5" />
-                            {job.deadline ? new Date(job.deadline).toLocaleDateString('vi-VN') : 'N/A'}
-                        </span>
-                    </div>
+            {/* Every card has the same three figures, so the cards of a row line up */}
+            <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-border pt-4 text-sm tabular-nums">
+                <div className="min-w-0">
+                    <dt className="truncate text-xs text-text-muted">{t('contact.job_card.applicants')}</dt>
+                    <dd className="mt-0.5 font-semibold text-text">{applicantCount}</dd>
                 </div>
-
-                <Link href={ROUTES.HR_JOB_DETAIL(job.id)} className="w-8 h-8 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-primary-50 group-hover:text-primary-600 dark:group-hover:bg-primary-900/30 transition-colors">
-                    <ArrowUpRight className="w-4 h-4" />
-                </Link>
-            </div>
+                <div className="min-w-0">
+                    <dt className="truncate text-xs text-text-muted" title={t('contact.waiting.job', { count: waiting })}>{t('contact.job_card.waiting')}</dt>
+                    <dd className="mt-0.5 font-semibold">
+                        {waiting > 0
+                            ? <Link href={`${ROUTES.HR_JOB_DETAIL(job.id)}?waiting=1`} title={t('contact.waiting.job', { count: waiting })} aria-label={t('contact.waiting.job', { count: waiting })} className="text-warning-700 underline decoration-warning-500 underline-offset-4 hover:decoration-2 dark:text-warning-400">{waiting}</Link>
+                            : <span className="font-normal text-text-subtle">0</span>}
+                    </dd>
+                </div>
+                <div className="min-w-0">
+                    <dt className="truncate text-xs text-text-muted">{t('contact.job_card.deadline')}</dt>
+                    <dd className={`mt-0.5 whitespace-nowrap font-semibold ${isExpired ? 'text-warning-700 dark:text-warning-400' : 'text-text'}`}>{job.deadline ? new Date(job.deadline).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : t('contact.job_card.no_deadline')}</dd>
+                </div>
+            </dl>
         </div>
     );
 }
 
 export default function JobsListPage() {
-    const { jobs, isLoading, deleteJob, deleteJobs, reopenJob, fetchJobs } = useJobList();
+    const { jobs, isLoading, hasError, deleteJob, deleteJobs, reopenJob, fetchJobs } = useJobList();
     const [closing, setClosing] = useState<{ id: string; title: string } | null>(null);
     const { user } = useAuthStore();
     const [assignModal, setAssignModal] = useState<{isOpen: boolean, jobId: string, currentIds: string[]}>({isOpen: false, jobId: '', currentIds: []});
@@ -329,17 +323,8 @@ export default function JobsListPage() {
                         </select>
                     </div>
                     {departments.length > 0 && (
-                        <div className="relative min-w-35 flex-1">
-                            <Users className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4" />
-                            <select
-                                className="w-full pl-9 pr-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm font-semibold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-primary-500 shadow-sm"
-                                value={filterDept}
-                                onChange={(e) => setFilterDept(e.target.value)}
-                            >
-                                <option value="">Tất cả Phòng ban</option>
-                                {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
-                                <option value="none">Chưa xếp phòng</option>
-                            </select>
+                        <div className="min-w-35 flex-1">
+                            <DepartmentPicker all="Tất cả phòng ban" departments={departments} value={filterDept} onChange={setFilterDept} className="h-full bg-surface shadow-sm" />
                         </div>
                     )}
                 </div>
@@ -372,7 +357,7 @@ export default function JobsListPage() {
                     <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
                         Đã tìm thấy{' '}
                         <span className="text-primary-600 dark:text-primary-400 font-semibold">
-                            {filteredJobs.length}
+                            {isLoading || hasError ? "-" : filteredJobs.length}
                         </span>{' '}
                         chiến dịch
                     </div>
@@ -381,10 +366,12 @@ export default function JobsListPage() {
 
             {/* KHỐI 3: DANH SÁCH JOB CARDS */}
             {isLoading ? (
-                <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div></div>
+                <CardListSkeleton grid items={6} />
+            ) : hasError ? (
+                <LoadError onRetry={fetchJobs} />
             ) : paginatedJobs.length > 0 ? (
                 <>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                         {paginatedJobs.map((job) => (
                             <JobCardItem
                                 key={job.id}

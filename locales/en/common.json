@@ -194,7 +194,11 @@
       "button": "Upgrade to unlock"
     },
     "scroll_top": "Back to top",
-    "support": "Support"
+    "support": "Support",
+    "loading": "Loading data",
+    "load_error": "The data could not be loaded",
+    "load_error_hint": "The connection may have been interrupted. Your data is safe.",
+    "retry": "Try again"
   },
   "sidebar": {
     "hr": {
@@ -248,7 +252,8 @@
       "applicant": "Applicant workspace",
       "owner": "Company management",
       "member": "Recruiter"
-    }
+    },
+    "admin_tag": "Admin"
   },
   "notifications": {
     "all_read_done": "All notifications marked as read",
@@ -478,5 +483,18 @@
     "toggle_password": "Show or hide password",
     "upload_files": "Choose files from your device",
     "select_candidate": "Select {name}"
+  },
+  "filters": {
+    "title": "Filters",
+    "clear": "Clear",
+    "more": "More filters",
+    "less": "Show less",
+    "show": "Show {count} results",
+    "active": "Active filters",
+    "remove": "Remove {name}",
+    "sort": "Sort by",
+    "view": "View",
+    "view_grid": "Grid view",
+    "view_list": "List view"
   }
 }

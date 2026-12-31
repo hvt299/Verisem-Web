@@ -41,6 +41,7 @@ export default function RecommendedJobs({ profile }: RecommendedJobsProps) {
     return (
         <Panel
             flush
+            className="h-full"
             title={t('applicant.overview.recommended.title')}
             hint={t('applicant.overview.recommended.subtitle')}
             action={<PanelLink href={ROUTES.PUBLIC_JOBS}>{t('applicant.overview.view_all')}</PanelLink>}

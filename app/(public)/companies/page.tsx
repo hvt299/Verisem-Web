@@ -2,19 +2,25 @@
 
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useState, useEffect, useMemo } from 'react';
-import { Loader2, LayoutGrid, List, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import toast from 'react-hot-toast';
 
 import PublicHeader from '@/components/layout/PublicHeader';
 import PageHero from '@/components/layout/PageHero';
 import PublicFooter from '@/components/layout/PublicFooter';
 import { useTranslation } from '@/store/useLanguageStore';
 import CompanyCard from '@/components/companies/CompanyCard';
-import CompanySearchBar from '@/components/companies/CompanySearchBar';
+import CompanySearchBar, { useCompanyFilterChips, type CompanyFilters } from '@/components/companies/CompanySearchBar';
+import ResultsBar from '@/components/filters/ResultsBar';
+import LoadError from '@/components/ui/LoadError';
+import { CardListSkeleton } from '@/components/ui/Skeletons';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Company } from '@/types';
 import { companyService } from '@/features/company/company.service';
+
+const NO_FILTERS: CompanyFilters = { industry: '', provinceCodes: [], districtCodes: [], wardCodes: [], foreignLocation: '', size: '' };
+const SORTS = ['rating', 'views', 'newest'] as const;
+const PAGE_SIZE = 12;
 
 export default function PublicCompaniesPage() {
     const { isAuthenticated, user } = useAuthStore();
@@ -23,10 +29,12 @@ export default function PublicCompaniesPage() {
 
     const [companies, setCompanies] = useState<Company[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [hasError, setHasError] = useState(false);
+    const [attempt, setAttempt] = useState(0);
     const [isScrolled, setIsScrolled] = useState(false);
 
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
-    const [sortBy, setSortBy] = useState('rating');
+    const [sortBy, setSortBy] = useState<(typeof SORTS)[number]>('rating');
     const [currentPage, setCurrentPage] = useState(1);
 
     const scrollToResults = () => {
@@ -40,7 +48,7 @@ export default function PublicCompaniesPage() {
         }
     };
 
-    const handleFiltersChange = (newFilters: any) => {
+    const handleFiltersChange = (newFilters: CompanyFilters) => {
         setFilters(newFilters);
         setCurrentPage(1);
         if (typeof window !== 'undefined' && window.scrollY > 350) {
@@ -49,7 +57,7 @@ export default function PublicCompaniesPage() {
     };
 
     const handleClearFilters = () => {
-        clearFilters();
+        setFilters(NO_FILTERS); // the keyword has its own button
         if (typeof window !== 'undefined' && window.scrollY > 350) {
             scrollToResults();
         }
@@ -61,7 +69,7 @@ export default function PublicCompaniesPage() {
     };
 
     const [searchQuery, setSearchQuery] = useState(searchParams.get('keyword') || '');
-    const [filters, setFilters] = useState({
+    const [filters, setFilters] = useState<CompanyFilters>({
         industry: searchParams.get('industry') || '',
         provinceCodes: searchParams.get('provinces')?.split(',').filter(Boolean) || [] as string[],
         districtCodes: searchParams.get('districts')?.split(',').filter(Boolean) || [] as string[],
@@ -107,12 +115,19 @@ export default function PublicCompaniesPage() {
                 setCompanies(data);
             } catch (error) {
                 console.error('Không thể tải danh sách công ty:', error);
+                setHasError(true);
             } finally {
                 setIsLoading(false);
             }
         };
         fetchInitialData();
-    }, []);
+    }, [attempt]);
+
+    const retry = () => {
+        setHasError(false);
+        setIsLoading(true);
+        setAttempt(n => n + 1);
+    };
 
     const filteredCompanies = useMemo(() => {
         let result = [...companies];
@@ -159,14 +174,15 @@ export default function PublicCompaniesPage() {
         return result;
     }, [companies, searchQuery, filters, sortBy]);
 
-    const activeFiltersCount = Object.values(filters).filter(value => Array.isArray(value) ? value.length > 0 : value !== '').length + (searchQuery ? 1 : 0);
+    const chips = useCompanyFilterChips(filters, handleFiltersChange);
+    const pageCount = Math.ceil(filteredCompanies.length / PAGE_SIZE);
 
     useEffect(() => {
         setCurrentPage(1);
     }, [filters, searchQuery, sortBy]);
 
     const clearFilters = () => {
-        setFilters({ industry: '', provinceCodes: [], districtCodes: [], wardCodes: [], foreignLocation: '', size: '' });
+        setFilters(NO_FILTERS);
         setSearchQuery('');
         setSortBy('rating');
     };
@@ -185,60 +201,36 @@ export default function PublicCompaniesPage() {
             />
 
             <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 relative z-10 flex flex-col gap-20">
-                <div id="companies-results-section" className="flex flex-col lg:flex-row gap-8 items-start scroll-mt-28">
+                <div id="companies-results-section" className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start scroll-mt-28">
 
                     {/* CỘT TRÁI (25%): Bộ lọc dính (Sticky Sidebar) */}
-                    <aside className="w-full lg:w-1/4 shrink-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto pr-1 pb-4 [scrollbar-width:thin] scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
+                    <aside className="w-full lg:w-72 shrink-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1 lg:pb-4 [scrollbar-width:thin] scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
                         <CompanySearchBar
                             searchQuery={searchQuery}
                             onSearchChange={setSearchQuery}
                             filters={filters}
                             onFiltersChange={handleFiltersChange}
                             onClearFilters={handleClearFilters}
-                            activeFiltersCount={activeFiltersCount}
+                            activeFiltersCount={chips.length}
+                            total={filteredCompanies.length}
                         />
                     </aside>
 
                     {/* CỘT PHẢI (75%): Kết quả lọc */}
-                    <div className="w-full lg:w-3/4 flex flex-col gap-6">
+                    <div className="w-full min-w-0 lg:flex-1 flex flex-col gap-6">
 
-                        {/* Khu vực Điều hướng Lọc Phụ & Chế độ xem */}
-                        <div className="flex flex-col sm:flex-row items-center justify-between text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm gap-4">
-                            <span className="font-semibold text-slate-800 dark:text-slate-200">
-                                {t('companies.found_results', { count: filteredCompanies.length }, `Tìm thấy ${filteredCompanies.length} doanh nghiệp`)}
-                            </span>
-
-                            <div className="flex items-center gap-4">
-                                {activeFiltersCount > 0 && (
-                                    <button onClick={clearFilters} className="text-rose-600 dark:text-rose-400 font-semibold hover:underline hidden md:block">
-                                        {t('companies.filters.clear_count', { count: activeFiltersCount }, `Xóa (${activeFiltersCount}) bộ lọc`)}
-                                    </button>
-                                )}
-                                <div className="flex items-center gap-2 border-r border-slate-200 dark:border-slate-700 pr-4">
-                                    <label className="font-semibold hidden sm:block">{t('companies.sort.label', undefined, 'Sắp xếp:')}</label>
-                                    <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-[#222c42] text-slate-800 dark:text-white text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer">
-                                        <option value="rating">{t('companies.sort.rating', undefined, 'Đánh giá cao')}</option>
-                                        <option value="views">{t('companies.sort.views', undefined, 'Nhiều lượt xem')}</option>
-                                        <option value="newest">{t('companies.sort.newest', undefined, 'Mới gia nhập')}</option>
-                                    </select>
-                                </div>
-                                <div className="flex bg-slate-100 dark:bg-[#222c42] p-1 rounded-xl">
-                                    <button onClick={() => setViewMode('grid')} className={`p-1.5 rounded-lg flex items-center justify-center transition-all ${viewMode === 'grid' ? 'bg-white dark:bg-slate-800 shadow-sm text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`} title={t('companies.grid_view', undefined, 'Lưới')}>
-                                        <LayoutGrid className="w-5 h-5" />
-                                    </button>
-                                    <button onClick={() => setViewMode('list')} className={`p-1.5 rounded-lg flex items-center justify-center transition-all ${viewMode === 'list' ? 'bg-white dark:bg-slate-800 shadow-sm text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`} title={t('companies.list_view', undefined, 'Danh sách')}>
-                                        <List className="w-5 h-5" />
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                        <ResultsBar
+                            summary={isLoading || hasError ? '' : t('companies.result_count', { count: filteredCompanies.length })}
+                            chips={chips}
+                            sort={sortBy} sortOptions={SORTS.map(value => ({ value, label: t(`companies.sort.${value}`) }))} onSort={setSortBy}
+                            view={viewMode} onView={setViewMode}
+                        />
 
                         {/* Danh sách Công ty */}
                         {isLoading ? (
-                            <div className="flex flex-col items-center justify-center py-20 text-blue-500 dark:text-blue-400">
-                                <Loader2 className="w-10 h-10 animate-spin mb-4" />
-                                <p className="text-slate-500 dark:text-slate-400 font-medium">{t('companies.loading_companies', undefined, 'Đang tải danh sách công ty...')}</p>
-                            </div>
+                            <CardListSkeleton label={t('companies.loading_companies')} grid={viewMode === 'grid'} />
+                        ) : hasError ? (
+                            <LoadError onRetry={retry} />
                         ) : filteredCompanies.length === 0 ? (
                             <EmptyState
                                 art="companies"
@@ -249,20 +241,20 @@ export default function PublicCompaniesPage() {
                         ) : (
                             <>
                                 <div className={`grid gap-5 ${viewMode === 'grid' ? 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3' : 'grid-cols-1'}`}>
-                                    {filteredCompanies.slice((currentPage - 1) * 12, currentPage * 12).map(company => (
+                                    {filteredCompanies.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map(company => (
                                         <CompanyCard key={company.id} company={company} viewMode={viewMode} />
                                     ))}
                                 </div>
 
-                                {Math.ceil(filteredCompanies.length / 12) > 1 && (
+                                {pageCount > 1 && (
                                     <div className="mt-8 flex items-center justify-center gap-4">
                                         <button aria-label={t('common.a11y.prev')} disabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)} className="w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                                             <ChevronLeft className="w-5 h-5" />
                                         </button>
                                         <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">
-                                            <span className="text-blue-600 dark:text-blue-400">{currentPage}</span> / {Math.ceil(filteredCompanies.length / 12)}
+                                            <span className="text-blue-600 dark:text-blue-400">{currentPage}</span> / {pageCount}
                                         </span>
-                                        <button aria-label={t('common.a11y.next')} disabled={currentPage === Math.ceil(filteredCompanies.length / 12)} onClick={() => handlePageChange(currentPage + 1)} className="w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                        <button aria-label={t('common.a11y.next')} disabled={currentPage === pageCount} onClick={() => handlePageChange(currentPage + 1)} className="w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                                             <ChevronRight className="w-5 h-5" />
                                         </button>
                                     </div>

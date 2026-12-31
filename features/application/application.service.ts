@@ -1,16 +1,18 @@
 import apiClient from '@/lib/api-client';
 import { fetchAll } from '@/lib/fetch-all';
-import { Job, CV, Application, Notification, AiMentorReview } from '@/types';
+import { CV, Application, Notification, AiMentorReview } from '@/types';
+
+export interface SelfScoreQuota { limit: number; used: number; remaining: number }
+export interface SelfScoreResult {
+    ai_score: any;
+    /** Findings of the file check: they are kept on the CV, not in the score (COR-13). */
+    fraud_analysis: any;
+    /** The CV or the job has no vector yet: the semantic score comes from keywords only. */
+    semantic_partial?: boolean;
+    quota?: SelfScoreQuota;
+}
 
 export const applicationService = {
-    /**
-     * Lấy danh sách các Job đang Open để ứng viên nộp hồ sơ
-     */
-    async getAvailableJobs(): Promise<Job[]> {
-        const response = await apiClient.get<Job[]>('/apply/jobs');
-        return response.data;
-    },
-
     async getSavedJobs(): Promise<any[]> {
         const response = await apiClient.get<any[]>('/apply/saved-jobs/list');
         return response.data;
@@ -46,14 +48,18 @@ export const applicationService = {
 
     /**
      * Chấm điểm thử CV với một Job (Self-score).
-     * Trả về ai_score và fraud_analysis (kết quả forensics lưu trên CV, COR-13).
      */
-    async selfScore(jobId: string, cvId: string): Promise<{ ai_score: any; fraud_analysis: any }> {
+    async selfScore(jobId: string, cvId: string): Promise<SelfScoreResult> {
         const response = await apiClient.post('/apply/self-score', {
             job_id: jobId,
             cv_document_id: cvId
         });
-        return { ai_score: response.data.ai_score, fraud_analysis: response.data.fraud_analysis ?? null };
+        return response.data;
+    },
+
+    /** Self-scores of today (Vietnam time). */
+    async getSelfScoreQuota(): Promise<SelfScoreQuota> {
+        return (await apiClient.get<SelfScoreQuota>('/apply/self-score/quota')).data;
     },
 
     /**

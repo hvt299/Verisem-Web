@@ -63,10 +63,10 @@ apiClient.interceptors.response.use(
             toast.error(tr('common.api_errors.too_many_requests'));
         }
         else if (status >= 500) {
-            toast.error(tr('common.api_errors.server_error'));
+            toast.error(tr('common.api_errors.server_error'), { id: 'server_error' }); // one message, however many requests failed
         }
         else if (!error.response) {
-            toast.error(tr('common.api_errors.network_error'));
+            toast.error(tr('common.api_errors.network_error'), { id: 'network_error' });
         }
 
         return Promise.reject(error);

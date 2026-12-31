@@ -53,7 +53,8 @@
     "no_job": "No open job",
     "message": "Your message (optional)",
     "placeholder": "Why does this job suit the candidate?",
-    "hint": "The candidate can apply, let you see their e-mail and phone number, or decline. You are notified when they answer."
+    "hint": "The candidate can apply, let you see their e-mail and phone number, or decline. You are notified when they answer.",
+    "choose_job": "Choose a job"
   },
   "result": {
     "rejected_title": "Reject the candidate",
@@ -796,5 +797,14 @@
     "step_3": "After 30 days: all HR accounts are locked.",
     "step_4": "After 90 days: applications are anonymised and CVs uploaded by the company are deleted. Invoices are kept.",
     "banner": "The company stops using Verisem on {date}. Export the data you need before then."
+  },
+  "job_card": {
+    "applicants": "Applicants",
+    "waiting": "Waiting",
+    "deadline": "Deadline",
+    "no_deadline": "None",
+    "posting": "Posting review",
+    "job_edit": "Edit review",
+    "returned": "Needs changes"
   }
 }

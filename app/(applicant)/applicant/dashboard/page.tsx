@@ -14,6 +14,8 @@ import ApplicantAnalytics from '@/components/candidates/overview/ApplicantAnalyt
 import DashboardSkeleton from '@/components/ui/DashboardSkeleton';
 import { useCurrentTime } from '@/hooks/useCurrentTime';
 import { useTranslation } from '@/store/useLanguageStore';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function ApplicantOverviewPage() {
     const { t } = useTranslation();
@@ -21,7 +23,7 @@ export default function ApplicantOverviewPage() {
     const { profile, isLoading: isProfileLoading } = useMyProfile();
     const [applications, setApplications] = useState<any[]>([]);
     const [metrics, setMetrics] = useState<any>(null);
-    const [isLoadingApps, setIsLoadingApps] = useState(true);
+    const { isLoading: isLoadingApps, setIsLoading: setIsLoadingApps, hasError, setHasError, attempt, retry } = useLoadState();
     const currentTime = useCurrentTime();
 
     useEffect(() => {
@@ -30,17 +32,18 @@ export default function ApplicantOverviewPage() {
                 const [appData, resMetrics] = await Promise.all([applicationService.getMyApplications(), apiClient.get('/apply/dashboard/metrics')]);
                 setApplications(appData);
                 setMetrics(resMetrics.data?.data || null);
-            } catch (error) {
-                console.error('Lỗi tải dữ liệu dashboard', error);
+            } catch {
+                setHasError(true);
             } finally {
                 setIsLoadingApps(false);
             }
         };
 
         fetchDashboardData();
-    }, []);
+    }, [attempt, setHasError, setIsLoadingApps]);
 
     if (isProfileLoading || isLoadingApps || !user) return <DashboardSkeleton label={t('applicant.dashboard.loading')} />;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const hour = new Date().getHours();
     const greeting = t(`applicant.overview.health.${hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}`);
@@ -56,7 +59,7 @@ export default function ApplicantOverviewPage() {
             <ProfileHealthCard profile={profile} />
             <QuickStatsCards applications={applications} />
 
-            <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-5">
+            <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
                 <div className="min-w-0 xl:col-span-3"><RecentApplications applications={applications} /></div>
                 <div className="min-w-0 xl:col-span-2"><RecommendedJobs profile={profile} /></div>
             </div>

@@ -72,6 +72,12 @@ export const companyService = {
         return response.data?.items || [];
     },
 
+    /** One page of public companies whose name holds the text, for a picker that searches while typing. */
+    searchPublicCompanies: async (name: string, page: number): Promise<{ items: Company[]; total_pages: number }> => {
+        const { data } = await apiClient.get('/companies/public/list', { params: { name: name || undefined, page, page_size: 20 } });
+        return { items: data.items || [], total_pages: data.total_pages || 1 };
+    },
+
     /** Every public company: the first page tells how many follow, the others load side by side. */
     getAllPublicCompanies: async (): Promise<Company[]> => {
         const page = async (n: number) =>

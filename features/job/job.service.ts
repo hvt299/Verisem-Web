@@ -2,7 +2,8 @@ import apiClient from '@/lib/api-client';
 import { fetchAll } from '@/lib/fetch-all';
 import { Job, JobPayload } from '@/types';
 
-export type PublicJobsSort = 'newest' | 'oldest' | 'salary_high' | 'salary_low';
+/** featured: open jobs, then hot ones, then the newest. deadline_soon: only open jobs that still have time. */
+export type PublicJobsSort = 'featured' | 'deadline_soon' | 'newest' | 'oldest' | 'salary_high' | 'salary_low';
 
 export interface PublicJobsQuery {
     page?: number;
@@ -25,6 +26,8 @@ export interface PublicJobsQuery {
     /** 'none', 'intern', 'fresher' or 'min-max' years. */
     experience?: string;
     skills?: string;
+    /** Open jobs whose deadline is at most this many days away. */
+    deadline_within?: number;
     /** Job id: jobs of the same company or industry, without that job. */
     related_to?: string;
     sort?: PublicJobsSort;

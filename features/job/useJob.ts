@@ -21,14 +21,16 @@ export async function reopenJobWithToast(jobId: string) {
 export function useJobList() {
     const [jobs, setJobs] = useState<Job[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [hasError, setHasError] = useState(false);
 
     const fetchJobs = useCallback(async () => {
         setIsLoading(true);
+        setHasError(false);
         try {
             const data = await jobService.getJobs();
             setJobs(data);
         } catch (error) {
-            toast.error("Không thể tải danh sách công việc");
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -66,7 +68,7 @@ export function useJobList() {
         if (await reopenJobWithToast(jobId)) fetchJobs();
     };
 
-    return { jobs, isLoading, fetchJobs, deleteJob, deleteJobs, reopenJob };
+    return { jobs, isLoading, hasError, fetchJobs, deleteJob, deleteJobs, reopenJob };
 }
 
 /**
@@ -77,17 +79,19 @@ export function useJobRanking(jobId: string) {
     const [companyInfo, setCompanyInfo] = useState<any>(null);
     const [candidates, setCandidates] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [hasError, setHasError] = useState(false);
 
     const fetchRanking = useCallback(async () => {
         if (!jobId) return;
         setIsLoading(true);
+        setHasError(false);
         try {
             const data = await jobService.getJobRanking(jobId);
             setJobInfo(data.job_info);
             setCandidates(data.leaderboard);
             if (data.company_info) setCompanyInfo(data.company_info);
         } catch (error) {
-            toast.error("Không thể tải danh sách ứng viên");
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -97,5 +101,5 @@ export function useJobRanking(jobId: string) {
         fetchRanking();
     }, [fetchRanking]);
 
-    return { jobInfo, setJobInfo, companyInfo, candidates, setCandidates, isLoading, refetch: fetchRanking };
+    return { jobInfo, setJobInfo, companyInfo, candidates, setCandidates, isLoading, hasError, refetch: fetchRanking };
 }

@@ -103,7 +103,7 @@ export default function Sidebar({
             )}
 
             <aside
-                className={cn("fixed left-0 top-0 z-50 flex h-full shrink-0 flex-col border-r transition-[width,transform] duration-300 md:relative", isAdmin ? "dark border-slate-800 bg-slate-900" : "border-border bg-surface", isCollapsed ? "w-20" : "w-64", isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0")}
+                className={cn("fixed left-0 top-0 z-50 flex h-full shrink-0 flex-col border-r transition-[width,transform] duration-300 md:relative", "border-border bg-surface", isCollapsed ? "w-20" : "w-64", isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0")}
             >
                 <div
                     className="flex h-16 shrink-0 items-center justify-between border-b border-border px-5"
@@ -116,10 +116,13 @@ export default function Sidebar({
                                     ? ROUTES.APPLICANT_DASHBOARD
                                     : ROUTES.HR_DASHBOARD
                         }
-                        className="flex items-center rounded-md"
-                        aria-label="Verisem"
+                        className="flex items-center gap-2 rounded-md"
+                        aria-label={isAdmin ? `Verisem, ${t('common.sidebar.admin_tag')}` : 'Verisem'}
                     >
                         <BrandLogo markOnly={isCollapsed && !isMobileOpen} />
+                        {isAdmin && (!isCollapsed || isMobileOpen) && (
+                            <span className="whitespace-nowrap rounded border border-border bg-surface-sunken px-1.5 py-0.5 text-[11px] font-semibold text-text-muted">{t('common.sidebar.admin_tag')}</span>
+                        )}
                     </Link>
 
                     <button

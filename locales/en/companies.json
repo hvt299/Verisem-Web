@@ -1,21 +1,17 @@
 {
   "title": "Companies that are hiring",
   "subtitle": "Discover enterprise culture and career opportunities across hundreds of prestigious organizations.",
-  "search_placeholder": "Search company by name, tax code...",
-  "found_results": "Found {count} enterprises",
+  "search_placeholder": "Name, tax code, address",
   "no_results": "No companies match your filter criteria.",
   "no_results_desc": "Try modifying your keywords or clearing selected filters.",
   "clear_filters": "Clear All Filters",
   "sort": {
-    "label": "Sort by:",
     "rating": "Highest Rated",
     "views": "Most Viewed",
     "newest": "Newest Joined"
   },
   "filter": {
-    "title": "Company Filters",
     "industry": "Industry / Domain",
-    "all_industries": "All Industries",
     "size": "Workforce Scale",
     "location": "Headquarters & Region"
   },
@@ -62,18 +58,8 @@
   "save_company_error": "An error occurred while saving the company.",
   "save_company_applicant_only": "Please sign in as a job seeker to save companies",
   "chips": {
-    "size_all": "All Sizes",
-    "size_1_50": "1 - 50",
-    "size_51_200": "51 - 200",
-    "size_201_1000": "201 - 1000",
-    "size_1000_plus": "1000+ workforce",
-    "ind_it": "IT / Software",
-    "ind_marketing": "Marketing / PR",
-    "ind_finance": "Finance / Banking",
-    "ind_sales": "Sales / Business"
+    "size_all": "All Sizes"
   },
-  "grid_view": "Grid",
-  "list_view": "List",
   "details": {
     "follow_applicant_only": "Please sign in as a job seeker to follow companies",
     "unfollow_success": "Unfollowed company successfully.",
@@ -89,9 +75,6 @@
   "title_prefix": "Explore",
   "title_highlight": "companies",
   "anonymous": "Anonymous company",
-  "filters": {
-    "clear_count": "Clear ({count}) filters"
-  },
   "reviews": {
     "title": "Candidate reviews",
     "subtitle": "About the hiring experience, only from candidates who were interviewed or got a result here",
@@ -122,5 +105,6 @@
     "show_more": "Show more reviews",
     "edited": "edited",
     "report": "Report review"
-  }
+  },
+  "result_count": "{count} companies"
 }
