@@ -51,7 +51,6 @@
     "salary_to": "đến {value}",
     "salary_million": "{value}tr",
     "negotiable": "Thỏa thuận",
-    "load_error": "Không thể tải danh sách ứng viên săn được.",
     "unsaved": "Đã bỏ lưu ứng viên",
     "unsave_error": "Có lỗi khi bỏ lưu",
     "title": "Ứng viên săn được",

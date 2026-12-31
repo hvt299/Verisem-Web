@@ -15,6 +15,7 @@ import { ROUTES } from '@/constants/routes';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { useSubscription } from '@/hooks/useSubscription';
 import { getTierBadgeConfig } from '@/utils/tier-colors';
+import { FormSkeleton, PageSkeleton } from '@/components/ui/Skeletons';
 
 export default function EditEnterpriseJobPage({ params }: { params: Promise<{ id: string }> }) {
     const { id: jobId } = use(params);
@@ -67,13 +68,7 @@ export default function EditEnterpriseJobPage({ params }: { params: Promise<{ id
         }
     };
 
-    if (!initialData) {
-        return (
-            <div className="flex items-center justify-center min-h-screen">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-            </div>
-        );
-    }
+    if (!initialData) return <PageSkeleton><FormSkeleton fields={8} /></PageSkeleton>;
 
     return (
         <>

@@ -51,7 +51,6 @@
     "salary_to": "up to {value}",
     "salary_million": "{value}M",
     "negotiable": "Negotiable",
-    "load_error": "Could not load the sourced candidates.",
     "unsaved": "Candidate removed from the list",
     "unsave_error": "Could not remove the candidate",
     "title": "Sourced candidates",

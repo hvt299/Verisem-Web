@@ -1,8 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { User, Mail, Phone, MapPin, Globe, Link, Save, Briefcase, Loader2, DollarSign, X } from 'lucide-react';
-import toast from 'react-hot-toast';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useMyProfile } from '@/features/application/useApplication';
 import { UserRole } from '@/types';
@@ -11,19 +9,16 @@ import AddressFields from '@/components/pickers/AddressFields';
 import AvatarUpload from '@/components/shared/AvatarUpload';
 import HiddenCompaniesField, { CompanyRef } from '@/components/shared/HiddenCompaniesField';
 import { useTranslation } from '@/store/useLanguageStore';
+import { FormSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
 
 export default function ProfileForm() {
     const { t } = useTranslation();
     const { user, updateUser } = useAuthStore();
-    const { profile, setProfile, isLoading, isSaving, updateProfile } = useMyProfile();
+    const { profile, setProfile, isLoading, hasError, retry, isSaving, updateProfile } = useMyProfile();
 
-    if (isLoading || !user) {
-        return (
-            <div className="flex justify-center py-20">
-                <div className="animate-spin rounded-full h-10 w-10 border-4 border-primary-200 border-t-primary-600" />
-            </div>
-        );
-    }
+    if (isLoading || !user) return <FormSkeleton fields={8} />;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const isApplicant = user.role === UserRole.APPLICANT;
     const isHR = user.role === UserRole.HR_OWNER || user.role === UserRole.HR_MEMBER;

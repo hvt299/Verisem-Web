@@ -9,10 +9,12 @@ import Panel, { PanelLink } from '@/components/ui/Panel';
 import StatStrip from '@/components/ui/StatStrip';
 import DashboardSkeleton from '@/components/ui/DashboardSkeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AdminDashboardPage() {
     const [data, setData] = useState<any>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [currentTime, setCurrentTime] = useState('');
 
     useEffect(() => {
@@ -32,11 +34,12 @@ export default function AdminDashboardPage() {
     useEffect(() => {
         companyService.getAdminDashboard()
             .then((res) => setData(res))
-            .catch(console.error)
+            .catch(() => setHasError(true))
             .finally(() => setIsLoading(false));
-    }, []);
+    }, [attempt, setHasError, setIsLoading]);
 
     if (isLoading) return <DashboardSkeleton label="Đang tải dữ liệu tổng quan" />;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const stats = data?.overview_stats || {};
     const recentCompanies = data?.recent_pending_companies || [];

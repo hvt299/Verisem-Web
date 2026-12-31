@@ -5,6 +5,8 @@ import { Layers, Loader2, Pencil, Plus, Trash2, Check, X, Users, Briefcase, Info
 import toast from 'react-hot-toast';
 import { companyService, Department } from '@/features/company/company.service';
 import { useDepartments } from '@/features/company/useDepartments';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
 
 const apiDetail = (error: unknown): string | undefined => {
     const detail = (error as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
@@ -16,7 +18,7 @@ const apiDetail = (error: unknown): string | undefined => {
  * để lọc chiến dịch và nhân sự; quyền vẫn theo phân công chiến dịch. Xếp nhân sự vào phòng ở tab Đội ngũ.
  */
 export default function CompanyDepartments() {
-    const { departments, isLoading, refetch } = useDepartments();
+    const { departments, isLoading, hasError, refetch } = useDepartments();
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
     const [isCreating, setIsCreating] = useState(false);
@@ -69,9 +71,8 @@ export default function CompanyDepartments() {
         }
     };
 
-    if (isLoading) {
-        return <div className="py-20 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary-500 dark:text-primary-400" /></div>;
-    }
+    if (isLoading) return <RowListSkeleton />;
+    if (hasError) return <LoadError onRetry={refetch} />;
 
     return (
         <div className="space-y-6 animate-in fade-in">

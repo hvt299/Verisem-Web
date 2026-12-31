@@ -14,6 +14,7 @@ import JobCampaignForm from '@/components/jobs/JobCampaignForm/JobCampaignForm';
 import { copyJobToFormData, mapFormDataToJobPayload, createInitialJobFormData } from '@/components/jobs/JobCampaignForm/job-form.utils';
 import { ROUTES } from '@/constants/routes';
 import { JobFormData } from '@/types';
+import { FormSkeleton, PageSkeleton } from '@/components/ui/Skeletons';
 
 export default function CreateEnterpriseJobPage() {
     return <Suspense><CreateJob /></Suspense>;
@@ -72,7 +73,7 @@ function CreateJob() {
     };
 
     if (!initialData) {
-        return <div className="flex justify-center py-20"><div className="h-8 w-8 animate-spin rounded-full border-b-2 border-primary-600" /></div>;
+        return <PageSkeleton><FormSkeleton fields={8} /></PageSkeleton>;
     }
 
     return (

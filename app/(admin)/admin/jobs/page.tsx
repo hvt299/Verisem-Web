@@ -4,6 +4,9 @@ import { useState, useEffect } from 'react';
 import { adminService } from '@/features/admin/admin.service';
 import { Search, Ban, Trash2, Filter, ChevronLeft, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { PageSkeleton, TableSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 const JOB_STATUS_CONFIG: Record<string, { label: string; badgeClass: string; dotClass: string }> = {
     'open': { label: 'Đang mở', badgeClass: 'bg-success-50 text-success-700 dark:bg-success-500/10 dark:text-success-400 border-success-200 dark:border-success-500/20', dotClass: 'bg-success-500' },
@@ -25,7 +28,7 @@ const getStatusBadge = (status: string) => {
 
 export default function AdminJobsPage() {
     const [jobs, setJobs] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('All');
     const [currentPage, setCurrentPage] = useState(1);
@@ -44,7 +47,7 @@ export default function AdminJobsPage() {
             const data = await adminService.getJobs();
             setJobs(data);
         } catch (e) {
-            toast.error('Không thể tải danh sách Jobs');
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -52,7 +55,7 @@ export default function AdminJobsPage() {
 
     useEffect(() => {
         fetchJobs();
-    }, []);
+    }, [attempt]);
 
     const handleUnlock = async (jobId: string) => {
         if (!confirm('Bạn có chắc chắn muốn mở khóa chiến dịch này?')) return;
@@ -103,7 +106,8 @@ export default function AdminJobsPage() {
     const totalPages = Math.ceil(filtered.length / pageSize);
     const paginatedJobs = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-    if (isLoading) return <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" /></div>;
+    if (isLoading) return <PageSkeleton filters><TableSkeleton columns={6} /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     return (
         <div className="space-y-6 animate-in fade-in pb-8">

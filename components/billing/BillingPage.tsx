@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Loader2 } from 'lucide-react';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { usePlanCheckout } from '@/hooks/usePlanCheckout';
@@ -16,19 +15,22 @@ import CustomPlan from '@/components/billing/CustomPlan';
 import OrderHistory from '@/components/billing/OrderHistory';
 import { PlanPicker } from '@/components/billing/PlanPicker';
 import RefundRequestDialog from '@/components/billing/RefundRequestDialog';
+import DashboardSkeleton from '@/components/ui/DashboardSkeleton';
+import LoadError from '@/components/ui/LoadError';
 
 /** Plan, plan changes, orders and credits: the same screen for a company and for a candidate. */
 export default function BillingPage({ target }: { target: 'hr' | 'applicant' }) {
     const { t } = useTranslation();
     const role = useAuthStore(s => s.user?.role);
-    const { data: mineRes, isLoading: isMineLoading } = useSubscription();
-    const { data: plansRes, isLoading: isPlansLoading } = useSubscriptionPlans(target);
-    const { data: txRes, isLoading: isTxLoading } = useQuery({ queryKey: ['transactions'], queryFn: subscriptionService.getTransactions });
-    const { data: ordersRes, isLoading: isOrdersLoading } = useQuery({ queryKey: ['orders'], queryFn: subscriptionService.getOrders });
+    const { data: mineRes, isLoading: isMineLoading, isError: isMineError, refetch: refetchMine } = useSubscription();
+    const { data: plansRes, isLoading: isPlansLoading, isError: isPlansError, refetch: refetchPlans } = useSubscriptionPlans(target);
+    const { data: txRes, isLoading: isTxLoading, isError: isTxError, refetch: refetchTx } = useQuery({ queryKey: ['transactions'], queryFn: subscriptionService.getTransactions });
+    const { data: ordersRes, isLoading: isOrdersLoading, isError: isOrdersError, refetch: refetchOrders } = useQuery({ queryKey: ['orders'], queryFn: subscriptionService.getOrders });
     const { subscribe, processingPlanCode, dialogs } = usePlanCheckout();
     const [cancelling, setCancelling] = useState(false);
 
-    if (isMineLoading || isPlansLoading) return <div role="status" className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary-600 dark:text-primary-400" /></div>;
+    if (isMineLoading || isPlansLoading) return <DashboardSkeleton label={t('common.ui.loading')} />;
+    if (isMineError || isPlansError) return <LoadError onRetry={() => { refetchMine(); refetchPlans(); refetchTx(); refetchOrders(); }} />;
 
     const mine = mineRes?.data, orders: any[] = ordersRes?.data || [];
     const isMember = role === UserRole.HR_MEMBER;
@@ -44,8 +46,8 @@ export default function BillingPage({ target }: { target: 'hr' | 'applicant' }) 
             <CurrentPlan mine={mine} title={t(`billing.page.${target}_plan`)} onCancelScheduled={canCancel ? () => setCancelling(true) : undefined} />
             <PlanPicker plans={plansRes?.data || []} mine={mine} processing={processingPlanCode} onSubscribe={subscribe} chooseLabel={t('billing.plan_card.choose')} />
             {role === UserRole.HR_OWNER && <CustomPlan currentPlanCode={mine?.current_plan_code} processing={processingPlanCode} onSubscribe={subscribe} />}
-            <OrderHistory orders={orders} isLoading={isOrdersLoading} scheduledCode={mine?.scheduled?.order_code} />
-            <BillingLedger transactions={txRes?.data || []} isLoading={isTxLoading} showUser={target === 'hr'} />
+            <OrderHistory orders={orders} isLoading={isOrdersLoading} onRetry={isOrdersError ? refetchOrders : undefined} scheduledCode={mine?.scheduled?.order_code} />
+            <BillingLedger transactions={txRes?.data || []} isLoading={isTxLoading} onRetry={isTxError ? refetchTx : undefined} showUser={target === 'hr'} />
             {dialogs}
             {cancelling && next && <RefundRequestDialog order={next} scheduled onClose={() => setCancelling(false)} />}
         </div>

@@ -3,7 +3,7 @@
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useState, useEffect } from 'react';
 import { useParams, useRouter, notFound } from 'next/navigation';
-import { Building2, MapPin, Users, Star, Eye, Globe, CheckCircle2, Briefcase, ChevronLeft, Loader2, Share2, ShieldCheck, Map, DollarSign, Calendar, Heart, Flag } from 'lucide-react';
+import { Building2, MapPin, Users, Star, Eye, Globe, CheckCircle2, Briefcase, ChevronLeft, Share2, ShieldCheck, Map, DollarSign, Calendar, Heart, Flag } from 'lucide-react';
 import ReportModal from '@/components/modals/ReportModal';
 import CompanyReviews from '@/components/companies/CompanyReviews';
 import toast from 'react-hot-toast';
@@ -21,6 +21,9 @@ import { applicationService } from '@/features/application/application.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
 import { formatSalaryRange } from '@/utils/format';
+import { DetailSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function PublicCompanyDetailPage() {
     const params = useParams();
@@ -31,7 +34,7 @@ export default function PublicCompanyDetailPage() {
     const [isReportOpen, setIsReportOpen] = useState(false);
     const [companyJobs, setCompanyJobs] = useState<Job[]>([]);
     const [companyJobsTotal, setCompanyJobsTotal] = useState(0);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [isScrolled, setIsScrolled] = useState(false);
 
     const isSaved = company?.id ? savedCompanyIds.includes(company.id) : false;
@@ -94,27 +97,23 @@ export default function PublicCompanyDetailPage() {
                 setCompany(compRes.data);
                 setCompanyJobs(jobsRes.items);
                 setCompanyJobsTotal(jobsRes.total);
-            } catch (error) {
+            } catch (error: any) {
                 console.error('Failed to fetch company:', error);
+                if (![400, 404, 422].includes(error?.response?.status)) setHasError(true);
             } finally {
                 setIsLoading(false);
             }
         };
         fetchData();
-    }, [params.id]);
+    }, [params.id, attempt, setHasError, setIsLoading]);
 
-    if (isLoading) {
+    if (isLoading || hasError) {
         return (
             <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
                 <PublicHeader isScrolled={isScrolled} isAuthenticated={isAuthenticated} user={user} />
-                <div className="flex-1 flex flex-col items-center justify-center px-4">
-                    <div className="flex flex-col items-center justify-center">
-                        <div className="relative mb-5">
-                            <Loader2 className="relative w-12 h-12 animate-spin text-blue-600 dark:text-blue-400" />
-                        </div>
-                        <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">{t('common.status.loading') || 'Đang tải hồ sơ doanh nghiệp...'}</p>
-                    </div>
-                </div>
+                <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+                    {hasError ? <LoadError onRetry={retry} /> : <DetailSkeleton />}
+                </main>
             </div>
         );
     }

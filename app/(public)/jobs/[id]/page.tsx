@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { jobService } from '@/features/job/job.service';
 import apiClient from '@/lib/api-client';
 import { Job, Company } from '@/types';
-import { Building2, MapPin, Briefcase, ChevronLeft, UploadCloud, Loader2, DollarSign, Clock, GraduationCap, Flame, CalendarDays, Users, Share2, Timer, UserCheck, Heart, Globe, ExternalLink, Send, Eye, ScanSearch, ArrowUpRight, Flag } from 'lucide-react';
+import { Building2, MapPin, Briefcase, ChevronLeft, UploadCloud, DollarSign, Clock, GraduationCap, Flame, CalendarDays, Users, Share2, Timer, UserCheck, Heart, Globe, ExternalLink, Send, Eye, ScanSearch, ArrowUpRight, Flag } from 'lucide-react';
 import ReportModal from '@/components/modals/ReportModal';
 import toast from 'react-hot-toast';
 import PublicHeader from '@/components/layout/PublicHeader';
@@ -23,6 +23,9 @@ import ResponseSpeed from '@/components/companies/ResponseSpeed';
 import { applicationService } from '@/features/application/application.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
+import { DetailSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function PublicJobDetailPage() {
     const params = useParams();
@@ -35,7 +38,7 @@ export default function PublicJobDetailPage() {
     const [company, setCompany] = useState<Company | null>(null);
     const [isReportOpen, setIsReportOpen] = useState(false);
     const [relatedJobs, setRelatedJobs] = useState<Job[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [isScrolled, setIsScrolled] = useState(false);
 
     useEffect(() => {
@@ -66,9 +69,10 @@ export default function PublicJobDetailPage() {
             .catch((error: any) => {
                 console.error('Lỗi khi tải chi tiết job:', error);
                 setJob(null);
+                if (![400, 404, 422].includes(error?.response?.status)) setHasError(true);
                 setIsLoading(false);
             });
-    }, [params.id]);
+    }, [params.id, attempt, setHasError, setIsLoading]);
 
     const isSaved = job?.id ? savedJobIds.includes(job.id) : false;
 
@@ -125,16 +129,13 @@ export default function PublicJobDetailPage() {
             .catch(() => toast.error(t('jobs.details.copy_link_error', undefined, 'Không thể sao chép liên kết.')));
     };
 
-    if (isLoading) {
+    if (isLoading || hasError) {
         return (
             <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
                 <PublicHeader isScrolled={isScrolled} isAuthenticated={isAuthenticated} user={user} />
-                <div className="flex-1 flex flex-col items-center justify-center text-primary-500 dark:text-primary-400">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 dark:bg-primary-500/10 mb-4">
-                        <Loader2 className="w-8 h-8 animate-spin" />
-                    </div>
-                    <p className="text-slate-500 dark:text-slate-400 font-semibold">{t('jobs.loading_jobs', undefined, 'Đang tải thông tin việc làm...')}</p>
-                </div>
+                <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-28 sm:px-6 lg:px-8">
+                    {hasError ? <LoadError onRetry={retry} /> : <DetailSkeleton label={t('jobs.loading_jobs')} />}
+                </main>
             </div>
         );
     }

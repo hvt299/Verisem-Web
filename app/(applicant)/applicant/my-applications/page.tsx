@@ -18,11 +18,14 @@ import MessageThread from '@/components/contact/MessageThread';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
 import { useUIStore } from '@/store/useUIStore';
+import { CardListSkeleton, PageSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function MyApplicationsPage() {
     const { t, language } = useTranslation();
     const [applications, setApplications] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [previewDocument, setPreviewDocument] = useState<{
         url: string;
         filename: string;
@@ -44,13 +47,13 @@ export default function MyApplicationsPage() {
             try {
                 setApplications(await applicationService.getMyApplications());
             } catch (error) {
-                toast.error(t('applicant.my_applications.load_error'));
+                setHasError(true);
             } finally {
                 setIsLoading(false);
             }
         };
         fetchApplications();
-    }, [isApplyModalOpen]);
+    }, [isApplyModalOpen, attempt, setHasError, setIsLoading]);
 
     useEffect(() => {
         setCurrentPage(1);
@@ -77,13 +80,8 @@ export default function MyApplicationsPage() {
         }
     };
 
-    if (isLoading) {
-        return (
-            <div className="flex justify-center py-20">
-                <div className="animate-spin h-10 w-10 border-4 border-primary-200 border-t-primary-600 rounded-full"></div>
-            </div>
-        );
-    }
+    if (isLoading) return <PageSkeleton filters><CardListSkeleton grid items={6} /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const filtered = applications.filter(app =>
         app.job_title?.toLowerCase().includes(searchTerm.toLowerCase()) ||

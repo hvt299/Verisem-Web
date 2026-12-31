@@ -1,16 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AlertTriangle, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
-import toast from 'react-hot-toast';
+import { AlertTriangle, ChevronLeft, ChevronRight } from 'lucide-react';
 import RefundOrderDialog, { RefundOrder } from '@/components/admin/RefundOrderDialog';
 import { btnSmall, inputClass } from '@/components/ui/Dialog';
 import OnQueryParam from '@/components/shared/OnQueryParam';
 import { useDebounce } from '@/hooks/useDebounce';
 import apiClient from '@/lib/api-client';
 import { useTranslation } from '@/store/useLanguageStore';
-import { apiError } from '@/utils/download';
 import { formatCurrency, formatDateTimeShort } from '@/utils/format';
+import { TableRowsSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 const PAGE_SIZE = 20;
 const STATUSES = ['pending', 'paid', 'cancelled', 'expired', 'refunded', 'refund_requested'];
@@ -33,18 +34,19 @@ export default function AdminOrdersPage() {
     const [search, setSearch] = useState('');
     const code = useDebounce(search.trim(), 250);
     const [result, setResult] = useState<OrdersPage | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [refunding, setRefunding] = useState<Order | null>(null);
     const [version, setVersion] = useState(0); // reloads the list after a refund
 
     useEffect(() => {
         let cancelled = false;
+        setHasError(false);
         apiClient.get('/admin/orders', { params: { status: status || undefined, q: code || undefined, page, page_size: PAGE_SIZE } })
             .then(res => { if (!cancelled) setResult(res.data); })
-            .catch(e => { if (!cancelled) toast.error(apiError(e, t('contact.orders.load_error'))); })
+            .catch(() => { if (!cancelled) setHasError(true); })
             .finally(() => { if (!cancelled) setIsLoading(false); });
         return () => { cancelled = true; };
-    }, [status, code, page, version, t]);
+    }, [status, code, page, version, attempt, setHasError, setIsLoading]);
 
     const money = (value?: number | null) => `${formatCurrency(value || 0)} ₫`;
     const pages = Math.max(1, Math.ceil((result?.total || 0) / PAGE_SIZE));
@@ -94,7 +96,9 @@ export default function AdminOrdersPage() {
                     </thead>
                     <tbody className="divide-y divide-border">
                         {isLoading ? (
-                            <tr><td colSpan={7} className="py-10"><Loader2 className="mx-auto h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></td></tr>
+                            <TableRowsSkeleton columns={7} />
+                        ) : hasError ? (
+                            <tr><td colSpan={7}><LoadError compact onRetry={retry} /></td></tr>
                         ) : !result?.data.length ? (
                             <tr><td colSpan={7} className="py-10 text-center text-text-muted">{t('contact.orders.empty')}</td></tr>
                         ) : result.data.map(o => (

@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ExternalLink, Loader2 } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
 import Dialog, { btnSmall } from '@/components/ui/Dialog';
 import { interviewService, RoundCandidate } from '@/features/interview/interview.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError } from '@/utils/download';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
 
 /** What an interviewer reads before a round: CV, letter, skills, job. No contact details. */
 export default function RoundCandidateModal({ roundId, name, onClose }: { roundId: string; name: string; onClose: () => void }) {
@@ -25,7 +26,7 @@ export default function RoundCandidateModal({ roundId, name, onClose }: { roundI
 
     return (
         <Dialog title={name} subtitle={data?.job.title} onClose={onClose}>
-            {!data ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></div> : (
+            {!data ? <RowListSkeleton bare items={3} /> : (
                 <dl className="space-y-4 text-sm">
                     <div className="flex flex-wrap gap-2">
                         {data.cv.file_url && <a href={data.cv.file_url} target="_blank" rel="noreferrer" className={btnSmall}><ExternalLink className="h-3.5 w-3.5" /> {t('contact.interview.open_cv')}</a>}

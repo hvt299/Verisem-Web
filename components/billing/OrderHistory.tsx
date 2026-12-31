@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { Loader2 } from 'lucide-react';
 import RefundRequestDialog from '@/components/billing/RefundRequestDialog';
 import { money } from '@/components/billing/PlanChangeDialog';
 import Panel from '@/components/ui/Panel';
@@ -10,6 +9,8 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
 import { UserRole } from '@/types';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
 
 const STATUS_STYLE: Record<string, string> = {
     paid: 'bg-success-50 text-success-700 dark:bg-success-500/10 dark:text-success-400',
@@ -20,9 +21,11 @@ const STATUS_STYLE: Record<string, string> = {
 };
 const HELD = ['underpaid', 'plan_changed'];
 
-export default function OrderHistory({ orders, isLoading, scheduledCode }: {
+export default function OrderHistory({ orders, isLoading, onRetry, scheduledCode }: {
     orders: any[];
     isLoading: boolean;
+    /** Set when the list could not be loaded. */
+    onRetry?: () => void;
     /** Order of the plan that has not started yet. */
     scheduledCode?: string;
 }) {
@@ -32,7 +35,8 @@ export default function OrderHistory({ orders, isLoading, scheduledCode }: {
     const cell = 'px-5 py-3 align-top';
     return (
         <Panel title={t('billing.orders.title')} flush>
-            {isLoading ? <Loader2 className="mx-auto my-8 h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" />
+            {isLoading ? <RowListSkeleton bare items={4} />
+                : onRetry ? <LoadError compact onRetry={onRetry} />
                 : !orders.length ? <p className="px-5 py-8 text-center text-sm text-text-muted">{t('billing.orders.empty')}</p> : (
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-2xl text-left text-sm text-text">

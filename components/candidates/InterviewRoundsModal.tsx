@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { CalendarClock, CalendarX, CheckCircle2, Loader2, MapPin, Link as LinkIcon, Plus, UserX, Users, X, Clock, ClipboardList } from 'lucide-react';
+import { CalendarClock, CalendarX, CheckCircle2, MapPin, Link as LinkIcon, Plus, UserX, Users, X, Clock, ClipboardList } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ApplicationStatus } from '@/types';
 import InterviewEmailModal from '@/components/candidates/InterviewEmailModal';
@@ -9,6 +9,9 @@ import ScheduleConflicts from '@/components/candidates/ScheduleConflicts';
 import ScorecardModal from '@/components/candidates/ScorecardModal';
 import { CandidateAnswer } from '@/components/candidates/CandidateAnswer';
 import { useTranslation } from '@/store/useLanguageStore';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 import {
     InterviewRound, ROUND_STATUS_LABELS, formatRoundTime, interviewService, isoToLocalInput, localInputToIso,
 } from '@/features/interview/interview.service';
@@ -34,7 +37,7 @@ export default function InterviewRoundsModal({ application, onClose }: {
     const { t } = useTranslation();
     const [scoring, setScoring] = useState<InterviewRound | null>(null);
     const [rounds, setRounds] = useState<InterviewRound[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [busyId, setBusyId] = useState<string | null>(null);
     const [adding, setAdding] = useState(false);
     const [rescheduling, setRescheduling] = useState<{ id: string; value: string; sendEmail: boolean } | null>(null);
@@ -42,14 +45,14 @@ export default function InterviewRoundsModal({ application, onClose }: {
     const load = useCallback(async () => {
         try {
             setRounds(await interviewService.byApplication(application.id));
-        } catch (e) {
-            toast.error(detail(e, 'Không tải được lịch phỏng vấn'));
+        } catch {
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
-    }, [application.id]);
+    }, [application.id, setHasError, setIsLoading]);
 
-    useEffect(() => { load(); }, [load]);
+    useEffect(() => { load(); }, [load, attempt]);
 
     const act = async (round: InterviewRound, data: Parameters<typeof interviewService.update>[1], done: string) => {
         setBusyId(round.id);
@@ -95,7 +98,9 @@ export default function InterviewRoundsModal({ application, onClose }: {
 
                     <div className="p-6 overflow-y-auto custom-scrollbar space-y-3">
                         {isLoading ? (
-                            <div className="py-10 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-primary-500 dark:text-primary-400" /></div>
+                            <RowListSkeleton bare items={3} />
+                        ) : hasError ? (
+                            <LoadError compact onRetry={retry} />
                         ) : rounds.length === 0 ? (
                             <div className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
                                 Chưa có vòng phỏng vấn nào.{canAdd ? ' Bấm "Thêm vòng" để lên lịch.' : ' Chuyển đơn sang "Phỏng vấn" để lên lịch.'}

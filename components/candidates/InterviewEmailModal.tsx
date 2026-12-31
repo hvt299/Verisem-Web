@@ -8,6 +8,10 @@ import { InterviewScheduleInput, localInputToIso } from '@/features/interview/in
 import { useAuthStore } from '@/store/useAuthStore';
 import TemplatePicker from '@/components/contact/TemplatePicker';
 import ScheduleConflicts from '@/components/candidates/ScheduleConflicts';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
+import { matches } from '@/utils/fold';
 
 interface InterviewEmailModalProps {
     isOpen: boolean;
@@ -22,6 +26,9 @@ interface InterviewEmailModalProps {
     applicationId?: string;
 }
 
+/** Up to this many people the list is read at a glance; above it a search box appears. */
+const MEMBER_SEARCH_FROM = 8;
+
 interface Member { id: string; full_name?: string; email?: string; is_verified?: boolean }
 
 /**
@@ -33,6 +40,8 @@ export default function InterviewEmailModal({ isOpen, onClose, onConfirm, candid
     const [withSchedule, setWithSchedule] = useState(true);
     const [sendEmail, setSendEmail] = useState(true);
     const [members, setMembers] = useState<Member[]>([]);
+    const [memberSearch, setMemberSearch] = useState('');
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [isSaving, setIsSaving] = useState(false);
     const [formData, setFormData] = useState({
         round_name: defaultRoundName || 'Vòng 1',
@@ -51,13 +60,16 @@ export default function InterviewEmailModal({ isOpen, onClose, onConfirm, candid
                 const list: Member[] = Array.isArray(res) ? res : (Array.isArray(res?.data) ? res.data : []);
                 setMembers(list.filter(m => m.is_verified !== false));
             })
-            .catch(() => setMembers([]));
-    }, [isOpen]);
+            .catch(() => setHasError(true))
+            .finally(() => setIsLoading(false));
+    }, [isOpen, attempt, setHasError, setIsLoading]);
 
     if (!isOpen) return null;
 
     const scheduleRequired = mode === 'add_round';
     const hasSchedule = scheduleRequired || withSchedule;
+
+    const shownMembers = members.filter(m => matches(`${m.full_name || ''} ${m.email || ''}`, memberSearch));
 
     const toggleInterviewer = (id: string) => setFormData(prev => ({
         ...prev,
@@ -148,11 +160,18 @@ export default function InterviewEmailModal({ isOpen, onClose, onConfirm, candid
                             </div>
 
                             <div>
-                                <label className={labelCls}><Users className="w-4 h-4 text-purple-500 dark:text-purple-400" /> Hội đồng phỏng vấn <span className="text-rose-600 dark:text-rose-400">*</span></label>
+                                <label className={labelCls}><Users className="w-4 h-4 text-purple-500 dark:text-purple-400" /> Hội đồng phỏng vấn <span className="text-rose-600 dark:text-rose-400">*</span> {members.length > MEMBER_SEARCH_FROM && <span className="font-normal text-text-muted">đã chọn {formData.interviewers.length}</span>}</label>
+                                {members.length > MEMBER_SEARCH_FROM && (
+                                    <input type="search" aria-label="Tìm người phỏng vấn" placeholder="Tìm theo tên hoặc email" className={`${inputCls} mb-2`} value={memberSearch} onChange={e => setMemberSearch(e.target.value)} />
+                                )}
                                 <div className="max-h-36 overflow-y-auto space-y-1 p-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl">
-                                    {members.length === 0 ? (
-                                        <p className="text-xs text-slate-500 dark:text-slate-400 p-2">Đang tải danh sách nhân sự...</p>
-                                    ) : members.map(m => (
+                                    {isLoading ? (
+                                        <RowListSkeleton bare items={2} label="Đang tải danh sách nhân sự" />
+                                    ) : hasError ? (
+                                        <LoadError compact onRetry={retry} />
+                                    ) : shownMembers.length === 0 ? (
+                                        <p className="p-2 text-xs text-text-muted">Không tìm thấy nhân sự phù hợp.</p>
+                                    ) : shownMembers.map(m => (
                                         <label key={m.id} className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-800 cursor-pointer text-sm text-slate-700 dark:text-slate-200">
                                             <input type="checkbox" className="w-4 h-4 accent-purple-600" checked={formData.interviewers.includes(m.id)} onChange={() => toggleInterviewer(m.id)} />
                                             <span className="truncate">{m.full_name || m.email}{m.id === user?.id ? ' (bạn)' : ''}</span>

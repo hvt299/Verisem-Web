@@ -8,6 +8,7 @@ import { contactService } from '@/features/contact/contact.service';
 import { ClosingSummary, jobService } from '@/features/job/job.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError } from '@/utils/download';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
 
 const BATCH = 100; // the bulk endpoint takes at most 100 applications a call
 
@@ -76,7 +77,7 @@ export default function CloseJobDialog({ job, onClose, onClosed }: {
                 </button>
             </>}
         >
-            {!summary ? <div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></div> : (
+            {!summary ? <RowListSkeleton bare items={3} /> : (
                 <div className="space-y-4 text-sm">
                     <p>{t('contact.closing.effect')}</p>
                     {!!summary.headcount && <p className="text-text-muted">{t('contact.closing.hired', { hired: summary.hired, total: summary.headcount })}</p>}

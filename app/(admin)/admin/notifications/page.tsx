@@ -10,11 +10,14 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { Notification, NotificationReadStatus, ApplicationStatus, NotificationType, UserRole } from '@/types';
 import { applicationService } from '@/features/application/application.service';
 import { NOTIFICATION_CONFIG, APPLICATION_STATUS_CONFIG } from "@/constants/application.constants";
+import { PageSkeleton, RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AdminNotificationsPage() {
     const { user, isAuthenticated, loading } = useAuthStore();
     const [notifications, setNotifications] = useState<Notification[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
 
     const [searchTerm, setSearchTerm] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
@@ -29,9 +32,9 @@ export default function AdminNotificationsPage() {
         }
         applicationService.getMyNotifications()
             .then(data => setNotifications(data))
-            .catch(() => toast.error('Không thể tải thông báo'))
+            .catch(() => setHasError(true))
             .finally(() => setIsLoading(false));
-    }, [isAuthenticated, isAdmin]);
+    }, [isAuthenticated, isAdmin, attempt, setHasError, setIsLoading]);
 
     useEffect(() => {
         setCurrentPage(1);
@@ -68,7 +71,8 @@ export default function AdminNotificationsPage() {
         }
     };
 
-    if (loading || isLoading) return <div className="flex justify-center py-20"><div className="animate-spin h-10 w-10 border-b-2 border-primary-600 rounded-full"></div></div>;
+    if (loading || isLoading) return <PageSkeleton filters><RowListSkeleton items={8} avatar /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const filtered = notifications.filter(n =>
         n.title.toLowerCase().includes(searchTerm.toLowerCase()) ||

@@ -7,12 +7,16 @@ import toast from 'react-hot-toast';
 import AdminQuotes from '@/components/billing/AdminQuotes';
 import OnQueryParam from '@/components/shared/OnQueryParam';
 import { useTranslation } from '@/store/useLanguageStore';
+import { TableRowsSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
+import OptionPicker from '@/components/pickers/OptionPicker';
 
 export default function AdminSubscriptionsPage() {
     const { t } = useTranslation();
     const [tab, setTab] = useState<'plans' | 'quotes'>('plans');
     const [plans, setPlans] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [searchTerm, setSearchTerm] = useState('');
     const [audienceFilter, setAudienceFilter] = useState('All');
     const [statusFilter, setStatusFilter] = useState('All');
@@ -39,7 +43,7 @@ export default function AdminSubscriptionsPage() {
             const data = await adminService.getSubscriptions();
             setPlans(data.data || data);
         } catch (e) {
-            toast.error('Không thể tải danh sách Gói cước');
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -47,7 +51,7 @@ export default function AdminSubscriptionsPage() {
 
     useEffect(() => {
         fetchPlans();
-    }, []);
+    }, [attempt]);
 
     const toggleStatus = async (plan: any) => {
         try {
@@ -90,6 +94,7 @@ export default function AdminSubscriptionsPage() {
     const handleGrant = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!grantForm) return;
+        if (!grantForm.plan_code) return void toast.error('Chọn gói cần cấp');
         setIsGranting(true);
         try {
             const res = await adminService.grantSubscription({
@@ -198,7 +203,7 @@ export default function AdminSubscriptionsPage() {
 
             <div className="flex items-center justify-between mt-2 mb-4 px-2">
                 <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{filtered.length}</span> gói cước
+                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{isLoading || hasError ? "-" : filtered.length}</span> gói cước
                 </div>
             </div>
 
@@ -217,12 +222,9 @@ export default function AdminSubscriptionsPage() {
                         </thead>
                         <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                             {isLoading ? (
-                                <tr>
-                                    <td colSpan={6} className="p-10 text-center">
-                                        <Loader2 className="w-6 h-6 animate-spin text-primary-500 dark:text-primary-400 mx-auto" />
-                                        <p className="text-slate-500 dark:text-slate-400 text-sm mt-3 font-medium">Đang tải dữ liệu...</p>
-                                    </td>
-                                </tr>
+                                <TableRowsSkeleton columns={6} />
+                            ) : hasError ? (
+                                <tr><td colSpan={6}><LoadError compact onRetry={retry} /></td></tr>
                             ) : filtered.length === 0 ? (
                                 <tr>
                                     <td colSpan={6} className="p-10 text-center text-slate-500 dark:text-slate-400 font-medium">Không tìm thấy gói cước nào.</td>
@@ -409,15 +411,15 @@ export default function AdminSubscriptionsPage() {
                                     <input type="email" value={grantForm.email} onChange={e => setGrantForm({...grantForm, email: e.target.value})} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 text-sm font-medium dark:text-white" placeholder="Email HR (cấp cho cả công ty) hoặc Ứng viên" required />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Gói cước</label>
-                                    <select value={grantForm.plan_code} onChange={e => setGrantForm({...grantForm, plan_code: e.target.value})} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 text-sm font-medium dark:text-white" required>
-                                        <option value="">-- Chọn gói --</option>
-                                        {plans.map(p => (
-                                            <option key={p.plan_code} value={p.plan_code}>
-                                                [{p.target_audience === 'hr' ? 'Doanh nghiệp' : 'Ứng viên'}] {p.name} ({p.plan_code}){!p.is_active ? ' - Đã ẩn' : ''}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <label htmlFor="grant-plan" className="text-sm font-semibold text-slate-700 dark:text-slate-300">Gói cước</label>
+                                    <OptionPicker
+                                        id="grant-plan" label="Gói cước" placeholder="Chọn gói" searchPlaceholder="Tìm theo tên hoặc mã gói" clearable={false}
+                                        groups={[['Doanh nghiệp', plans.filter(p => p.target_audience === 'hr')], ['Ứng viên', plans.filter(p => p.target_audience !== 'hr')]].map(([label, list]) => ({
+                                            label: label as string,
+                                            options: (list as any[]).map(p => ({ value: p.plan_code, label: `${p.name} (${p.plan_code})${p.is_active ? '' : ', đã ẩn'}` })),
+                                        }))}
+                                        value={grantForm.plan_code ? [grantForm.plan_code] : []} onChange={([code]) => setGrantForm({ ...grantForm, plan_code: code })}
+                                    />
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Số ngày sử dụng</label>

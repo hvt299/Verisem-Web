@@ -14,20 +14,21 @@ import PostingRequest from '@/components/jobs/detail/PostingRequest';
 import CloseJobDialog from '@/components/jobs/CloseJobDialog';
 import { btnSmall } from '@/components/ui/Dialog';
 import { getJobState } from '@/utils/tier-colors';
+import { DetailSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
 
 export default function JobLeaderboardPage() {
     const { t } = useTranslation();
     const params = useParams();
     const jobId = params.id as string;
 
-    const { jobInfo, setJobInfo, companyInfo, candidates, setCandidates, isLoading, refetch } = useJobRanking(jobId);
+    const { jobInfo, setJobInfo, companyInfo, candidates, setCandidates, isLoading, hasError, refetch } = useJobRanking(jobId);
 
     const [isClosing, setIsClosing] = useState(false);
     const [activeTab, setActiveTab] = useState<'candidates' | 'job_info' | 'ai_config'>('candidates');
 
-    if (isLoading) {
-        return <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600"></div></div>;
-    }
+    if (isLoading) return <DetailSkeleton />;
+    if (hasError) return <LoadError onRetry={refetch} />;
 
     if (!jobInfo) {
         return <div className="text-center py-20 text-slate-500 dark:text-slate-400 font-semibold">{t('hr.job_not_found')}</div>;

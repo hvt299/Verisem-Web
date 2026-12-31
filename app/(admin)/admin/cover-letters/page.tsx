@@ -2,12 +2,15 @@
 
 import { useState, useEffect } from 'react';
 import { adminService } from '@/features/admin/admin.service';
-import { Search, Loader2, Trash2, ChevronLeft, ChevronRight, ExternalLink, Filter } from 'lucide-react';
+import { Search, Trash2, ChevronLeft, ChevronRight, ExternalLink, Filter } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { TableRowsSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AdminCoverLettersPage() {
     const [coverLetters, setCoverLetters] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [searchTerm, setSearchTerm] = useState('');
     const [sourceFilter, setSourceFilter] = useState('All');
     const [currentPage, setCurrentPage] = useState(1);
@@ -26,7 +29,7 @@ export default function AdminCoverLettersPage() {
             const data = await adminService.getCoverLetters();
             setCoverLetters(data);
         } catch (e) {
-            toast.error('Không thể tải danh sách Thư giới thiệu');
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -34,7 +37,7 @@ export default function AdminCoverLettersPage() {
 
     useEffect(() => {
         fetchCoverLetters();
-    }, []);
+    }, [attempt]);
 
     const handleDelete = async (clId: string) => {
         if (!confirm('Bạn có chắc chắn muốn xóa Thư giới thiệu này vĩnh viễn?')) return;
@@ -105,7 +108,7 @@ export default function AdminCoverLettersPage() {
 
             <div className="flex items-center justify-between mt-2 mb-4 px-2">
                 <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{filtered.length}</span> Thư giới thiệu
+                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{isLoading || hasError ? "-" : filtered.length}</span> Thư giới thiệu
                 </div>
             </div>
 
@@ -123,12 +126,9 @@ export default function AdminCoverLettersPage() {
                         </thead>
                         <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                             {isLoading ? (
-                                <tr>
-                                    <td colSpan={5} className="p-10 text-center">
-                                        <Loader2 className="w-6 h-6 animate-spin text-primary-500 dark:text-primary-400 mx-auto" />
-                                        <p className="text-slate-500 dark:text-slate-400 text-sm mt-3 font-medium">Đang tải dữ liệu...</p>
-                                    </td>
-                                </tr>
+                                <TableRowsSkeleton columns={5} />
+                            ) : hasError ? (
+                                <tr><td colSpan={5}><LoadError compact onRetry={retry} /></td></tr>
                             ) : filtered.length === 0 ? (
                                 <tr>
                                     <td colSpan={5} className="p-10 text-center text-slate-500 dark:text-slate-400 font-medium">

@@ -6,10 +6,13 @@ import { Loader2, Save, Check, QrCode, ChevronDown, Search } from 'lucide-react'
 import toast from 'react-hot-toast';
 import Popover from '@/components/ui/Popover';
 import { cn } from '@/utils/utils';
+import { FormSkeleton, PageSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AdminSystemSettingsPage() {
     const [settings, setSettings] = useState<any>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [isSaving, setIsSaving] = useState(false);
     const [banks, setBanks] = useState<any[]>([]);
 
@@ -19,7 +22,7 @@ export default function AdminSystemSettingsPage() {
             const data = await adminService.getSystemSettings();
             setSettings(data.data || data);
         } catch (e) {
-            toast.error('Không thể tải cấu hình hệ thống');
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -37,7 +40,7 @@ export default function AdminSystemSettingsPage() {
                 }
             })
             .catch(console.error);
-    }, []);
+    }, [attempt]);
 
     const handleSave = async () => {
         try {
@@ -83,13 +86,8 @@ export default function AdminSystemSettingsPage() {
         });
     };
 
-    if (isLoading) {
-        return (
-            <div className="py-20 flex justify-center items-center text-slate-500 dark:text-slate-400 animate-in fade-in">
-                <Loader2 className="w-8 h-8 animate-spin" />
-            </div>
-        );
-    }
+    if (isLoading) return <PageSkeleton><FormSkeleton fields={8} /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     if (!settings) return null;
 

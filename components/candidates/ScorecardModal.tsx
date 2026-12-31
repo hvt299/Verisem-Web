@@ -7,6 +7,9 @@ import Dialog, { btnPrimary, inputClass, labelClass } from '@/components/ui/Dial
 import { contactService, ScorecardList } from '@/features/contact/contact.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError } from '@/utils/download';
+import { FormSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 const CHOICES = ['strong_hire', 'hire', 'maybe', 'no_hire'];
 
@@ -16,17 +19,18 @@ export default function ScorecardModal({ roundId, title, onClose, onSaved }: { r
     const [list, setList] = useState<ScorecardList | null>(null);
     const [form, setForm] = useState({ overall_rating: 0, strengths: '', concerns: '', recommendation: '' });
     const [isSaving, setIsSaving] = useState(false);
+    const { hasError, setHasError, attempt, retry } = useLoadState();
 
     const load = useCallback(async () => {
         try {
             const res = await contactService.scorecards(roundId);
             setList(res);
             if (res.mine) setForm({ overall_rating: res.mine.overall_rating, strengths: res.mine.strengths || '', concerns: res.mine.concerns || '', recommendation: res.mine.recommendation });
-        } catch (e) {
-            toast.error(apiError(e, t('contact.scorecard.load_error')));
+        } catch {
+            setHasError(true);
         }
-    }, [roundId, t]);
-    useEffect(() => { load(); }, [load]);
+    }, [roundId, setHasError]);
+    useEffect(() => { load(); }, [load, attempt]);
 
     const save = async () => {
         if (!form.overall_rating || !form.recommendation) return toast.error(t('contact.scorecard.required'));
@@ -47,7 +51,7 @@ export default function ScorecardModal({ roundId, title, onClose, onSaved }: { r
 
     return (
         <Dialog title={t('contact.scorecard.title')} subtitle={title} onClose={onClose}>
-            {!list ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></div> : (
+            {!list ? (hasError ? <LoadError compact onRetry={retry} /> : <FormSkeleton bare fields={4} />) : (
                 <div className="space-y-6">
                     {list.can_submit && (
                         <div className="space-y-4">

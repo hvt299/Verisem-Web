@@ -1,7 +1,6 @@
 'use client';
 
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Skeleton } from '@/components/ui/Skeleton';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -11,11 +10,14 @@ import apiClient from '@/lib/api-client';
 import { ROUTES } from '@/constants/routes';
 import { COMPANY_SIZES } from '@/constants/company.constants';
 import { useTranslation } from '@/store/useLanguageStore';
+import { CardListSkeleton, PageSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function SavedCompaniesPage() {
     const { t } = useTranslation();
     const [companies, setCompanies] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [searchTerm, setSearchTerm] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
     const pageSize = 9;
@@ -27,13 +29,13 @@ export default function SavedCompaniesPage() {
                 const data = res.data?.data || [];
                 setCompanies(data);
             } catch (error) {
-                toast.error(t('applicant.saved_companies.load_error'));
+                setHasError(true);
             } finally {
                 setIsLoading(false);
             }
         };
         fetchCompanies();
-    }, [t]);
+    }, [attempt, setHasError, setIsLoading]);
 
     const handleUnsave = async (companyId: string) => {
         try {
@@ -49,13 +51,8 @@ export default function SavedCompaniesPage() {
         setCurrentPage(1);
     }, [searchTerm]);
 
-    if (isLoading) {
-        return (
-            <div className="flex justify-center py-20">
-                <div className="animate-spin h-10 w-10 border-4 border-primary-200 border-t-primary-600 rounded-full"></div>
-            </div>
-        );
-    }
+    if (isLoading) return <PageSkeleton filters><CardListSkeleton grid items={6} /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const filtered = companies.filter(company =>
         company.name?.toLowerCase().includes(searchTerm.toLowerCase())

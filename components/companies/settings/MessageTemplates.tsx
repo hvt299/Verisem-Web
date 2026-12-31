@@ -9,6 +9,8 @@ import { MessageTemplate, TEMPLATE_KINDS, TemplateKind, workspaceService } from 
 import { useWorkspace, WORKSPACE_KEY } from '@/features/workspace/useWorkspace';
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError } from '@/utils/download';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
 
 type Draft = { id?: string; name: string; kind: TemplateKind; body: string };
 const WORDS = ['ten', 'vi_tri', 'cong_ty'];
@@ -16,7 +18,7 @@ const WORDS = ['ten', 'vi_tri', 'cong_ty'];
 /** Messages the whole HR team reuses. Everyone adds; the author or the Owner changes and deletes. */
 export default function MessageTemplates() {
     const { t } = useTranslation();
-    const { data, isLoading, isError } = useWorkspace();
+    const { data, isLoading, isError, refetch } = useWorkspace();
     const client = useQueryClient();
     const [draft, setDraft] = useState<Draft | null>(null);
     const [isSaving, setIsSaving] = useState(false);
@@ -52,8 +54,8 @@ export default function MessageTemplates() {
                 </div>
                 <button type="button" onClick={() => setDraft({ name: '', kind: 'message', body: '' })} className={btnPrimary}><Plus className="h-4 w-4" /> {t('contact.templates.add')}</button>
             </div>
-            {isLoading ? <Loader2 className="mx-auto my-10 h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" />
-                : isError ? <p className="mt-6 text-sm text-text-muted">{t('contact.templates.load_error')}</p>
+            {isLoading ? <RowListSkeleton items={4} className="mt-6" />
+                : isError ? <LoadError compact onRetry={refetch} className="mt-6" />
                 : templates.length === 0 ? <p className="mt-6 rounded-lg border border-border px-4 py-8 text-center text-sm text-text-muted">{t('contact.templates.empty')}</p>
                 : (
                     <ul className="mt-6 divide-y divide-border border-y border-border">

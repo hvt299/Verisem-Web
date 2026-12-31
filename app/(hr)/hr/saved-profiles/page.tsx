@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { Bookmark, Mail, Phone, Calendar, Search, ChevronLeft, ChevronRight, Trash2, Send, Lock, ScanSearch, CheckCircle2, EyeOff, FileText } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ROUTES } from '@/constants/routes';
-import { tr } from '@/lib/i18n-label';
 import { candidateService, HuntedCandidate } from '@/features/candidate/candidate.service';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
@@ -14,6 +13,9 @@ import { useJobList } from '@/features/job/useJob';
 import DoNotContactModal, { DoNotContactBadge } from '@/components/contact/DoNotContact';
 import InviteModal from '@/components/contact/InviteModal';
 import { btnSmall } from '@/components/ui/Dialog';
+import { CardListSkeleton, PageSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 /** An unanswered invitation may be repeated after this many days (REINVITE_AFTER_DAYS in the API). */
 const REINVITE_AFTER_MS = 14 * 24 * 60 * 60 * 1000;
@@ -37,7 +39,7 @@ export default function SavedProfilesPage() {
     const { t, language } = useTranslation();
     const dateLocale = language === 'EN' ? 'en-US' : 'vi-VN';
     const [profiles, setProfiles] = useState<HuntedCandidate[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [searchTerm, setSearchTerm] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
     const pageSize = 9;
@@ -54,9 +56,9 @@ export default function SavedProfilesPage() {
 
     const loadProfiles = useCallback(() => candidateService.getHuntedCandidates()
         .then(setProfiles)
-        .catch(() => toast.error(tr('hr.saved_profiles.load_error')))
-        .finally(() => setIsLoading(false)), []);
-    useEffect(() => { loadProfiles(); }, [loadProfiles]);
+        .catch(() => setHasError(true))
+        .finally(() => setIsLoading(false)), [setHasError, setIsLoading]);
+    useEffect(() => { loadProfiles(); }, [loadProfiles, attempt]);
 
     const handleUnsave = async (applicantId: string) => {
         try {
@@ -73,13 +75,8 @@ export default function SavedProfilesPage() {
         setCurrentPage(1);
     }, [searchTerm]);
 
-    if (isLoading) {
-        return (
-            <div className="flex justify-center py-20">
-                <div className="animate-spin h-10 w-10 border-4 border-primary-200 border-t-primary-600 rounded-full"></div>
-            </div>
-        );
-    }
+    if (isLoading) return <PageSkeleton filters><CardListSkeleton grid items={6} /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const term = searchTerm.toLowerCase();
     const filtered = profiles.filter(p =>

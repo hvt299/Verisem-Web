@@ -7,6 +7,9 @@ import { jobService } from '@/features/job/job.service';
 import { useDepartments } from '@/features/company/useDepartments';
 import toast from 'react-hot-toast';
 import { UserRole } from '@/types';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import DepartmentPicker from '@/components/pickers/DepartmentPicker';
 
 export default function AssignJobModal({
     isOpen,
@@ -23,6 +26,7 @@ export default function AssignJobModal({
 }) {
     const [members, setMembers] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(false);
+    const [hasError, setHasError] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [selectedIds, setSelectedIds] = useState<string[]>(initialAssignedIds);
     const [searchTerm, setSearchTerm] = useState('');
@@ -38,13 +42,14 @@ export default function AssignJobModal({
 
     const fetchMembers = async () => {
         setIsLoading(true);
+        setHasError(false);
         try {
             const res = await companyService.getMembers();
             const memData = Array.isArray(res) ? res : (Array.isArray(res?.data) ? res.data : []);
             // Chỉ hiển thị các thành viên đã xác thực (có thể bao gồm cả Owner)
             setMembers(memData.filter((m: any) => m.is_verified));
         } catch (e) {
-            toast.error("Không thể tải danh sách nhân sự");
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -103,17 +108,14 @@ export default function AssignJobModal({
                         />
                     </div>
                     {departments.length > 0 && (
-                        <select value={filterDept} onChange={e => setFilterDept(e.target.value)} aria-label="Lọc theo phòng ban"
-                            className="w-full -mt-3 mb-6 px-3 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 outline-none focus:border-primary-500">
-                            <option value="">Tất cả phòng ban</option>
-                            {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
-                            <option value="none">Chưa xếp phòng</option>
-                        </select>
+                        <div className="-mt-3 mb-6"><DepartmentPicker all="Tất cả phòng ban" label="Lọc theo phòng ban" departments={departments} value={filterDept} onChange={setFilterDept} /></div>
                     )}
 
                     <div className="max-h-[300px] overflow-y-auto space-y-2 pr-2 custom-scrollbar">
                         {isLoading ? (
-                            <div className="py-10 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-primary-500 dark:text-primary-400" /></div>
+                            <RowListSkeleton bare avatar items={4} />
+                        ) : hasError ? (
+                            <LoadError compact onRetry={fetchMembers} />
                         ) : filteredMembers.length === 0 ? (
                             <div className="py-10 text-center text-slate-500 dark:text-slate-400">Không tìm thấy thành viên nào.</div>
                         ) : (

@@ -11,12 +11,16 @@ import { INVITATIONS_KEY } from '@/features/workspace/useWorkspace';
 import { companyService } from '@/features/company/company.service';
 import { cn } from '@/utils/utils';
 import { useDepartments } from '@/features/company/useDepartments';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
+import DepartmentPicker from '@/components/pickers/DepartmentPicker';
 
 export default function CompanyMembers({ user, companyId }: { user: any; companyId: string }) {
     const client = useQueryClient();
     const [members, setMembers] = useState<any[]>([]);
     const [inviteEmail, setInviteEmail] = useState('');
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [isInviting, setIsInviting] = useState(false);
 
     // Search & Filter state
@@ -56,14 +60,14 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                 setIsLoading(false);
             })
             .catch(() => {
-                toast.error('Lỗi khi tải danh sách nhân sự');
+                setHasError(true);
                 setIsLoading(false);
             });
     };
 
     useEffect(() => {
         loadMembers();
-    }, [companyId]);
+    }, [companyId, attempt]);
 
     // Reset về trang 1 khi gõ tìm kiếm hoặc đổi filter
     useEffect(() => {
@@ -145,13 +149,8 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
         return [1, '...', current - 1, current, current + 1, '...', total];
     };
 
-    if (isLoading) {
-        return (
-            <div className="py-20 flex justify-center">
-                <Loader2 className="w-8 h-8 animate-spin text-primary-500 dark:text-primary-400" />
-            </div>
-        );
-    }
+    if (isLoading) return <RowListSkeleton avatar />;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     return (
         <div className="space-y-6 animate-in fade-in">
@@ -212,17 +211,8 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                     </select>
                 </div>
                 {departments.length > 0 && (
-                    <div className="relative min-w-48 shrink-0">
-                        <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4" />
-                        <select
-                            className="w-full pl-10 pr-8 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-semibold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer shadow-sm"
-                            value={deptFilter}
-                            onChange={(e) => setDeptFilter(e.target.value)}
-                        >
-                            <option value="All">Mọi phòng ban</option>
-                            {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
-                            <option value="none">Chưa xếp phòng</option>
-                        </select>
+                    <div className="min-w-48 shrink-0">
+                        <DepartmentPicker all="Mọi phòng ban" departments={departments} value={deptFilter === 'All' ? '' : deptFilter} onChange={value => setDeptFilter(value || 'All')} className="h-full" />
                     </div>
                 )}
             </div>
@@ -288,15 +278,10 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                                         </td>
                                         <td className="p-5">
                                             {isOwnerUser && departments.length > 0 ? (
-                                                <select
-                                                    value={m.department_id || ''}
-                                                    disabled={loadingAction === `dept-${m.id}`}
-                                                    onChange={(e) => handleChangeDepartment(m.id, e.target.value)}
-                                                    className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 outline-none cursor-pointer disabled:opacity-50"
-                                                >
-                                                    <option value="">Chưa xếp phòng</option>
-                                                    {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
-                                                </select>
+                                                <DepartmentPicker
+                                                    label={`Phòng ban của ${m.full_name || m.email}`} departments={departments} value={m.department_id || ''} disabled={loadingAction === `dept-${m.id}`}
+                                                    onChange={value => { if (value !== (m.department_id || '')) handleChangeDepartment(m.id, value); }} className="min-h-9 min-w-36 rounded-lg px-2.5 py-1.5"
+                                                />
                                             ) : (
                                                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{nameOf(m.department_id) || 'Chưa xếp phòng'}</span>
                                             )}

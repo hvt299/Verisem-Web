@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Loader2 } from 'lucide-react';
 import apiClient from '@/lib/api-client';
 import { useTranslation } from '@/store/useLanguageStore';
 import { formatDate } from '@/utils/format';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
 
 interface Ticket { id: string; ticket_number: string; subject: string; status: string; reply_message?: string | null; created_at: string }
 interface Report { id: string; target_type: string; reason: string; status: string; created_at: string }
@@ -15,6 +16,7 @@ export default function MyRequests({ refreshKey }: { refreshKey?: string }) {
     const [tickets, setTickets] = useState<Ticket[] | null>(null);
     const [reports, setReports] = useState<Report[]>([]);
     const [failed, setFailed] = useState(false);
+    const [attempt, setAttempt] = useState(0);
     const section = useRef<HTMLElement>(null);
     const loaded = tickets !== null;
 
@@ -22,7 +24,7 @@ export default function MyRequests({ refreshKey }: { refreshKey?: string }) {
         Promise.all([apiClient.get('/system/support-tickets/mine'), apiClient.get('/system/reports/mine')])
             .then(([a, b]) => { setTickets(a.data.data || []); setReports(b.data.data || []); setFailed(false); })
             .catch(() => { setTickets(prev => prev ?? []); setFailed(true); });
-    }, [refreshKey]);
+    }, [refreshKey, attempt]);
 
     // The section appears after sign-in is known, too late for the browser's own jump to #my-requests.
     useEffect(() => {
@@ -49,7 +51,7 @@ export default function MyRequests({ refreshKey }: { refreshKey?: string }) {
     return (
         <section id="my-requests" ref={section} className="mb-16 scroll-mt-28 text-text">
             <h2 className="mb-4 text-xl font-semibold">{t('contact.requests.title')}</h2>
-            {!loaded ? <Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /> : failed ? <p className="text-sm text-text-muted">{t('contact.requests.load_error')}</p> : (
+            {!loaded ? <RowListSkeleton items={3} /> : failed ? <LoadError compact onRetry={() => setAttempt(n => n + 1)} /> : (
                 <div className="grid gap-6 lg:grid-cols-2">
                     {list(t('contact.requests.tickets'), tickets.map(x => row(x.id, `#${x.ticket_number} ${x.subject}`, t(`contact.requests.ticket_status.${x.status}`), x.created_at,
                         x.reply_message && <p className="mt-1 wrap-break-word whitespace-pre-line">{t('contact.requests.answer', { text: x.reply_message })}</p>)))}

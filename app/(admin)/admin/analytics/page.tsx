@@ -6,11 +6,14 @@ import AdminAnalytics from '@/components/admin/AdminAnalytics';
 import { Activity, RefreshCw } from 'lucide-react';
 import StatStrip from '@/components/ui/StatStrip';
 import { systemService } from '@/features/system/system.service';
+import DashboardSkeleton from '@/components/ui/DashboardSkeleton';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AdminAnalyticsPage() {
     const [dashboardData, setDashboardData] = useState<any>(null);
     const [metricsData, setMetricsData] = useState<any>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [days, setDays] = useState(14);
 
     useEffect(() => {
@@ -23,17 +26,12 @@ export default function AdminAnalyticsPage() {
             setDashboardData(analytics);
             setMetricsData(metrics);
         })
-        .catch(console.error)
+        .catch(() => setHasError(true))
         .finally(() => setIsLoading(false));
-    }, [days]);
+    }, [days, attempt, setHasError, setIsLoading]);
 
-    if (isLoading) {
-        return (
-            <div className="flex justify-center py-20">
-                <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" />
-            </div>
-        );
-    }
+    if (isLoading) return <DashboardSkeleton label="Đang tải dữ liệu phân tích" />;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     return (
         <div className="space-y-6 animate-in fade-in pb-8">
@@ -120,7 +118,7 @@ function SystemHealthMonitor() {
     if (!health) {
         return (
             <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400">
-                <Activity className="w-5 h-5 animate-spin" />
+                <Activity className="w-5 h-5" />
                 <span className="text-sm font-medium">Đang kiểm tra tín hiệu máy chủ...</span>
             </div>
         );

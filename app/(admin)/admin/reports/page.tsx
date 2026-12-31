@@ -6,6 +6,9 @@ import { Briefcase, Building2, ExternalLink, EyeOff, Flag, Loader2, Lock, Messag
 import toast from 'react-hot-toast';
 import apiClient from '@/lib/api-client';
 import { ROUTES } from '@/constants/routes';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 interface Report {
     id: string;
@@ -50,27 +53,28 @@ const formatDate = (value?: string) => value ? new Date(value).toLocaleString('v
 /** Báo cáo vi phạm tin tuyển dụng / công ty / đánh giá (P3, chốt 06/12): xem, xử lý hoặc bác bỏ, khóa tin, ẩn đánh giá. */
 export default function AdminReportsPage() {
     const [reports, setReports] = useState<Report[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [status, setStatus] = useState<string>('pending');
     const [targetType, setTargetType] = useState<string>('');
     const [selected, setSelected] = useState<Report | null>(null);
 
     const load = useCallback(async () => {
         setIsLoading(true);
+        setHasError(false);
         try {
             const params: Record<string, string> = {};
             if (status) params.status = status;
             if (targetType) params.target_type = targetType;
             const res = await apiClient.get('/admin/reports', { params });
             setReports(res.data?.data || []);
-        } catch (e) {
-            toast.error(detail(e, 'Không tải được danh sách báo cáo'));
+        } catch {
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
-    }, [status, targetType]);
+    }, [status, targetType, setHasError, setIsLoading]);
 
-    useEffect(() => { load(); }, [load]);
+    useEffect(() => { load(); }, [load, attempt]);
 
     const targetLink = (r: Report) => {
         if (!r.target_id) return null;
@@ -109,7 +113,9 @@ export default function AdminReportsPage() {
 
             <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
                 {isLoading ? (
-                    <div className="py-16 flex justify-center"><Loader2 className="w-7 h-7 animate-spin text-primary-500 dark:text-primary-400" /></div>
+                    <RowListSkeleton bare />
+                ) : hasError ? (
+                    <LoadError onRetry={retry} />
                 ) : reports.length === 0 ? (
                     <div className="py-16 text-center text-sm text-slate-500 dark:text-slate-400">Không có báo cáo nào.</div>
                 ) : (

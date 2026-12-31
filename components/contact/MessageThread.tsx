@@ -9,6 +9,9 @@ import { contactService, ThreadMessage } from '@/features/contact/contact.servic
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError } from '@/utils/download';
 import { formatDateTimeShort } from '@/utils/format';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 const REFRESH_MS = 20_000;
 
@@ -26,6 +29,7 @@ export default function MessageThread({ side, applicationId, name, jobTitle, onC
     const [canWrite, setCanWrite] = useState(false);
     const [text, setText] = useState('');
     const [isSending, setIsSending] = useState(false);
+    const { hasError, setHasError, attempt, retry } = useLoadState();
     const bottom = useRef<HTMLDivElement>(null);
     const report = useRef(onRead);
     useEffect(() => { report.current = onRead; });
@@ -36,18 +40,17 @@ export default function MessageThread({ side, applicationId, name, jobTitle, onC
             setMessages(res.data);
             setCanWrite(res.can_write);
             report.current?.(res.data.length);
-        } catch (e) {
+        } catch {
             if (quiet) return;
-            setMessages([]);
-            toast.error(apiError(e, t('contact.messages.load_error')));
+            setHasError(true);
         }
-    }, [side, applicationId, t]);
+    }, [side, applicationId, setHasError]);
 
     useEffect(() => {
         load();
         const timer = setInterval(() => load(true), REFRESH_MS);
         return () => clearInterval(timer);
-    }, [load]);
+    }, [load, attempt]);
 
     const count = messages?.length ?? 0;
     useEffect(() => { bottom.current?.scrollIntoView({ block: 'end' }); }, [count]);
@@ -72,7 +75,7 @@ export default function MessageThread({ side, applicationId, name, jobTitle, onC
     return (
         <Dialog title={t('contact.messages.title')} subtitle={name} onClose={onClose}>
             {messages === null ? (
-                <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></div>
+                hasError ? <LoadError compact onRetry={retry} /> : <RowListSkeleton bare items={4} />
             ) : (
                 <>
                     <div className="space-y-3">

@@ -7,7 +7,7 @@ import { useHRViewStore } from '@/store/useHRViewStore';
 import { useAuthStore } from '@/store/useAuthStore';
 import { UserRole } from '@/types';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area } from 'recharts';
-import { Filter, Loader2, Cloud, BarChart2 } from 'lucide-react';
+import { Filter, Cloud, BarChart2 } from 'lucide-react';
 import ProFeatureLock from '@/components/shared/ProFeatureLock';
 import { useRouter } from 'next/navigation';
 import apiClient from '@/lib/api-client';
@@ -15,6 +15,9 @@ import { ROUTES } from '@/constants/routes';
 import { useCredits } from '@/hooks/useCredits';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { getTierBadgeConfig } from '@/utils/tier-colors';
+import DashboardSkeleton from '@/components/ui/DashboardSkeleton';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AnalyticsPage() {
     const { hrViewMode } = useHRViewStore();
@@ -41,7 +44,7 @@ export default function AnalyticsPage() {
     const isPro = subscription?.entity_type === 'admin' || currentTierLevel >= requiredTierLevel || hasAnalyticsFeature;
 
     const [data, setData] = useState<any>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [days, setDays] = useState(30);
     const [skillsViewMode, setSkillsViewMode] = useState<'cloud' | 'bar'>('cloud');
 
@@ -53,7 +56,7 @@ export default function AnalyticsPage() {
                 const res = await apiClient.get(`/companies/${user?.company_id}/analytics?days=${days}`);
                 setData(res.data.data);
             } catch (error) {
-                console.error("Lỗi khi tải Analytics:", error);
+                setHasError(true);
             } finally {
                 setIsLoading(false);
             }
@@ -64,7 +67,7 @@ export default function AnalyticsPage() {
         } else {
             setIsLoading(false);
         }
-    }, [user?.company_id, isMemberView, isPro, isCreditsLoading, days]);
+    }, [user?.company_id, isMemberView, isPro, isCreditsLoading, days, attempt, setHasError, setIsLoading]);
 
     if (isMemberView) {
         return (
@@ -79,14 +82,8 @@ export default function AnalyticsPage() {
         );
     }
 
-    if (isLoading || isCreditsLoading) {
-        return (
-            <div className="flex flex-col items-center justify-center py-20 text-primary-500 dark:text-primary-400">
-                <Loader2 className="w-10 h-10 animate-spin mb-4" />
-                <p className="text-slate-500 dark:text-slate-400 font-medium">Đang trích xuất dữ liệu phân tích...</p>
-            </div>
-        );
-    }
+    if (isLoading || isCreditsLoading) return <DashboardSkeleton label="Đang tải dữ liệu phân tích" />;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const funnelData = data?.funnel_chart || [];
     const scoreData = data?.ai_score_distribution || [];

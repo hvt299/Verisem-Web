@@ -12,6 +12,9 @@ import { useTranslation } from '@/store/useLanguageStore';
 import { useUIStore } from '@/store/useUIStore';
 import { apiError } from '@/utils/download';
 import { formatDate } from '@/utils/format';
+import { CardListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 /** Employers who invited the applicant from talent discovery, and the applicant's answer. */
 export default function InvitationsPage() {
@@ -21,15 +24,13 @@ export default function InvitationsPage() {
     const [allowing, setAllowing] = useState<Invitation | null>(null);
     const [shareCv, setShareCv] = useState(true);
     const [busyId, setBusyId] = useState<string | null>(null);
+    const { hasError, setHasError, attempt, retry } = useLoadState();
 
     // Reloads when the apply form closes, so that a new application shows at once.
     useEffect(() => {
         if (isApplyModalOpen) return;
-        contactService.invitations().then(setRows).catch(e => {
-            setRows(prev => prev ?? []);
-            toast.error(apiError(e, t('contact.invitations.load_error')));
-        });
-    }, [isApplyModalOpen, t]);
+        contactService.invitations().then(setRows).catch(() => setHasError(true));
+    }, [isApplyModalOpen, attempt, setHasError]);
 
     const answer = async (row: Invitation, action: 'allow_contact' | 'decline') => {
         const withCv = action === 'allow_contact' && shareCv;
@@ -54,8 +55,8 @@ export default function InvitationsPage() {
                 <p className="mt-1 max-w-prose text-sm text-text-muted">{t('contact.invitations.subtitle')}</p>
             </header>
 
-            {rows === null ? (
-                <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary-600 dark:text-primary-400" /></div>
+            {hasError && !rows ? <LoadError onRetry={retry} /> : rows === null ? (
+                <CardListSkeleton items={3} />
             ) : rows.length === 0 ? (
                 <EmptyState art="inbox" title={t('contact.invitations.empty')} description={t('contact.invitations.empty_hint')} />
             ) : (

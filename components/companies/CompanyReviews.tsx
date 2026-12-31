@@ -9,6 +9,9 @@ import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
 import { UserRole } from '@/types';
 import ReportModal from '@/components/modals/ReportModal';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 interface Review {
     id: string;
@@ -59,7 +62,7 @@ export default function CompanyReviews({ companyId, onSummary }: {
 
     const [reviews, setReviews] = useState<Review[]>([]);
     const [summary, setSummary] = useState<Summary | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [visible, setVisible] = useState(PAGE);
     const [eligible, setEligible] = useState(false);
     const [mine, setMine] = useState<Review | null>(null);
@@ -85,13 +88,13 @@ export default function CompanyReviews({ companyId, onSummary }: {
                 setMine(me.data?.review || null);
             }
         } catch {
-            // a failed review load should not break the company page
+            setHasError(true); // the rest of the company page stays
         } finally {
             setIsLoading(false);
         }
-    }, [companyId, isApplicant]);
+    }, [companyId, isApplicant, setHasError, setIsLoading]);
 
-    useEffect(() => { load(); }, [load]);
+    useEffect(() => { load(); }, [load, attempt]);
 
     const startEdit = () => {
         setRating(mine?.rating || 0);
@@ -152,7 +155,9 @@ export default function CompanyReviews({ companyId, onSummary }: {
             </div>
 
             {isLoading ? (
-                <div className="py-10 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-primary-500 dark:text-primary-400" /></div>
+                <RowListSkeleton bare items={3} avatar />
+            ) : hasError ? (
+                <LoadError compact onRetry={retry} />
             ) : (
                 <div className="pt-5 space-y-6">
                     {count > 0 && summary && (

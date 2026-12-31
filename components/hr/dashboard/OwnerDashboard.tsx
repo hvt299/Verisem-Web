@@ -13,10 +13,12 @@ import { CampaignTable, RecentApplicantList } from './DashboardBlocks';
 import Panel, { PanelLink } from '@/components/ui/Panel';
 import StatStrip from '@/components/ui/StatStrip';
 import DashboardSkeleton from '@/components/ui/DashboardSkeleton';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function OwnerDashboard({ currentTime }: { currentTime: string }) {
     const [data, setData] = useState<any>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
 
     const { jobs } = useJobList();
     const { data: myPlanRes } = useSubscription();
@@ -31,17 +33,18 @@ export default function OwnerDashboard({ currentTime }: { currentTime: string })
             try {
                 const res = await apiClient.get(`/jobs/dashboard/metrics?scope=company&t=${Date.now()}`);
                 setData(res.data.data);
-            } catch (error) {
-                console.error('Lỗi khi tải Dashboard Metrics:', error);
+            } catch {
+                setHasError(true);
             } finally {
                 setIsLoading(false);
             }
         };
 
         fetchMetrics();
-    }, []);
+    }, [attempt, setHasError, setIsLoading]);
 
     if (isLoading) return <DashboardSkeleton label="Đang tải dữ liệu tổng quan" />;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const stats = data?.overview_stats || {};
     const pipelines = data?.active_pipelines || [];

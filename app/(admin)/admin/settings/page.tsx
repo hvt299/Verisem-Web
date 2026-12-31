@@ -10,6 +10,9 @@ import { companyService } from '@/features/company/company.service';
 import OnQueryParam from '@/components/shared/OnQueryParam';
 import ProfileForm from '@/components/shared/ProfileForm';
 import { cn } from '@/utils/utils';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AdminSettingsPage() {
     const { user } = useAuthStore();
@@ -58,7 +61,7 @@ export default function AdminSettingsPage() {
 // Bóc tách phần Quản lý Người dùng xuống đây
 function AdminManagementSection({ currentUser }: { currentUser: any }) {
     const [users, setUsers] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [search, setSearch] = useState('');
     const [roleFilter, setRoleFilter] = useState('All');
     const [updatingId, setUpdatingId] = useState<string | null>(null);
@@ -74,9 +77,9 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
                 const usersData = Array.isArray(res) ? res : (Array.isArray(res?.data) ? res.data : []);
                 setUsers(usersData);
             })
-            .catch(() => toast.error('Không thể tải danh sách người dùng'))
+            .catch(() => setHasError(true))
             .finally(() => setIsLoading(false));
-    }, []);
+    }, [attempt, setHasError, setIsLoading]);
 
     const executeRoleChange = async () => {
         if (!confirmAction) return;
@@ -163,14 +166,16 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
 
             <div className="flex items-center justify-between mt-2 mb-4 px-2">
                 <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{filtered.length}</span> người dùng
+                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{isLoading || hasError ? "-" : filtered.length}</span> người dùng
                 </div>
             </div>
 
             <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col">
                 <div className="overflow-x-auto">
                     {isLoading ? (
-                        <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-800" /></div>
+                        <RowListSkeleton bare avatar />
+                    ) : hasError ? (
+                        <LoadError onRetry={retry} />
                     ) : (
                         <table className="w-full text-left">
                             <thead className="bg-slate-50 dark:bg-slate-900/50 text-xs text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-700">
@@ -220,7 +225,7 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
                     )}
                 </div>
 
-                {!isLoading && filtered.length === 0 && (
+                {!isLoading && !hasError && filtered.length === 0 && (
                     <div className="text-center py-16 text-slate-500 dark:text-slate-400 text-sm font-medium">Không tìm thấy người dùng nào khớp với từ khóa.</div>
                 )}
 

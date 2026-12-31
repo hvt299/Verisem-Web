@@ -4,13 +4,15 @@ import { useState, useEffect } from 'react';
 import { Activity, Clock, User, Target, ChevronLeft, ChevronRight, Eye, X, Filter } from 'lucide-react';
 import { companyService } from '@/features/company/company.service';
 import { AUDIT_ACTION_CONFIG } from '@/constants/audit.constants';
-import toast from 'react-hot-toast';
 import { formatDateTimeGMT7 } from '@/utils/format';
+import { TableRowsSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AuditLogsPage() {
     const [logs, setLogs] = useState<any[]>([]);
     const [pagination, setPagination] = useState({ current_page: 1, total_pages: 1, total_items: 0 });
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
 
     const [filters, setFilters] = useState({
         page: 1,
@@ -23,6 +25,7 @@ export default function AuditLogsPage() {
 
     useEffect(() => {
         setIsLoading(true);
+        setHasError(false);
         const params: any = { page: filters.page, page_size: 15 };
 
         if (filters.action) params.action = filters.action;
@@ -34,17 +37,15 @@ export default function AuditLogsPage() {
                 setLogs(res.items || []);
                 setPagination(res.pagination || { current_page: 1, total_pages: 1, total_items: 0 });
             })
-            .catch(() => toast.error('Không thể tải Audit Logs'))
+            .catch(() => setHasError(true))
             .finally(() => setIsLoading(false));
-    }, [filters]);
+    }, [filters, attempt, setHasError, setIsLoading]);
 
     const handleFilterChange = (key: string, value: string) => {
         setFilters(prev => ({ ...prev, [key]: value, page: 1 }));
     };
 
-    if (isLoading) return <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" /></div>;
-
-    return (
+        return (
         <div className="space-y-6 animate-in fade-in pb-8">
             {/* HEADER */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -88,7 +89,7 @@ export default function AuditLogsPage() {
             {/* ĐẾM SỐ LƯỢNG */}
             <div className="flex items-center justify-between mt-2 mb-4 px-2">
                 <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{pagination.total_items}</span> bản ghi
+                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{isLoading || hasError ? "-" : pagination.total_items}</span> bản ghi
                 </div>
             </div>
 
@@ -107,7 +108,7 @@ export default function AuditLogsPage() {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
-                                {logs.map(l => (
+                                {isLoading ? <TableRowsSkeleton columns={6} rows={10} /> : !hasError && logs.map(l => (
                                     <tr key={l.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
                                         <td className="p-5 pl-6 text-xs text-slate-500 dark:text-slate-400 font-semibold">
                                             <span className="flex items-center gap-1.5">
@@ -147,7 +148,8 @@ export default function AuditLogsPage() {
                         </table>
                 </div>
 
-                {logs.length === 0 && (
+                {hasError && <LoadError onRetry={retry} />}
+                {!isLoading && !hasError && logs.length === 0 && (
                     <div className="text-center py-16 text-slate-500 dark:text-slate-400 text-sm font-medium">Không tìm thấy bản ghi nào khớp với bộ lọc.</div>
                 )}
 

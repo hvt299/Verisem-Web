@@ -5,11 +5,9 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { useState, useEffect } from 'react';
 import {
     Search, GraduationCap, Briefcase, UploadCloud, FolderOutput,
-    LayoutList, LayoutGrid, X, Trash2, CheckSquare, ChevronLeft, ChevronRight, Activity, Layers, Tag, Download
+    LayoutList, LayoutGrid, X, Trash2, CheckSquare, ChevronLeft, ChevronRight, Activity, Layers, Download
 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import Select from 'react-select';
-import { useTheme } from "next-themes";
 
 import CandidateListView from '@/components/candidates/pool/CandidateListView';
 import CandidateGridView from '@/components/candidates/pool/CandidateGridView';
@@ -29,33 +27,17 @@ import { useTalentPool } from '@/features/candidate/useCandidate';
 import { EDUCATION_LEVELS, EXPERIENCE_RANGES } from '@/constants/job.constants';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
+import { PageSkeleton, TableSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import OptionPicker from '@/components/pickers/OptionPicker';
 
 export default function TalentPoolPage() {
     const { t } = useTranslation();
     const { user } = useAuthStore();
     const [hasConsent, setHasConsent] = useState(false);
     const [isExporting, setIsExporting] = useState(false);
-    const { theme } = useTheme();
-    const isDark = theme === "dark";
-
-    const customSelectStyles = {
-        control: (base: any, state: any) => ({
-            ...base, background: 'transparent', borderColor: state.isFocused ? '#3f6ce0' : (isDark ? '#313b50' : '#dee3eb'),
-            borderRadius: '0.75rem', padding: '4px', boxShadow: 'none', fontSize: '0.875rem'
-        }),
-        menu: (base: any) => ({
-            ...base, zIndex: 9999, fontSize: '0.875rem', backgroundColor: isDark ? '#222c42' : '#ffffff',
-            border: `1px solid ${isDark ? '#313b50' : '#dee3eb'}`
-        }),
-        option: (base: any, state: any) => ({
-            ...base, cursor: 'pointer', backgroundColor: state.isFocused ? (isDark ? '#313b50' : '#edf0f5') : 'transparent',
-            color: isDark ? '#f6f8fb' : '#222c42'
-        }),
-        singleValue: (base: any) => ({ ...base, color: isDark ? '#f6f8fb' : '#222c42' })
-    };
-
     const {
-        candidates, jobs, isLoading, isUploading, uploadProgress, isMapping,
+        candidates, jobs, isLoading, hasError, isUploading, uploadProgress, isMapping,
         uploadFiles, newVersions, answerNewVersions, deleteCV, bulkDeleteCVs, mapCvToJob, mapMultipleCvsToJob, savePoolLabels, refetch
     } = useTalentPool();
 
@@ -207,7 +189,8 @@ export default function TalentPoolPage() {
 
     if (!mounted) return null;
 
-    if (isLoading) return <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600"></div></div>;
+    if (isLoading) return <PageSkeleton filters><TableSkeleton columns={5} /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={() => refetch()} />;
 
     return (
         <div className="space-y-6 animate-in fade-in pb-8">
@@ -333,16 +316,9 @@ export default function TalentPoolPage() {
                             <option value="applied">Ứng tuyển</option>
                         </select>
                     </div>
-                    <div className="relative min-w-40 flex-1">
-                        <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4" />
-                        <select
-                            className="w-full pl-10 pr-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm font-semibold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-primary-500 shadow-sm"
-                            value={filterTag}
-                            onChange={(e) => setFilterTag(e.target.value)}
-                        >
-                            <option value="">Mọi nhãn</option>
-                            {allTags.map(tag => <option key={tag} value={tag}>{tag}</option>)}
-                        </select>
+                    <div className="min-w-40 flex-1">
+                        <OptionPicker label="Nhãn" placeholder="Mọi nhãn" searchPlaceholder="Tìm nhãn" disabled={!allTags.length} className="h-full rounded-xl bg-surface shadow-sm"
+                            groups={[{ options: allTags.map(tag => ({ value: tag, label: tag })) }]} value={filterTag ? [filterTag] : []} onChange={([tag]) => setFilterTag(tag || '')} />
                     </div>
                 </div>
             </div>
@@ -482,16 +458,9 @@ export default function TalentPoolPage() {
                         </h3>
                         <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">Hệ thống sẽ đối chiếu và chấm điểm AI các CV này dựa trên yêu cầu của chiến dịch bạn chọn.</p>
 
-                        <div className="mb-6 relative z-50">
-                            <Select
-                                options={jobOptions}
-                                styles={customSelectStyles}
-                                placeholder="Tìm kiếm hoặc chọn chiến dịch..."
-                                isClearable
-                                noOptionsMessage={() => "Không tìm thấy chiến dịch nào"}
-                                value={jobOptions.find(o => o.value === selectedJobId) || null}
-                                onChange={(val) => setSelectedJobId(val?.value || '')}
-                            />
+                        <div className="mb-6">
+                            <OptionPicker label="Chiến dịch" placeholder="Chọn chiến dịch" searchPlaceholder="Tìm chiến dịch" groups={[{ options: jobOptions }]}
+                                value={selectedJobId ? [selectedJobId] : []} onChange={([id]) => setSelectedJobId(id || '')} />
                         </div>
 
                         <div className="flex justify-end gap-3 mt-4">

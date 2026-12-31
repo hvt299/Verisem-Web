@@ -2,10 +2,10 @@
 
 import { useRef } from 'react';
 import toast from 'react-hot-toast';
-import { inputClass } from '@/components/ui/Dialog';
 import type { TemplateKind } from '@/features/workspace/workspace.service';
 import { useWorkspace } from '@/features/workspace/useWorkspace';
 import { useTranslation } from '@/store/useLanguageStore';
+import OptionPicker from '@/components/pickers/OptionPicker';
 
 /**
  * Puts a message of the company's library in the text box. Only the ready-made text is replaced;
@@ -42,9 +42,9 @@ export default function TemplatePicker({ kind, value, onChange, maxLength, candi
     };
 
     return (
-        <select aria-label={t('contact.templates.pick')} value="" onChange={e => pick(e.target.value)} className={`${inputClass} mb-2 py-1.5`}>
-            <option value="">{t('contact.templates.pick')}</option>
-            {templates.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
-        </select>
+        <div className="mb-2">
+            <OptionPicker label={t('contact.templates.pick')} placeholder={t('contact.templates.pick')} clearable={false}
+                groups={[{ options: templates.map(m => ({ value: m.id, label: m.name })) }]} value={[]} onChange={([id]) => pick(id)} />
+        </div>
     );
 }

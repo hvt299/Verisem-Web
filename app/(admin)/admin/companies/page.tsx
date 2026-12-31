@@ -17,9 +17,11 @@ import CompanyLocation from '@/components/companies/settings/CompanyLocation';
 import CompanyCulture from '@/components/companies/settings/CompanyCulture';
 import CompanyGallery from '@/components/companies/settings/CompanyGallery';
 import CompanyLegal from '@/components/companies/settings/CompanyLegal';
+import { PageSkeleton, TableSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
 
 export default function AdminCompaniesPage() {
-    const { companies, isLoading, verifyCompany, updateCompany } = useAdminCompanies();
+    const { companies, isLoading, hasError, verifyCompany, updateCompany, refetch } = useAdminCompanies();
 
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('All');
@@ -87,7 +89,8 @@ export default function AdminCompaniesPage() {
         }
     };
 
-    if (isLoading) return <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" /></div>;
+    if (isLoading) return <PageSkeleton filters><TableSkeleton columns={6} /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={refetch} />;
 
     return (
         <div className="space-y-6 animate-in fade-in pb-8">

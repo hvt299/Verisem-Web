@@ -15,12 +15,15 @@ import CompanyGallery from './CompanyGallery';
 import CompanyLegal from './CompanyLegal';
 import CompanyMembers from './CompanyMembers';
 import CompanyDepartments from './CompanyDepartments';
+import { FormSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function CompanySettingsSection({ user }: { user: any }) {
     const [activeTab, setActiveTab] = useState('info');
     const [company, setCompany] = useState<any>(null);
     const [isSaving, setIsSaving] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
 
     // 1. Fetch dữ liệu khởi tạo
     useEffect(() => {
@@ -32,10 +35,10 @@ export default function CompanySettingsSection({ user }: { user: any }) {
             setCompany(compData);
             setIsLoading(false);
         }).catch(() => {
-            toast.error("Lỗi khi tải dữ liệu doanh nghiệp");
+            setHasError(true);
             setIsLoading(false);
         });
-    }, []);
+    }, [attempt, setHasError, setIsLoading]);
 
     // 2. Logic Lưu thông tin
     const handleSaveCompany = async () => {
@@ -75,7 +78,8 @@ export default function CompanySettingsSection({ user }: { user: any }) {
         }
     };
 
-    if (isLoading) return <div className="py-20 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary-500 dark:text-primary-400" /></div>;
+    if (isLoading) return <FormSkeleton fields={8} />;
+    if (hasError) return <LoadError onRetry={retry} />;
     if (!company) return null;
 
     return (

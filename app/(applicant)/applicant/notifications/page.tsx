@@ -12,12 +12,15 @@ import { applicationService } from '@/features/application/application.service';
 import { NOTIFICATION_CONFIG, APPLICATION_STATUS_CONFIG } from "@/constants/application.constants";
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
+import { PageSkeleton, RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function NotificationsPage() {
     const { t } = useTranslation();
     const { user, isAuthenticated, loading } = useAuthStore();
     const [notifications, setNotifications] = useState<Notification[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
 
     const [searchTerm, setSearchTerm] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
@@ -32,9 +35,9 @@ export default function NotificationsPage() {
         }
         applicationService.getMyNotifications()
             .then(data => setNotifications(data))
-            .catch(() => toast.error(t('applicant.notifications.load_error')))
+            .catch(() => setHasError(true))
             .finally(() => setIsLoading(false));
-    }, [isAuthenticated, isApplicant, t]);
+    }, [isAuthenticated, isApplicant, attempt, setHasError, setIsLoading]);
 
     useEffect(() => {
         setCurrentPage(1);
@@ -71,7 +74,8 @@ export default function NotificationsPage() {
         }
     };
 
-    if (loading || isLoading) return <div className="flex justify-center py-20"><div className="animate-spin h-10 w-10 border-b-2 border-primary-600 rounded-full"></div></div>;
+    if (loading || isLoading) return <PageSkeleton filters><RowListSkeleton items={8} avatar /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const filtered = notifications.filter(n =>
         n.title.toLowerCase().includes(searchTerm.toLowerCase()) ||

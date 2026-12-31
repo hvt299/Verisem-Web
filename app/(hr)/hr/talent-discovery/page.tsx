@@ -14,6 +14,9 @@ import { ROUTES } from '@/constants/routes';
 import { DoNotContactBadge } from '@/components/contact/DoNotContact';
 import InviteModal from '@/components/contact/InviteModal';
 import { useTranslation } from '@/store/useLanguageStore';
+import { CardListSkeleton } from '@/components/ui/Skeletons';
+import OptionPicker from '@/components/pickers/OptionPicker';
+import LoadError from '@/components/ui/LoadError';
 
 const DISCOVERY_COST = 5;
 
@@ -38,7 +41,7 @@ const formatSalary = (min?: number | null, max?: number | null) => {
  */
 export default function TalentDiscoveryPage() {
     const { t } = useTranslation();
-    const { jobs, isLoading: jobsLoading } = useJobList();
+    const { jobs, isLoading: jobsLoading, hasError: jobsFailed, fetchJobs } = useJobList();
     const { checkCredits, invalidateCredits } = useCredits();
     const { savedProfileIds, toggleSavedProfile } = useAuthStore();
 
@@ -138,7 +141,9 @@ export default function TalentDiscoveryPage() {
                 </Link>
             </div>
 
-            {locked ? (
+            {jobsFailed ? (
+                <LoadError onRetry={fetchJobs} />
+            ) : locked ? (
                 <EmptyState
                     art="people"
                     title="Tính năng của gói Growth trở lên"
@@ -148,15 +153,13 @@ export default function TalentDiscoveryPage() {
             ) : (
                 <>
                     <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center">
-                        <select
-                            value={jobId}
-                            onChange={(e) => setJobId(e.target.value)}
-                            disabled={jobsLoading || openJobs.length === 0}
-                            className="flex-1 px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-primary-500 shadow-sm"
-                        >
-                            {openJobs.length === 0 && <option value="">{jobsLoading ? 'Đang tải chiến dịch...' : 'Chưa có chiến dịch đang mở được giao cho bạn'}</option>}
-                            {openJobs.map(j => <option key={j.id} value={j.id}>{j.title}</option>)}
-                        </select>
+                        <div className="min-w-0 flex-1">
+                            <OptionPicker
+                                label="Chiến dịch" placeholder={jobsLoading ? 'Đang tải chiến dịch...' : openJobs.length ? 'Chọn chiến dịch' : 'Chưa có chiến dịch đang mở được giao cho bạn'}
+                                searchPlaceholder="Tìm chiến dịch" clearable={false} disabled={jobsLoading || isRunning || openJobs.length === 0}
+                                groups={[{ options: openJobs.map(j => ({ value: j.id, label: j.title })) }]} value={jobId ? [jobId] : []} onChange={([id]) => setJobId(id)}
+                            />
+                        </div>
                         {result ? (
                             <button onClick={() => run(true)} disabled={isRunning || !jobId}
                                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-primary-200 dark:border-primary-800 text-primary-600 dark:text-primary-400 text-sm font-semibold hover:bg-primary-50 dark:hover:bg-primary-900/20 disabled:opacity-50">
@@ -178,7 +181,10 @@ export default function TalentDiscoveryPage() {
                     )}
 
                     {isLoadingLast || isRunning ? (
-                        <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600"></div></div>
+                        <>
+                            {isRunning && <p className="text-sm text-text-muted">Đang chấm điểm hồ sơ công khai theo yêu cầu của chiến dịch. Có thể mất đến một phút.</p>}
+                            <CardListSkeleton items={4} label={isRunning ? 'Đang quét ứng viên' : undefined} />
+                        </>
                     ) : !result ? (
                         <EmptyState art="search" title="Chọn một chiến dịch để bắt đầu" description={<>Chọn chiến dịch rồi bấm &quot;Tìm ứng viên&quot;.</>} />
                     ) : rows.length === 0 ? (

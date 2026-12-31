@@ -4,10 +4,13 @@ import { useState, useEffect } from 'react';
 import { adminService } from '@/features/admin/admin.service';
 import { Search, Loader2, Edit, Trash2, ChevronLeft, ChevronRight, X, Filter } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { TableRowsSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AdminUnitsPage() {
     const [units, setUnits] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [searchTerm, setSearchTerm] = useState('');
     const [levelFilter, setLevelFilter] = useState('All');
     const [versionFilter, setVersionFilter] = useState('All');
@@ -30,7 +33,7 @@ export default function AdminUnitsPage() {
             const data = await adminService.getUnits();
             setUnits(data.data || data || []);
         } catch (e) {
-            toast.error('Không thể tải danh sách đơn vị hành chính');
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -38,7 +41,7 @@ export default function AdminUnitsPage() {
 
     useEffect(() => {
         fetchUnits();
-    }, []);
+    }, [attempt]);
 
     const handleDelete = async (id: string) => {
         if (!confirm('Bạn có chắc chắn muốn xóa?')) return;
@@ -141,7 +144,7 @@ export default function AdminUnitsPage() {
 
             <div className="flex items-center justify-between mt-2 mb-4 px-2">
                 <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{filtered.length}</span> đơn vị
+                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{isLoading || hasError ? "-" : filtered.length}</span> đơn vị
                 </div>
             </div>
 
@@ -160,12 +163,9 @@ export default function AdminUnitsPage() {
                         </thead>
                         <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                             {isLoading ? (
-                                <tr>
-                                    <td colSpan={6} className="p-10 text-center">
-                                        <Loader2 className="w-6 h-6 animate-spin text-primary-500 dark:text-primary-400 mx-auto" />
-                                        <p className="text-slate-500 dark:text-slate-400 text-sm mt-3 font-medium">Đang tải dữ liệu...</p>
-                                    </td>
-                                </tr>
+                                <TableRowsSkeleton columns={6} />
+                            ) : hasError ? (
+                                <tr><td colSpan={6}><LoadError compact onRetry={retry} /></td></tr>
                             ) : filtered.length === 0 ? (
                                 <tr>
                                     <td colSpan={6} className="p-10 text-center text-slate-500 dark:text-slate-400 font-medium">Không tìm thấy đơn vị nào phù hợp.</td>

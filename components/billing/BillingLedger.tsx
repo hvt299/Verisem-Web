@@ -1,13 +1,16 @@
 'use client';
 
-import { Loader2 } from 'lucide-react';
 import Panel from '@/components/ui/Panel';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
 
 interface BillingLedgerProps {
     transactions: any[];
     isLoading: boolean;
+    /** Set when the list could not be loaded. */
+    onRetry?: () => void;
     /** Company ledger: who spent the credits. */
     showUser?: boolean;
 }
@@ -60,14 +63,15 @@ const formatAction = (actionType: string, t: Translate) => {
     return actionType;
 };
 
-export default function BillingLedger({ transactions, isLoading, showUser = false }: BillingLedgerProps) {
+export default function BillingLedger({ transactions, isLoading, onRetry, showUser = false }: BillingLedgerProps) {
     const { t } = useTranslation();
     const locale = currentLocale();
     const heads = ['col_time', 'col_action', ...(showUser ? ['user'] : []), 'col_change', 'col_balance'];
     const cell = 'px-5 py-3';
     return (
         <Panel title={t('billing.ledger.title')} hint={t('billing.ledger.subtitle')} flush>
-            {isLoading ? <Loader2 className="mx-auto my-8 h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" />
+            {isLoading ? <RowListSkeleton bare items={4} />
+                : onRetry ? <LoadError compact onRetry={onRetry} />
                 : !transactions.length ? <p className="px-5 py-8 text-center text-sm text-text-muted">{t('billing.ledger.empty')}</p> : (
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-xl text-left text-sm text-text">

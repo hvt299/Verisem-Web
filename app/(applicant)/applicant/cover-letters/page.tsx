@@ -10,11 +10,13 @@ import { useCoverLetterLibrary } from '@/features/application/useApplication';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { useTranslation } from '@/store/useLanguageStore';
+import { CardListSkeleton, PageSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
 
 export default function CoverLetterLibraryPage() {
     const { t, language } = useTranslation();
     const locale = language === 'EN' ? 'en-US' : 'vi-VN';
-    const { coverLetters, isLoading, isUploading, uploadProgress, uploadFiles, deleteCoverLetter, addCoverLetterUrl } = useCoverLetterLibrary();
+    const { coverLetters, isLoading, hasError, retry, isUploading, uploadProgress, uploadFiles, deleteCoverLetter, addCoverLetterUrl } = useCoverLetterLibrary();
 
     // Lấy thông tin sức chứa Thư giới thiệu theo gói
     const { data: myPlanRes } = useSubscription();
@@ -65,7 +67,8 @@ export default function CoverLetterLibraryPage() {
         setCurrentPage(1);
     }, [searchTerm]);
 
-    if (isLoading) return <div className="flex justify-center py-20"><div className="animate-spin h-10 w-10 border-b-2 border-primary-600 rounded-full"></div></div>;
+    if (isLoading) return <PageSkeleton filters><CardListSkeleton grid items={6} /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const filtered = coverLetters.filter(cl =>
         cl.display_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||

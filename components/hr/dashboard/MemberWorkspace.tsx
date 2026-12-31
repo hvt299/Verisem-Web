@@ -11,27 +11,30 @@ import Panel, { PanelLink } from '@/components/ui/Panel';
 import StatStrip from '@/components/ui/StatStrip';
 import DashboardSkeleton from '@/components/ui/DashboardSkeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function MemberWorkspace({ currentTime }: { currentTime: string }) {
     const [data, setData] = useState<any>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
 
     useEffect(() => {
         const fetchMetrics = async () => {
             try {
                 const res = await apiClient.get(`/jobs/dashboard/metrics?scope=me&t=${Date.now()}`);
                 setData(res.data.data);
-            } catch (error) {
-                console.error('Lỗi khi tải Workspace:', error);
+            } catch {
+                setHasError(true);
             } finally {
                 setIsLoading(false);
             }
         };
 
         fetchMetrics();
-    }, []);
+    }, [attempt, setHasError, setIsLoading]);
 
     if (isLoading) return <DashboardSkeleton label="Đang tải bàn làm việc" />;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     const stats = data?.todo_stats || {};
     const assignedJobs = data?.assigned_jobs || [];

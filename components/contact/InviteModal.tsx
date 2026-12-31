@@ -11,6 +11,7 @@ import { candidateService } from '@/features/candidate/candidate.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError } from '@/utils/download';
 import { formatDateTimeShort } from '@/utils/format';
+import OptionPicker from '@/components/pickers/OptionPicker';
 
 /** Invite a hunted candidate to a job, with HR's own words. */
 export default function InviteModal({ applicantId, name, jobs, jobId, label, onClose, onInvited }: {
@@ -62,10 +63,10 @@ export default function InviteModal({ applicantId, name, jobs, jobId, label, onC
                 )}
                 <div>
                     <label htmlFor="invite-job" className={labelClass}>{t('contact.invite.job')}</label>
-                    <select id="invite-job" value={selected} onChange={e => setSelected(e.target.value)} disabled={!!jobId} className={inputClass}>
-                        {jobs.length === 0 && <option value="">{t('contact.invite.no_job')}</option>}
-                        {jobs.map(j => <option key={j.id} value={j.id}>{j.title}</option>)}
-                    </select>
+                    <OptionPicker
+                        id="invite-job" label={t('contact.invite.job')} placeholder={jobs.length ? t('contact.invite.choose_job') : t('contact.invite.no_job')} clearable={false}
+                        disabled={!!jobId || !jobs.length} groups={[{ options: jobs.map(j => ({ value: j.id, label: j.title })) }]} value={selected ? [selected] : []} onChange={([id]) => setSelected(id)}
+                    />
                 </div>
                 <div>
                     <label htmlFor="invite-message" className={labelClass}>{t('contact.invite.message')}</label>

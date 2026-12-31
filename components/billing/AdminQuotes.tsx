@@ -12,6 +12,8 @@ import { subscriptionService, type QuoteRequest } from '@/features/subscription/
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError } from '@/utils/download';
 import { formatCurrency, formatDate } from '@/utils/format';
+import { TableSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
 
 const isoDay = (offset: number) => new Date(Date.now() + offset * 86400000).toLocaleDateString('en-CA');
 
@@ -89,12 +91,12 @@ export default function AdminQuotes({ onAnswered }: { onAnswered: () => void }) 
     const client = useQueryClient();
     const needText = useNeedText();
     const [answering, setAnswering] = useState<QuoteRequest | null>(null);
-    const { data, isLoading, isError } = useQuery({ queryKey: ['admin-plan-quotes'], queryFn: subscriptionService.adminQuotes });
+    const { data, isLoading, isError, refetch } = useQuery({ queryKey: ['admin-plan-quotes'], queryFn: subscriptionService.adminQuotes });
     const rows = data?.data || [];
     const cell = 'px-4 py-3 align-top';
 
-    if (isLoading) return <div role="status" className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-primary-600 dark:text-primary-400" /></div>;
-    if (isError) return <p role="alert" className="py-10 text-center text-sm text-text">{t('billing.admin_quotes.load_error')}</p>;
+    if (isLoading) return <TableSkeleton columns={5} rows={4} />;
+    if (isError) return <LoadError onRetry={refetch} />;
     if (!rows.length) return <EmptyState art="inbox" title={t('billing.admin_quotes.empty')} description={t('billing.admin_quotes.empty_hint')} />;
     return (
         <div className="overflow-x-auto rounded-xl border border-border bg-surface">

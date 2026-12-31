@@ -7,6 +7,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { APPLICATION_STATUS_CONFIG, nextStatuses } from '@/constants/application.constants';
 import { getScoreTheme, getSubScoreClass, getPenaltyReasons, hasRiskWarning } from '@/utils/score';
 import { useTranslation } from '@/store/useLanguageStore';
+import { Skeleton } from '@/components/ui/Skeleton';
 
 interface DocumentViewerProps {
     url: string;
@@ -84,7 +85,7 @@ export default function DocumentViewer({ url, filename, candidate, jobTitle, onC
                 {/* iFrame Container */}
                 <div className="flex-1 w-full relative">
                     <div className="absolute inset-0 flex flex-col items-center justify-center -z-10 bg-slate-100 dark:bg-slate-900">
-                        <div className="animate-spin rounded-full h-10 w-10 border-4 border-slate-300 border-t-primary-500 mb-2"></div>
+                        <div aria-hidden="true" className="mb-4 w-full max-w-md space-y-4 px-6">{[0, 1, 2].map(i => <div key={i} className="space-y-2.5"><Skeleton className="h-4 w-1/3" /><Skeleton className="h-3.5" /><Skeleton className="h-3.5 w-4/5" /></div>)}</div>
                         <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{t('applicant.viewer.loading')}</p>
                     </div>
                     <iframe

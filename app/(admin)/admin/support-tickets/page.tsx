@@ -5,10 +5,13 @@ import { useState, useEffect } from 'react';
 import { Search, Filter, Send, Clock, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import apiClient from '@/lib/api-client';
+import { PageSkeleton, TableSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AdminSupportTicketsPage() {
     const [tickets, setTickets] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('All');
     const [categoryFilter, setCategoryFilter] = useState('All');
@@ -30,7 +33,7 @@ export default function AdminSupportTicketsPage() {
 
     useEffect(() => {
         fetchTickets();
-    }, []);
+    }, [attempt]);
 
     const fetchTickets = async () => {
         setIsLoading(true);
@@ -42,7 +45,7 @@ export default function AdminSupportTicketsPage() {
                 setTickets(response.data);
             }
         } catch (error) {
-            toast.error('Không thể tải danh sách yêu cầu hỗ trợ.');
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -118,7 +121,8 @@ export default function AdminSupportTicketsPage() {
     const totalPages = Math.ceil(filteredTickets.length / pageSize);
     const paginatedTickets = filteredTickets.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-    if (isLoading) return <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" /></div>;
+    if (isLoading) return <PageSkeleton filters><TableSkeleton columns={6} /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     return (
         <div className="space-y-6 animate-in fade-in pb-8">
