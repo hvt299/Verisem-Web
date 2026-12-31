@@ -60,12 +60,12 @@ export default function AdminAnalyticsPage() {
             {/* Metrics Cards */}
             {metricsData && metricsData.overview_stats && (
                 <StatStrip className="md:grid-cols-3 xl:grid-cols-6" stats={[
-                    { label: 'Tổng người dùng', value: metricsData.overview_stats.total_users?.value || 0, note: `+${metricsData.overview_stats.total_users?.trend || 0} trong ${days} ngày` },
+                    { label: 'Tổng người dùng', value: metricsData.overview_stats.total_users?.value || 0, note: `+${metricsData.overview_stats.total_users?.trend || 0} ${days >= 3650 ? 'toàn thời gian' : `trong ${days} ngày`}` },
                     { label: 'Doanh nghiệp', value: metricsData.overview_stats.total_companies?.value || 0 },
                     { label: 'Đã duyệt', value: metricsData.overview_stats.total_companies?.trend || 0 },
                     { label: 'Chờ duyệt', value: metricsData.overview_stats.pending_kyc?.value || 0, attention: true },
-                    { label: 'Tin tuyển dụng', value: metricsData.overview_stats.active_jobs?.value || 0 },
-                    { label: 'Việc làm mới', value: metricsData.overview_stats.active_jobs?.trend || metricsData.overview_stats.active_jobs?.value || 0 },
+                    { label: 'Tin đang mở', value: metricsData.overview_stats.active_jobs?.value || 0 },
+                    { label: 'Việc làm mới', value: metricsData.overview_stats.active_jobs?.trend || 0, note: days >= 3650 ? 'Toàn thời gian' : `Trong ${days} ngày` },
                 ]} />
             )}
 
