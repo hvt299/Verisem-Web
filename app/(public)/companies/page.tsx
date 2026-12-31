@@ -15,7 +15,6 @@ import CompanySearchBar from '@/components/companies/CompanySearchBar';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Company } from '@/types';
 import { companyService } from '@/features/company/company.service';
-import { systemService } from '@/features/system/system.service';
 
 export default function PublicCompaniesPage() {
     const { isAuthenticated, user } = useAuthStore();
@@ -70,7 +69,6 @@ export default function PublicCompaniesPage() {
         foreignLocation: searchParams.get('foreign') || '',
         size: searchParams.get('size') || ''
     });
-    const [filterOptions, setFilterOptions] = useState({ industries: [] as string[], locations: [] as any[], sizes: [] as string[] });
 
     // Lắng nghe thay đổi của searchParams khi người dùng click từ Mega Menu hoặc liên kết ngoài
     useEffect(() => {
@@ -85,6 +83,8 @@ export default function PublicCompaniesPage() {
             ...prev,
             provinceCodes: provs,
             districtCodes: dists,
+            wardCodes: searchParams.get('wards')?.split(',').filter(Boolean) || [],
+            foreignLocation: searchParams.get('foreign') || '',
             industry: ind,
             size: sz,
         }));
@@ -101,19 +101,10 @@ export default function PublicCompaniesPage() {
             try {
                 // active_jobs_count comes from the API (open jobs not past their deadline);
                 // the page no longer downloads every job to count them (P3-1d).
-                const [allCompanies, locRes] = await Promise.all([
-                    companyService.getAllPublicCompanies(),
-                    systemService.getLocations(),
-                ]);
+                const allCompanies = await companyService.getAllPublicCompanies();
 
                 const data = allCompanies.map((c: Company) => ({ ...c, active_jobs_count: c.active_jobs_count ?? 0 }));
                 setCompanies(data);
-
-                // Cập nhật lấy danh sách ngành nghề từ mảng industries
-                const industries = [...new Set(data.flatMap((c: Company) => c.industries || []).filter(Boolean))] as string[];
-                const sizes = [...new Set(data.map((c: Company) => c.size).filter(Boolean))] as string[];
-
-                setFilterOptions({ industries, locations: locRes, sizes });
             } catch (error) {
                 console.error('Không thể tải danh sách công ty:', error);
             } finally {
@@ -203,7 +194,6 @@ export default function PublicCompaniesPage() {
                             onSearchChange={setSearchQuery}
                             filters={filters}
                             onFiltersChange={handleFiltersChange}
-                            filterOptions={filterOptions}
                             onClearFilters={handleClearFilters}
                             activeFiltersCount={activeFiltersCount}
                         />

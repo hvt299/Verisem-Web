@@ -10,6 +10,7 @@ import { UserRole } from '@/types';
 import AccountData from '@/components/account/AccountData';
 import CloseCompany from '@/components/companies/settings/CloseCompany';
 import MessageTemplates from '@/components/companies/settings/MessageTemplates';
+import OnQueryParam from '@/components/shared/OnQueryParam';
 import AccountSecurity from '@/components/shared/AccountSecurity';
 import ProfileForm from '@/components/shared/ProfileForm';
 import CompanySettingsSection from '@/components/companies/settings/CompanySettingsSection';
@@ -26,6 +27,7 @@ export default function SettingsPage() {
 
     return (
         <div className="space-y-6 animate-in fade-in pb-8">
+            <OnQueryParam name="tab" onValue={tab => { if (tab === 'business' && isOwner) setMainTab('business'); }} />
 
             {/* HEADER CÀI ĐẶT */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

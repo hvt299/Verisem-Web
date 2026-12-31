@@ -144,6 +144,19 @@
     "some_failed": "{count} CV không đọc được, xem danh sách trong tệp ZIP",
     "done": "Đã tải xong"
   },
+  "job_menu": {
+    "edit": "Chỉnh sửa",
+    "download": "Tải xuống",
+    "excel": "Danh sách ứng viên (Excel)",
+    "csv": "Danh sách ứng viên (CSV)",
+    "more": "Thao tác khác",
+    "share": "Sao chép liên kết tin",
+    "rescore": "Chấm lại toàn bộ CV",
+    "rescoring": "Đang chấm lại",
+    "reopen": "Mở lại tin",
+    "extend": "Gia hạn để mở lại",
+    "suspended": "Tin đang bị quản trị viên khóa. Gửi yêu cầu qua trang hỗ trợ để mở lại."
+  },
   "job": {
     "suspended": "Tin này đang bị quản trị viên khóa. Lý do: {reason}",
     "no_reason": "chưa ghi rõ",
@@ -404,6 +417,7 @@
     "closed": "Đã đóng"
   },
   "orders": {
+    "search": "Tìm theo mã đơn",
     "title": "Đơn hàng & Doanh thu",
     "subtitle": "Các đơn nâng cấp gói và mua credit qua chuyển khoản. Hoàn tiền được chuyển bằng tay rồi ghi nhận ở đây.",
     "load_error": "Không tải được đơn hàng",
@@ -435,7 +449,8 @@
       "cancelled_order": "Tiền vào sau khi đơn đã hủy",
       "underpaid": "Chuyển thiếu tiền",
       "overpaid": "Chuyển thừa tiền",
-      "duplicate": "Chuyển tiền hai lần"
+      "duplicate": "Chuyển tiền hai lần",
+      "plan_changed": "Gói của khách đã đổi sau khi tạo đơn, chưa áp dụng"
     },
     "refunded": "Đã hoàn tiền",
     "refund_requested": "Chờ hoàn tiền",

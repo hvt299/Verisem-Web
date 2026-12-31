@@ -17,11 +17,7 @@
     "industry": "Lĩnh vực hoạt động",
     "all_industries": "Tất cả ngành nghề",
     "size": "Quy mô nhân sự",
-    "all_sizes": "Tất cả quy mô",
-    "location": "Trụ sở & Khu vực",
-    "all_locations": "Tất cả địa điểm",
-    "all_industries_btn": "Tất cả ngành",
-    "search_other_industries": "Tìm kiếm ngành nghề khác..."
+    "location": "Trụ sở & Khu vực"
   },
   "card": {
     "verified": "Đã xác minh",
@@ -78,20 +74,6 @@
   },
   "grid_view": "Lưới",
   "list_view": "Danh sách",
-  "location_popover": {
-    "select_placeholder": "Chọn tỉnh thành trụ sở...",
-    "selected_count": "Đã chọn {count} khu vực",
-    "domestic": "Trong nước",
-    "foreign": "Nước ngoài",
-    "domestic_new": "Mới (Tỉnh → Xã)",
-    "domestic_old": "Cũ (Tỉnh → Huyện)",
-    "confirm": "Xác nhận",
-    "search_province_placeholder": "Tìm nhanh tỉnh/thành phố...",
-    "foreign_label": "Quốc gia / khu vực nước ngoài:",
-    "foreign_placeholder": "VD: Nhật Bản, Singapore, Mỹ...",
-    "loading_regions": "Đang tải khu vực...",
-    "no_location_found": "Không tìm thấy địa điểm"
-  },
   "details": {
     "follow_applicant_only": "Vui lòng đăng nhập với tư cách ứng viên để theo dõi công ty",
     "unfollow_success": "Đã bỏ theo dõi công ty.",

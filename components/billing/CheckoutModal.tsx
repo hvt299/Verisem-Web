@@ -1,11 +1,12 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { X, Copy, Download, Loader2, CheckCircle2, FlaskConical } from 'lucide-react';
+import { Copy, Download, Loader2, FlaskConical } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { subscriptionService } from '@/features/subscription/subscription.service';
 import { useTranslation } from '@/store/useLanguageStore';
-import { currentLocale } from '@/lib/i18n-label';
+import Dialog, { btnSmall } from '@/components/ui/Dialog';
+import { PriceLines, money } from '@/components/billing/PlanChangeDialog';
 
 interface CheckoutModalProps {
     isOpen: boolean;
@@ -69,6 +70,10 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
                     clearInterval(pollTimer);
                     toast.success(t('billing.checkout.paid'));
                     onSuccessRef.current();
+                } else if (res.data?.payment_issue) {
+                    clearInterval(pollTimer);
+                    toast.error(t('billing.checkout.held'), { duration: 8000 });
+                    onSuccessRef.current();
                 }
             } catch (error) {
                 console.error("Lỗi khi kiểm tra giao dịch:", error);
@@ -124,116 +129,58 @@ export default function CheckoutModal({ isOpen, onClose, onSuccess, checkoutData
         }
     };
 
+    const facts = [
+        { key: 'bank', value: checkoutData.bank_name },
+        { key: 'beneficiary', value: checkoutData.account_name },
+        { key: 'account_number', value: checkoutData.bank_account, copy: true },
+        { key: 'amount', value: money(checkoutData.amount), copy: true, raw: String(checkoutData.amount) },
+        { key: 'transfer_content', value: checkoutData.transfer_content, copy: true },
+    ];
+    const change = checkoutData.change;
+
     return (
-        <div className="fixed inset-0 bg-slate-900/60 z-200 flex items-center justify-center p-4 animate-in fade-in">
-            <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-4xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
-
-                {/* Header */}
-                <div className="bg-slate-50 dark:bg-slate-800/50 p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white">{t('billing.checkout.title')}</h3>
-                    <div className="flex items-center gap-4">
-                        <span className="text-rose-600 dark:text-rose-400 font-mono font-semibold text-lg bg-rose-50 dark:bg-rose-500/10 px-3 py-1 rounded-lg">
-                            {formatTime(timeLeft)}
-                        </span>
-                        <button onClick={onClose} className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 bg-white dark:bg-slate-800 rounded-xl transition-colors border border-slate-200 dark:border-slate-700 shadow-sm">
-                            <X className="w-5 h-5" />
+        <Dialog
+            wide
+            title={t('billing.checkout.title')}
+            subtitle={<>{checkoutData.plan_name}. {t('billing.checkout.time_left')} <span className="font-semibold tabular-nums text-text">{formatTime(timeLeft)}</span></>}
+            onClose={onClose}
+        >
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <div className="flex flex-col items-center">
+                    <h4 className="mb-4 text-center text-sm font-semibold text-text">{t('billing.checkout.scan')}</h4>
+                    {/* White in both themes: a QR code needs it to be read. */}
+                    <img src={checkoutData.qr_url} alt={t('billing.checkout.qr_alt')} className="h-64 w-64 rounded-lg border border-border bg-white object-contain p-2" />
+                    <button type="button" onClick={handleDownloadQR} disabled={isDownloading} className={`${btnSmall} mt-4`}>
+                        {isDownloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} {t('billing.checkout.download_qr')}
+                    </button>
+                    <p role="status" className="mt-4 flex items-center gap-2 text-sm text-text-muted"><Loader2 className="h-4 w-4 animate-spin" /> {t('billing.checkout.waiting')}</p>
+                    {IS_PAYMENT_SIMULATION_ENABLED && checkoutData.order_code && (
+                        <button type="button" onClick={handleSimulatePayment} disabled={isSimulating} className={`${btnSmall} mt-4 border-dashed`}>
+                            {isSimulating ? <Loader2 className="h-4 w-4 animate-spin" /> : <FlaskConical className="h-4 w-4" />} {t('billing.checkout.simulate')}
                         </button>
-                    </div>
+                    )}
                 </div>
-
-                {/* Body (2 Cột) */}
-                <div className="p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-
-                    {/* Cột Trái: QR Code */}
-                    <div className="flex flex-col items-center">
-                        <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-4 text-center">
-                            {t('billing.checkout.way1')} <span className="text-primary-600 dark:text-primary-400">{t('billing.checkout.way1_highlight')}</span>
-                        </p>
-                        <div className="w-64 h-64 bg-white border border-slate-200 p-2 rounded-2xl shadow-sm relative mb-6">
-                            <img src={checkoutData.qr_url} alt="VietQR" className="w-full h-full object-contain rounded-xl" />
-                        </div>
-                        <button
-                            onClick={handleDownloadQR}
-                            disabled={isDownloading}
-                            className="flex items-center gap-2 px-6 py-2.5 bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-900/50 font-semibold rounded-xl transition-colors text-sm"
-                        >
-                            {isDownloading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                            {t('billing.checkout.download_qr')}
-                        </button>
-
-                        <div className="mt-6 flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
-                            {t('billing.checkout.status')} <Loader2 className="w-4 h-4 animate-spin text-primary-500 dark:text-primary-400" /> <span className="animate-pulse">{t('billing.checkout.waiting')}</span>
-                        </div>
-
-                        {IS_PAYMENT_SIMULATION_ENABLED && checkoutData.order_code && (
-                            <button
-                                onClick={handleSimulatePayment}
-                                disabled={isSimulating}
-                                className="mt-4 flex items-center gap-2 px-4 py-2 border border-dashed border-amber-400 text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/10 hover:bg-amber-100 dark:hover:bg-amber-900/20 font-semibold rounded-xl transition-colors text-xs disabled:opacity-50"
-                            >
-                                {isSimulating ? <Loader2 className="w-4 h-4 animate-spin" /> : <FlaskConical className="w-4 h-4" />}
-                                {t('billing.checkout.simulate')}
-                            </button>
-                        )}
-                    </div>
-
-                    {/* Cột Phải: Chuyển khoản thủ công */}
-                    <div className="flex flex-col">
-                        <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-4 text-center md:text-left">
-                            {t('billing.checkout.way2')} <span className="text-primary-600 dark:text-primary-400">{t('billing.checkout.way2_highlight')}</span>
-                        </p>
-
-                        <div className="bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
-                            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700/50">
-                                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">{t('billing.checkout.bank')}</span>
-                                <span className="text-sm font-semibold text-slate-800 dark:text-white">{checkoutData.bank_name}</span>
+                <div className="min-w-0">
+                    {change?.credit > 0 && <div className="mb-5 rounded-lg border border-border p-4"><PriceLines quote={change} /></div>}
+                    <h4 className="mb-2 text-sm font-semibold text-text">{t('billing.checkout.by_hand')}</h4>
+                    <dl className="divide-y divide-border rounded-lg border border-border px-4 text-sm">
+                        {facts.map(({ key, value, copy, raw }) => (
+                            <div key={key} className="flex items-center justify-between gap-4 py-3">
+                                <dt className="shrink-0 text-text-muted">{t(`billing.checkout.${key}`)}</dt>
+                                <dd className="flex min-w-0 items-center gap-2 font-semibold text-text">
+                                    <span className="wrap-anywhere text-right">{value}</span>
+                                    {copy && (
+                                        <button type="button" onClick={() => handleCopy(raw || value, t(`billing.checkout.${key}`))} aria-label={t('billing.checkout.copy', { label: t(`billing.checkout.${key}`) })} className="shrink-0 rounded-md border border-border p-1.5 text-text-muted transition-colors hover:border-border-hover hover:text-text">
+                                            <Copy className="h-3.5 w-3.5" />
+                                        </button>
+                                    )}
+                                </dd>
                             </div>
-
-                            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700/50">
-                                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">{t('billing.checkout.beneficiary')}</span>
-                                <span className="text-sm font-semibold text-slate-800 dark:text-white">{checkoutData.account_name}</span>
-                            </div>
-
-                            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700/50">
-                                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">{t('billing.checkout.account_number')}</span>
-                                <div className="flex items-center gap-2">
-                                    <span className="text-lg font-bold text-primary-600 dark:text-primary-400">{checkoutData.bank_account}</span>
-                                    <button onClick={() => handleCopy(checkoutData.bank_account, t('billing.checkout.account_number'))} className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-primary-600 bg-white dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
-                                        <Copy className="w-3.5 h-3.5" />
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700/50">
-                                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">{t('billing.checkout.amount')}</span>
-                                <div className="flex items-center gap-2">
-                                    <span className="text-lg font-bold text-slate-800 dark:text-white">{checkoutData.amount.toLocaleString(currentLocale())} ₫</span>
-                                    <button onClick={() => handleCopy(checkoutData.amount.toString(), t('billing.checkout.amount'))} className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-primary-600 bg-white dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
-                                        <Copy className="w-3.5 h-3.5" />
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="flex justify-between items-center">
-                                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">{t('billing.checkout.transfer_content')}</span>
-                                <div className="flex items-center gap-2">
-                                    <span className="text-sm font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/20 px-2 py-1 rounded">{checkoutData.transfer_content}</span>
-                                    <button onClick={() => handleCopy(checkoutData.transfer_content, t('billing.checkout.transfer_content'))} className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-primary-600 bg-white dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
-                                        <Copy className="w-3.5 h-3.5" />
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="mt-6 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/50 p-4 rounded-xl flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                            <p className="text-sm text-amber-800 dark:text-amber-400 font-medium">
-                                {t('billing.checkout.note_before')}<strong className="font-bold">{checkoutData.transfer_content}</strong>{t('billing.checkout.note_after')}
-                            </p>
-                        </div>
-                    </div>
+                        ))}
+                    </dl>
+                    <p className="mt-4 text-sm leading-relaxed text-text-muted">{t('billing.checkout.note_before')}<strong className="font-semibold text-text">{checkoutData.transfer_content}</strong>{t('billing.checkout.note_after')}</p>
                 </div>
             </div>
-        </div>
+        </Dialog>
     );
 }

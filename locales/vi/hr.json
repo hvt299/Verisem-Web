@@ -1,6 +1,9 @@
 {
   "job_not_found": "Không tìm thấy thông tin chiến dịch.",
   "candidate_list": {
+    "more": "Thao tác khác",
+    "more_for": "Thao tác khác với {name}",
+    "notes_count": "Ghi chú ({count})",
     "unnamed_cv": "CV Không tên",
     "viewed": "Đã xem",
     "not_viewed": "Chưa xem",

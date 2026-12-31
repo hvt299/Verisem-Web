@@ -2,51 +2,21 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Check, ChevronDown, Globe, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
-import { LANGUAGES } from './PublicHeader';
+import LanguageSwitcher from '@/components/shared/LanguageSwitcher';
 import BrandLogo from '@/components/ui/BrandLogo';
 
 export default function PublicFooter() {
     const { theme, setTheme } = useTheme();
     const [mounted, setMounted] = useState(false);
-    const { language, setLanguage, t } = useTranslation();
-    const [isLanguageOpen, setIsLanguageOpen] = useState(false);
-
-    const languageRef = useRef<HTMLDivElement>(null);
+    const { t } = useTranslation();
 
     useEffect(() => setMounted(true), []);
-
-    useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            const target = event.target as Node;
-
-            if (
-                languageRef.current &&
-                !languageRef.current.contains(target)
-            ) {
-                setIsLanguageOpen(false);
-            }
-        }
-
-        document.addEventListener('mousedown', handleClickOutside);
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, []);
-
-    const selectedLanguage =
-        LANGUAGES.find((item) => item.code === language) || LANGUAGES[0];
-
-    const handleLanguageChange = (code: 'VI' | 'EN') => {
-        setLanguage(code);
-        setIsLanguageOpen(false);
-    };
 
     return (
         <footer className="border-t border-slate-200 bg-white pb-10 pt-16 sm:pt-20 font-sans transition-colors dark:border-slate-800 dark:bg-slate-950">
@@ -166,63 +136,7 @@ export default function PublicFooter() {
                 <p>{t('common.footer.copyright', undefined, '© 2026 Verisem. Bản quyền đã được bảo hộ.')}</p>
 
                 <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
-                    {/* Language - đồng bộ Header */}
-                    <div className="relative" ref={languageRef}>
-                        <button
-                            type="button"
-                            onClick={() =>
-                                setIsLanguageOpen((prev) => !prev)
-                            }
-                            className={`flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold transition-colors ${isLanguageOpen
-                                    ? 'bg-slate-100 text-blue-600 dark:bg-slate-800 dark:text-blue-400'
-                                    : 'text-slate-500 hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400'
-                                }`}
-                            title={t('common.header.aria.select_language', undefined, 'Chọn ngôn ngữ')}
-                            aria-label={t('common.header.aria.select_language', undefined, 'Chọn ngôn ngữ')}
-                            aria-expanded={isLanguageOpen}
-                        >
-                            <Globe className="h-4 w-4" />
-
-                            <span>{selectedLanguage.code}</span>
-
-                            <ChevronDown
-                                className={`h-3 w-3 text-slate-500 transition-transform duration-200 ${isLanguageOpen ? 'rotate-180' : ''
-                                    }`}
-                            />
-                        </button>
-
-                        {isLanguageOpen && (
-                            <div className="absolute bottom-full right-0 mb-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl animate-in fade-in slide-in-from-bottom-2 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/20">
-                                {LANGUAGES.map((item) => {
-                                    const isSelected =
-                                        language === item.code;
-
-                                    return (
-                                        <button
-                                            key={item.code}
-                                            type="button"
-                                            onClick={() =>
-                                                handleLanguageChange(item.code)
-                                            }
-                                            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition-colors ${isSelected
-                                                    ? 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400'
-                                                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
-                                                }`}
-                                        >
-
-                                            <span className="flex-1">
-                                                {item.name}
-                                            </span>
-
-                                            {isSelected && (
-                                                <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                                            )}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        )}
-                    </div>
+                    <LanguageSwitcher />
 
                     {/* Theme - đồng bộ Header */}
                     {mounted && (

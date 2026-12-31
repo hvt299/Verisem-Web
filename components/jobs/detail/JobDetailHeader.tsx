@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Building2, MapPin, Briefcase, Calendar, Copy, Edit2, Share2, MoreHorizontal, Flame, Eye, Users, Bookmark, RefreshCw, Download, FolderDown, Lock, LockOpen } from 'lucide-react';
+import { ArrowLeft, Building2, MapPin, Briefcase, Calendar, Copy, Edit2, Share2, MoreHorizontal, Flame, Eye, Users, Bookmark, RefreshCw, Download, FolderDown, Lock, LockOpen, FileSpreadsheet, FileText, ChevronDown } from 'lucide-react';
 import { Job } from '@/types';
 import apiClient from '@/lib/api-client';
 import toast from 'react-hot-toast';
@@ -13,6 +13,10 @@ import { reopenJobWithToast } from '@/features/job/useJob';
 import { downloadFile } from '@/utils/download';
 import { downloadCvZip } from '@/features/job/downloadCvs';
 import { useTranslation } from '@/store/useLanguageStore';
+import Menu from '@/components/ui/Menu';
+import { cn } from '@/utils/utils';
+
+const action = 'inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-text transition-colors hover:border-border-hover hover:bg-surface-hover';
 
 interface JobDetailHeaderProps {
     jobInfo: Job;
@@ -25,7 +29,6 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onReopened, onRe
     const router = useRouter();
     const { t } = useTranslation();
 
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isRescoring, setIsRescoring] = useState(false);
 
     const handleRescore = async () => {
@@ -38,7 +41,6 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onReopened, onRe
             toast.error(error.response?.data?.detail || 'Lỗi kết nối Server.');
         } finally {
             setIsRescoring(false);
-            setIsMenuOpen(false);
         }
     };
 
@@ -55,22 +57,18 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onReopened, onRe
         try {
             await navigator.clipboard.writeText(link);
             toast.success('Đã sao chép link công việc');
-            setIsMenuOpen(false);
         } catch {
             toast.error('Không thể sao chép link.');
         }
     };
 
-    const handleChangeStatus = async () => {
-        setIsMenuOpen(false);
-        if (state === 'open') onRequestClose();
-        else if (await reopenJobWithToast(jobInfo.id)) onReopened();
+    const handleReopen = async () => {
+        if (await reopenJobWithToast(jobInfo.id)) onReopened();
     };
 
     // Excel for HR to read and share, CSV for other software (Pro plan and up).
     const handleExport = async (format: 'xlsx' | 'csv') => {
         if (!jobInfo?.id) return;
-        setIsMenuOpen(false);
         await downloadFile({ url: `/jobs/${jobInfo.id}/export`, params: { format } }, 'Không xuất được danh sách ứng viên.',
             `verisem_${(jobInfo.title || 'job').replace(/[^\p{L}\p{N}]+/gu, '_')}_ung_vien.${format}`);
     };
@@ -97,65 +95,52 @@ export default function JobDetailHeader({ jobInfo, companyInfo, onReopened, onRe
                     </button>
 
                     {/* Actions */}
-                    <div className="relative shrink-0">
-                        <button onClick={() => setIsMenuOpen((prev) => !prev)} className={`p-2.5 rounded-xl transition-colors ${isMenuOpen ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' : 'bg-slate-100 hover:bg-slate-200 text-slate-500 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-400'}`} title="Thao tác">
-                            <MoreHorizontal className="w-5 h-5" />
-                        </button>
+                    <div className="flex shrink-0 items-center gap-2">
+                        <Link href={ROUTES.HR_JOB_EDIT(jobInfo.id)} aria-label={t('contact.job_menu.edit')} className={action}>
+                            <Edit2 className="h-4 w-4" />
+                            <span className="hidden sm:inline">{t('contact.job_menu.edit')}</span>
+                        </Link>
 
-                        {isMenuOpen && (
-                            <div className="absolute right-0 top-full mt-2 w-52 z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-dropdown overflow-hidden">
-                                <div className="p-1.5">
-                                    <Link href={ROUTES.HR_JOB_EDIT(jobInfo.id)} onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                        <Edit2 className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                                        <span>Chỉnh sửa</span>
-                                    </Link>
+                        <Menu
+                            label={t('contact.job_menu.download')}
+                            className="w-72"
+                            groups={[[
+                                { label: t('contact.job_menu.excel'), icon: FileSpreadsheet, onSelect: () => handleExport('xlsx') },
+                                { label: t('contact.job_menu.csv'), icon: FileText, onSelect: () => handleExport('csv') },
+                                { label: t('contact.download.all_cvs'), icon: FolderDown, onSelect: () => downloadCvZip(jobInfo.id, jobInfo.title) },
+                            ]]}
+                            trigger={(props, open) => (
+                                <button type="button" {...props} aria-label={t('contact.job_menu.download')} className={cn(action, open && 'border-border-hover bg-surface-sunken')}>
+                                    <Download className="h-4 w-4" />
+                                    <span className="hidden sm:inline">{t('contact.job_menu.download')}</span>
+                                    <ChevronDown className={cn('hidden h-3.5 w-3.5 text-text-muted transition-transform sm:block', open && 'rotate-180')} />
+                                </button>
+                            )}
+                        />
 
-                                    <Link href={ROUTES.HR_JOB_COPY(jobInfo.id)} onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                        <Copy className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                                        <span>{t('contact.closing.copy')}</span>
-                                    </Link>
-
-                                    <button onClick={handleRescore} disabled={isRescoring} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors disabled:opacity-50">
-                                        <RefreshCw className={`w-4 h-4 text-slate-500 dark:text-slate-400 ${isRescoring ? 'animate-spin' : ''}`} />
-                                        <span>{isRescoring ? 'Đang chấm điểm...' : 'Chấm điểm lại toàn bộ CV'}</span>
-                                    </button>
-
-                                    {state !== 'draft' && <button onClick={handleShare} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                        <Share2 className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                                        <span>Chia sẻ công việc</span>
-                                    </button>}
-
-                                    <button onClick={() => handleExport('xlsx')} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                        <Download className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                                        <span>Tải file Excel</span>
-                                    </button>
-
-                                    <button onClick={() => handleExport('csv')} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                        <Download className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                                        <span>Tải file CSV</span>
-                                    </button>
-
-                                    <button onClick={() => { setIsMenuOpen(false); downloadCvZip(jobInfo.id, jobInfo.title); }} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                        <FolderDown className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                                        <span>{t('contact.download.all_cvs')}</span>
-                                    </button>
-
-                                    {jobInfo.is_suspended ? (
-                                        <p className="px-3 py-2.5 text-xs font-medium text-slate-500 dark:text-slate-400">Tin đang bị quản trị viên khóa. Gửi yêu cầu qua trang hỗ trợ để mở lại.</p>
-                                    ) : state === 'draft' ? null : isExpired ? (
-                                        <Link href={ROUTES.HR_JOB_EDIT(jobInfo.id)} onClick={() => setIsMenuOpen(false)} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                            <LockOpen className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                                            <span>Gia hạn để mở lại</span>
-                                        </Link>
-                                    ) : (
-                                        <button onClick={handleChangeStatus} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                            {state === 'open' ? <Lock className="w-4 h-4 text-slate-500 dark:text-slate-400" /> : <LockOpen className="w-4 h-4 text-slate-500 dark:text-slate-400" />}
-                                            <span>{state === 'open' ? 'Đóng tin' : 'Mở lại tin'}</span>
-                                        </button>
-                                    )}
-                                </div>
-                            </div>
-                        )}
+                        <Menu
+                            label={t('contact.job_menu.more')}
+                            className="w-64"
+                            groups={[
+                                [
+                                    { label: t('contact.closing.copy'), icon: Copy, href: ROUTES.HR_JOB_COPY(jobInfo.id) },
+                                    state !== 'draft' && { label: t('contact.job_menu.share'), icon: Share2, onSelect: handleShare },
+                                    { label: t(isRescoring ? 'contact.job_menu.rescoring' : 'contact.job_menu.rescore'), icon: RefreshCw, onSelect: handleRescore, disabled: isRescoring },
+                                ],
+                                [
+                                    !jobInfo.is_suspended && isExpired && { label: t('contact.job_menu.extend'), icon: LockOpen, href: ROUTES.HR_JOB_EDIT(jobInfo.id) },
+                                    !jobInfo.is_suspended && !isExpired && state !== 'draft' && (state === 'open'
+                                        ? { label: t('contact.closing.title'), icon: Lock, danger: true, onSelect: onRequestClose }
+                                        : { label: t('contact.job_menu.reopen'), icon: LockOpen, onSelect: handleReopen }),
+                                ],
+                            ]}
+                            note={jobInfo.is_suspended ? t('contact.job_menu.suspended') : undefined}
+                            trigger={(props, open) => (
+                                <button type="button" {...props} title={t('contact.job_menu.more')} aria-label={t('contact.job_menu.more')} className={cn(action, 'px-2.5', open && 'border-border-hover bg-surface-sunken')}>
+                                    <MoreHorizontal className="h-4 w-4" />
+                                </button>
+                            )}
+                        />
                     </div>
                 </div>
             </div>

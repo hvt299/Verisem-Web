@@ -2,7 +2,7 @@
 
 import ApplicationBadges from './ApplicationBadges';
 import ScreeningAnswers from '@/components/candidates/ScreeningAnswers';
-import { Mail, AlertTriangle, MailOpen, Eye, FileText, Trash2, CalendarClock, ScrollText, MessageSquare, History, Download, HandCoins, UserCheck } from 'lucide-react';
+import { Mail, AlertTriangle, MailOpen, Eye, FileText, Trash2, CalendarClock, ScrollText, MessageSquare, History, Download, HandCoins, UserCheck, MoreHorizontal } from 'lucide-react';
 import { ApplicationStatus, UserRole } from '@/types';
 import { APPLICATION_STATUS_CONFIG, nextStatuses } from "@/constants/application.constants";
 import { useAuthStore } from '@/store/useAuthStore';
@@ -10,6 +10,8 @@ import { getPenaltyReasons, getScoreTheme, hasRiskWarning } from '@/utils/score'
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { getTierBadgeConfig } from '@/utils/tier-colors';
 import { useTranslation } from '@/store/useLanguageStore';
+import Menu from '@/components/ui/Menu';
+import { cn } from '@/utils/utils';
 
 interface CandidateListViewProps {
     candidates: any[];
@@ -72,7 +74,7 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                 const appliedOn = new Date(cv.applied_at?.$date || cv.applied_at || Date.now()).toLocaleDateString(language === 'EN' ? 'en-US' : 'vi-VN');
 
                 return (
-                    <li key={cv.id} className="grid gap-x-5 gap-y-3 px-4 py-4 transition-colors hover:bg-surface-hover sm:px-5 lg:grid-cols-[auto_auto_minmax(0,1fr)_auto]">
+                    <li key={cv.id} data-candidate-row={cv.id} tabIndex={-1} onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) { e.preventDefault(); onViewCV(cv); } }} className="grid scroll-my-4 outline-none focus:bg-surface-hover focus:ring-2 focus:ring-inset focus:ring-primary-500 gap-x-5 gap-y-3 px-4 py-4 transition-colors hover:bg-surface-hover sm:px-5 lg:grid-cols-[auto_auto_minmax(0,1fr)_auto]">
                         <input type="checkbox" className="mt-1 hidden h-4 w-4 accent-primary-600 lg:block" checked={selectedIds.includes(cv.id)} onChange={() => onToggleSelected(cv.id)} aria-label={t('contact.bulk.select_one', { name })} />
 
                         <div className="flex items-baseline gap-2 lg:w-16 lg:flex-col lg:items-start lg:gap-1">
@@ -136,6 +138,7 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                     {isGeneratingInterview === cv.id ? t('hr.candidate_list.analyzing') : cv.ai_interview_questions ? t('hr.candidate_list.view_questions') : t('hr.candidate_list.generate_questions')}
                                 </button>
                                 <span className={`rounded border px-1.5 text-[11px] font-medium ${badgeConfig.bg} ${badgeConfig.text} ${badgeConfig.border}`}>{unlockInterviewPlanName.replace('HR ', '')}</span>
+                                {notes.length > 0 && <button onClick={() => onAddNote(cv.id)} className="underline-offset-4 hover:underline">{t('hr.candidate_list.notes_count', { count: notes.length })}</button>}
                             </div>
                         </div>
 
@@ -144,8 +147,8 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                 {Object.values(APPLICATION_STATUS_CONFIG).filter(s => s.id === (cv.status || ApplicationStatus.NEW) || nextStatuses(cv.status, isOwner).includes(s.id)).map(s => <option key={s.id} value={s.id}>{t(`common.application_status.${s.id}`, undefined, s.label)}</option>)}
                             </select>
                             <div className="-mx-1.5 flex flex-wrap items-center">
-                            <button onClick={() => onToggleView(cv)} className={`${iconButton} ${isViewed ? '' : 'text-primary-600 dark:text-primary-400'}`} title={isViewed ? t('hr.candidate_list.mark_unread') : t('hr.candidate_list.mark_read')} aria-label={isViewed ? t('hr.candidate_list.mark_unread') : t('hr.candidate_list.mark_read')}>
-                                {isViewed ? <MailOpen className="w-4 h-4" /> : <Mail className="w-4 h-4" />}
+                            <button onClick={() => onViewCV(cv)} className={iconButton} title={t('hr.candidate_list.open_cv')} aria-label={t('hr.candidate_list.open_cv')}>
+                                <Eye className="w-4 h-4" />
                             </button>
                             {(cv.applicant_user_id) && (
                                 <button onClick={() => onOpenMessages(cv)} className={iconButton} title={t('contact.messages.title')} aria-label={t('contact.messages.title')}>
@@ -153,43 +156,33 @@ export default function CandidateListView({ candidates, expandedInsights, isGene
                                     {cv.unread_messages > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-error-600 px-1 text-[11px] font-semibold text-white">{cv.unread_messages}</span>}
                                 </button>
                             )}
-                            {cv.status === ApplicationStatus.OFFERED && (
-                                <button onClick={() => onEditOffer(cv)} className={iconButton} title={t('contact.offer.edit_title')} aria-label={t('contact.offer.edit_title')}>
-                                    <HandCoins className="w-4 h-4" />
-                                </button>
-                            )}
-                            {cv.status === ApplicationStatus.HIRED && (
-                                <button onClick={() => onOnboarding(cv)} className={iconButton} title={t('contact.onboarding.title')} aria-label={t('contact.onboarding.title')}>
-                                    <UserCheck className="w-4 h-4" />
-                                </button>
-                            )}
-                            <button onClick={() => onOpenHistory(cv)} className={iconButton} title={t('contact.history.title')} aria-label={t('contact.history.title')}>
-                                <History className="w-4 h-4" />
-                            </button>
-                            <button onClick={() => onDownloadCV(cv)} className={iconButton} title={t('contact.download.one_cv')} aria-label={t('contact.download.one_cv')}>
-                                <Download className="w-4 h-4" />
-                            </button>
-                            <button onClick={() => onViewCV(cv)} className={iconButton} title={t('hr.candidate_list.open_cv')} aria-label={t('hr.candidate_list.open_cv')}>
-                                <Eye className="w-4 h-4" />
-                            </button>
-                            {cv.cover_letter && (
-                                <button onClick={() => onViewLetter(cv)} className={iconButton} title={t('hr.candidate_list.open_letter')} aria-label={t('hr.candidate_list.open_letter')}>
-                                    <ScrollText className="w-4 h-4" />
-                                </button>
-                            )}
                             <button onClick={() => onOpenRounds(cv)} className={iconButton} title={t('hr.candidate_list.interviews')} aria-label={t('hr.candidate_list.interviews')}>
                                 <CalendarClock className="w-4 h-4" />
                             </button>
-                            <button onClick={() => onAddNote(cv.id)} className={iconButton} title={t('hr.candidate_list.notes')} aria-label={t('hr.candidate_list.notes')}>
-                                <FileText className="w-4 h-4" />
-                                {notes.length > 0 && <span className="absolute top-0 right-0 w-2 h-2 bg-warning-500 rounded-full"></span>}
-                            </button>
-                            {/* Someone who applied themselves is rejected, not removed */}
-                            {cv.source !== 'applicant_apply' && !cv.applicant_user_id && (
-                                <button onClick={() => onRemoveFromJob(cv.id, filename)} className={iconButton} title={t('hr.candidate_list.remove')} aria-label={t('hr.candidate_list.remove')}>
-                                    <Trash2 className="w-4 h-4" />
-                                </button>
-                            )}
+                            <Menu
+                                label={t('hr.candidate_list.more_for', { name })}
+                                className="w-64"
+                                groups={[
+                                    [
+                                        cv.status === ApplicationStatus.OFFERED && { label: t('contact.offer.edit_title'), icon: HandCoins, onSelect: () => onEditOffer(cv) },
+                                        cv.status === ApplicationStatus.HIRED && { label: t('contact.onboarding.title'), icon: UserCheck, onSelect: () => onOnboarding(cv) },
+                                        { label: t('hr.candidate_list.notes'), icon: FileText, hint: notes.length || undefined, onSelect: () => onAddNote(cv.id) },
+                                        cv.cover_letter && { label: t('hr.candidate_list.open_letter'), icon: ScrollText, onSelect: () => onViewLetter(cv) },
+                                    ],
+                                    [
+                                        { label: t('contact.download.one_cv'), icon: Download, onSelect: () => onDownloadCV(cv) },
+                                        { label: t('contact.history.title'), icon: History, onSelect: () => onOpenHistory(cv) },
+                                        { label: isViewed ? t('hr.candidate_list.mark_unread') : t('hr.candidate_list.mark_read'), icon: isViewed ? Mail : MailOpen, onSelect: () => onToggleView(cv) },
+                                    ],
+                                    // Someone who applied themselves is rejected, not removed
+                                    [cv.source !== 'applicant_apply' && !cv.applicant_user_id && { label: t('hr.candidate_list.remove'), icon: Trash2, danger: true, onSelect: () => onRemoveFromJob(cv.id, filename) }],
+                                ]}
+                                trigger={(props, open) => (
+                                    <button type="button" {...props} title={t('hr.candidate_list.more')} aria-label={t('hr.candidate_list.more_for', { name })} className={cn(iconButton, open && 'bg-surface-sunken text-text')}>
+                                        <MoreHorizontal className="w-4 h-4" />
+                                    </button>
+                                )}
+                            />
                             </div>
                         </div>
                     </li>

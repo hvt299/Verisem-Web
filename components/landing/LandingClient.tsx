@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { useAuthStore } from '@/store/useAuthStore';
-import { systemService } from '@/features/system/system.service';
 import { companyService } from '@/features/company/company.service';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
@@ -37,10 +36,6 @@ export default function LandingClient() {
         skills: [] as string[], company: '', industry: '', education: ''
     });
 
-    const [filterOptions, setFilterOptions] = useState({
-        locations: [] as any[], workModes: [] as string[], jobLevels: [] as string[], employmentTypes: [] as string[], skills: [] as string[], companies: [] as string[], industries: [] as string[], educations: [] as string[]
-    });
-
     useEffect(() => {
         const handleScroll = () => setIsScrolled(window.scrollY > 50);
         window.addEventListener('scroll', handleScroll);
@@ -51,24 +46,8 @@ export default function LandingClient() {
         const fetchInitialData = async () => {
             try {
                 // Hot and latest jobs are fetched page by page by their own sections (P3-1d);
-                // the hero only needs locations, and the strip needs the verified companies.
-                const [locationsRes, companiesRes] = await Promise.all([
-                    systemService.getLocations(),
-                    companyService.getPublicCompanies(),
-                ]);
-
-                setUniqueCompanies(companiesRes);
-
-                setFilterOptions({
-                    locations: locationsRes,
-                    workModes: [],
-                    jobLevels: [],
-                    employmentTypes: [],
-                    skills: [],
-                    companies: [],
-                    industries: [],
-                    educations: [],
-                });
+                // only the strip of verified companies is loaded here.
+                setUniqueCompanies(await companyService.getPublicCompanies());
             } catch (error) {
                 console.error('Landing initial data error:', error);
                 toast.error(t('landing.toast_system_error', undefined, 'Không thể tải dữ liệu hệ thống'));
@@ -87,7 +66,7 @@ export default function LandingClient() {
     return (
         <>
             <PublicHeader isScrolled={isScrolled} isAuthenticated={isAuthenticated} user={user} />
-            <HeroSection searchQuery={searchQuery} setSearchQuery={setSearchQuery} filters={filters} setFilters={setFilters} filterOptions={filterOptions} />
+            <HeroSection searchQuery={searchQuery} setSearchQuery={setSearchQuery} filters={filters} setFilters={setFilters} />
             <CompanyMarquee companies={uniqueCompanies} onSelectCompany={handleSelectCompany} />
             <div className="mx-auto w-full max-w-7xl space-y-14 px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
                 <HotJobsSection />

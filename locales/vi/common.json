@@ -118,6 +118,7 @@
       "view_all_mobile": "Khám phá toàn bộ công ty"
     },
     "user_menu": {
+      "label": "Tài khoản",
       "current_plan": "Gói hiện tại",
       "credits": "Credits",
       "expiry": "Thời hạn",
@@ -196,6 +197,38 @@
     "support": "Hỗ trợ"
   },
   "sidebar": {
+    "hr": {
+      "dashboard": "Tổng quan",
+      "jobs": "Chiến dịch tuyển dụng",
+      "candidates": "Kho hồ sơ",
+      "talent": "Săn ứng viên",
+      "saved_profiles": "Ứng viên săn được",
+      "analytics": "Phân tích và báo cáo"
+    },
+    "admin": {
+      "dashboard": "Tổng quan",
+      "companies": "Quản lý công ty",
+      "jobs": "Quản lý chiến dịch",
+      "cvs": "Quản lý CV",
+      "cover_letters": "Quản lý thư",
+      "blogs": "Quản lý cẩm nang",
+      "support": "Hỗ trợ người dùng",
+      "reports": "Báo cáo vi phạm",
+      "analytics": "Phân tích hệ thống",
+      "system_settings": "Cấu hình hệ thống",
+      "subscriptions": "Gói cước và thanh toán",
+      "skills": "Kỹ năng",
+      "units": "Đơn vị hành chính",
+      "audit_logs": "Lịch sử hoạt động",
+      "users": "Người dùng"
+    },
+    "view": {
+      "manage": "Quản lý",
+      "recruit": "Tuyển dụng",
+      "system": "Hệ thống",
+      "switch": "Đổi sang: {name}"
+    },
+    "advanced": "Tính năng nâng cao",
     "applicant": {
       "dashboard": "Tổng quan",
       "cv_library": "Thư viện CV",

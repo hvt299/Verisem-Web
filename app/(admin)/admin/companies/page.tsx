@@ -1,11 +1,11 @@
 'use client';
 
+import OnQueryParam from '@/components/shared/OnQueryParam';
 import { useState, useEffect } from 'react';
 import { Building2, Search, CheckCircle, XCircle, AlertCircle, ExternalLink, Save, Filter, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { CompanyStatus } from '@/types';
-import Select from 'react-select';
-import { INDUSTRIES, GROUPED_INDUSTRIES } from '@/constants/job.constants';
+import { INDUSTRIES } from '@/constants/job.constants';
 import { COMPANY_SIZES, COMPANY_STATUS_CONFIG } from '@/constants/company.constants';
 import { companyService } from '@/features/company/company.service';
 import { systemService, LocationUnit } from '@/features/system/system.service';
@@ -41,15 +41,6 @@ export default function AdminCompaniesPage() {
     const [editingCompany, setEditingCompany] = useState<any | null>(null);
     const [isSaving, setIsSaving] = useState(false);
     const [showConfirmSave, setShowConfirmSave] = useState(false);
-    const [isDarkMode, setIsDarkMode] = useState(false);
-
-    useEffect(() => {
-        const checkDark = () => setIsDarkMode(document.documentElement.classList.contains('dark'));
-        checkDark();
-        const observer = new MutationObserver(checkDark);
-        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-        return () => observer.disconnect();
-    }, []);
 
     useEffect(() => {
         setCurrentPage(1);
@@ -96,30 +87,11 @@ export default function AdminCompaniesPage() {
         }
     };
 
-    const customSelectStyles = {
-        control: (base: any, state: any) => ({
-            ...base, backgroundColor: isDarkMode ? '#161f33' : '#f6f8fb',
-            borderColor: state.isFocused ? '#3f6ce0' : (isDarkMode ? '#313b50' : '#dee3eb'),
-            borderRadius: '0.75rem', minHeight: '42px', padding: '0 4px',
-            boxShadow: state.isFocused ? '0 0 0 1px #3f6ce0' : 'none', fontSize: '0.875rem',
-        }),
-        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDarkMode ? '#222c42' : '#ffffff', fontSize: '0.875rem' }),
-        option: (base: any, state: any) => ({
-            ...base, cursor: 'pointer',
-            backgroundColor: state.isFocused ? (isDarkMode ? '#313b50' : '#f1f5fe') : 'transparent',
-            color: isDarkMode ? '#dee3eb' : '#313b50'
-        }),
-        singleValue: (base: any) => ({ ...base, color: isDarkMode ? '#dee3eb' : '#313b50' }),
-        input: (base: any) => ({ ...base, color: isDarkMode ? '#dee3eb' : '#313b50' }),
-        multiValue: (base: any) => ({ ...base, backgroundColor: isDarkMode ? '#313b50' : '#dee3eb', borderRadius: '0.5rem' }),
-        multiValueLabel: (base: any) => ({ ...base, color: isDarkMode ? '#f6f8fb' : '#222c42', fontWeight: 'bold' }),
-        multiValueRemove: (base: any) => ({ ...base, ':hover': { backgroundColor: '#cb4840', color: 'white', borderRadius: '0 0.5rem 0.5rem 0' } }),
-    };
-
     if (isLoading) return <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" /></div>;
 
     return (
         <div className="space-y-6 animate-in fade-in pb-8">
+            <OnQueryParam name="q" onValue={setSearchTerm} />
 
             {/* HEADER & ACTIONS */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -146,6 +118,7 @@ export default function AdminCompaniesPage() {
                         type="text"
                         placeholder="Tìm theo tên công ty, mã số thuế..."
                         className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-slate-700 dark:text-white text-sm font-medium focus:border-primary-500 transition-colors shadow-sm"
+                        data-page-search
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />

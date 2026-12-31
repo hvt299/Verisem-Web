@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { adminService } from '@/features/admin/admin.service';
 import { Loader2, Save, Check, QrCode, ChevronDown, Search } from 'lucide-react';
 import toast from 'react-hot-toast';
+import Popover from '@/components/ui/Popover';
 import { cn } from '@/utils/utils';
 
 export default function AdminSystemSettingsPage() {
@@ -303,89 +304,62 @@ export default function AdminSystemSettingsPage() {
     );
 }
 
-// Custom Select Component for Banks
 function BankSelect({ banks, value, onChange }: { banks: any[], value: string, onChange: (val: string) => void }) {
-    const [isOpen, setIsOpen] = useState(false);
     const [search, setSearch] = useState('');
-    const dropdownRef = useRef<HTMLDivElement>(null);
-    
-    useEffect(() => {
-        const handleClickOutside = (e: MouseEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-                setIsOpen(false);
-            }
-        };
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
-
     const selectedBank = banks.find(b => String(b.bin) === String(value) || b.shortName === value || b.code === value);
-    const filteredBanks = banks.filter(b => 
-        b.shortName.toLowerCase().includes(search.toLowerCase()) || 
-        b.name.toLowerCase().includes(search.toLowerCase()) || 
-        String(b.bin).includes(search)
-    );
+    const query = search.trim().toLowerCase();
+    const shown = banks.filter(b => b.shortName.toLowerCase().includes(query) || b.name.toLowerCase().includes(query) || String(b.bin).includes(query));
 
     return (
-        <div className="relative" ref={dropdownRef}>
-            <div 
-                onClick={() => setIsOpen(!isOpen)}
-                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-between cursor-pointer focus-within:border-primary-500 transition-colors min-h-[50px]"
-            >
-                {selectedBank ? (
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-7 bg-white rounded-sm border border-slate-200 flex items-center justify-center p-0.5 overflow-hidden shrink-0">
-                            <img src={selectedBank.logo} alt={selectedBank.shortName} className="max-w-full max-h-full object-contain" />
-                        </div>
-                        <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{selectedBank.shortName}</span>
-                    </div>
-                ) : (
-                    <span className="text-sm font-medium text-slate-500 dark:text-slate-400">-- Chọn ngân hàng thụ hưởng --</span>
-                )}
-                <ChevronDown className={`w-4 h-4 text-slate-500 dark:text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-            </div>
-            
-            {isOpen && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl z-50 overflow-hidden flex flex-col max-h-[350px]">
-                    <div className="p-3 border-b border-slate-100 dark:border-slate-700">
-                        <div className="relative">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 dark:text-slate-400" />
-                            <input 
-                                type="text" 
-                                placeholder="Tìm theo tên hoặc BIN..." 
-                                value={search}
-                                onChange={e => setSearch(e.target.value)}
-                                className="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium outline-none focus:border-primary-500 transition-colors dark:text-white"
-                                autoFocus
-                            />
-                        </div>
-                    </div>
-                    <div className="overflow-y-auto p-2 space-y-1">
-                        {filteredBanks.length === 0 ? (
-                            <div className="p-4 text-center text-sm text-slate-500 dark:text-slate-400">Không tìm thấy ngân hàng phù hợp</div>
-                        ) : (
-                            filteredBanks.map(bank => (
-                                <div 
-                                    key={bank.id} 
-                                    onClick={() => { onChange(bank.bin); setIsOpen(false); setSearch(''); }}
-                                    className={`flex items-center gap-3 p-2 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors ${String(selectedBank?.bin) === String(bank.bin) ? 'bg-primary-50 dark:bg-primary-500/10' : ''}`}
-                                >
-                                    <div className="w-12 h-8 bg-white rounded-md border border-slate-100 flex items-center justify-center p-0.5 overflow-hidden shrink-0">
-                                        <img src={bank.logo} alt={bank.shortName} className="max-w-full max-h-full object-contain" />
-                                    </div>
-                                    <div className="min-w-0 flex-1">
-                                        <div className="text-sm font-semibold text-slate-700 dark:text-slate-200 flex justify-between items-center">
-                                            <span>{bank.shortName}</span>
-                                            {String(selectedBank?.bin) === String(bank.bin) && <Check className="w-4 h-4 text-primary-600 dark:text-primary-400" />}
-                                        </div>
-                                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{bank.name}</div>
-                                    </div>
-                                </div>
-                            ))
-                        )}
-                    </div>
-                </div>
+        <Popover
+            label="Ngân hàng thụ hưởng"
+            align="start"
+            matchWidth
+            onOpenChange={open => { if (!open) setSearch(''); }}
+            trigger={(props, open) => (
+                <button type="button" {...props} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-2.5 text-left transition-colors hover:border-border-hover">
+                    {selectedBank ? (
+                        <span className="flex min-w-0 items-center gap-3">
+                            <BankLogo bank={selectedBank} />
+                            <span className="truncate text-sm font-semibold text-text">{selectedBank.shortName}</span>
+                        </span>
+                    ) : <span className="text-sm text-text-muted">Chọn ngân hàng thụ hưởng</span>}
+                    <ChevronDown className={cn('h-4 w-4 shrink-0 text-text-muted transition-transform', open && 'rotate-180')} />
+                </button>
             )}
-        </div>
-    )
+        >
+            {close => (
+                <>
+                    <label className="flex shrink-0 items-center gap-2 border-b border-border px-4 py-3">
+                        <Search className="h-4 w-4 shrink-0 text-text-muted" />
+                        <input data-autofocus type="search" placeholder="Tìm theo tên hoặc BIN" aria-label="Tìm theo tên hoặc BIN" value={search} onChange={e => setSearch(e.target.value)} className="w-full bg-transparent text-sm text-text outline-none placeholder:text-text-subtle" />
+                    </label>
+                    <ul className="min-h-0 flex-1 overflow-y-auto p-1.5 sm:max-h-72">
+                        {shown.length === 0 && <li className="px-3 py-6 text-center text-sm text-text-muted">Không tìm thấy ngân hàng phù hợp</li>}
+                        {shown.map(bank => {
+                            const isSelected = bank === selectedBank;
+                            return (
+                                <li key={bank.id}>
+                                    <button type="button" aria-pressed={isSelected} onClick={() => { onChange(bank.bin); close(); }} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-surface-hover">
+                                        <BankLogo bank={bank} />
+                                        <span className="min-w-0 flex-1">
+                                            <span className="block text-sm font-semibold text-text">{bank.shortName}</span>
+                                            <span className="block truncate text-xs text-text-muted">{bank.name}</span>
+                                        </span>
+                                        {isSelected && <Check className="h-4 w-4 shrink-0 text-primary-600 dark:text-primary-400" />}
+                                    </button>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </>
+            )}
+        </Popover>
+    );
 }
+
+const BankLogo = ({ bank }: { bank: any }) => (
+    <span className="flex h-8 w-12 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-white p-0.5">
+        <img src={bank.logo} alt="" className="max-h-full max-w-full object-contain" />
+    </span>
+);

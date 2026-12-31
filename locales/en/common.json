@@ -118,6 +118,7 @@
       "view_all_mobile": "Explore all companies"
     },
     "user_menu": {
+      "label": "Account",
       "current_plan": "Current Plan",
       "credits": "Credits",
       "expiry": "Valid Thru",
@@ -196,6 +197,38 @@
     "support": "Support"
   },
   "sidebar": {
+    "hr": {
+      "dashboard": "Overview",
+      "jobs": "Job postings",
+      "candidates": "CV pool",
+      "talent": "Find talent",
+      "saved_profiles": "Saved talent",
+      "analytics": "Analytics and reports"
+    },
+    "admin": {
+      "dashboard": "Overview",
+      "companies": "Companies",
+      "jobs": "Job postings",
+      "cvs": "CVs",
+      "cover_letters": "Cover letters",
+      "blogs": "Career handbook",
+      "support": "User support",
+      "reports": "Violation reports",
+      "analytics": "System analytics",
+      "system_settings": "System settings",
+      "subscriptions": "Plans and payments",
+      "skills": "Skills",
+      "units": "Administrative units",
+      "audit_logs": "Activity log",
+      "users": "Users"
+    },
+    "view": {
+      "manage": "Manage",
+      "recruit": "Recruit",
+      "system": "System",
+      "switch": "Switch to: {name}"
+    },
+    "advanced": "Advanced features",
     "applicant": {
       "dashboard": "Overview",
       "cv_library": "CV library",

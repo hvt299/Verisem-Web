@@ -95,6 +95,7 @@ export default function MyApplicationsPage() {
 
     return (
         <div className="space-y-6 animate-in fade-in pb-8">
+            <OnQueryParam name="q" onValue={setSearchTerm} />
             {/* Tiêu đề & Thống kê */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
@@ -115,6 +116,7 @@ export default function MyApplicationsPage() {
                         type="text"
                         placeholder={t('applicant.my_applications.search')}
                         className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-slate-700 dark:text-white text-sm font-medium focus:border-primary-500 transition-colors shadow-sm"
+                        data-page-search
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />

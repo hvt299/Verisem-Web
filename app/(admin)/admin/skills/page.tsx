@@ -3,10 +3,13 @@
 import { useState, useEffect } from 'react';
 import { adminService } from '@/features/admin/admin.service';
 import { Search, Loader2, Edit, Trash2, ChevronLeft, ChevronRight, X, Filter } from 'lucide-react';
+import IndustryPicker from '@/components/pickers/IndustryPicker';
 import { INDUSTRIES } from '@/constants/job.constants';
+import { useTranslation } from '@/store/useLanguageStore';
 import toast from 'react-hot-toast';
 
 export default function AdminSkillsPage() {
+    const { t } = useTranslation();
     const [skills, setSkills] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
@@ -105,6 +108,7 @@ export default function AdminSkillsPage() {
                         type="text"
                         placeholder="Tìm kiếm kỹ năng..."
                         className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm focus:border-primary-500 shadow-sm transition-colors text-slate-700 dark:text-slate-200 font-medium"
+                        data-page-search
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -112,16 +116,7 @@ export default function AdminSkillsPage() {
                 <div className="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
                     <div className="relative min-w-40 flex-1">
                         <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4" />
-                        <select
-                            className="w-full pl-10 pr-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm font-semibold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-primary-500 shadow-sm"
-                            value={industryFilter}
-                            onChange={(e) => setIndustryFilter(e.target.value)}
-                        >
-                            <option value="All">Tất cả ngành</option>
-                            {INDUSTRIES.map(i => (
-                                <option key={i.value} value={i.value}>{i.label}</option>
-                            ))}
-                        </select>
+                        <IndustryPicker className="min-h-11.5 pl-10" value={industryFilter === 'All' ? [] : [industryFilter]} onChange={([industry]) => setIndustryFilter(industry || 'All')} />
                     </div>
                     <div className="relative min-w-40 flex-1">
                         <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4" />
@@ -259,12 +254,7 @@ export default function AdminSkillsPage() {
                                 
                                 <div className="space-y-2">
                                     <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Ngành nghề</label>
-                                    <select value={editingSkill.industry} onChange={e => setEditingSkill({...editingSkill, industry: e.target.value})} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 text-sm font-medium dark:text-white">
-                                        <option value="">Chung (Không phân ngành)</option>
-                                        {INDUSTRIES.map(i => (
-                                            <option key={i.value} value={i.value}>{i.label}</option>
-                                        ))}
-                                    </select>
+                                    <IndustryPicker placeholder={t('pickers.industry.none')} value={editingSkill.industry ? [editingSkill.industry] : []} onChange={([industry]) => setEditingSkill({ ...editingSkill, industry: industry || '' })} />
                                 </div>
 
                                 <div className="space-y-2">

@@ -103,7 +103,7 @@
       },
       {
         "q": "Thông tin cá nhân của tôi có được bảo mật không?",
-        "a": "Hoàn toàn bảo mật. Dữ liệu của bạn được mã hóa và lưu trữ an toàn. Tệp CV chỉ được gửi đến nhà tuyển dụng khi và chỉ khi bạn chủ động bấm nút \"Ứng tuyển\". Chúng tôi tuân thủ nghiêm ngặt Chính sách bảo mật đã công bố."
+        "a": "CV và thư xin việc được lưu ở chế độ riêng tư: đường dẫn gốc không mở được, hệ thống chỉ cấp liên kết tạm cho người có quyền xem. Nhà tuyển dụng nhận CV khi bạn ứng tuyển. Họ chỉ tìm thấy hồ sơ của bạn nếu bạn bật “Cho nhà tuyển dụng tìm thấy tôi”, mặc định là tắt. Chi tiết nằm trong Chính sách bảo mật."
       },
       {
         "q": "Làm thế nào để tài khoản công ty được xác thực (KYC)?",
@@ -160,154 +160,13 @@
       "hr": "Nhà tuyển dụng",
       "applicant": "Ứng viên"
     },
-    "cycles": {
-      "monthly": "Gói tháng",
-      "yearly": "Gói năm",
-      "save_20": "Tiết kiệm 20%",
-      "topup": "Nạp lẻ credit AI"
-    },
     "loading": "Đang tải bảng giá dịch vụ...",
     "btn_select": "Chọn gói này",
     "btn_start": "Bắt đầu ngay",
     "custom": {
       "title": "Cần gói riêng?",
-      "desc": "Doanh nghiệp quy mô lớn hoặc cần hạn mức khác có thể gửi yêu cầu để được tư vấn.",
-      "btn": "Liên hệ tư vấn"
-    },
-    "downgrade_blocked": "Không thể hạ cấp về gói miễn phí do gói hiện tại vẫn còn hạn sử dụng.",
-    "free_active_default": "Gói miễn phí đã được kích hoạt mặc định.",
-    "checkout_error": "Không thể tạo phiên thanh toán.",
-    "member_cannot_buy": "Chỉ HR Owner mới được mua gói cước cho công ty."
-  },
-  "blog": {
-    "hero": {
-      "title_prefix": "Cẩm nang",
-      "title_highlight": "nghề nghiệp",
-      "desc": "Hướng dẫn viết CV, chuẩn bị phỏng vấn và tuyển dụng, từ đội ngũ Verisem."
-    },
-    "status": {
-      "all_articles": "Tất cả bài viết",
-      "count_label": "{count} bài viết",
-      "reset_filters": "Đặt lại bộ lọc",
-      "clear_filters_btn": "Xóa bộ lọc & xem tất cả",
-      "loading": "Đang tải cẩm nang nghề nghiệp...",
-      "error_title": "Không thể tải bài viết",
-      "error_desc": "Hệ thống đang gặp sự cố khi kết nối dữ liệu. Vui lòng thử lại sau ít phút.",
-      "empty_title": "Chưa có bài viết nào",
-      "empty_desc": "Các bài viết kiến thức mới đang được ban biên tập hoàn thiện.",
-      "not_found_title": "Không tìm thấy bài viết phù hợp",
-      "not_found_desc": "Thử thay đổi từ khóa tìm kiếm hoặc bỏ bớt các tiêu chí lọc để xem thêm bài viết nhé.",
-      "featured_badge": "Bài viết tiêu điểm",
-      "read_now": "Khám phá ngay →",
-      "minutes_read": "{minutes} phút đọc",
-      "prev_page": "Trang trước",
-      "next_page": "Trang sau"
-    },
-    "search": {
-      "placeholder": "Tìm kiếm bài viết, chủ đề chuyên môn, kỹ năng, mẹo ATS...",
-      "clear_keyword": "Xóa từ khóa",
-      "all_categories": "Tất cả chủ đề",
-      "select_category": "Chọn chủ đề...",
-      "filters_btn": "Bộ lọc",
-      "view_grid": "Xem dạng lưới",
-      "view_list": "Xem dạng danh sách",
-      "deep_filters": "Bộ lọc chuyên sâu",
-      "applying_count": "(Đang áp dụng {count} tiêu chí)",
-      "clear_all": "Xóa tất cả",
-      "category_title": "Chủ đề danh mục",
-      "trending_tags": "Từ khóa thịnh hành",
-      "all_tags": "Tất cả từ khóa",
-      "reading_time": "Thời lượng đọc",
-      "time_all": "Mọi thời lượng",
-      "time_under_5": "< 5 phút",
-      "time_5_10": "5 - 10 phút",
-      "time_over_10": "> 10 phút",
-      "sort_by": "Sắp xếp theo",
-      "sort_latest": "Mới nhất",
-      "sort_popular": "Đọc nhiều nhất",
-      "sort_time_asc": "Thời lượng: Ngắn trước",
-      "sort_time_desc": "Thời lượng: Dài trước"
-    },
-    "cta": {
-      "title": "Chấm điểm CV cùng AI Verisem",
-      "desc": "Kiểm tra độ tương thích hồ sơ với JD và tối ưu hóa từ khóa chuẩn ATS chỉ trong 10 giây.",
-      "explore_jobs": "Khám phá việc làm ngay",
-      "register_free": "Đăng ký tài khoản miễn phí"
-    },
-    "toc": {
-      "title": "Mục lục bài viết"
-    },
-    "card": {
-      "toast_saved": "Đã lưu bài viết vào danh sách đọc",
-      "toast_unmarked": "Đã bỏ lưu bài viết.",
-      "toast_copied": "Đã sao chép link bài viết",
-      "toast_copy_error": "Không thể sao chép liên kết",
-      "bookmark": "Lưu bài viết",
-      "unbookmark": "Bỏ lưu",
-      "share": "Chia sẻ liên kết",
-      "read": "Đọc"
-    },
-    "detail": {
-      "back_to_blog": "Quay lại Cẩm nang nghề nghiệp",
-      "bookmark": "Lưu bài",
-      "bookmarked": "Đã lưu",
-      "share": "Chia sẻ",
-      "trending": "Xu hướng",
-      "views": "{count} lượt xem",
-      "published_on": "Xuất bản:",
-      "key_takeaways": "Điểm cốt lõi cần nhớ",
-      "related_tags": "Từ khóa liên quan:",
-      "prev_post": "Bài trước đó",
-      "next_post": "Bài tiếp theo",
-      "related_title": "Bài viết liên quan",
-      "view_more_category": "Xem thêm trong danh mục →",
-      "most_read": "Đọc nhiều nhất",
-      "toast_copied": "Đã sao chép link bài viết vào clipboard",
-      "toast_copy_error": "Không thể sao chép liên kết.",
-      "toast_bookmarked": "Đã lưu bài viết vào danh sách quan tâm",
-      "toast_unbookmarked": "Đã bỏ lưu bài viết.",
-      "loading_detail": "Đang tải nội dung bài viết...",
-      "unbookmark": "Bỏ lưu",
-      "share_title": "Sao chép link chia sẻ",
-      "print_title": "In bài viết"
-    },
-    "min_read": "p đọc",
-    "views": "lượt xem",
-    "categories": {
-      "interview": "Phỏng vấn",
-      "cv_writing": "Viết CV",
-      "career_path": "Định hướng",
-      "hr_corner": "Góc HR",
-      "ai_tech": "AI & công nghệ",
-      "market_insights": "Thị trường"
-    },
-    "fallback": {
-      "roles": {
-        "cv_writing": "Chuyên gia đánh giá hồ sơ & ATS",
-        "interview": "Cố vấn nhân sự & phỏng vấn cấp cao",
-        "career_path": "Chuyên gia tư vấn lộ trình sự nghiệp",
-        "hr_corner": "Chuyên gia chiến lược tuyển dụng",
-        "ai_tech": "Kỹ sư thuật toán NLP & AI",
-        "market_insights": "Nhà phân tích thị trường lao động"
-      },
-      "author_name": "Ban biên tập Verisem",
-      "author_role": "Ban biên tập chuyên môn",
-      "author_bio": "Đội ngũ cố vấn và chuyên gia của Verisem, chuyên nghiên cứu phương pháp tối ưu hóa tuyển dụng và kết nối nhân tài ứng dụng công nghệ AI.",
-      "takeaway_1": "Nắm vững bản chất yêu cầu tuyển dụng và chuẩn hóa từ khóa tương thích.",
-      "takeaway_2": "Định lượng các kết quả công việc để chứng minh năng lực thực tế.",
-      "takeaway_3": "Tận dụng công nghệ AI và công cụ so khớp để gia tăng cơ hội thành công.",
-      "verified_author": "Tác giả được xác thực"
-    },
-    "gallery": {
-      "title": "Bộ sưu tập hình ảnh thực tế",
-      "aria": "Bộ sưu tập ảnh bài viết",
-      "count": "{count} ảnh",
-      "image_alt": "Hình ảnh minh họa {index}",
-      "image_label": "Ảnh {index}",
-      "close": "Đóng (Esc)",
-      "prev": "Ảnh trước (Mũi tên trái)",
-      "next": "Ảnh tiếp theo (Mũi tên phải)",
-      "zoom_alt": "Phóng to ảnh {index}"
+      "desc": "Khi các gói có sẵn không vừa, HR Owner cho biết số tin, số CV và credit cần dùng. Verisem gửi giá trong 2 ngày làm việc.",
+      "btn": "Yêu cầu báo giá"
     }
   },
   "photos": {

@@ -449,7 +449,7 @@
         },
         {
           "type": "text",
-          "text": "Khi gói hiện tại còn hạn, bạn có thể nâng cấp hoặc mua thêm credit nhưng chưa thể hạ xuống gói thấp hơn."
+          "text": "Khi gói hiện tại còn hạn: mua lại cùng gói thì thời gian được nối tiếp. Nâng lên gói cao hơn có hiệu lực ngay, giá trị những ngày chưa dùng được trừ vào giá mới; nếu lớn hơn giá mới, phần dư được đổi thành ngày sử dụng. Chuyển xuống gói thấp hơn được thanh toán trước và bắt đầu khi gói hiện tại kết thúc. Bạn xem số phải trả và ngày áp dụng trước khi thanh toán."
         },
         {
           "type": "text",
@@ -461,6 +461,10 @@
             {
               "label": "Chuyển thừa, chuyển trùng hoặc gói không được kích hoạt:",
               "text": "hoàn toàn bộ khoản đó."
+            },
+            {
+              "label": "Gói đặt trước, chưa bắt đầu:",
+              "text": "hủy bất cứ lúc nào, hoàn 100% tiền gói."
             },
             {
               "label": "Trong 7 ngày và chưa dùng credit của đơn:",
@@ -478,7 +482,7 @@
         },
         {
           "type": "text",
-          "text": "Bạn gửi yêu cầu ở Lịch sử giao dịch. Verisem trả lời trong 2 ngày làm việc và chuyển khoản trong 30 ngày. Khi tiền gói được hoàn, thời gian và credit còn lại của đơn đó kết thúc; credit đã dùng và credit tặng không quy ra tiền. Các quyền của người tiêu dùng theo pháp luật vẫn được giữ nguyên."
+          "text": "Bạn gửi yêu cầu ở Lịch sử giao dịch. Verisem trả lời trong 2 ngày làm việc và chuyển khoản trong 30 ngày. Khi đã nâng cấp, số tiền hoàn là số bạn đã chuyển cho đơn nâng cấp; nếu được hoàn đủ, gói cũ hoạt động lại cho tới ngày hết hạn của nó. Khi tiền gói được hoàn, thời gian và credit còn lại của đơn đó kết thúc; credit đã dùng và credit tặng không quy ra tiền. Các quyền của người tiêu dùng theo pháp luật vẫn được giữ nguyên."
         }
       ]
     },

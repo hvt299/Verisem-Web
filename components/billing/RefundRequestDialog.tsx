@@ -10,7 +10,12 @@ import { useTranslation } from '@/store/useLanguageStore';
 import { apiError } from '@/utils/download';
 import { formatCurrency } from '@/utils/format';
 
-export default function RefundRequestDialog({ order, onClose }: { order: { order_code: string; refundable: Refundable }; onClose: () => void }) {
+export default function RefundRequestDialog({ order, scheduled, onClose }: {
+    order: { order_code: string; refundable: Refundable };
+    /** The plan is paid but has not started: asking for the money back cancels it. */
+    scheduled?: boolean;
+    onClose: () => void;
+}) {
     const { t } = useTranslation();
     const client = useQueryClient();
     const scopes = (['extra', 'plan'] as RefundScope[]).filter(s => order.refundable[s] > 0);
@@ -26,7 +31,7 @@ export default function RefundRequestDialog({ order, onClose }: { order: { order
         try {
             const res = await refundService.request(order.order_code, { scope, reason: form.reason.trim(), bank: { bank: form.bank.trim(), number, holder: form.holder.trim() } });
             toast.success(res.message);
-            client.invalidateQueries({ queryKey: ['orders'] });
+            for (const key of ['orders', 'my-subscription']) client.invalidateQueries({ queryKey: [key] });
             onClose();
         } catch (e) {
             toast.error(apiError(e, t('billing.refund.error')));
@@ -43,7 +48,7 @@ export default function RefundRequestDialog({ order, onClose }: { order: { order
 
     return (
         <Dialog
-            title={t('billing.refund.title')}
+            title={t(scheduled ? 'billing.scheduled.cancel' : 'billing.refund.title')}
             subtitle={<span className="font-mono">{order.order_code}</span>}
             onClose={isSaving ? undefined : onClose}
             footer={<>
@@ -59,7 +64,7 @@ export default function RefundRequestDialog({ order, onClose }: { order: { order
                             <input type="radio" name="scope" checked={scope === s} onChange={() => setScope(s)} className="mt-0.5 h-4 w-4 shrink-0 accent-primary-600" />
                             <span>
                                 <span className="block font-semibold">{t(`billing.refund.scope_${s}`, { amount: `${formatCurrency(order.refundable[s])} ₫` })}</span>
-                                <span className="block text-text-muted">{t(s === 'extra' ? 'billing.refund.extra_hint' : order.refundable.full ? 'billing.refund.full_hint' : 'billing.refund.part_hint')}</span>
+                                <span className="block text-text-muted">{t(s === 'extra' ? 'billing.refund.extra_hint' : scheduled ? 'billing.refund.scheduled_hint' : order.refundable.full ? 'billing.refund.full_hint' : 'billing.refund.part_hint')}</span>
                             </span>
                         </label>
                     ))}

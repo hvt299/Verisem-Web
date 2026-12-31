@@ -122,9 +122,6 @@
   "grid_view": "Lưới",
   "list_view": "Danh sách",
   "all_companies": "Tất cả doanh nghiệp",
-  "select_company": "Chọn doanh nghiệp...",
-  "all_industries": "Tất cả ngành nghề",
-  "select_industry": "Chọn ngành nghề...",
   "save_job_success": "Đã lưu việc làm thành công.",
   "unsave_job_success": "Đã bỏ lưu việc làm.",
   "save_job_error": "Có lỗi xảy ra khi lưu việc làm.",
@@ -148,20 +145,6 @@
     "exp_1_2": "1 - 2 năm",
     "exp_3_5": "3 - 5 năm",
     "exp_over_5": "> 5 năm"
-  },
-  "location_popover": {
-    "domestic": "Trong nước",
-    "foreign": "Nước ngoài",
-    "domestic_new": "Mới (Tỉnh → Xã)",
-    "domestic_old": "Cũ (Tỉnh → Huyện)",
-    "search_province_placeholder": "Tìm nhanh tỉnh/thành phố...",
-    "select_location_placeholder": "Chọn tỉnh thành / địa điểm...",
-    "selected_count": "Đã chọn {count} khu vực",
-    "foreign_label": "Quốc gia / khu vực nước ngoài:",
-    "foreign_placeholder": "VD: Nhật Bản, Singapore, Mỹ...",
-    "confirm": "Xác nhận",
-    "loading_regions": "Đang tải khu vực...",
-    "no_location_found": "Không tìm thấy địa điểm"
   },
   "skills_input": {
     "label": "Kỹ năng chuyên môn",

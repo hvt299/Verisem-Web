@@ -11,7 +11,9 @@ import ScorecardModal from '@/components/candidates/ScorecardModal';
 import { btnSmall } from '@/components/ui/Dialog';
 import { ROUTES } from '@/constants/routes';
 import { InterviewRound, interviewService } from '@/features/interview/interview.service';
+import OnQueryParam from '@/components/shared/OnQueryParam';
 import { useJobList } from '@/features/job/useJob';
+import { useShortcut } from '@/hooks/useShortcut';
 import { currentLocale } from '@/lib/i18n-label';
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError, downloadFile } from '@/utils/download';
@@ -62,6 +64,10 @@ export default function InterviewsPage() {
     }, [load, t]);
 
     const show = (change: () => void) => { setRounds(null); change(); };
+    const goTo = (day: Date) => { if (mondayOf(day).getTime() !== week.getTime()) show(() => setWeek(mondayOf(day))); };
+    useShortcut('week_prev', () => goTo(addDays(week, -7)));
+    useShortcut('week_next', () => goTo(addDays(week, 7)));
+    useShortcut('week_today', () => goTo(new Date()));
     const locale = currentLocale();
     const clashes = overlapping(rounds || []);
     const days = Array.from({ length: 7 }, (_, i) => addDays(week, i))
@@ -85,7 +91,7 @@ export default function InterviewsPage() {
                 </div>
                 <div className="flex flex-wrap content-start gap-2 md:max-w-72 md:justify-end">
                     <button type="button" onClick={() => setReading(r)} className={btnSmall}>{t('contact.schedule.view')}</button>
-                    {r.status !== 'cancelled' && <button type="button" onClick={() => setScoring(r)} className={btnSmall}>{t('contact.schedule.scorecard')} {r.feedback_by?.length || 0}/{r.interviewers.length}</button>}
+                    {(r.status === 'scheduled' || r.status === 'completed') && <button type="button" onClick={() => setScoring(r)} className={btnSmall}>{t('contact.schedule.scorecard')} {r.feedback_by?.length || 0}/{r.interviewers.length}</button>}
                     {r.status === 'scheduled' && (
                         <button type="button" onClick={() => downloadFile({ url: `/interviews/${r.id}/calendar.ics` }, t('contact.download.error'))} className={btnSmall}><CalendarPlus className="h-3.5 w-3.5" /> {t('contact.schedule.calendar')}</button>
                     )}
@@ -100,6 +106,7 @@ export default function InterviewsPage() {
 
     return (
         <div className="space-y-6 pb-8 text-text">
+            <OnQueryParam name="date" onValue={value => { const day = new Date(value); if (!Number.isNaN(day.getTime())) goTo(day); }} />
             <header>
                 <h1 className="text-2xl font-semibold">{t('contact.schedule.title')}</h1>
                 <p className="mt-1 max-w-prose text-sm text-text-muted">{t('contact.schedule.subtitle')}</p>
@@ -107,10 +114,10 @@ export default function InterviewsPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
-                    <button type="button" onClick={() => show(() => setWeek(addDays(week, -7)))} aria-label={t('contact.schedule.prev')} className={btnSmall}><ChevronLeft className="h-4 w-4" /></button>
+                    <button type="button" onClick={() => goTo(addDays(week, -7))} aria-label={t('contact.schedule.prev')} title={`${t('contact.schedule.prev')} (←)`} className={btnSmall}><ChevronLeft className="h-4 w-4" /></button>
                     <p className="min-w-44 text-center text-sm font-semibold tabular-nums">{week.toLocaleDateString(locale)} - {addDays(week, 6).toLocaleDateString(locale)}</p>
-                    <button type="button" onClick={() => show(() => setWeek(addDays(week, 7)))} aria-label={t('contact.schedule.next')} className={btnSmall}><ChevronRight className="h-4 w-4" /></button>
-                    {week.getTime() !== mondayOf(new Date()).getTime() && <button type="button" onClick={() => show(() => setWeek(mondayOf(new Date())))} className={btnSmall}>{t('contact.schedule.this_week')}</button>}
+                    <button type="button" onClick={() => goTo(addDays(week, 7))} aria-label={t('contact.schedule.next')} title={`${t('contact.schedule.next')} (→)`} className={btnSmall}><ChevronRight className="h-4 w-4" /></button>
+                    {week.getTime() !== mondayOf(new Date()).getTime() && <button type="button" onClick={() => goTo(new Date())} title={`${t('contact.schedule.this_week')} (T)`} className={btnSmall}>{t('contact.schedule.this_week')}</button>}
                 </div>
                 <div role="group" aria-label={t('contact.schedule.whose')} className="flex overflow-hidden rounded-lg border border-border">
                     <button type="button" aria-pressed={!isMine} onClick={() => { if (isMine) show(() => setIsMine(false)); }} className={filter(false)}>{t('contact.schedule.all')}</button>

@@ -1,5 +1,6 @@
 'use client';
 
+import OnQueryParam from '@/components/shared/OnQueryParam';
 import { useState, useEffect } from 'react';
 import { Search, Filter, Send, Clock, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -121,6 +122,7 @@ export default function AdminSupportTicketsPage() {
 
     return (
         <div className="space-y-6 animate-in fade-in pb-8">
+            <OnQueryParam name="q" onValue={setSearchTerm} />
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-semibold tracking-tight text-text flex items-center gap-3">
@@ -137,6 +139,7 @@ export default function AdminSupportTicketsPage() {
                         type="text"
                         placeholder="Tìm theo mã ticket, email, chủ đề..."
                         className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-slate-700 dark:text-white text-sm font-medium focus:border-primary-500 shadow-sm"
+                        data-page-search
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />

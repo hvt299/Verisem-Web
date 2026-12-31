@@ -5,6 +5,8 @@ import { AlertTriangle, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
 import toast from 'react-hot-toast';
 import RefundOrderDialog, { RefundOrder } from '@/components/admin/RefundOrderDialog';
 import { btnSmall, inputClass } from '@/components/ui/Dialog';
+import OnQueryParam from '@/components/shared/OnQueryParam';
+import { useDebounce } from '@/hooks/useDebounce';
 import apiClient from '@/lib/api-client';
 import { useTranslation } from '@/store/useLanguageStore';
 import { apiError } from '@/utils/download';
@@ -28,6 +30,8 @@ export default function AdminOrdersPage() {
     const { t } = useTranslation();
     const [status, setStatus] = useState('');
     const [page, setPage] = useState(1);
+    const [search, setSearch] = useState('');
+    const code = useDebounce(search.trim(), 250);
     const [result, setResult] = useState<OrdersPage | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [refunding, setRefunding] = useState<Order | null>(null);
@@ -35,12 +39,12 @@ export default function AdminOrdersPage() {
 
     useEffect(() => {
         let cancelled = false;
-        apiClient.get('/admin/orders', { params: { status: status || undefined, page, page_size: PAGE_SIZE } })
+        apiClient.get('/admin/orders', { params: { status: status || undefined, q: code || undefined, page, page_size: PAGE_SIZE } })
             .then(res => { if (!cancelled) setResult(res.data); })
             .catch(e => { if (!cancelled) toast.error(apiError(e, t('contact.orders.load_error'))); })
             .finally(() => { if (!cancelled) setIsLoading(false); });
         return () => { cancelled = true; };
-    }, [status, page, version, t]);
+    }, [status, code, page, version, t]);
 
     const money = (value?: number | null) => `${formatCurrency(value || 0)} ₫`;
     const pages = Math.max(1, Math.ceil((result?.total || 0) / PAGE_SIZE));
@@ -69,7 +73,9 @@ export default function AdminOrdersPage() {
                 </dl>
             )}
 
-            <div className="max-w-xs">
+            <OnQueryParam name="q" onValue={value => { setPage(1); setSearch(value); }} />
+            <div className="grid max-w-2xl gap-3 sm:grid-cols-2">
+                <input data-page-search type="search" value={search} onChange={e => { setPage(1); setSearch(e.target.value); }} aria-label={t('contact.orders.search')} placeholder={t('contact.orders.search')} className={inputClass} />
                 <label htmlFor="order-status" className="sr-only">{t('contact.orders.filter')}</label>
                 <select id="order-status" value={status} onChange={e => { setIsLoading(true); setPage(1); setStatus(e.target.value); }} className={inputClass}>
                     <option value="">{t('contact.orders.all')}</option>

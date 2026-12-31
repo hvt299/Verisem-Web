@@ -1,43 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { Globe } from 'lucide-react';
 import toast from 'react-hot-toast';
-import Select from 'react-select';
+import IndustryPicker from '@/components/pickers/IndustryPicker';
 import { companyService } from '@/features/company/company.service';
-import { INDUSTRIES, GROUPED_INDUSTRIES } from '@/constants/job.constants';
 import { COMPANY_SIZES } from '@/constants/company.constants';
 
 export default function CompanyBasicInfo({ company, setCompany }: { company: any, setCompany: any }) {
-    const [isDarkMode, setIsDarkMode] = useState(false);
-
-    // Lắng nghe thay đổi Dark mode cho react-select
-    useEffect(() => {
-        const checkDark = () => setIsDarkMode(document.documentElement.classList.contains('dark'));
-        checkDark();
-        const observer = new MutationObserver(checkDark);
-        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-        return () => observer.disconnect();
-    }, []);
-
-    const customSelectStyles = {
-        control: (base: any, state: any) => ({
-            ...base, backgroundColor: isDarkMode ? '#161f33' : '#f6f8fb',
-            borderColor: state.isFocused ? '#3f6ce0' : (isDarkMode ? '#313b50' : '#dee3eb'),
-            borderRadius: '0.75rem', minHeight: '42px', padding: '0 4px',
-            boxShadow: state.isFocused ? '0 0 0 1px #3f6ce0' : 'none', fontSize: '0.875rem',
-        }),
-        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDarkMode ? '#222c42' : '#ffffff', fontSize: '0.875rem' }),
-        option: (base: any, state: any) => ({
-            ...base, cursor: 'pointer',
-            backgroundColor: state.isFocused ? (isDarkMode ? '#313b50' : '#f1f5fe') : 'transparent',
-            color: isDarkMode ? '#dee3eb' : '#313b50'
-        }),
-        multiValue: (base: any) => ({ ...base, backgroundColor: isDarkMode ? '#313b50' : '#dee3eb', borderRadius: '0.5rem' }),
-        multiValueLabel: (base: any) => ({ ...base, color: isDarkMode ? '#f6f8fb' : '#222c42', fontWeight: 'bold' }),
-        multiValueRemove: (base: any) => ({ ...base, ':hover': { backgroundColor: '#cb4840', color: 'white', borderRadius: '0 0.5rem 0.5rem 0' } }),
-    };
-
     const handleLookupTax = async () => {
         if (!company.tax_code?.trim()) return toast.error("Vui lòng nhập mã số thuế");
         try {
@@ -89,23 +58,7 @@ export default function CompanyBasicInfo({ company, setCompany }: { company: any
 
             <div className="md:col-span-2">
                 <label className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">Ngành nghề (Tối đa 3)</label>
-                <Select
-                    isMulti
-                    options={GROUPED_INDUSTRIES}
-                    styles={customSelectStyles}
-                    placeholder="Chọn lĩnh vực hoạt động..."
-                    noOptionsMessage={() => "Không tìm thấy"}
-                    value={(company.industries || []).map((val: string) => {
-                        const ind = INDUSTRIES.find(i => i.value === val);
-                        return ind ? { value: ind.value, label: ind.label } : null;
-                    }).filter(Boolean)}
-                    onChange={(selected: any) => {
-                        if (selected && selected.length > 3) {
-                            return toast.error("Chỉ được chọn tối đa 3 ngành nghề");
-                        }
-                        setCompany({ ...company, industries: selected ? selected.map((s: any) => s.value) : [] });
-                    }}
-                />
+                <IndustryPicker multiple max={3} placeholder="Chọn lĩnh vực hoạt động" value={company.industries || []} onChange={industries => setCompany((prev: any) => ({ ...prev, industries }))} />
             </div>
 
             <div>

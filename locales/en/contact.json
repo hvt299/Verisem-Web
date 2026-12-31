@@ -144,6 +144,19 @@
     "some_failed": "{count} CVs could not be read, see the list in the ZIP file",
     "done": "Download complete"
   },
+  "job_menu": {
+    "edit": "Edit",
+    "download": "Download",
+    "excel": "Candidate list (Excel)",
+    "csv": "Candidate list (CSV)",
+    "more": "More actions",
+    "share": "Copy job link",
+    "rescore": "Rescore all CVs",
+    "rescoring": "Rescoring",
+    "reopen": "Reopen job",
+    "extend": "Extend to reopen",
+    "suspended": "An administrator has locked this job. Ask for it to be reopened on the support page."
+  },
   "job": {
     "suspended": "An administrator suspended this job. Reason: {reason}",
     "no_reason": "not stated",
@@ -404,6 +417,7 @@
     "closed": "Closed"
   },
   "orders": {
+    "search": "Search by order code",
     "title": "Orders & revenue",
     "subtitle": "Plan upgrades and credit purchases by bank transfer. Refunds are sent by hand, then recorded here.",
     "load_error": "Could not load the orders",
@@ -435,7 +449,8 @@
       "cancelled_order": "Paid after the order was cancelled",
       "underpaid": "Amount too low",
       "overpaid": "Paid too much",
-      "duplicate": "Paid twice"
+      "duplicate": "Paid twice",
+      "plan_changed": "The customer's plan changed after the order, not applied"
     },
     "refunded": "Refunded",
     "refund_requested": "Refund requested",

@@ -122,9 +122,6 @@
   "grid_view": "Grid",
   "list_view": "List",
   "all_companies": "All Companies",
-  "select_company": "Select company...",
-  "all_industries": "All Industries",
-  "select_industry": "Select industry...",
   "save_job_success": "Job saved successfully.",
   "unsave_job_success": "Job unsaved successfully.",
   "save_job_error": "An error occurred while saving the job.",
@@ -148,20 +145,6 @@
     "exp_1_2": "1 - 2 yrs",
     "exp_3_5": "3 - 5 yrs",
     "exp_over_5": "> 5 yrs"
-  },
-  "location_popover": {
-    "domestic": "Domestic",
-    "foreign": "Overseas",
-    "domestic_new": "New (Province → Ward)",
-    "domestic_old": "Old (Province → District)",
-    "search_province_placeholder": "Search province / city...",
-    "select_location_placeholder": "Select province / location...",
-    "selected_count": "{count} locations selected",
-    "foreign_label": "Country / overseas region:",
-    "foreign_placeholder": "e.g. Japan, Singapore, USA...",
-    "confirm": "Confirm",
-    "loading_regions": "Loading regions...",
-    "no_location_found": "No locations found"
   },
   "skills_input": {
     "label": "Key Skills",

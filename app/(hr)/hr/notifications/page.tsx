@@ -109,6 +109,7 @@ export default function HrNotificationsPage() {
                         type="text"
                         placeholder="Tìm kiếm thông báo theo tiêu đề hoặc tên công việc..."
                         className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-slate-700 dark:text-white text-sm font-medium focus:border-primary-500 transition-colors shadow-sm"
+                        data-page-search
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />

@@ -4,8 +4,13 @@ import { useState, useEffect } from 'react';
 import { adminService } from '@/features/admin/admin.service';
 import { Search, Loader2, Edit, Trash2, ChevronLeft, ChevronRight, X, Filter, Gift } from 'lucide-react';
 import toast from 'react-hot-toast';
+import AdminQuotes from '@/components/billing/AdminQuotes';
+import OnQueryParam from '@/components/shared/OnQueryParam';
+import { useTranslation } from '@/store/useLanguageStore';
 
 export default function AdminSubscriptionsPage() {
+    const { t } = useTranslation();
+    const [tab, setTab] = useState<'plans' | 'quotes'>('plans');
     const [plans, setPlans] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
@@ -134,13 +139,23 @@ export default function AdminSubscriptionsPage() {
                     <h1 className="text-2xl font-semibold tracking-tight text-text flex items-center gap-3">
                         Quản lý gói cước
                     </h1>
-                    <p className="mt-1 text-sm text-text-muted">Cấu hình thông tin các gói dịch vụ (Billing).</p>
+                    <p className="mt-1 text-sm text-text-muted">Giá, quyền lợi của các gói và báo giá riêng cho công ty.</p>
                 </div>
                 <button onClick={() => setGrantForm(emptyGrantForm)} className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white bg-primary-600 hover:bg-primary-700 transition-colors shadow-sm">
                     <Gift className="w-4 h-4" /> Cấp gói thủ công
                 </button>
             </div>
 
+            <OnQueryParam name="tab" onValue={value => setTab(value === 'quotes' ? 'quotes' : 'plans')} />
+            <div role="tablist" className="flex gap-6 border-b border-border">
+                {(['plans', 'quotes'] as const).map(key => (
+                    <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className={`-mb-px border-b-2 pb-3 text-sm font-semibold transition-colors ${tab === key ? 'border-primary-600 text-primary-600 dark:border-primary-400 dark:text-primary-400' : 'border-transparent text-text-muted hover:text-text'}`}>
+                        {t(key === 'plans' ? 'billing.admin_quotes.plans_tab' : 'billing.admin_quotes.tab')}
+                    </button>
+                ))}
+            </div>
+
+            {tab === 'quotes' ? <AdminQuotes onAnswered={fetchPlans} /> : <>
             <div className="flex flex-col sm:flex-row gap-4">
                 <div className="relative flex-1">
                     <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-5 h-5" />
@@ -148,6 +163,7 @@ export default function AdminSubscriptionsPage() {
                         type="text"
                         placeholder="Tìm kiếm gói cước..."
                         className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm focus:border-primary-500 shadow-sm transition-colors text-slate-700 dark:text-slate-200 font-medium"
+                        data-page-search
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -217,6 +233,7 @@ export default function AdminSubscriptionsPage() {
                                         <td className="p-5 pl-6">
                                             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500" style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'both' }}>
                                                 <p className="font-semibold text-sm text-slate-800 dark:text-white line-clamp-1">{plan.name}</p>
+                                                {plan.company_id && <p className="text-xs text-text-muted">{t('billing.admin_quotes.private', { company: plan.company_name || '' })}</p>}
                                             </div>
                                         </td>
                                         <td className="p-5">
@@ -291,7 +308,8 @@ export default function AdminSubscriptionsPage() {
                     </div>
                 )}
             </div>
-        
+            </>}
+
             {editingPlan && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-in fade-in">
                     <div className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh]">

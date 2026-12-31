@@ -17,11 +17,7 @@
     "industry": "Industry / Domain",
     "all_industries": "All Industries",
     "size": "Workforce Scale",
-    "all_sizes": "All Sizes",
-    "location": "Headquarters & Region",
-    "all_locations": "All Locations",
-    "all_industries_btn": "All Industries",
-    "search_other_industries": "Search other industries..."
+    "location": "Headquarters & Region"
   },
   "card": {
     "verified": "Verified",
@@ -78,20 +74,6 @@
   },
   "grid_view": "Grid",
   "list_view": "List",
-  "location_popover": {
-    "select_placeholder": "Select HQ province / city...",
-    "selected_count": "{count} regions selected",
-    "domestic": "Domestic",
-    "foreign": "Overseas",
-    "domestic_new": "New (Province → Ward)",
-    "domestic_old": "Old (Province → District)",
-    "confirm": "Confirm",
-    "search_province_placeholder": "Search province / city...",
-    "foreign_label": "Country / overseas region:",
-    "foreign_placeholder": "e.g. Japan, Singapore, USA...",
-    "loading_regions": "Loading regions...",
-    "no_location_found": "No locations found"
-  },
   "details": {
     "follow_applicant_only": "Please sign in as a job seeker to follow companies",
     "unfollow_success": "Unfollowed company successfully.",

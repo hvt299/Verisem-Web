@@ -438,11 +438,29 @@
   color: var(--color-primary-300);
 }
 
+.blog-content figure {
+  margin: 2rem 0;
+}
+
 .blog-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
   border-radius: 12px;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-  
+}
+
+.blog-content figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* The space above comes from the article header. */
+.blog-content > :first-child {
+  margin-top: 0;
 }
 
 

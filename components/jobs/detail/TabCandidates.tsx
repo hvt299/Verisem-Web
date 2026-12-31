@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useShortcut } from '@/hooks/useShortcut';
 import { AlertTriangle, Search, LayoutList, Kanban } from 'lucide-react';
 import { EmptyState } from '@/components/ui/EmptyState';
 import apiClient from '@/lib/api-client';
@@ -70,6 +71,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
     const [historyFor, setHistoryFor] = useState<any>(null);
     const [comparing, setComparing] = useState(false);
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
+    const [focusId, setFocusId] = useState<string | null>(null);
     const [waitingOnly, setWaitingOnly] = useState(false);
     const [isBulkSaving, setIsBulkSaving] = useState(false);
     const [roundsFor, setRoundsFor] = useState<{ id: string, status?: string, name: string } | null>(null);
@@ -78,6 +80,30 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
     const emailOf = (cv: any): string | undefined => cv?.cv_snapshot?.candidate_info?.email;
     const isWaiting = (cv: any) => (cv.waiting_days ?? 0) >= WAITING_DAYS;
     const waitingCount = candidates.filter(isWaiting).length;
+
+    // J and K walk the rows of the list; Enter on a row opens the CV (CandidateListView).
+    const walk = (step: number) => {
+        const rows = [...document.querySelectorAll<HTMLElement>('[data-candidate-row]')];
+        const at = rows.findIndex(row => row.contains(document.activeElement));
+        rows[at < 0 ? 0 : Math.max(0, Math.min(rows.length - 1, at + step))]?.focus();
+    };
+    useShortcut('row_next', () => walk(1));
+    useShortcut('row_prev', () => walk(-1));
+
+    /** Opened from the quick search with ?candidate=: show that row, whatever the filters were. */
+    const showCandidate = (id: string) => {
+        setViewMode('list');
+        setSearchTerm('');
+        setStatusFilter('All');
+        setSuitabilityFilter('All');
+        setWaitingOnly(false);
+        setVisibleCount(Math.max(LIST_STEP, candidates.length));
+        setFocusId(id);
+    };
+    useEffect(() => {
+        if (!focusId) return;
+        document.querySelector<HTMLElement>(`[data-candidate-row="${CSS.escape(focusId)}"]`)?.focus();
+    }, [focusId]);
 
     const filteredCandidates = candidates.filter(cv => {
         const snapshot = cv.cv_snapshot || {};
@@ -273,6 +299,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
     return (
         <div className="space-y-4">
             {/* Opened from a notification */}
+            <OnQueryParam name="candidate" onValue={showCandidate} />
             <OnQueryParam name="messages" onValue={(id) => { if (find(id)) setThreadFor(find(id)); }} />
             <OnQueryParam name="rounds" onValue={(id) => { const cv = find(id); if (cv) setRoundsFor({ id: cv.id, status: cv.status, name: candidateName(cv) }); }} />
             <OnQueryParam name="offer" onValue={(id) => openOffer(find(id))} />
@@ -309,7 +336,7 @@ export default function TabCandidates({ candidates, setCandidates, jobTitle, job
                 <div className="grid gap-3 p-4 sm:p-5 xl:grid-cols-12">
                     <div className="relative xl:col-span-5">
                         <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
-                        <input type="text" placeholder="Tìm kiếm tên ứng viên, email..." className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm font-medium outline-none transition-colors placeholder:font-normal focus:border-primary-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-900" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+                        <input data-page-search type="text" placeholder="Tìm kiếm tên ứng viên, email..." className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm font-medium outline-none transition-colors placeholder:font-normal focus:border-primary-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-900" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
                     </div>
 
                     <div className="grid gap-3 sm:grid-cols-3 xl:col-span-7">

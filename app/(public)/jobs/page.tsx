@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { PublicJobsQuery, PublicJobsSort } from '@/features/job/job.service';
 import { usePublicJobsPage } from '@/features/job/usePublicJobsPage';
-import { systemService } from '@/features/system/system.service';
 import JobSearchBar from '@/components/jobs/JobSearchBar';
 import JobCard from '@/components/jobs/JobCard';
 import { Loader2, LayoutGrid, List, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -89,9 +88,7 @@ export default function PublicJobsPage() {
         education: ''
     });
 
-    const [filterOptions, setFilterOptions] = useState({
-        locations: [] as any[], workModes: [] as string[], jobLevels: [] as string[], employmentTypes: [] as string[], skills: [] as string[], companies: [] as string[], industries: [] as string[], educations: [] as string[]
-    });
+    const [filterOptions, setFilterOptions] = useState({ companies: [] as string[] });
 
     // Lắng nghe thay đổi của searchParams khi người dùng click từ Mega Menu hoặc liên kết ngoài
     useEffect(() => {
@@ -110,6 +107,8 @@ export default function PublicJobsPage() {
             ...prev,
             provinceCodes: provs,
             districtCodes: dists,
+            wardCodes: searchParams.get('wards')?.split(',').filter(Boolean) || [],
+            foreignLocation: searchParams.get('foreign') || '',
             industry: ind,
             workMode: wm,
             jobLevel: jl,
@@ -129,12 +128,9 @@ export default function PublicJobsPage() {
     useEffect(() => {
         const fetchInitialData = async () => {
             try {
-                const [companyList, locationsRes] = await Promise.all([
-                    companyService.getAllPublicCompanies(),
-                    systemService.getLocations()
-                ]);
+                const companyList = await companyService.getAllPublicCompanies();
                 const companies = [...new Set(companyList.map(c => c.name).filter(Boolean))] as string[];
-                setFilterOptions(prev => ({ ...prev, locations: locationsRes, companies }));
+                setFilterOptions({ companies });
             } catch (error) {
                 console.error('Không thể tải bộ lọc việc làm:', error);
             }

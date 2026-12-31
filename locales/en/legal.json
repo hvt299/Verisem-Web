@@ -449,7 +449,7 @@
         },
         {
           "type": "text",
-          "text": "While your current plan is active, you can upgrade or buy more credits but cannot move to a lower plan."
+          "text": "While your current plan is active: buying the same plan adds time after it. Moving to a higher plan takes effect at once and the value of the unused days is taken off the new price; when it is worth more than the new price, the rest becomes extra days. A lower plan is paid in advance and starts when the current one ends. You see the amount and the dates before paying."
         },
         {
           "type": "text",
@@ -461,6 +461,10 @@
             {
               "label": "Paid too much, paid twice, or the plan was not activated:",
               "text": "that amount is refunded in full."
+            },
+            {
+              "label": "A plan paid in advance that has not started:",
+              "text": "cancel at any time, the full price is refunded."
             },
             {
               "label": "Within 7 days, with no credit of the order used:",
@@ -478,7 +482,7 @@
         },
         {
           "type": "text",
-          "text": "Send the request from the transaction history. Verisem answers within 2 working days and sends the money within 30 days. When the price is refunded, the remaining time and credits of that order end; used credits and free credits have no cash value. Your statutory consumer rights are not affected."
+          "text": "Send the request from the transaction history. Verisem answers within 2 working days and sends the money within 30 days. After an upgrade, the refund covers what you transferred for it; when it is refunded in full, the earlier plan runs again until its own end date. When the price is refunded, the remaining time and credits of that order end; used credits and free credits have no cash value. Your statutory consumer rights are not affected."
         }
       ]
     },

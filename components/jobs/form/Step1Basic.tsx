@@ -1,12 +1,12 @@
 'use client';
 
 import { useMemo } from 'react';
-import Select from 'react-select';
+import IndustryPicker from '@/components/pickers/IndustryPicker';
+import OptionPicker from '@/components/pickers/OptionPicker';
 import { Flame, LockKeyhole } from 'lucide-react';
-import { GROUPED_INDUSTRIES, JOB_LEVELS, EMPLOYMENT_TYPES, WORK_MODES } from '@/constants/job.constants';
+import { JOB_LEVELS, EMPLOYMENT_TYPES, WORK_MODES } from '@/constants/job.constants';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
-import { useTheme } from 'next-themes';
 import { JobFormData } from '@/types';
 import { toLocalDateInput } from '@/components/jobs/JobCampaignForm/job-form.utils';
 import { useDepartments } from '@/features/company/useDepartments';
@@ -17,8 +17,6 @@ interface Step1Props {
 }
 
 export default function Step1Basic({ formData, setFormData }: Step1Props) {
-    const { theme } = useTheme();
-    const isDark = theme === 'dark';
     const { departments } = useDepartments();
 
     // ---------------------------------------------------------
@@ -52,88 +50,6 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
     };
 
     const today = useMemo(() => toLocalDateInput(new Date()), []);
-
-    // ---------------------------------------------------------
-    // Select styles
-    // ---------------------------------------------------------
-    const customSelectStyles = {
-        control: (base: any, state: any) => ({
-            ...base,
-            minHeight: '52px',
-            background: isDark ? '#161f33' : '#f6f8fb',
-            borderColor: state.isFocused ? '#3f6ce0' : isDark ? '#313b50' : '#dee3eb',
-            borderRadius: '0.75rem',
-            padding: '2px 6px',
-            boxShadow: state.isFocused ? '0 0 0 1px #3f6ce0' : 'none',
-            fontSize: '0.875rem',
-            transition: 'all 150ms ease',
-            '&:hover': {
-                borderColor: state.isFocused ? '#3f6ce0' : isDark ? '#414c63' : '#c5ccd8',
-            },
-        }),
-
-        menu: (base: any) => ({
-            ...base,
-            zIndex: 9999,
-            fontSize: '0.875rem',
-            backgroundColor: isDark ? '#222c42' : '#ffffff',
-            border: `1px solid ${isDark ? '#313b50' : '#dee3eb'}`,
-            borderRadius: '0.75rem',
-            overflow: 'hidden',
-            boxShadow: isDark ? '0 10px 30px rgba(0,0,0,0.35)' : '0 10px 30px rgba(15,23,42,0.12)',
-        }),
-
-        option: (base: any, state: any) => ({
-            ...base,
-            cursor: 'pointer',
-            padding: '10px 12px',
-            backgroundColor: state.isSelected ? (isDark ? '#1d47b0' : '#f1f5fe') : state.isFocused ? (isDark ? '#313b50' : '#edf0f5') : 'transparent',
-            color: state.isSelected ? (isDark ? '#ffffff' : '#1d47b0') : isDark ? '#f6f8fb' : '#222c42',
-            fontWeight: state.isSelected ? 700 : 500,
-        }),
-
-        singleValue: (base: any) => ({
-            ...base,
-            color: isDark ? '#f6f8fb' : '#222c42',
-            fontWeight: 500,
-        }),
-
-        placeholder: (base: any) => ({
-            ...base,
-            color: 'var(--color-text-subtle)',
-        }),
-
-        input: (base: any) => ({
-            ...base,
-            color: isDark ? '#f6f8fb' : '#222c42',
-        }),
-
-        indicatorSeparator: () => ({
-            display: 'none',
-        }),
-
-        dropdownIndicator: (base: any) => ({
-            ...base,
-            color: 'var(--color-text-subtle)',
-            '&:hover': {
-                color: isDark ? '#7c879d' : '#55617a',
-            },
-        }),
-
-        clearIndicator: (base: any) => ({
-            ...base,
-            color: 'var(--color-text-subtle)',
-            '&:hover': {
-                color: '#cb4840',
-            },
-        }),
-    };
-
-    const industryOptions = useMemo(() => GROUPED_INDUSTRIES.flatMap(group => group.options), []);
-
-    const selectedIndustry = industryOptions.find(industry => industry.value === formData.industry);
-
-    const selectedJobLevel = JOB_LEVELS.find(level => level.value === formData.job_level);
 
     // ---------------------------------------------------------
     // Render
@@ -183,21 +99,21 @@ export default function Step1Basic({ formData, setFormData }: Step1Props) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Industry */}
-                    <div className="relative z-20">
+                    <div>
                         <label htmlFor="job-industry" className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
                             Ngành nghề
                         </label>
 
-                        <Select inputId="job-industry" isClearable options={GROUPED_INDUSTRIES} styles={customSelectStyles} placeholder="Chọn ngành nghề..." value={selectedIndustry} onChange={(selected: any) => updateField('industry', selected?.value || '')} noOptionsMessage={() => 'Không tìm thấy ngành nghề'} />
+                        <IndustryPicker id="job-industry" placeholder="Chọn ngành nghề" value={formData.industry ? [formData.industry] : []} onChange={([industry]) => updateField('industry', industry || '')} />
                     </div>
 
                     {/* Job level */}
-                    <div className="relative z-20">
+                    <div>
                         <label htmlFor="job-level" className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
                             Cấp bậc
                         </label>
 
-                        <Select inputId="job-level" isClearable options={JOB_LEVELS} styles={customSelectStyles} placeholder="Chọn cấp bậc..." value={selectedJobLevel} onChange={(selected: any) => updateField('job_level', selected?.value || '')} noOptionsMessage={() => 'Không tìm thấy cấp bậc'} />
+                        <OptionPicker id="job-level" label="Cấp bậc" placeholder="Chọn cấp bậc" groups={[{ options: JOB_LEVELS.map(l => ({ value: l.value, label: l.label })) }]} value={formData.job_level ? [formData.job_level] : []} onChange={([level]) => updateField('job_level', level || '')} />
                     </div>
                 </div>
             </section>

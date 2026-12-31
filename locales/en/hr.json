@@ -1,6 +1,9 @@
 {
   "job_not_found": "Job campaign not found.",
   "candidate_list": {
+    "more": "More actions",
+    "more_for": "More actions for {name}",
+    "notes_count": "Notes ({count})",
     "unnamed_cv": "Untitled CV",
     "viewed": "Viewed",
     "not_viewed": "Not viewed",

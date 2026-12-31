@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import Sidebar from '@/components/layout/Sidebar';
 import Header from '@/components/layout/Header';
 import PolicyGate from '@/components/account/PolicyGate';
+import ShortcutHost from '@/components/shortcuts/ShortcutHost';
+import { useShortcut } from '@/hooks/useShortcut';
 import NotificationToast from '@/components/shared/NotificationToast';
 import { useAuthStore } from '@/store/useAuthStore';
 import PageLoader from '@/components/ui/PageLoader';
@@ -19,6 +21,8 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     useEffect(() => {
         setMounted(true);
     }, []);
+
+    useShortcut('sidebar', () => setIsCollapsed(collapsed => !collapsed));
 
     if (!mounted) return null;
 
@@ -40,6 +44,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
                 </main>
             </div>
             <NotificationToast />
+            <ShortcutHost />
         </div>
     );
 }

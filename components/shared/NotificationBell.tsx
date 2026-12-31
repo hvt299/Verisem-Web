@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Bell, X, Clock, Briefcase, Eye, RefreshCw, CheckCheck } from 'lucide-react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
@@ -10,6 +10,7 @@ import { Notification, NotificationReadStatus, ApplicationStatus, UserRole, Noti
 import { applicationService } from '@/features/application/application.service';
 import { NOTIFICATION_CONFIG, APPLICATION_STATUS_CONFIG } from '@/constants/application.constants';
 import { ROUTES } from '@/constants/routes';
+import Popover from '@/components/ui/Popover';
 import { cn } from '@/utils/utils';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
@@ -18,8 +19,6 @@ export default function NotificationBell() {
     const { t } = useTranslation();
     const { user, isAuthenticated, loading } = useAuthStore();
     const [notifications, setNotifications] = useState<Notification[]>([]);
-    const [isOpen, setIsOpen] = useState(false);
-    const dropdownRef = useRef<HTMLDivElement>(null);
 
     const role = user?.role;
 
@@ -67,20 +66,6 @@ export default function NotificationBell() {
     useEffect(() => {
         fetchNotifications();
     }, [isAuthenticated, canViewNotifications]);
-
-    useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-                setIsOpen(false);
-            }
-        }
-
-        document.addEventListener('mousedown', handleClickOutside);
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, []);
 
     const openNotification = useOpenNotification((id) => markAsRead(id));
 
@@ -141,23 +126,28 @@ export default function NotificationBell() {
     };
 
     return (
-        <div className="relative" ref={dropdownRef}>
-            <button type="button" onClick={async () => { const next = !isOpen; setIsOpen(next); if (next) await fetchNotifications(); }} className={cn('relative flex h-10 w-10 items-center justify-center rounded-full transition-colors', isOpen ? 'bg-slate-100 text-blue-600 dark:bg-slate-800 dark:text-blue-400' : 'text-slate-500 hover:bg-slate-100 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400')} aria-expanded={isOpen} aria-haspopup="menu" aria-label={t('common.notifications.title')}>
-                <Bell className="h-4.5 w-4.5" />
+        <Popover
+            label={t('common.notifications.title')}
+            className="w-96"
+            onOpenChange={(open) => { if (open) fetchNotifications(); }}
+            trigger={(props, open) => (
+                <button type="button" {...props} title={t('common.notifications.title')} aria-label={`${t('common.notifications.title')}${unreadCount > 0 ? `, ${t('common.notifications.unread', { count: unreadCount })}` : ''}`} className={cn('relative flex h-10 w-10 items-center justify-center rounded-lg transition-colors', open ? 'bg-surface-sunken text-text' : 'text-text-muted hover:bg-surface-sunken hover:text-text')}>
+                    <Bell className="h-4.5 w-4.5" />
 
-                {unreadCount > 0 && (
-                    <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[11px] font-semibold text-white shadow-sm">
-                        {unreadCount > 9 ? '9+' : unreadCount}
-                    </span>
-                )}
-            </button>
-
-            {isOpen && (
-                <div className="absolute right-0 mt-2 w-96 overflow-hidden rounded-2xl border border-slate-200 bg-white py-2 shadow-xl animate-in fade-in slide-in-from-top-2 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
-                    <div className="border-b border-slate-100 px-4 pb-3 pt-2 dark:border-slate-800">
+                    {unreadCount > 0 && (
+                        <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-error-600 px-1 text-[11px] font-semibold text-white">
+                            {unreadCount > 9 ? '9+' : unreadCount}
+                        </span>
+                    )}
+                </button>
+            )}
+        >
+            {(close) => (
+                <>
+                    <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
                         <div className="flex items-center justify-between gap-3">
                             <div>
-                                <h3 className="text-sm font-semibold text-slate-800 dark:text-white">{t('common.notifications.title')}</h3>
+                                <h3 className="hidden text-sm font-semibold text-slate-800 dark:text-white sm:block">{t('common.notifications.title')}</h3>
                                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                                     {unreadCount > 0 ? t('common.notifications.unread', { count: unreadCount }) : t('common.notifications.all_read')}
                                 </p>
@@ -171,14 +161,11 @@ export default function NotificationBell() {
                                     </button>
                                 )}
 
-                                <button type="button" onClick={() => setIsOpen(false)} className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200" aria-label={t('common.notifications.close')}>
-                                    <X className="h-4 w-4" />
-                                </button>
                             </div>
                         </div>
                     </div>
 
-                    <div className="max-h-96 overflow-y-auto">
+                    <div className="min-h-0 flex-1 overflow-y-auto sm:max-h-96">
                         {notifications.length === 0 ? (
                             <div className="p-8 text-center">
                                 <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
@@ -202,7 +189,7 @@ export default function NotificationBell() {
                                     const isUnread = notification.status === NotificationReadStatus.UNREAD;
 
                                     return (
-                                        <div key={notification.id} onClick={(e) => { if (openNotification(notification)(e)) setIsOpen(false); }} className={cn(notificationPath(notification) && 'cursor-pointer', 'border-l-4 p-4 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800/50', isUnread ? 'border-l-blue-500 bg-blue-50/50 dark:bg-blue-500/5' : 'border-l-transparent')}>
+                                        <div key={notification.id} onClick={(e) => { if (openNotification(notification)(e)) close(false); }} className={cn(notificationPath(notification) && 'cursor-pointer', 'border-l-4 p-4 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800/50', isUnread ? 'border-l-blue-500 bg-blue-50/50 dark:bg-blue-500/5' : 'border-l-transparent')}>
                                             <div className="flex items-start gap-3">
                                                 <div className={cn('shrink-0 rounded-lg p-2', colorClass)}>
                                                     <IconComponent className="h-4 w-4" />
@@ -247,12 +234,12 @@ export default function NotificationBell() {
 
                                                         <div className="flex shrink-0 items-center gap-1">
                                                             {isUnread && (
-                                                                <button type="button" onClick={() => markAsRead(notification.id)} className="rounded-md p-1.5 text-slate-500 dark:text-slate-400 transition-colors hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-500/10 dark:hover:text-blue-400" title={t('common.notifications.mark_read')}>
+                                                                <button type="button" onClick={() => markAsRead(notification.id)} className="rounded-md p-1.5 text-slate-500 dark:text-slate-400 transition-colors hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-500/10 dark:hover:text-blue-400" title={t('common.notifications.mark_read')} aria-label={t('common.notifications.mark_read')}>
                                                                     <Eye className="h-3.5 w-3.5" />
                                                                 </button>
                                                             )}
 
-                                                            <button type="button" onClick={() => deleteNotification(notification.id)} className="rounded-md p-1.5 text-slate-500 dark:text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10" title={t('common.notifications.delete')}>
+                                                            <button type="button" onClick={() => deleteNotification(notification.id)} className="rounded-md p-1.5 text-slate-500 dark:text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10" title={t('common.notifications.delete')} aria-label={t('common.notifications.delete')}>
                                                                 <X className="h-3.5 w-3.5" />
                                                             </button>
                                                         </div>
@@ -267,12 +254,12 @@ export default function NotificationBell() {
                     </div>
 
                     <div className="border-t border-slate-100 bg-slate-50 p-3 text-center dark:border-slate-800 dark:bg-slate-800/50">
-                        <a href={getNotificationRoute()} onClick={() => setIsOpen(false)} className="text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300">
+                        <Link href={getNotificationRoute()} onClick={() => close(false)} className="text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300">
                             {t('common.notifications.view_all')}
-                        </a>
+                        </Link>
                     </div>
-                </div>
+                </>
             )}
-        </div>
+        </Popover>
     );
 }

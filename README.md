@@ -56,20 +56,21 @@ Phiên bản lấy từ `package.json` (bản cài đặt hiện tại: Next.js 
 
 ## 2. Kiến trúc
 
-* **59 trang** chia thành 5 route group theo đối tượng, mỗi nhóm có layout và thanh điều hướng riêng:
+* **65 trang** chia thành 6 route group theo đối tượng, mỗi nhóm có layout và thanh điều hướng riêng:
 
   | Route group | Đối tượng | Số trang | Ví dụ |
   | :--- | :--- | :---: | :--- |
-  | `(public)` | Khách | 13 | Trang chủ, bảng tin việc làm và chi tiết, công ty và chi tiết, blog, bảng giá, giới thiệu, hỗ trợ, điều khoản, quyền riêng tư |
-  | `(auth)` | Khách | 5 | Đăng nhập, đăng ký, xác thực email, quên và đặt lại mật khẩu |
-  | `(applicant)` | Ứng viên | 10 | Tổng quan, thư viện CV, thư giới thiệu, đơn đã nộp, việc và công ty đã lưu, tự chấm điểm, gói cước, hồ sơ, thông báo |
-  | `(hr)` | HR Owner, HR Member | 12 | Tổng quan, danh sách chiến dịch, tạo/sửa JD, chi tiết job (xếp hạng và Kanban), kho hồ sơ, săn ứng viên, ứng viên săn được, thống kê, gói cước, cài đặt |
-  | `(admin)` | Quản trị viên | 18 | Tổng quan, công ty (KYC), tin tuyển dụng, CV, thư giới thiệu, kỹ năng, địa giới, gói cước, cấu hình hệ thống, blog, ticket, báo cáo vi phạm, nhật ký, thông báo |
+  | `(public)` | Khách | 13 | Trang chủ, bảng tin việc làm và chi tiết, công ty và chi tiết, cẩm nang nghề nghiệp, bảng giá, giới thiệu, hỗ trợ, điều khoản, quyền riêng tư |
+  | `(auth)` | Khách | 7 | Đăng nhập, đăng ký, xác thực email, quên và đặt lại mật khẩu |
+  | `(applicant)` | Ứng viên | 12 | Tổng quan, thư viện CV, thư giới thiệu, đơn đã nộp, việc và công ty đã lưu, tự chấm điểm, gói cước, hồ sơ, thông báo |
+  | `(hr)` | HR Owner, HR Member | 13 | Tổng quan, danh sách chiến dịch, tạo/sửa JD, chi tiết job (xếp hạng và Kanban), kho hồ sơ, săn ứng viên, ứng viên săn được, thống kê, gói cước, cài đặt |
+  | `(admin)` | Quản trị viên | 19 | Tổng quan, công ty (KYC), tin tuyển dụng, CV, thư giới thiệu, kỹ năng, địa giới, gói cước, cấu hình hệ thống, cẩm nang, ticket, báo cáo vi phạm, nhật ký, thông báo |
+  | `(preview)` | Quản trị viên | 1 | Xem trước bài cẩm nang bằng đúng giao diện trang công khai |
 
   Ngoài ra có trang callback `/linkedin` cho đăng nhập LinkedIn.
 * **`proxy.ts`** (middleware của Next.js 16) chuyển tiếp `/api/v1/*` tới backend và chuyển hướng người dùng về khu vực của vai trò mình; mọi quyết định phân quyền vẫn được backend kiểm tra lại.
-* **`features/`**: 10 module theo nghiệp vụ (admin, application, auth, blog, candidate, company, interview, job, subscription, system), mỗi module gồm hàm gọi API và hook React Query.
-* **`components/`**: thành phần giao diện nhóm theo nghiệp vụ trên một thư viện dùng chung (`ui/`, `shared/`, `layout/`); **`store/`**: 4 store Zustand (`useAuthStore`, `useHRViewStore`, `useLanguageStore`, `useUIStore`).
+* **`features/`**: 14 module theo nghiệp vụ (admin, application, auth, billing, blog, candidate, company, contact, interview, job, search, subscription, system, workspace), mỗi module gồm hàm gọi API và hook React Query.
+* **`components/`**: thành phần giao diện nhóm theo nghiệp vụ trên một thư viện dùng chung (`ui/`, `shared/`, `layout/`); **`store/`**: 5 store Zustand (`useAuthStore`, `useHRViewStore`, `useLanguageStore`, `useShortcutStore`, `useUIStore`).
 * **Đa ngôn ngữ:** chuỗi giao diện nằm trong `locales/vi` và `locales/en`; đổi ngôn ngữ có hiệu lực ngay, ngôn ngữ được lưu trong cookie `NEXT_LOCALE` để server render đúng.
 
 ---
@@ -82,7 +83,10 @@ Phiên bản lấy từ `package.json` (bản cài đặt hiện tại: Next.js 
 * **Bảng tin việc làm** (`/jobs`): tìm kiếm và lọc phía server theo từ khóa, ngành, cấp bậc, kinh nghiệm, kỹ năng, hình thức làm việc, loại hợp đồng, địa giới 3 cấp (tỉnh/thành, quận/huyện, phường/xã), mức lương, công ty; sắp xếp và phân trang.
 * **Chi tiết việc làm:** mô tả, yêu cầu (kỹ năng, ngôn ngữ, chứng chỉ, đánh dấu yêu cầu knock-out), việc liên quan, nút ứng tuyển và báo cáo vi phạm.
 * **Trang công ty:** thông tin, các việc đang mở và đánh giá trải nghiệm tuyển dụng của ứng viên đã đi tới vòng phỏng vấn (ẩn danh, 1–5 sao, chủ công ty được phản hồi).
-* **Bảng giá:** các gói cho ứng viên và doanh nghiệp, thanh toán bằng mã VietQR (xác nhận tự động qua SePay).
+* **Bảng giá:** các gói cho ứng viên và doanh nghiệp, thanh toán bằng mã VietQR (xác nhận tự động qua SePay). Nâng gói được trừ tiền theo số ngày còn lại, gói thấp hơn đặt trước được, công ty có thể yêu cầu báo giá gói riêng.
+* **Cẩm nang nghề nghiệp:** tìm, lọc theo người đọc và danh mục; trang bài có mục lục, bài liên quan và việc làm phù hợp. Phần nào bài không có thì không hiển thị.
+
+* **Tìm nhanh và phím tắt** (sau khi đăng nhập): `Ctrl+K` mở ô tìm trang, tin, ứng viên, công ty theo đúng quyền; `?` mở bảng phím tắt.
 
 ### 3.2. Ứng viên (`(applicant)`)
 
@@ -104,28 +108,41 @@ Phiên bản lấy từ `package.json` (bản cài đặt hiện tại: Next.js 
 
 * Duyệt hồ sơ pháp nhân (KYC) của doanh nghiệp; quản lý người dùng, tin tuyển dụng, CV và thư giới thiệu.
 * **Cấu hình hệ thống:** ma trận trọng số theo ngành ($w_{\text{skill}}, w_{\text{nlp}}, w_{\text{exp}}, w_{\text{edu}}$ và hệ số $\alpha$), chi phí credit, cấu hình thanh toán; thay đổi có hiệu lực ngay ở backend.
-* Từ điển kỹ năng (tên chuẩn và alias), địa giới hành chính, gói cước, blog, ticket hỗ trợ, báo cáo vi phạm (khóa tin, ẩn đánh giá), nhật ký kiểm toán, thống kê.
+* Từ điển kỹ năng (tên chuẩn và alias), địa giới hành chính, gói cước, cẩm nang (tự lưu nháp, xem trước, hẹn giờ, lưu trữ, khôi phục bài đã xóa), ticket hỗ trợ, báo cáo vi phạm (khóa tin, ẩn đánh giá), nhật ký kiểm toán, thống kê.
 
 ---
 
 ## 4. Ảnh minh họa
 
-Ảnh chụp trong `public/demo/`.
+Ảnh trong `public/demo/`, chụp ngày 31/12/2026 với dữ liệu mẫu (bản sao lưu cùng ngày trong repo backend). Người và hồ sơ trong ảnh là dữ liệu mẫu.
 
-### Trang chủ
+### Trang công khai
+Trang chủ và danh sách việc làm.
+
 ![Trang chủ](public/demo/landing.png)
+![Danh sách việc làm](public/demo/jobs.png)
 
-### Tự chấm điểm của ứng viên
-![Tự chấm điểm](public/demo/applicant-self-score.png)
+### Ứng viên: theo dõi hồ sơ và lịch phỏng vấn
+![Việc làm đã nộp](public/demo/applicant-applications.png)
 
-### Kanban tuyển dụng
+### Nhà tuyển dụng: bảng xếp hạng có câu trích từ CV
+![Bảng xếp hạng ứng viên](public/demo/hr-ranking.png)
+
+### Nhà tuyển dụng: cảnh báo CV gian lận
+![Cảnh báo CV gian lận](public/demo/cv-integrity-report.png)
+
+### Nhà tuyển dụng: Kanban
 ![Kanban tuyển dụng](public/demo/hr-kanban.png)
 
-### Chi tiết điểm và cảnh báo gian lận
-![Chi tiết điểm và cảnh báo gian lận](public/demo/cv-integrity-report.png)
+### Nhà tuyển dụng: lịch phỏng vấn và phiếu đánh giá
+![Lịch phỏng vấn](public/demo/hr-interviews.png)
 
-### Tổng quan quản trị
-![Tổng quan quản trị](public/demo/admin-dashboard.png)
+### Nhà tuyển dụng: gói cước và credit
+![Gói cước và credit](public/demo/hr-billing.png)
+
+### Quản trị viên: tổng quan và soạn cẩm nang
+![Tổng quan hệ thống](public/demo/admin-dashboard.png)
+![Soạn bài cẩm nang](public/demo/admin-blog-editor.png)
 
 ---
 
@@ -182,16 +199,17 @@ Verisem-Web/
 ├── app/                    # App Router
 │   ├── (public)/           # 13 trang công khai
 │   ├── (auth)/             # 5 trang xác thực
-│   ├── (applicant)/applicant/   # 10 trang của ứng viên
-│   ├── (hr)/hr/            # 12 trang của nhà tuyển dụng
-│   ├── (admin)/admin/      # 18 trang quản trị
+│   ├── (applicant)/applicant/   # 12 trang của ứng viên
+│   ├── (hr)/hr/            # 13 trang của nhà tuyển dụng
+│   ├── (admin)/admin/      # 19 trang quản trị
+│   ├── (preview)/          # xem trước bài cẩm nang, ngoài khung quản trị
 │   ├── linkedin/           # callback đăng nhập LinkedIn
 │   ├── layout.tsx, providers.tsx   # layout gốc, React Query, theme, ngôn ngữ
 │   └── error.tsx, not-found.tsx, loading.tsx
 ├── components/             # Giao diện theo nghiệp vụ: admin, auth, billing, blog, candidates (Kanban, kho hồ sơ),
 │                           #   companies, hr, jobs (form chiến dịch, chi tiết job), landing, layout, modals, shared, ui
-├── features/               # 10 module nghiệp vụ: *.service.ts (gọi API) và hook React Query
-├── store/                  # 4 store Zustand
+├── features/               # 14 module nghiệp vụ: *.service.ts (gọi API) và hook React Query
+├── store/                  # 5 store Zustand
 ├── lib/                    # api-client (Axios), api-base, query-client, ngôn ngữ
 ├── hooks/                  # Hook dùng chung (credit, gói cước, trọng số ngành, ...)
 ├── locales/{vi,en}/        # Chuỗi giao diện tiếng Việt / tiếng Anh

@@ -7,6 +7,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { UserRole } from '@/types';
 import { ROLES } from '@/constants/user.constants';
 import { companyService } from '@/features/company/company.service';
+import OnQueryParam from '@/components/shared/OnQueryParam';
 import ProfileForm from '@/components/shared/ProfileForm';
 import { cn } from '@/utils/utils';
 
@@ -18,6 +19,7 @@ export default function AdminSettingsPage() {
 
     return (
         <div className="space-y-6 animate-in fade-in pb-8">
+            <OnQueryParam name="tab" onValue={tab => { if (tab === 'admin') setMainTab('admin'); }} />
             {/* HEADER CÀI ĐẶT */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
@@ -133,10 +135,11 @@ function AdminManagementSection({ currentUser }: { currentUser: any }) {
 
     return (
         <div className="space-y-6 animate-in fade-in">
+            <OnQueryParam name="q" onValue={setSearch} />
             <div className="flex flex-col lg:flex-row gap-4 bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
                 <div className="relative flex-1">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-5 h-5" />
-                    <input type="text" placeholder="Tìm theo email hoặc tên..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-medium focus:border-slate-800 transition-colors shadow-sm" />
+                    <input data-page-search type="text" placeholder="Tìm theo email hoặc tên..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-medium focus:border-slate-800 transition-colors shadow-sm" />
                 </div>
                 <div className="relative min-w-48 shrink-0">
                     <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4" />
