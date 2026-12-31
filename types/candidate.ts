@@ -1,3 +1,4 @@
+import type { DoNotContactLabel } from "@/features/workspace/workspace.service";
 import { LocationDetail } from "./job";
 
 export enum ParsingStatus {
@@ -46,6 +47,8 @@ export interface CV {
     extracted_skills: SkillMatch[];
 
     is_primary: boolean;
+    /** The applicant's explanation of a warning on this CV; HR reads it. */
+    warning_reply?: { text: string; at: string } | null;
     parsing_status: ParsingStatus;
     parsing_error?: string;
 
@@ -101,6 +104,10 @@ export interface PoolCandidate extends Omit<CV, 'owner_user_id' | 'is_primary' |
     applications: PoolApplication[];
     tags: string[];
     pool_note: string | null;
+    /** Nhãn "Không liên hệ nữa" của công ty với người này. */
+    do_not_contact?: DoNotContactLabel | null;
+    /** Các file CV trước đó, mới nhất trước. */
+    previous_versions?: { filename?: string | null; file_url?: string | null; uploaded_at?: string | null; replaced_at?: string | null }[];
     /** Mọi đơn ứng tuyển của người này đều đã rút. */
     is_withdrawn: boolean;
 }

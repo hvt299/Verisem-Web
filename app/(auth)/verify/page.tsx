@@ -6,8 +6,7 @@ import Link from 'next/link';
 import { CheckCircle2, XCircle, Loader2, ArrowRight } from 'lucide-react';
 import { authService } from '@/features/auth/auth.service';
 import confetti from 'canvas-confetti';
-import AuthLogo from '@/components/ui/AuthLogo';
-import AuthPageBackground from '@/components/auth/AuthPageBackground';
+import AuthShell from '@/components/auth/AuthShell';
 import { ROUTES } from '@/constants/routes';
 import { useTranslation } from '@/store/useLanguageStore';
 
@@ -32,15 +31,15 @@ function VerifyContent() {
 
                 setStatus('success');
                 setMessage(
-                    res.data.message ||
-                    t('auth.verify.success_default', undefined, 'Tài khoản của bạn đã được kích hoạt thành công!')
+                    res.message ||
+                    t('auth.verify.success_default', undefined, 'Tài khoản của bạn đã được kích hoạt thành công')
                 );
 
                 confetti({
                     particleCount: 150,
                     spread: 70,
                     origin: { y: 0.6 },
-                    colors: ['#3b82f6', '#10b981', '#f59e0b', '#ec4899']
+                    colors: ['#3f6ce0', '#2f9169', '#c58820', '#cb4840']
                 });
             } catch (error: any) {
                 setStatus('error');
@@ -58,9 +57,9 @@ function VerifyContent() {
         <div className="flex flex-col items-center text-center">
             {status === 'loading' && (
                 <>
-                    <Loader2 className="mb-6 h-16 w-16 animate-spin text-primary-500" />
+                    <Loader2 className="mb-6 h-16 w-16 animate-spin text-primary-500 dark:text-primary-400" />
 
-                    <h1 className="text-2xl font-bold text-text">
+                    <h1 className="text-2xl font-semibold text-text">
                         {t('auth.verify.loading_title', undefined, 'Đang xử lý...')}
                     </h1>
 
@@ -70,21 +69,21 @@ function VerifyContent() {
 
             {status === 'success' && (
                 <>
-                    <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-success-100 text-success-600 shadow-card">
+                    <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-success-100 text-success-600 shadow-card dark:bg-success-500/15 dark:text-success-300">
                         <CheckCircle2 className="h-10 w-10" />
                     </div>
 
-                    <h1 className="text-2xl font-bold text-text">
-                        {t('auth.verify.success_title', undefined, 'Tuyệt vời!')}
+                    <h1 className="text-2xl font-semibold text-text">
+                        {t('auth.verify.success_title', undefined, 'Tuyệt vời')}
                     </h1>
 
                     <p className="mt-2 text-text-muted">{message}</p>
 
                     <Link
                         href={ROUTES.LOGIN}
-                        className="group mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-button-primary-bg py-3.5 font-bold text-button-primary-text shadow-card transition-all hover:bg-button-primary-hover"
+                        className="group mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-button-primary-bg py-3.5 font-semibold text-button-primary-text shadow-card transition-all hover:bg-button-primary-hover"
                     >
-                        {t('auth.verify.go_to_login', undefined, 'Đến trang Đăng nhập')}
+                        {t('auth.verify.go_to_login', undefined, 'Đến trang đăng nhập')}
 
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
@@ -93,12 +92,12 @@ function VerifyContent() {
 
             {status === 'error' && (
                 <>
-                    <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-error-100 text-error-600 shadow-card">
+                    <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-error-100 text-error-600 shadow-card dark:bg-error-500/15 dark:text-error-300">
                         <XCircle className="h-10 w-10" />
                     </div>
 
-                    <h1 className="text-2xl font-bold text-text">
-                        {t('auth.verify.error_title', undefined, 'Rất tiếc!')}
+                    <h1 className="text-2xl font-semibold text-text">
+                        {t('auth.verify.error_title', undefined, 'Rất tiếc')}
                     </h1>
 
                     <p className="mt-2 text-text-muted">{message}</p>
@@ -106,14 +105,14 @@ function VerifyContent() {
                     <div className="mt-8 flex w-full gap-4">
                         <Link
                             href={ROUTES.LOGIN}
-                            className="flex-1 rounded-xl border border-border bg-surface-hover py-3.5 text-center font-bold text-text transition-all hover:border-border-hover"
+                            className="flex-1 rounded-xl border border-border bg-surface-hover py-3.5 text-center font-semibold text-text transition-all hover:border-border-hover"
                         >
                             {t('common.auth.login', undefined, 'Đăng nhập')}
                         </Link>
 
                         <Link
                             href={ROUTES.REGISTER}
-                            className="flex-1 rounded-xl bg-button-primary-bg py-3.5 text-center font-bold text-button-primary-text shadow-card transition-all hover:bg-button-primary-hover"
+                            className="flex-1 rounded-xl bg-button-primary-bg py-3.5 text-center font-semibold text-button-primary-text shadow-card transition-all hover:bg-button-primary-hover"
                         >
                             {t('auth.register.title', undefined, 'Đăng ký')}
                         </Link>
@@ -127,23 +126,16 @@ function VerifyContent() {
 export default function VerifyPage() {
     const { t } = useTranslation();
     return (
-        <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 dark:bg-slate-950 p-4 pt-24 sm:pt-28 pb-16 transition-colors duration-300 font-sans">
-            {/* Background hình ảnh mờ giống ngoài trang chủ */}
-            <AuthPageBackground />
-
-            <AuthLogo />
-
-            <div className="relative z-10 w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 sm:p-10 shadow-xs transition-colors duration-300">
-                <Suspense
-                    fallback={
-                        <div className="text-center text-text-muted">
-                            {t('auth.verify.loading_desc', undefined, 'Đang xác thực...')}
-                        </div>
-                    }
-                >
-                    <VerifyContent />
-                </Suspense>
-            </div>
-        </div>
+        <AuthShell>
+            <Suspense
+                fallback={
+                    <div className="text-center text-text-muted">
+                        {t('auth.verify.loading_desc', undefined, 'Đang xác thực...')}
+                    </div>
+                }
+            >
+                <VerifyContent />
+            </Suspense>
+        </AuthShell>
     );
 }

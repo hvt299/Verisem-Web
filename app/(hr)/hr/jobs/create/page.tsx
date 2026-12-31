@@ -1,46 +1,69 @@
 
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { useAuthStore } from '@/store/useAuthStore';
 import { jobService } from '@/features/job/job.service';
-import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { getTierBadgeConfig } from '@/utils/tier-colors';
-import { useJobList } from '@/features/job/useJob';
+import { useWorkspace } from '@/features/workspace/useWorkspace';
+import { useTranslation } from '@/store/useLanguageStore';
 import JobCampaignForm from '@/components/jobs/JobCampaignForm/JobCampaignForm';
-import { mapFormDataToJobPayload, createInitialJobFormData } from '@/components/jobs/JobCampaignForm/job-form.utils';
+import { copyJobToFormData, mapFormDataToJobPayload, createInitialJobFormData } from '@/components/jobs/JobCampaignForm/job-form.utils';
 import { ROUTES } from '@/constants/routes';
+import { JobFormData } from '@/types';
+import { FormSkeleton, PageSkeleton } from '@/components/ui/Skeletons';
 
 export default function CreateEnterpriseJobPage() {
+    return <Suspense><CreateJob /></Suspense>;
+}
+
+function CreateJob() {
     const router = useRouter();
+    // "Create a job from this one": /hr/jobs/create?from=<job id>
+    const fromId = useSearchParams().get('from');
+    const [initialData, setInitialData] = useState<JobFormData | null>(fromId ? null : createInitialJobFormData);
+
+    useEffect(() => {
+        if (!fromId) return;
+        jobService.getJobById(fromId)
+            .then(job => {
+                setInitialData(copyJobToFormData(job));
+                toast.success('Đã chép nội dung tin. Chọn hạn nộp mới trước khi đăng');
+            })
+            .catch(() => {
+                toast.error('Không mở được tin để chép. Bạn có thể tạo tin mới từ đầu');
+                setInitialData(createInitialJobFormData());
+            });
+    }, [fromId]);
+
     const { user } = useAuthStore();
     const [isLoading, setIsLoading] = useState(false);
 
-    // Logic kiểm soát Hạn mức Tạo Job
-    const { jobs } = useJobList();
-    const { data: myPlanRes } = useSubscription();
-    const { data: plansRes } = useSubscriptionPlans('hr');
+    const { t } = useTranslation();
+    const { needsJobApproval } = useWorkspace();
 
-    const currentPlanCode = myPlanRes?.data?.current_plan_code || 'hr_free';
-    const currentPlan = plansRes?.data?.find((p: any) => p.plan_code === currentPlanCode);
+    // Open jobs of the whole company, counted by the server: a member's own list holds only assigned jobs.
+    const [quota, setQuota] = useState<{ active_jobs: number; max_active_jobs: number } | null>(null);
+    useEffect(() => {
+        jobService.getActiveJobQuota().then(setQuota).catch(() => setQuota(null));
+    }, []);
+    const isQuotaExceeded = !!quota && quota.active_jobs >= quota.max_active_jobs;
+
+    const { data: plansRes } = useSubscriptionPlans('hr');
 
     const unlockPlan = plansRes?.data?.find((p: any) => p.features?.can_customize_ai_weights);
     const unlockPlanName = unlockPlan?.name || 'Enterprise';
     const unlockBadgeConfig = getTierBadgeConfig(unlockPlan?.tier_level || 3);
 
-    const maxActiveJobs = currentPlan?.features?.max_active_jobs || 1;
-    const activeJobsCount = jobs.filter(job => job.status === 'open' && (!job.deadline || new Date(job.deadline).getTime() > new Date().getTime())).length;
-    const isQuotaExceeded = activeJobsCount >= maxActiveJobs;
-
     const handleCreate = async (formData: any) => {
         setIsLoading(true);
         try {
             const payload = mapFormDataToJobPayload(formData, user?.company_id);
-            await jobService.createJob(payload);
-            toast.success('Xuất bản chiến dịch tuyển dụng thành công!');
+            const res = await jobService.createJob(payload);
+            toast.success(res.pending_approval ? res.message : 'Xuất bản chiến dịch tuyển dụng thành công');
             router.push(ROUTES.HR_JOBS);
         } catch (error: any) {
             toast.error(error.response?.data?.detail || 'Lỗi hệ thống khi tạo Job');
@@ -49,14 +72,18 @@ export default function CreateEnterpriseJobPage() {
         }
     };
 
+    if (!initialData) {
+        return <PageSkeleton><FormSkeleton fields={8} /></PageSkeleton>;
+    }
+
     return (
         <JobCampaignForm
             mode="create"
-            initialData={createInitialJobFormData()}
+            initialData={initialData}
             isSubmitting={isLoading}
             onSubmit={handleCreate}
-            submitLabel="Hoàn tất & Xuất bản Job"
-            maxActiveJobs={maxActiveJobs}
+            submitLabel={needsJobApproval ? t('contact.approval.ask') : 'Hoàn tất & Xuất bản Job'}
+            maxActiveJobs={quota?.max_active_jobs}
             isQuotaExceeded={isQuotaExceeded}
             unlockBadgeConfig={unlockBadgeConfig}
             unlockPlanName={unlockPlanName}

@@ -1,42 +1,25 @@
-﻿import React from 'react';
-import { LucideIcon } from 'lucide-react';
+import Illustration, { type IllustrationName } from './Illustration';
 
 interface EmptyStateProps {
-    icon: LucideIcon;
+    art: IllustrationName;
     title: string;
-    description: string;
+    description?: React.ReactNode;
+    /** The next step the user can take from here. */
     action?: React.ReactNode;
+    /** Compact is for panels inside a page; the default is for a whole empty page. */
+    compact?: boolean;
     className?: string;
-    iconClassName?: string;
-    animate?: 'bounce' | 'spin' | 'pulse' | 'float' | 'none';
 }
 
-export function EmptyState({ icon: Icon, title, description, action, className, iconClassName, animate = 'float' }: EmptyStateProps) {
-    const animationClass = {
-        bounce: 'animate-bounce',
-        spin: 'animate-spin-slow',
-        pulse: 'animate-pulse',
-        float: 'animate-[bounce_3s_infinite]',
-        none: '',
-    }[animate];
-
+export function EmptyState({ art, title, description, action, compact, className = '' }: EmptyStateProps) {
     return (
-        <div className={`flex flex-col items-center justify-center p-12 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl bg-slate-50/50 dark:bg-slate-900/20 ${className || ''}`}>
-            <div className="relative mb-6">
-                <div className="absolute inset-0 bg-blue-100 dark:bg-blue-900/30 blur-2xl rounded-full scale-150 animate-pulse" />
-                <div className={`relative bg-white dark:bg-slate-800 p-5 rounded-3xl shadow-xl shadow-blue-500/10 border border-slate-100 dark:border-slate-700 ${animationClass}`}>
-                    <Icon className={`w-12 h-12 text-blue-500 dark:text-blue-400 ${iconClassName || ''}`} strokeWidth={1.5} />
-                </div>
-            </div>
-            <h3 className="text-xl font-bold text-slate-800 dark:text-slate-200 mb-2">{title}</h3>
-            <p className="text-slate-500 dark:text-slate-400 max-w-sm mb-6 leading-relaxed">
-                {description}
-            </p>
-            {action && (
-                <div className="mt-2">
-                    {action}
-                </div>
-            )}
+        <div className={`flex flex-col items-center justify-center text-center ${compact ? 'px-4 py-8' : 'rounded-xl border border-border bg-surface px-6 py-14'} ${className}`}>
+            <Illustration name={art} className={compact ? 'h-20 w-32' : 'h-28 w-44'} />
+            <h3 className={`mt-4 font-semibold text-text ${compact ? 'text-sm' : 'text-lg'}`}>{title}</h3>
+            {description && <p className={`mt-1.5 max-w-md text-text-muted ${compact ? 'text-xs leading-5' : 'text-sm leading-6'}`}>{description}</p>}
+            {action && <div className="mt-5">{action}</div>}
         </div>
     );
 }
+
+export default EmptyState;

@@ -22,6 +22,11 @@ apiClient.interceptors.response.use(
         // Bỏ qua nếu là request từ Server Side (Next.js)
         if (typeof window === 'undefined') return Promise.reject(error);
 
+        // A file download (responseType "blob") gets its JSON error as a blob: read it here once
+        if (error.response?.data instanceof Blob) {
+            try { error.response.data = JSON.parse(await error.response.data.text()); } catch { /* not JSON */ }
+        }
+
         const status = error.response?.status;
         const errorDetail = error.response?.data?.detail;
 
@@ -58,10 +63,10 @@ apiClient.interceptors.response.use(
             toast.error(tr('common.api_errors.too_many_requests'));
         }
         else if (status >= 500) {
-            toast.error(tr('common.api_errors.server_error'));
+            toast.error(tr('common.api_errors.server_error'), { id: 'server_error' }); // one message, however many requests failed
         }
         else if (!error.response) {
-            toast.error(tr('common.api_errors.network_error'));
+            toast.error(tr('common.api_errors.network_error'), { id: 'network_error' });
         }
 
         return Promise.reject(error);

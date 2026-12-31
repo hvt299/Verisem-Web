@@ -1,7 +1,7 @@
 'use client';
 
 import { CKEditor } from '@ckeditor/ckeditor5-react';
-import { ClassicEditor, Essentials, Paragraph, Bold, Italic, Underline, Heading, Link, List, Alignment, Indent, IndentBlock, RemoveFormat, PasteFromOffice, Autoformat, Undo, type EditorConfig } from 'ckeditor5';
+import { ClassicEditor, Essentials, Paragraph, Bold, Italic, Underline, Heading, Link, List, Alignment, Indent, IndentBlock, RemoveFormat, PasteFromOffice, Autoformat, Undo, BlockQuote, FileRepository, ImageBlock, ImageCaption, ImageTextAlternative, ImageToolbar, ImageUpload, type Editor, type EditorConfig } from 'ckeditor5';
 import 'ckeditor5/ckeditor5.css';
 import { useTranslation } from '@/store/useLanguageStore';
 
@@ -9,16 +9,29 @@ interface RichTextEditorProps {
     value: string;
     onChange: (val: string) => void;
     placeholder?: string;
+    /** Turns on photos in the text. Returns the address of the uploaded photo, throws when it was not accepted. */
+    uploadImage?: (file: File) => Promise<string>;
+    /** Long texts: a taller box, and quotes. */
+    tall?: boolean;
 }
 
-export default function RichTextEditor({ value, onChange, placeholder }: RichTextEditorProps) {
+const uploadWith = (upload: (file: File) => Promise<string>) => function UploadPlugin(editor: Editor) {
+    editor.plugins.get('FileRepository').createUploadAdapter = loader => ({
+        upload: async () => ({ default: await upload((await loader.file)!) }),
+        abort: () => {},
+    });
+};
+
+export default function RichTextEditor({ value, onChange, placeholder, uploadImage, tall }: RichTextEditorProps) {
     const { t } = useTranslation();
     const config: EditorConfig = {
         licenseKey: 'GPL',
-        plugins: [Essentials, Paragraph, Heading, Bold, Italic, Underline, Link, List, Alignment, Indent, IndentBlock, RemoveFormat, PasteFromOffice, Autoformat, Undo],
+        plugins: [Essentials, Paragraph, Heading, Bold, Italic, Underline, Link, List, Alignment, Indent, IndentBlock, RemoveFormat, PasteFromOffice, Autoformat, Undo, ...(tall ? [BlockQuote] : []), ...(uploadImage ? [FileRepository, ImageBlock, ImageCaption, ImageTextAlternative, ImageToolbar, ImageUpload] : [])],
+        extraPlugins: uploadImage ? [uploadWith(uploadImage)] : [],
+        image: { toolbar: ['toggleImageCaption', 'imageTextAlternative'] },
         toolbar: {
             shouldNotGroupWhenFull: true,
-            items: ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', 'underline', '|', 'bulletedList', 'numberedList', '|', 'alignment', '|', 'link', 'removeFormat']
+            items: ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', 'underline', '|', 'bulletedList', 'numberedList', '|', 'alignment', '|', 'link', ...(tall ? ['blockQuote'] : []), ...(uploadImage ? ['uploadImage'] : []), 'removeFormat']
         },
         heading: {
             options: [
@@ -31,11 +44,19 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
     };
 
     return (
-        <div className="jd-rich-editor w-full overflow-hidden rounded-xl border border-slate-200 bg-white transition-all focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-900">
+        <div className={`jd-rich-editor ${tall ? 'jd-rich-editor-tall ' : ''}w-full overflow-hidden rounded-xl border border-slate-200 bg-white transition-all focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-900`}>
             <style jsx global>{`
                 .jd-rich-editor .ck.ck-editor {
                     width: 100%;
                     border: none !important;
+                }
+
+                .jd-rich-editor .ck.ck-sticky-panel .ck-sticky-panel__content {
+                    border: 0 !important;
+                }
+
+                .jd-rich-editor .ck-content {
+                    font-family: inherit;
                 }
 
                 .jd-rich-editor .ck.ck-toolbar {
@@ -88,6 +109,12 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
                 .jd-rich-editor .ck.ck-editor__main > .ck-editor__editable.ck-focused {
                     border: 0 !important;
                     box-shadow: none !important;
+                }
+
+                .jd-rich-editor-tall .ck.ck-editor__main > .ck-editor__editable {
+                    min-height: 480px !important;
+                    max-height: 70vh !important;
+                    font-size: 16px !important;
                 }
 
                 .dark .jd-rich-editor .ck.ck-editor__main > .ck-editor__editable {

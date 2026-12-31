@@ -1,7 +1,9 @@
 import apiClient from '@/lib/api-client';
+import { fetchAll } from '@/lib/fetch-all';
 import { Job, JobPayload } from '@/types';
 
-export type PublicJobsSort = 'newest' | 'oldest' | 'salary_high' | 'salary_low';
+/** featured: open jobs, then hot ones, then the newest. deadline_soon: only open jobs that still have time. */
+export type PublicJobsSort = 'featured' | 'deadline_soon' | 'newest' | 'oldest' | 'salary_high' | 'salary_low';
 
 export interface PublicJobsQuery {
     page?: number;
@@ -24,6 +26,8 @@ export interface PublicJobsQuery {
     /** 'none', 'intern', 'fresher' or 'min-max' years. */
     experience?: string;
     skills?: string;
+    /** Open jobs whose deadline is at most this many days away. */
+    deadline_within?: number;
     /** Job id: jobs of the same company or industry, without that job. */
     related_to?: string;
     sort?: PublicJobsSort;
@@ -37,6 +41,22 @@ export interface PublicJobsPage {
     total_pages: number;
 }
 
+export interface ClosingSummary {
+    headcount: number | null;
+    hired: number;
+    /** Applications still "new" or "reviewing". */
+    waiting_ids: string[];
+    /** Applicants at the interview or offer stage: answered one by one. */
+    in_progress: number;
+}
+
+export interface ActiveJobQuota {
+    active_jobs: number;
+    max_active_jobs: number;
+    /** The plan has ended and more jobs are open than the current one allows. */
+    grace?: { ends_at: string; limit: number; keep: string[] } | null;
+}
+
 export const jobService = {
     async assignJob(jobId: string, hrUserIds: string[]): Promise<{ status: string; message: string }> {
         const response = await apiClient.put(`/jobs/${jobId}/assign`, { hr_user_ids: hrUserIds });
@@ -47,7 +67,7 @@ export const jobService = {
      * Số chiến dịch đang mở của cả công ty và giới hạn của gói (HR Member chỉ thấy job được giao
      * nên không đếm được từ danh sách)
      */
-    async getActiveJobQuota(): Promise<{ active_jobs: number; max_active_jobs: number }> {
+    async getActiveJobQuota(): Promise<ActiveJobQuota> {
         const response = await apiClient.get('/jobs/quota/active');
         return response.data;
     },
@@ -56,8 +76,7 @@ export const jobService = {
      * Lấy danh sách chiến dịch: Owner thấy cả công ty, Member chỉ thấy job được giao
      */
     async getJobs(): Promise<Job[]> {
-        const response = await apiClient.get<Job[]>('/jobs');
-        return response.data;
+        return fetchAll<Job>('/jobs');
     },
 
     /**
@@ -71,7 +90,7 @@ export const jobService = {
     /**
      * Tạo mới một chiến dịch tuyển dụng
      */
-    async createJob(payload: JobPayload): Promise<{ message: string; job_id: string }> {
+    async createJob(payload: JobPayload): Promise<{ message: string; job_id: string; pending_approval?: boolean }> {
         const response = await apiClient.post('/jobs/', payload);
         return response.data;
     },
@@ -79,13 +98,42 @@ export const jobService = {
     /**
      * Cập nhật thông tin chiến dịch tuyển dụng
      */
-    async updateJob(jobId: string, payload: JobPayload): Promise<{ status: string; message: string }> {
-        const response = await apiClient.put(`/jobs/${jobId}`, payload);
+    /** `editRequestId`: the waiting edit the form was filled with; saving replaces or settles it. */
+    async updateJob(jobId: string, payload: JobPayload, editRequestId?: string): Promise<{ status: string; message: string; pending_approval?: boolean }> {
+        const response = await apiClient.put(`/jobs/${jobId}`, payload, { params: { edit_request_id: editRequestId } });
         return response.data;
     },
 
+    /** What the "close this job" dialog shows: hired, headcount, and who is still without an answer. */
+    async getClosingSummary(jobId: string): Promise<ClosingSummary> {
+        const response = await apiClient.get(`/jobs/${jobId}/closing`);
+        return response.data.data;
+    },
+
     /**
-     * Xóa chiến dịch tuyển dụng
+     * Đóng tin (ngừng nhận hồ sơ, giữ nguyên ứng viên) hoặc mở lại tin
+     */
+    async setJobStatus(jobId: string, status: 'open' | 'closed'): Promise<{ status: string; job_status: 'open' | 'closed' | 'draft'; message: string }> {
+        const response = await apiClient.patch(`/jobs/${jobId}/status`, { status });
+        return response.data;
+    },
+
+    /** The Owner sends a member's draft back to be corrected. */
+    async returnJob(jobId: string, reason: string): Promise<{ message: string }> {
+        return (await apiClient.post(`/jobs/${jobId}/return`, { reason })).data;
+    },
+
+    /** Owner only: apply a member's edit of a posted job, or return it with a reason. */
+    async decideEdit(jobId: string, requestId: string, approve: boolean, reason?: string): Promise<{ message: string }> {
+        return (await apiClient.post(`/jobs/${jobId}/edit-approval`, { request_id: requestId, approve, reason })).data;
+    },
+
+    async dropEdit(jobId: string, requestId: string): Promise<{ message: string }> {
+        return (await apiClient.delete(`/jobs/${jobId}/edit-request/${requestId}`)).data;
+    },
+
+    /**
+     * Xóa chiến dịch tuyển dụng (chỉ tin chưa có hồ sơ; tin đã có hồ sơ trả về 409)
      */
     async deleteJob(jobId: string): Promise<{ status: string; message: string }> {
         const response = await apiClient.delete(`/jobs/${jobId}`);
@@ -93,7 +141,8 @@ export const jobService = {
     },
 
     /**
-     * Lấy danh sách Bảng xếp hạng ứng viên (Ranking/Leaderboard) của Job
+     * Lấy danh sách Bảng xếp hạng ứng viên (Ranking/Leaderboard) của Job.
+     * The server returns at most 200 candidates a page: the next pages are loaded until all are here.
      */
     async getJobRanking(jobId: string): Promise<{
         job_info: Job;
@@ -101,8 +150,14 @@ export const jobService = {
         total_candidates: number;
         leaderboard: any[];
     }> {
-        const response = await apiClient.get(`/jobs/${jobId}/ranking`);
-        return response.data;
+        const PAGE = 200;
+        const { data } = await apiClient.get(`/jobs/${jobId}/ranking`, { params: { skip: 0, limit: PAGE } });
+        const byId = new Map<string, any>(data.leaderboard.map((c: any) => [c.id, c]));
+        for (let skip = PAGE; skip < data.total_candidates; skip += PAGE) {
+            const next = await apiClient.get(`/jobs/${jobId}/ranking`, { params: { skip, limit: PAGE } });
+            next.data.leaderboard.forEach((c: any) => byId.set(c.id, c));
+        }
+        return { ...data, leaderboard: [...byId.values()] };
     },
 
     /**

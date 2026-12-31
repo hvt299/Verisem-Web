@@ -63,7 +63,7 @@ export default function AvatarUpload({ value, onChange, size = 'xl', className =
     };
 
     const containerSize = SIZE_MAP[size];
-    const displayAvatar = value || (fallbackName ? `https://ui-avatars.com/api/?name=${encodeURIComponent(fallbackName)}&background=0284c7&color=fff&bold=true` : undefined);
+    const displayAvatar = value || (fallbackName ? `https://ui-avatars.com/api/?name=${encodeURIComponent(fallbackName)}&background=1d47b0&color=fff&bold=true` : undefined);
 
     return (
         <div className={`relative group inline-block ${containerSize} ${className}`}>
@@ -78,7 +78,7 @@ export default function AvatarUpload({ value, onChange, size = 'xl', className =
                         className="object-cover"
                     />
                 ) : (
-                    <Camera className="w-1/3 h-1/3 text-slate-400" />
+                    <Camera className="w-1/3 h-1/3 text-slate-500 dark:text-slate-400" />
                 )}
             </div>
 
@@ -88,7 +88,7 @@ export default function AvatarUpload({ value, onChange, size = 'xl', className =
                 ) : (
                     <>
                         <Camera className="w-1/3 h-1/3 text-white mb-1" />
-                        <span className="text-[10px] text-white font-medium">{t('applicant.avatar.change')}</span>
+                        <span className="text-[11px] text-white font-medium">{t('applicant.avatar.change')}</span>
                     </>
                 )}
                 <input

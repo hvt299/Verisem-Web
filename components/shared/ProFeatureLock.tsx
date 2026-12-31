@@ -1,7 +1,7 @@
 'use client';
 
 import { useAuthStore } from '@/store/useAuthStore';
-import { Lock, Sparkles, ArrowRight } from 'lucide-react';
+import { Lock, ScanSearch, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { UserRole } from '@/types';
 import { cn } from '@/utils/utils';
@@ -43,16 +43,16 @@ export default function ProFeatureLock({
             : "bg-primary-50 dark:bg-primary-900/30 border-primary-200 dark:border-primary-800",
 
         iconColor: isEnterprise
-            ? "text-warning-500"
-            : "text-primary-500",
+            ? "text-warning-500 dark:text-warning-400"
+            : "text-primary-500 dark:text-primary-400",
 
         buttonStyle: isEnterprise
-            ? "bg-warning-500 hover:bg-warning-600 text-white shadow-warning-500/25"
-            : "bg-primary-600 hover:bg-primary-700 text-white shadow-primary-600/25",
+            ? "bg-warning-500 hover:bg-warning-600 text-white"
+            : "bg-primary-600 hover:bg-primary-700 text-white",
     };
 
     return (
-        <div className="absolute inset-0 z-5 flex flex-col items-center justify-center p-6 text-center backdrop-blur-sm bg-white/50 dark:bg-slate-900/60 rounded-3xl">
+        <div className="absolute inset-0 z-5 flex flex-col items-center justify-center p-6 text-center bg-white/50 dark:bg-slate-900/60 rounded-3xl">
             <div className="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700 max-w-md w-full relative overflow-hidden animate-in zoom-in-95 duration-300">
 
                 <div
@@ -69,12 +69,12 @@ export default function ProFeatureLock({
                     />
                 </div>
 
-                <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2 flex items-center justify-center gap-2">
+                <h3 className="text-xl font-semibold text-slate-800 dark:text-white mb-2 flex items-center justify-center gap-2">
                     {title ?? t('common.ui.pro_lock.title')}
 
                     <span
                         className={cn(
-                            "ml-1.5 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider shadow-sm border",
+                            "ml-1.5 px-2 py-0.5 rounded-md text-[11px] font-bold shadow-sm border",
                             tierConfig.bg,
                             tierConfig.text,
                             tierConfig.border
@@ -91,11 +91,11 @@ export default function ProFeatureLock({
                 <Link
                     href={billingRoute}
                     className={cn(
-                        "w-full py-3.5 font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all",
+                        "w-full py-3.5 font-semibold rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all",
                         themeColors.buttonStyle
                     )}
                 >
-                    <Sparkles className="w-4 h-4" />
+                    <ScanSearch className="w-4 h-4" />
                     {t('common.ui.pro_lock.button')}
                     <ArrowRight className="w-4 h-4" />
                 </Link>

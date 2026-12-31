@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { jobService } from '@/features/job/job.service';
 import apiClient from '@/lib/api-client';
 import { Job, Company } from '@/types';
-import { Building2, MapPin, Briefcase, ChevronLeft, UploadCloud, Loader2, DollarSign, Clock, GraduationCap, CheckCircle2, Star, FileText, Zap, Flame, CalendarDays, Users, Share2, Timer, UserCheck, XCircle, Heart, Globe, ExternalLink, Send, Eye, Sparkles, ArrowUpRight, Flag } from 'lucide-react';
+import { Building2, MapPin, Briefcase, ChevronLeft, UploadCloud, DollarSign, Clock, GraduationCap, Flame, CalendarDays, Users, Share2, Timer, UserCheck, Heart, Globe, ExternalLink, Send, Eye, ScanSearch, ArrowUpRight, Flag } from 'lucide-react';
 import ReportModal from '@/components/modals/ReportModal';
 import toast from 'react-hot-toast';
 import PublicHeader from '@/components/layout/PublicHeader';
@@ -19,9 +19,13 @@ import { formatSalaryRange, getDeadlineCountdown } from '@/utils/format';
 import { INDUSTRIES } from '@/constants/job.constants';
 import { COMPANY_SIZES } from '@/constants/company.constants';
 import { ROUTES } from '@/constants/routes';
+import ResponseSpeed from '@/components/companies/ResponseSpeed';
 import { applicationService } from '@/features/application/application.service';
 import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
+import { DetailSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function PublicJobDetailPage() {
     const params = useParams();
@@ -34,7 +38,7 @@ export default function PublicJobDetailPage() {
     const [company, setCompany] = useState<Company | null>(null);
     const [isReportOpen, setIsReportOpen] = useState(false);
     const [relatedJobs, setRelatedJobs] = useState<Job[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [isScrolled, setIsScrolled] = useState(false);
 
     useEffect(() => {
@@ -65,9 +69,10 @@ export default function PublicJobDetailPage() {
             .catch((error: any) => {
                 console.error('Lỗi khi tải chi tiết job:', error);
                 setJob(null);
+                if (![400, 404, 422].includes(error?.response?.status)) setHasError(true);
                 setIsLoading(false);
             });
-    }, [params.id]);
+    }, [params.id, attempt, setHasError, setIsLoading]);
 
     const isSaved = job?.id ? savedJobIds.includes(job.id) : false;
 
@@ -76,7 +81,7 @@ export default function PublicJobDetailPage() {
         e.stopPropagation();
 
         if (!user || user.role !== 'applicant') {
-            toast.error(t('jobs.save_job_applicant_only', undefined, 'Vui lòng đăng nhập với tư cách ứng viên để lưu việc làm!'));
+            toast.error(t('jobs.save_job_applicant_only', undefined, 'Vui lòng đăng nhập với tư cách ứng viên để lưu việc làm'));
             return;
         }
 
@@ -100,14 +105,14 @@ export default function PublicJobDetailPage() {
 
     const handleApplyClick = () => {
         if (user && user.role !== 'applicant') {
-            toast.error(t('jobs.hr_cannot_apply', undefined, 'Tài khoản Nhà tuyển dụng không thể ứng tuyển. Vui lòng đổi tài khoản!'), { id: 'role_error' });
+            toast.error(t('jobs.hr_cannot_apply', undefined, 'Tài khoản Nhà tuyển dụng không thể ứng tuyển. Vui lòng đổi tài khoản.'), { id: 'role_error' });
             return;
         }
 
         if (job?.id && job?.title) {
             openApplyModal(job.id, job.title);
         } else {
-            toast.error(t('jobs.job_data_not_ready', undefined, 'Dữ liệu công việc chưa sẵn sàng, vui lòng thử lại!'), { id: 'data_error' });
+            toast.error(t('jobs.job_data_not_ready', undefined, 'Dữ liệu công việc chưa sẵn sàng, vui lòng thử lại'), { id: 'data_error' });
         }
     };
 
@@ -120,20 +125,17 @@ export default function PublicJobDetailPage() {
         const link = `${window.location.origin}${ROUTES.PUBLIC_JOB_DETAIL(job.id)}`;
 
         navigator.clipboard.writeText(link)
-            .then(() => toast.success(t('jobs.details.copy_link_success', undefined, 'Đã sao chép link công việc!')))
+            .then(() => toast.success(t('jobs.details.copy_link_success', undefined, 'Đã sao chép link công việc')))
             .catch(() => toast.error(t('jobs.details.copy_link_error', undefined, 'Không thể sao chép liên kết.')));
     };
 
-    if (isLoading) {
+    if (isLoading || hasError) {
         return (
             <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
                 <PublicHeader isScrolled={isScrolled} isAuthenticated={isAuthenticated} user={user} />
-                <div className="flex-1 flex flex-col items-center justify-center text-primary-500">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 dark:bg-primary-500/10 mb-4">
-                        <Loader2 className="w-8 h-8 animate-spin" />
-                    </div>
-                    <p className="text-slate-500 dark:text-slate-400 font-semibold">{t('jobs.loading_jobs', undefined, 'Đang tải thông tin việc làm...')}</p>
-                </div>
+                <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-28 sm:px-6 lg:px-8">
+                    {hasError ? <LoadError onRetry={retry} /> : <DetailSkeleton label={t('jobs.loading_jobs')} />}
+                </main>
             </div>
         );
     }
@@ -143,6 +145,8 @@ export default function PublicJobDetailPage() {
     }
 
     const isExpired = Boolean(job.deadline && new Date(job.deadline).getTime() < Date.now());
+    const isClosed = job.status !== 'open';
+    const applyLabel = isClosed ? t('contact.public.closed') : isExpired ? (t('jobs.details.expired') || 'Đã hết hạn') : (t('jobs.details.apply_button') || 'Ứng tuyển ngay');
     const viewCount = Number(job.view_count || 0);
     const companySize = COMPANY_SIZES.find((size) => size.value === company?.size)?.label || (t('companies.card.updating') || 'Đang cập nhật');
     const industryLabel = INDUSTRIES.find((item) => item.value === job.industry)?.label || job.industry || (t('companies.card.updating') || 'Đang cập nhật');
@@ -152,8 +156,8 @@ export default function PublicJobDetailPage() {
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col transition-colors duration-300">
             <PublicHeader isScrolled={isScrolled} isAuthenticated={isAuthenticated} user={user} />
 
-            <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-28 pb-24 font-sans animate-in fade-in duration-500">
-                <button onClick={() => router.push(ROUTES.PUBLIC_JOBS)} className="group flex items-center gap-2 text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 font-bold mb-6 transition-colors w-fit">
+            <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-24 font-sans animate-in fade-in duration-500">
+                <button onClick={() => router.push(ROUTES.PUBLIC_JOBS)} className="group flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 font-semibold mb-6 transition-colors w-fit">
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:border-primary-200 dark:group-hover:border-primary-800 transition-colors">
                         <ChevronLeft className="w-4 h-4" />
                     </span>
@@ -161,43 +165,41 @@ export default function PublicJobDetailPage() {
                 </button>
 
                 <section className="relative overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl shadow-sm mb-8">
-                    <div className="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
-                    <div className="absolute -bottom-32 -left-24 w-80 h-80 rounded-full bg-indigo-500/5 blur-3xl pointer-events-none" />
 
                     <div className="relative z-10 p-6 md:p-10">
                         <div className="flex flex-col lg:flex-row justify-between items-start gap-8">
                             <div className="flex-1 min-w-0">
                                 <div className="flex flex-wrap items-center gap-2.5 mb-5">
                                     {job.is_hot && (
-                                        <span className="inline-flex items-center gap-1.5 bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 text-[11px] font-black px-3 py-1.5 rounded-full border border-orange-100 dark:border-orange-500/20 uppercase tracking-wide">
+                                        <span className="inline-flex items-center gap-1.5 bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 text-[11px] font-bold px-3 py-1.5 rounded-md border border-orange-100 dark:border-orange-500/20">
                                             <Flame className="w-3.5 h-3.5" />
                                             {t('jobs.filters.hot_jobs') || 'Việc làm Hot'}
                                         </span>
                                     )}
 
                                     {isExpired && (
-                                        <span className="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[11px] font-black px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 uppercase tracking-wide">{t('jobs.details.expired') || 'Đã hết hạn'}</span>
+                                        <span className="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[11px] font-bold px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700">{t('jobs.details.expired') || 'Đã hết hạn'}</span>
                                     )}
 
-                                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 px-3 py-1.5 rounded-full border border-primary-100 dark:border-primary-500/20">
+                                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 px-3 py-1.5 rounded-md border border-primary-100 dark:border-primary-500/20">
                                         <CalendarDays className="w-3.5 h-3.5" />
                                         {t('jobs.details.posted_at', { date: new Date(job.created_at || Date.now()).toLocaleDateString(currentLocale()) }) || `Đăng ngày ${new Date(job.created_at || Date.now()).toLocaleDateString(currentLocale())}`}
                                     </span>
 
-                                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700">
+                                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700">
                                         <Eye className="w-3.5 h-3.5" />
                                         {viewCount.toLocaleString(currentLocale())} {t('jobs.details.views')?.toLowerCase() || 'lượt xem'}
                                     </span>
                                 </div>
 
-                                <h1 className="text-3xl md:text-4xl lg:text-[3.25rem] font-black text-slate-900 dark:text-white mb-7 leading-[1.1] tracking-tight max-w-4xl">{job.title}</h1>
+                                <h1 className="text-3xl md:text-4xl lg:text-[3.25rem] font-bold text-slate-900 dark:text-white mb-7 leading-[1.1] tracking-tight max-w-4xl">{job.title}</h1>
 
                                 <div className="flex flex-wrap items-center gap-x-5 gap-y-4 text-sm font-semibold text-slate-600 dark:text-slate-300">
                                     <span className="flex items-center gap-2.5">
                                         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                                             <Building2 className="w-4 h-4" />
                                         </span>
-                                        {job.company_name || t('companies.anonymous') || 'Công ty Ẩn danh'}
+                                        {job.company_name || t('companies.anonymous') || 'Công ty ẩn danh'}
                                     </span>
 
                                     <span className="flex items-center gap-2.5" title={[job.location?.street_address, job.location?.ward_name, job.location?.district_name, job.location?.province_name].filter(Boolean).join(', ') || ''}>
@@ -208,27 +210,27 @@ export default function PublicJobDetailPage() {
                                     </span>
 
                                     <span className="flex items-center gap-2.5">
-                                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-500">
+                                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-500 dark:text-emerald-400">
                                             <DollarSign className="w-4 h-4" />
                                         </span>
-                                        <span className="text-emerald-600 dark:text-emerald-400 font-black text-base">{formatSalaryRange(job.salary)}</span>
+                                        <span className="text-emerald-600 dark:text-emerald-400 font-bold text-base">{formatSalaryRange(job.salary)}</span>
                                     </span>
                                 </div>
                             </div>
 
                             <div className="hidden lg:flex flex-col gap-3 shrink-0 w-52">
-                                <button onClick={handleApplyClick} disabled={isExpired} className="w-full py-4 bg-blue-500 hover:bg-blue-600 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white font-black rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 transition-all hover:-translate-y-0.5">
+                                <button onClick={handleApplyClick} disabled={isExpired || isClosed} className="w-full py-4 bg-blue-500 hover:bg-blue-600 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all hover:-translate-y-0.5">
                                     <UploadCloud className="w-5 h-5" />
-                                    {isExpired ? (t('jobs.details.expired') || 'Đã hết hạn') : (t('jobs.details.apply_button') || 'Ứng tuyển ngay')}
+                                    {applyLabel}
                                 </button>
 
                                 <div className="flex gap-2">
-                                    <button type="button" onClick={handleSaveJob} className={`flex-1 py-3 bg-slate-50 dark:bg-slate-800 font-bold rounded-xl flex items-center justify-center gap-2 border transition-colors whitespace-nowrap ${isSaved ? 'text-rose-600 border-rose-200 dark:border-rose-500/20 bg-rose-50 dark:bg-rose-500/10' : 'text-slate-500 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 border-slate-200 dark:border-slate-700'}`}>
+                                    <button type="button" onClick={handleSaveJob} className={`flex-1 py-3 bg-slate-50 dark:bg-slate-800 font-semibold rounded-xl flex items-center justify-center gap-2 border transition-colors whitespace-nowrap ${isSaved ? 'text-rose-600 border-rose-200 dark:border-rose-500/20 bg-rose-50 dark:bg-rose-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 border-slate-200 dark:border-slate-700'}`}>
                                         <Heart className={`w-4 h-4 shrink-0 ${isSaved ? 'fill-rose-500 text-rose-500' : ''}`} />
                                         {isSaved ? (t('common.actions.saved') || 'Đã lưu') : (t('common.actions.save') || 'Lưu')}
                                     </button>
 
-                                    <button type="button" onClick={handleShare} className="flex-1 py-3 bg-slate-50 dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-primary-500/10 text-slate-600 dark:text-slate-300 hover:text-primary-600 font-bold rounded-xl flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 transition-colors whitespace-nowrap">
+                                    <button type="button" onClick={handleShare} className="flex-1 py-3 bg-slate-50 dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-primary-500/10 text-slate-600 dark:text-slate-300 hover:text-primary-600 font-semibold rounded-xl flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 transition-colors whitespace-nowrap">
                                         <Share2 className="w-4 h-4 shrink-0" />
                                         {t('common.actions.share') || 'Chia sẻ'}
                                     </button>
@@ -240,18 +242,19 @@ export default function PublicJobDetailPage() {
                     <div className="relative z-10 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 px-6 md:px-10 py-4">
                         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                             <span className="inline-flex items-center gap-2">
-                                <Sparkles className="w-4 h-4 text-amber-500" />
+                                <ScanSearch className="w-4 h-4 text-amber-500 dark:text-amber-400" />
                                 {t('jobs.details.opportunity_tag') || 'Cơ hội việc làm dành cho ứng viên phù hợp'}
                             </span>
 
-                            {!isExpired && job.deadline && (
-                                <span className="inline-flex items-center gap-2 text-rose-500">
+                            {isClosed && <span className="text-text">{t('contact.public.job_closed')}</span>}
+                            {!isExpired && !isClosed && job.deadline && (
+                                <span className="inline-flex items-center gap-2 text-rose-600 dark:text-rose-400">
                                     <Timer className="w-4 h-4" />
                                     {getDeadlineCountdown(job.deadline)}
                                 </span>
                             )}
 
-                            <button type="button" onClick={() => setIsReportOpen(true)} className="ml-auto inline-flex items-center gap-1.5 text-slate-400 hover:text-rose-500 transition-colors">
+                            <button type="button" onClick={() => setIsReportOpen(true)} className="ml-auto inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-500 transition-colors">
                                 <Flag className="w-3.5 h-3.5" />
                                 {t('common.report.button', undefined, 'Báo cáo vi phạm')}
                             </button>
@@ -265,10 +268,7 @@ export default function PublicJobDetailPage() {
                             <div className="space-y-10">
                                 {job.description && (
                                     <div>
-                                        <h3 className="text-lg font-black text-slate-800 dark:text-white mb-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-                                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
-                                                <FileText className="w-5 h-5" />
-                                            </span>
+                                        <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
                                             {t('jobs.details.description') || 'Mô tả công việc'}
                                         </h3>
                                         <div className="prose prose-slate dark:prose-invert max-w-none text-[15px] md:text-base text-slate-600 dark:text-slate-300 leading-8" dangerouslySetInnerHTML={{ __html: job.description }} />
@@ -277,10 +277,7 @@ export default function PublicJobDetailPage() {
 
                                 {job.requirements && (
                                     <div>
-                                        <h3 className="text-lg font-black text-slate-800 dark:text-white mb-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-                                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
-                                                <CheckCircle2 className="w-5 h-5" />
-                                            </span>
+                                        <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
                                             {t('jobs.details.requirements') || 'Yêu cầu ứng viên'}
                                         </h3>
                                         <div className="prose prose-slate dark:prose-invert max-w-none text-[15px] md:text-base text-slate-600 dark:text-slate-300 leading-8" dangerouslySetInnerHTML={{ __html: job.requirements }} />
@@ -289,11 +286,8 @@ export default function PublicJobDetailPage() {
 
                                 {job.benefits && (
                                     <div>
-                                        <h3 className="text-lg font-black text-slate-800 dark:text-white mb-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-                                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
-                                                <Star className="w-5 h-5" />
-                                            </span>
-                                            {t('jobs.details.benefits') || 'Quyền lợi & Chế độ'}
+                                        <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+                                            {t('jobs.details.benefits') || 'Quyền lợi & chế độ'}
                                         </h3>
                                         <div className="prose prose-slate dark:prose-invert max-w-none text-[15px] md:text-base text-slate-600 dark:text-slate-300 leading-8" dangerouslySetInnerHTML={{ __html: job.benefits }} />
                                     </div>
@@ -301,10 +295,7 @@ export default function PublicJobDetailPage() {
 
                                 {job.other_info && (
                                     <div>
-                                        <h3 className="text-lg font-black text-slate-800 dark:text-white mb-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-                                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
-                                                <FileText className="w-5 h-5" />
-                                            </span>
+                                        <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
                                             {t('jobs.details.other_info') || 'Thông tin khác'}
                                         </h3>
                                         <div className="prose prose-slate dark:prose-invert max-w-none text-[15px] md:text-base text-slate-600 dark:text-slate-300 leading-8" dangerouslySetInnerHTML={{ __html: job.other_info }} />
@@ -312,17 +303,14 @@ export default function PublicJobDetailPage() {
                                 )}
 
                                 <div>
-                                    <h3 className="text-lg font-black text-slate-800 dark:text-white mb-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-                                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
-                                            <MapPin className="w-5 h-5" />
-                                        </span>
-                                        {t('jobs.details.location_and_time') || 'Địa điểm và Thời gian'}
+                                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+                                        {t('jobs.details.location_and_time') || 'Địa điểm và thời gian'}
                                     </h3>
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div className="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-100 dark:border-slate-800">
-                                            <p className="font-black text-slate-800 dark:text-white mb-2 flex items-center gap-2">
-                                                <MapPin className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+                                            <p className="font-bold text-slate-800 dark:text-white mb-2 flex items-center gap-2">
+                                                <MapPin className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                                                 {t('jobs.details.location') || 'Địa điểm làm việc'}
                                             </p>
                                             <p className="text-slate-600 dark:text-slate-400 text-sm leading-6">
@@ -331,8 +319,8 @@ export default function PublicJobDetailPage() {
                                         </div>
 
                                         <div className="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-100 dark:border-slate-800">
-                                            <p className="font-black text-slate-800 dark:text-white mb-2 flex items-center gap-2">
-                                                <Clock className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+                                            <p className="font-bold text-slate-800 dark:text-white mb-2 flex items-center gap-2">
+                                                <Clock className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                                                 {t('jobs.details.working_hours') || 'Thời gian làm việc'}
                                             </p>
                                             <p className="text-slate-600 dark:text-slate-400 text-sm leading-6">{job.working_hours || t('jobs.details.standard_hours', undefined, 'Theo quy định của công ty')}</p>
@@ -348,12 +336,12 @@ export default function PublicJobDetailPage() {
                                     <div>
                                         <div className="flex items-center gap-2 mb-1">
                                             <Briefcase className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                                            <span className="text-xs font-black text-blue-600 dark:text-blue-400 uppercase tracking-wider">{t('jobs.details.recommended') || 'Có thể bạn quan tâm'}</span>
+                                            <span className="text-xs font-bold text-blue-600 dark:text-blue-400">{t('jobs.details.recommended') || 'Có thể bạn quan tâm'}</span>
                                         </div>
-                                        <h2 className="text-2xl font-black text-slate-800 dark:text-white">{t('jobs.details.related_jobs') || 'Việc làm liên quan'}</h2>
+                                        <h2 className="text-2xl font-bold text-slate-800 dark:text-white">{t('jobs.details.related_jobs') || 'Việc làm liên quan'}</h2>
                                     </div>
 
-                                    <button type="button" onClick={() => router.push(ROUTES.PUBLIC_JOBS)} className="hidden sm:flex items-center gap-1.5 text-sm font-bold text-primary-600 hover:text-primary-700 dark:text-primary-400">
+                                    <button type="button" onClick={() => router.push(ROUTES.PUBLIC_JOBS)} className="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-primary-600 hover:text-primary-700 dark:text-primary-400">
                                         {t('common.actions.view_more') || 'Xem tất cả'}
                                         <ArrowUpRight className="w-4 h-4" />
                                     </button>
@@ -379,7 +367,7 @@ export default function PublicJobDetailPage() {
 
                             <div className="relative z-10 p-6">
                                 <div className="flex items-start gap-4 mb-6">
-                                    <Link href={ROUTES.PUBLIC_COMPANY_DETAIL(job.company_id)} className="w-16 h-16 rounded-2xl border-2 border-white dark:border-slate-800 bg-white dark:bg-slate-800 flex items-center justify-center p-1 shrink-0 hover:scale-105 transition-transform shadow-lg">
+                                    <Link href={ROUTES.PUBLIC_COMPANY_DETAIL(job.company_id)} className="w-16 h-16 rounded-2xl border-2 border-white dark:border-slate-800 bg-white dark:bg-slate-800 flex items-center justify-center p-1 shrink-0 transition-transform shadow-lg">
                                         {company?.logo_url ? (
                                             <img src={company.logo_url} alt={company.name} className="w-full h-full object-contain rounded-xl" />
                                         ) : (
@@ -388,8 +376,8 @@ export default function PublicJobDetailPage() {
                                     </Link>
 
                                     <div className="flex-1 min-w-0 pt-1">
-                                        <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">{t('jobs.details.employer') || 'Nhà tuyển dụng'}</span>
-                                        <Link href={ROUTES.PUBLIC_COMPANY_DETAIL(job.company_id)} className="block font-black text-lg text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 line-clamp-2 transition-colors leading-tight mt-1">
+                                        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{t('jobs.details.employer') || 'Nhà tuyển dụng'}</span>
+                                        <Link href={ROUTES.PUBLIC_COMPANY_DETAIL(job.company_id)} className="block font-bold text-lg text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 line-clamp-2 transition-colors leading-tight mt-1">
                                             {company?.name || job.company_name || t('jobs.details.updating', undefined, 'Đang cập nhật')}
                                         </Link>
                                     </div>
@@ -397,46 +385,48 @@ export default function PublicJobDetailPage() {
 
                                 <div className="space-y-4 pt-5 border-t border-slate-100 dark:border-slate-800">
                                     <div className="flex items-start gap-3">
-                                        <div className="p-2 bg-slate-50 dark:bg-slate-800 rounded-xl text-slate-400 shrink-0">
+                                        <div className="p-2 bg-slate-50 dark:bg-slate-800 rounded-xl text-slate-500 dark:text-slate-400 shrink-0">
                                             <Users className="w-4 h-4" />
                                         </div>
                                         <div>
-                                            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-0.5">{t('companies.card.size') || 'Quy mô'}</p>
-                                            <p className="text-sm text-slate-700 dark:text-slate-200 font-bold">{companySize}</p>
+                                            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">{t('companies.card.size') || 'Quy mô'}</p>
+                                            <p className="text-sm text-slate-700 dark:text-slate-200 font-semibold">{companySize}</p>
                                         </div>
                                     </div>
 
                                     <div className="flex items-start gap-3">
-                                        <div className="p-2 bg-slate-50 dark:bg-slate-800 rounded-xl text-slate-400 shrink-0">
+                                        <div className="p-2 bg-slate-50 dark:bg-slate-800 rounded-xl text-slate-500 dark:text-slate-400 shrink-0">
                                             <Briefcase className="w-4 h-4" />
                                         </div>
 
                                         <div className="min-w-0">
-                                            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">{t('companies.detail.industry') || 'Lĩnh vực hoạt động'}</p>
+                                            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5">{t('companies.detail.industry') || 'Lĩnh vực hoạt động'}</p>
 
                                             {company?.industries && company.industries.length > 0 ? (
                                                 <div className="flex flex-wrap gap-1.5">
                                                     {company.industries.map((ind: string, idx: number) => (
-                                                        <span key={idx} className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded-md text-[11px] font-bold border border-slate-200 dark:border-slate-700">
+                                                        <span key={idx} className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded-md text-[11px] font-semibold border border-slate-200 dark:border-slate-700">
                                                             {INDUSTRIES.find((i) => i.value === ind)?.label || ind}
                                                         </span>
                                                     ))}
                                                 </div>
                                             ) : (
-                                                <p className="text-sm font-bold text-slate-600 dark:text-slate-300">{t('companies.card.updating') || 'Đang cập nhật'}</p>
+                                                <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">{t('companies.card.updating') || 'Đang cập nhật'}</p>
                                             )}
                                         </div>
                                     </div>
 
+                                    <ResponseSpeed value={job.company_response} />
+
                                     <div className="flex items-center justify-between gap-3 pt-2">
                                         {company?.website && (
-                                            <a href={company.website} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-primary-600 transition-colors">
+                                            <a href={company.website} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">
                                                 <Globe className="w-3.5 h-3.5" />
                                                 Website
                                             </a>
                                         )}
 
-                                        <Link href={ROUTES.PUBLIC_COMPANY_DETAIL(job.company_id)} className="flex items-center gap-1.5 text-xs font-black text-blue-600 dark:text-blue-400 hover:underline ml-auto bg-blue-50 dark:bg-blue-900/30 px-3 py-2 rounded-lg">
+                                        <Link href={ROUTES.PUBLIC_COMPANY_DETAIL(job.company_id)} className="flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline ml-auto bg-blue-50 dark:bg-blue-900/30 px-3 py-2 rounded-lg">
                                             {t('jobs.details.company_profile') || 'Hồ sơ công ty'}
                                             <ExternalLink className="w-3.5 h-3.5" />
                                         </Link>
@@ -447,7 +437,7 @@ export default function PublicJobDetailPage() {
 
                         <div className="bg-white dark:bg-slate-900 p-6 rounded-4xl border border-slate-200 dark:border-slate-800 shadow-sm">
                             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-2">
-                                <h3 className="font-black text-slate-800 dark:text-white uppercase tracking-wider text-sm">{t('jobs.details.general_info') || 'Thông tin chung'}</h3>
+                                <h3 className="font-bold text-slate-800 dark:text-white text-sm">{t('jobs.details.general_info') || 'Thông tin chung'}</h3>
                                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
                                     <Briefcase className="w-3.5 h-3.5" />
                                 </span>
@@ -460,22 +450,22 @@ export default function PublicJobDetailPage() {
                                 <InfoRow icon={<Timer />} label={t('jobs.details.experience') || 'Kinh nghiệm'} value={job.min_yoe ? (t('jobs.details.experience_min', { years: job.min_yoe }) || `Tối thiểu ${job.min_yoe} năm`) : (t('jobs.details.experience_none') || 'Không yêu cầu')} />
                                 <InfoRow icon={<GraduationCap />} label={t('jobs.details.education') || 'Học vấn'} value={job.education?.min_level || (t('jobs.details.experience_none') || 'Không yêu cầu')} />
                                 <InfoRow icon={<Users />} label={t('jobs.details.headcount') || 'Số lượng tuyển'} value={job.headcount ? `${job.headcount} ${t('common.roles.applicant')?.toLowerCase() || 'người'}` : (t('jobs.details.deadline_unlimited') || 'Không giới hạn')} />
-                                <InfoRow icon={<UserCheck />} label={t('jobs.details.gender') || 'Giới tính'} value={job.gender_requirement || (t('jobs.details.experience_none') || 'Không yêu cầu')} />
+                                <InfoRow icon={<UserCheck />} label={t('jobs.details.gender') || 'Giới tính'} value={job.gender_reason ? `${job.gender_requirement} (${job.gender_reason})` : job.gender_requirement || (t('jobs.details.experience_none') || 'Không yêu cầu')} />
                                 <InfoRow icon={<Timer />} label={t('jobs.details.probation') || 'Thử việc'} value={job.probation_period || t('jobs.details.probation_default')} />
 
                                 <div className="flex justify-between items-start gap-4 py-3.5 text-sm">
-                                    <span className="text-slate-500 flex items-center gap-2 shrink-0">
+                                    <span className="text-slate-500 dark:text-slate-400 flex items-center gap-2 shrink-0">
                                         <CalendarDays className="w-4 h-4" />
                                         {t('jobs.details.deadline') || 'Hạn nộp'}
                                     </span>
 
                                     <div className="text-right">
-                                        <div className={`font-bold ${isExpired ? 'text-rose-500' : 'text-slate-800 dark:text-slate-200'}`}>
+                                        <div className={`font-semibold ${isExpired ? 'text-rose-500' : 'text-slate-800 dark:text-slate-200'}`}>
                                             {job.deadline ? new Date(job.deadline).toLocaleDateString(currentLocale()) : (t('jobs.details.deadline_unlimited') || 'Không thời hạn')}
                                         </div>
 
                                         {!isExpired && job.deadline && (
-                                            <div className="text-[10px] font-black text-rose-500 mt-1 bg-rose-50 dark:bg-rose-500/10 inline-block px-2 py-1 rounded-md uppercase">
+                                            <div className="text-[11px] font-bold text-rose-600 dark:text-rose-400 mt-1 bg-rose-50 dark:bg-rose-500/10 inline-block px-2 py-1 rounded-md">
                                                 {getDeadlineCountdown(job.deadline)}
                                             </div>
                                         )}
@@ -483,20 +473,17 @@ export default function PublicJobDetailPage() {
                                 </div>
 
                                 <div className="flex justify-between items-center gap-4 py-3.5 text-sm">
-                                    <span className="text-slate-500 flex items-center gap-2">
+                                    <span className="text-slate-500 dark:text-slate-400 flex items-center gap-2">
                                         <Eye className="w-4 h-4" />
                                         {t('jobs.details.views') || 'Lượt xem'}
                                     </span>
-                                    <span className="font-black text-slate-800 dark:text-slate-200">{viewCount.toLocaleString(currentLocale())}</span>
+                                    <span className="font-bold text-slate-800 dark:text-slate-200">{viewCount.toLocaleString(currentLocale())}</span>
                                 </div>
                             </div>
                         </div>
 
                         <div className="bg-white dark:bg-slate-900 p-6 rounded-4xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                            <h3 className="text-sm font-black text-slate-800 dark:text-white uppercase tracking-wider mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
-                                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
-                                    <Zap className="w-4 h-4" />
-                                </span>
+                            <h3 className="text-sm font-bold text-slate-800 dark:text-white mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
                                 {t('jobs.details.skill_criteria') || 'Tiêu chí chuyên môn'}
                             </h3>
 
@@ -519,8 +506,8 @@ export default function PublicJobDetailPage() {
                 </div>
             </main>
 
-            <div className="lg:hidden fixed bottom-0 left-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 p-3.5 z-50 shadow-[0_-8px_30px_-10px_rgba(0,0,0,0.18)] flex items-center gap-3">
-                <button type="button" onClick={handleSaveJob} className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-colors ${isSaved ? 'bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/20 text-rose-500' : 'bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-rose-500 border-slate-200 dark:border-slate-700'}`}>
+            <div className="lg:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-3.5 z-50 flex items-center gap-3">
+                <button type="button" onClick={handleSaveJob} className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-colors ${isSaved ? 'bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/20 text-rose-500' : 'bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-rose-500 border-slate-200 dark:border-slate-700'}`}>
                     <Heart className={`w-5 h-5 ${isSaved ? 'fill-rose-500 text-rose-500' : ''}`} />
                 </button>
 
@@ -528,9 +515,9 @@ export default function PublicJobDetailPage() {
                     <Share2 className="w-5 h-5" />
                 </button>
 
-                <button onClick={handleApplyClick} disabled={isExpired} className="flex-1 h-12 bg-blue-500 hover:bg-blue-600 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-black rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 transition-all">
+                <button onClick={handleApplyClick} disabled={isExpired || isClosed} className="flex-1 h-12 bg-blue-500 hover:bg-blue-600 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all">
                     <Send className="w-5 h-5" />
-                    {isExpired ? (t('jobs.details.expired') || 'Đã hết hạn') : (t('jobs.details.apply_button') || 'Ứng tuyển ngay')}
+                    {applyLabel}
                 </button>
             </div>
 
@@ -544,11 +531,11 @@ export default function PublicJobDetailPage() {
 function InfoRow({ icon, label, value }: { icon: React.ReactNode; label: string; value?: string }) {
     return (
         <div className="flex justify-between items-start gap-4 py-3.5 text-sm">
-            <span className="text-slate-500 flex items-center gap-2 shrink-0">
-                <span className="text-slate-400 [&>svg]:w-4 [&>svg]:h-4">{icon}</span>
+            <span className="text-slate-500 dark:text-slate-400 flex items-center gap-2 shrink-0">
+                <span className="text-slate-500 dark:text-slate-400 [&>svg]:w-4 [&>svg]:h-4">{icon}</span>
                 {label}
             </span>
-            <span className="font-bold text-slate-800 dark:text-slate-200 text-right max-w-[58%]">{value || 'N/A'}</span>
+            <span className="font-semibold text-slate-800 dark:text-slate-200 text-right max-w-[58%]">{value || 'N/A'}</span>
         </div>
     );
 }
@@ -563,7 +550,7 @@ function SkillGroup({ title, skills, variant }: { title: string; skills: any[]; 
 
     return (
         <div className="space-y-2.5 mb-5 last:mb-0">
-            <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider">{title}</p>
+            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{title}</p>
 
             <div className="flex flex-wrap gap-2">
                 {skills.map((skill: any, idx: number) => {
@@ -571,9 +558,9 @@ function SkillGroup({ title, skills, variant }: { title: string; skills: any[]; 
                     const minYears = typeof skill === 'object' ? skill?.min_years ?? 0 : 0;
 
                     return (
-                        <span key={idx} className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${styles[variant].badge}`}>
+                        <span key={idx} className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${styles[variant].badge}`}>
                             {name}
-                            {minYears > 0 && <span className="text-primary-500 ml-1">({minYears}y)</span>}
+                            {minYears > 0 && <span className="text-primary-600 dark:text-primary-400 ml-1">({minYears}y)</span>}
                         </span>
                     );
                 })}

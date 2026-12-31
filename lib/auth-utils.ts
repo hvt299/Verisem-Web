@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { ROUTES } from '@/constants/routes';
 import { API_BASE_URL } from './api-base';
+import { RECENT_KEY } from './recent-search';
 
 // SEC-03: the session lives only in the API's httpOnly cookie, which JavaScript can neither
 // read nor delete. This clears what the browser side may still hold from older versions.
@@ -9,6 +10,7 @@ export const clearAllAuthData = () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         localStorage.removeItem('auth');
+        localStorage.removeItem(RECENT_KEY);
 
         sessionStorage.removeItem('token');
         sessionStorage.removeItem('user');

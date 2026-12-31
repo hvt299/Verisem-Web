@@ -17,6 +17,16 @@ export interface User {
     phone?: string;
     bio?: string;
 
+    /** Language of the e-mails; null until the web app saved it. */
+    language?: 'vi' | 'en' | null;
+
+    /** Consent to ask again after a policy change ("ask"), or a change to show once ("notice"). */
+    policy?: { ask?: string[]; version?: string; notice?: string } | null;
+    /** The applicant withdrew the consent to data processing. */
+    processing_stopped_at?: string | null;
+    /** HR: the company asked to stop using Verisem. */
+    company_closes_at?: string | null;
+
     is_verified: boolean;
     email_verified_at?: string;
 

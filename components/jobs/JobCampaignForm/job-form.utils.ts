@@ -44,7 +44,8 @@ export function fromApiScoreWeights(weights?: ScoreWeights | null): AiWeights {
 export function createInitialJobFormData(): JobFormData {
     return {
         title: '', industry: '', job_level: 'Middle', employment_type: 'Full-time', work_mode: 'Office', headcount: 1,
-        deadline: '', probation_period: '2 tháng', gender_requirement: 'Không yêu cầu',
+        deadline: '', probation_period: '2 tháng', gender_requirement: 'Không yêu cầu', gender_reason: '',
+        screening_questions: [],
         languages: [],
         required_certifications: [],
         min_yoe: 0, education: { min_level: 'Không yêu cầu', preferred_majors: [] },
@@ -76,6 +77,8 @@ export function mapJobToFormData(job: Job): JobFormData {
         deadline: job.deadline ? toLocalDateInput(new Date(job.deadline)) : '',
         probation_period: job.probation_period || '2 tháng',
         gender_requirement: job.gender_requirement || 'Không yêu cầu',
+        gender_reason: job.gender_reason || '',
+        screening_questions: job.screening_questions || [],
         languages: normalizeFilterRequirements(job.languages),
         required_certifications: normalizeFilterRequirements(job.required_certifications),
         min_yoe: job.min_yoe || 0,
@@ -111,6 +114,11 @@ export function mapJobToFormData(job: Job): JobFormData {
     };
 }
 
+/** "Create a job from this one": everything but the dates, the "hot" mark and the uploaded JD file. */
+export function copyJobToFormData(job: Job): JobFormData {
+    return { ...mapJobToFormData(job), deadline: '', is_hot: false, is_hot_until: undefined, jd_file_url: '' };
+}
+
 export function mapFormDataToJobPayload(formData: JobFormData, company_id?: string): JobPayload {
     const validReqSkills = formData.required_skills.filter(s => s.name.trim() !== '').map(s => ({ ...s, weight: Number(s.weight), min_years: Number(s.min_years) }));
     const validPrefSkills = formData.preferred_skills.filter(s => s.name.trim() !== '').map(s => ({ ...s, weight: Number(s.weight), min_years: Number(s.min_years) }));
@@ -121,6 +129,7 @@ export function mapFormDataToJobPayload(formData: JobFormData, company_id?: stri
         // End of the chosen day in the HR user's time zone (no "Z": parsed as local time); it used to be
         // 23:59:59 UTC, which is 06:59 the next morning in Vietnam (P3-1d).
         deadline: formData.deadline ? new Date(`${formData.deadline}T23:59:59`).toISOString() : undefined,
+        screening_questions: formData.screening_questions.filter(q => q.question.trim()).map(q => ({ ...q, question: q.question.trim() })),
         required_skills: validReqSkills,
         preferred_skills: validPrefSkills,
         score_weights: toApiScoreWeights(formData.aiWeights),

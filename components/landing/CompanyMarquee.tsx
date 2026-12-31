@@ -77,7 +77,7 @@ export default function CompanyMarquee({ companies, onSelectCompany }: CompanyMa
                         }}
                     />
                 ) : (
-                    <div className="w-14 h-14 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500">
+                    <div className="w-14 h-14 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400">
                         <Building2 className="w-7 h-7" />
                     </div>
                 )}
@@ -86,15 +86,13 @@ export default function CompanyMarquee({ companies, onSelectCompany }: CompanyMa
     };
 
     return (
-        <section className="py-10 border-y border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 transition-colors overflow-hidden">
+        <section className="overflow-hidden border-b border-border bg-surface py-8">
             <div className="max-w-full mx-auto flex flex-col items-center">
-                <p className="text-xs font-bold tracking-widest text-slate-500 uppercase mb-8">
-                    {t('landing.marquee.trusted_by', undefined, 'Được tin dùng bởi các doanh nghiệp')}
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-5">
+                    {t('landing.marquee.trusted_by')}
                 </p>
 
                 <div className="company-marquee relative w-full flex overflow-hidden">
-                    <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white dark:from-[rgba(15,23,42,0.3)] to-transparent z-10 pointer-events-none" />
-                    <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white dark:from-[rgba(15,23,42,0.3)] to-transparent z-10 pointer-events-none" />
 
                     {/* Two identical halves: moving by -50% loops seamlessly. Paused on hover. */}
                     <div

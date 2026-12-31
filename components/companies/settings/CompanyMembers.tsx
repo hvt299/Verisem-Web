@@ -4,14 +4,23 @@ import { useState, useEffect } from 'react';
 import { Mail, Loader2, UserCog, UserMinus, Search, Filter, ChevronLeft, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { UserRole } from '@/types';
+import { useQueryClient } from '@tanstack/react-query';
+import ApprovalSettings from './ApprovalSettings';
+import WaitingInvitations from './WaitingInvitations';
+import { INVITATIONS_KEY } from '@/features/workspace/useWorkspace';
 import { companyService } from '@/features/company/company.service';
 import { cn } from '@/utils/utils';
 import { useDepartments } from '@/features/company/useDepartments';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
+import DepartmentPicker from '@/components/pickers/DepartmentPicker';
 
 export default function CompanyMembers({ user, companyId }: { user: any; companyId: string }) {
+    const client = useQueryClient();
     const [members, setMembers] = useState<any[]>([]);
     const [inviteEmail, setInviteEmail] = useState('');
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [isInviting, setIsInviting] = useState(false);
 
     // Search & Filter state
@@ -51,14 +60,14 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                 setIsLoading(false);
             })
             .catch(() => {
-                toast.error('Lỗi khi tải danh sách nhân sự');
+                setHasError(true);
                 setIsLoading(false);
             });
     };
 
     useEffect(() => {
         loadMembers();
-    }, [companyId]);
+    }, [companyId, attempt]);
 
     // Reset về trang 1 khi gõ tìm kiếm hoặc đổi filter
     useEffect(() => {
@@ -70,9 +79,9 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
         setIsInviting(true);
         try {
             await companyService.inviteMember(inviteEmail);
-            toast.success('Đã gửi thư mời gia nhập công ty thành công!');
+            toast.success('Đã gửi thư mời gia nhập công ty thành công');
             setInviteEmail('');
-            loadMembers();
+            client.invalidateQueries({ queryKey: INVITATIONS_KEY });
         } catch (e: any) {
             toast.error(e.response?.data?.detail || 'Không thể gửi thư mời');
         } finally {
@@ -101,8 +110,14 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
 
         setLoadingAction(`remove-${memberId}`);
         try {
-            await companyService.removeMember(memberId);
+            const left = await companyService.removeMember(memberId);
             toast.success('Đã xóa thành viên khỏi công ty');
+            const jobs: { title: string }[] = left.jobs_without_hr || [];
+            const todo = [
+                jobs.length > 0 && `${jobs.length} tin chưa có người phụ trách: ${jobs.slice(0, 3).map(j => j.title).join(', ')}${jobs.length > 3 ? '...' : ''}`,
+                left.interviews_without_interviewer > 0 && `${left.interviews_without_interviewer} vòng phỏng vấn chưa có người phỏng vấn`,
+            ].filter(Boolean);
+            if (todo.length > 0) toast(`Cần giao lại ${todo.join('; ')}.`, { duration: 8000 });
             loadMembers();
         } catch (e: any) {
             toast.error(e.response?.data?.detail || 'Lỗi khi xóa thành viên');
@@ -134,21 +149,16 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
         return [1, '...', current - 1, current, current + 1, '...', total];
     };
 
-    if (isLoading) {
-        return (
-            <div className="py-20 flex justify-center">
-                <Loader2 className="w-8 h-8 animate-spin text-primary-500" />
-            </div>
-        );
-    }
+    if (isLoading) return <RowListSkeleton avatar />;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     return (
         <div className="space-y-6 animate-in fade-in">
             {/* KHỐI MỜI THÀNH VIÊN MỚI */}
             {user.role === UserRole.HR_OWNER && (
                 <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                    <h3 className="font-black mb-4 flex items-center gap-2 text-slate-800 dark:text-white">
-                        <Mail className="w-5 h-5 text-primary-500" /> Mời thành viên mới (HR Member)
+                    <h3 className="font-bold mb-4 flex items-center gap-2 text-slate-800 dark:text-white">
+                        <Mail className="w-5 h-5 text-primary-500 dark:text-primary-400" /> Mời thành viên mới (HR Member)
                     </h3>
                     <div className="flex flex-col sm:flex-row gap-3">
                         <input
@@ -156,12 +166,12 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                             value={inviteEmail}
                             onChange={(e) => setInviteEmail(e.target.value)}
                             placeholder="Nhập email nhân viên..."
-                            className="flex-1 p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 outline-none focus:border-primary-500 transition-colors"
+                            className="flex-1 p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-primary-500 transition-colors"
                         />
                         <button
                             onClick={handleInviteMember}
                             disabled={isInviting}
-                            className="px-8 py-3 bg-primary-600 text-white font-bold rounded-xl hover:bg-primary-700 shadow-lg shadow-primary-500/20 transition-all flex justify-center items-center disabled:opacity-70 cursor-pointer disabled:cursor-not-allowed shrink-0"
+                            className="px-8 py-3 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 shadow-lg transition-all flex justify-center items-center disabled:opacity-70 cursor-pointer disabled:cursor-not-allowed shrink-0"
                         >
                             {isInviting ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Gửi lời mời'}
                         </button>
@@ -169,10 +179,13 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                 </div>
             )}
 
+            {isOwnerUser && <WaitingInvitations />}
+            {isOwnerUser && <ApprovalSettings />}
+
             {/* THANH TÌM KIẾM & BỘ LỌC QUYỀN (ĐỒNG BỘ VỚI ADMIN/SETTINGS) */}
             <div className="flex flex-col lg:flex-row gap-4 bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
                 <div className="relative flex-1">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-5 h-5" />
                     <input
                         type="text"
                         placeholder="Tìm theo email hoặc họ tên thành viên..."
@@ -182,9 +195,9 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                     />
                 </div>
                 <div className="relative min-w-48 shrink-0">
-                    <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                    <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4" />
                     <select
-                        className="w-full pl-10 pr-8 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-bold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-slate-800 dark:focus:border-slate-600 shadow-sm transition-colors"
+                        className="w-full pl-10 pr-8 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-semibold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-slate-800 dark:focus:border-slate-600 shadow-sm transition-colors"
                         value={roleFilter}
                         onChange={(e) => setRoleFilter(e.target.value)}
                     >
@@ -198,17 +211,8 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                     </select>
                 </div>
                 {departments.length > 0 && (
-                    <div className="relative min-w-48 shrink-0">
-                        <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
-                        <select
-                            className="w-full pl-10 pr-8 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm font-bold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer shadow-sm"
-                            value={deptFilter}
-                            onChange={(e) => setDeptFilter(e.target.value)}
-                        >
-                            <option value="All">Mọi phòng ban</option>
-                            {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
-                            <option value="none">Chưa xếp phòng</option>
-                        </select>
+                    <div className="min-w-48 shrink-0">
+                        <DepartmentPicker all="Mọi phòng ban" departments={departments} value={deptFilter === 'All' ? '' : deptFilter} onChange={value => setDeptFilter(value || 'All')} className="h-full" />
                     </div>
                 )}
             </div>
@@ -216,7 +220,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
             {/* SỐ LƯỢNG KẾT QUẢ TÌM THẤY */}
             <div className="flex items-center justify-between px-2">
                 <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Đã tìm thấy <span className="text-primary-600 font-bold">{filtered.length}</span> nhân sự
+                    Đã tìm thấy <span className="text-primary-600 dark:text-primary-400 font-semibold">{filtered.length}</span> nhân sự
                 </div>
             </div>
 
@@ -224,7 +228,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
             <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
-                        <thead className="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase text-slate-500 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-700">
+                        <thead className="bg-slate-50 dark:bg-slate-900/50 text-xs text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-700">
                             <tr>
                                 <th className="p-5 pl-6">Thành viên</th>
                                 <th className="p-5">Quyền hạn</th>
@@ -248,12 +252,12 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                                                         referrerPolicy="no-referrer"
                                                     />
                                                 ) : (
-                                                    <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center font-bold text-slate-500 uppercase shadow-sm shrink-0">
+                                                    <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center font-semibold text-slate-500 dark:text-slate-400 shadow-sm shrink-0">
                                                         {m.full_name?.charAt(0) || 'U'}
                                                     </div>
                                                 )}
                                                 <div>
-                                                    <p className="font-bold text-sm text-slate-800 dark:text-white mb-0.5">
+                                                    <p className="font-semibold text-sm text-slate-800 dark:text-white mb-0.5">
                                                         {m.full_name || 'Người dùng'} {m.id === user.id && '(Bạn)'}
                                                     </p>
                                                     <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{m.email}</p>
@@ -263,7 +267,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                                         <td className="p-5">
                                             <span
                                                 className={cn(
-                                                    'px-3 py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg shadow-sm border',
+                                                    'px-3 py-1.5 text-[11px] font-bold rounded-lg shadow-sm border',
                                                     isOwner
                                                         ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-800'
                                                         : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
@@ -274,23 +278,18 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                                         </td>
                                         <td className="p-5">
                                             {isOwnerUser && departments.length > 0 ? (
-                                                <select
-                                                    value={m.department_id || ''}
-                                                    disabled={loadingAction === `dept-${m.id}`}
-                                                    onChange={(e) => handleChangeDepartment(m.id, e.target.value)}
-                                                    className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 outline-none cursor-pointer disabled:opacity-50"
-                                                >
-                                                    <option value="">Chưa xếp phòng</option>
-                                                    {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
-                                                </select>
+                                                <DepartmentPicker
+                                                    label={`Phòng ban của ${m.full_name || m.email}`} departments={departments} value={m.department_id || ''} disabled={loadingAction === `dept-${m.id}`}
+                                                    onChange={value => { if (value !== (m.department_id || '')) handleChangeDepartment(m.id, value); }} className="min-h-9 min-w-36 rounded-lg px-2.5 py-1.5"
+                                                />
                                             ) : (
-                                                <span className="text-xs font-bold text-slate-500">{nameOf(m.department_id) || 'Chưa xếp phòng'}</span>
+                                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{nameOf(m.department_id) || 'Chưa xếp phòng'}</span>
                                             )}
                                         </td>
                                         <td className="p-5">
                                             <span
                                                 className={cn(
-                                                    'px-3 py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg shadow-sm',
+                                                    'px-3 py-1.5 text-[11px] font-bold rounded-lg shadow-sm',
                                                     m.is_verified
                                                         ? 'bg-success-100 text-success-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                                                         : 'bg-warning-100 text-warning-700 dark:bg-amber-950/60 dark:text-amber-300'
@@ -307,7 +306,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                                                             onClick={() => handleChangeRole(m.id, m.role)}
                                                             disabled={loadingAction === `role-${m.id}`}
                                                             title={isOwner ? 'Giáng quyền xuống Member' : 'Nâng cấp lên Owner'}
-                                                            className="p-2 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-slate-700 rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
+                                                            className="p-2 text-slate-500 dark:text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-slate-700 rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
                                                         >
                                                             {loadingAction === `role-${m.id}` ? (
                                                                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -319,7 +318,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                                                             onClick={() => handleRemoveMember(m.id)}
                                                             disabled={loadingAction === `remove-${m.id}`}
                                                             title="Xóa khỏi công ty"
-                                                            className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-slate-700 rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
+                                                            className="p-2 text-slate-500 dark:text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-slate-700 rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
                                                         >
                                                             {loadingAction === `remove-${m.id}` ? (
                                                                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -340,7 +339,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
 
                 {/* THÔNG BÁO RỖNG KHI TÌM KIẾM */}
                 {filtered.length === 0 && (
-                    <div className="text-center py-16 text-slate-400 text-sm font-medium">
+                    <div className="text-center py-16 text-slate-500 dark:text-slate-400 text-sm font-medium">
                         Không tìm thấy thành viên nào khớp với từ khóa tìm kiếm.
                     </div>
                 )}
@@ -348,16 +347,16 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                 {/* UI PHÂN TRANG GỌN GÀNG (SMART PAGINATION WITH ELLIPSIS) */}
                 {totalPages > 1 && (
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20 mt-auto">
-                        <p className="text-sm font-medium text-slate-500">
-                            Hiển thị <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến{' '}
-                            <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> trong số{' '}
-                            <span className="font-bold text-slate-800 dark:text-white">{filtered.length}</span> kết quả
+                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                            Hiển thị <span className="font-semibold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến{' '}
+                            <span className="font-semibold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> trong số{' '}
+                            <span className="font-semibold text-slate-800 dark:text-white">{filtered.length}</span> kết quả
                         </p>
                         <div className="flex items-center gap-2">
                             <button
                                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                                 disabled={currentPage === 1}
-                                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm cursor-pointer disabled:cursor-not-allowed"
+                                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm cursor-pointer disabled:cursor-not-allowed"
                                 title="Trang trước"
                             >
                                 <ChevronLeft className="w-5 h-5" />
@@ -369,8 +368,8 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                                         onClick={() => typeof page === 'number' && setCurrentPage(page)}
                                         disabled={page === '...'}
                                         className={cn(
-                                            'w-9 h-9 rounded-lg text-sm font-bold transition-colors',
-                                            page !== '...' ? 'shadow-sm cursor-pointer' : 'text-slate-400 bg-transparent cursor-default',
+                                            'w-9 h-9 rounded-lg text-sm font-semibold transition-colors',
+                                            page !== '...' ? 'shadow-sm cursor-pointer' : 'text-slate-500 dark:text-slate-400 bg-transparent cursor-default',
                                             currentPage === page
                                                 ? 'bg-primary-600 text-white'
                                                 : page !== '...'
@@ -385,7 +384,7 @@ export default function CompanyMembers({ user, companyId }: { user: any; company
                             <button
                                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                                 disabled={currentPage === totalPages}
-                                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm cursor-pointer disabled:cursor-not-allowed"
+                                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm cursor-pointer disabled:cursor-not-allowed"
                                 title="Trang sau"
                             >
                                 <ChevronRight className="w-5 h-5" />

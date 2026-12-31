@@ -22,6 +22,16 @@ import viApplicant from '../locales/vi/applicant.json';
 import enApplicant from '../locales/en/applicant.json';
 import viBilling from '../locales/vi/billing.json';
 import enBilling from '../locales/en/billing.json';
+import viHr from '../locales/vi/hr.json';
+import enHr from '../locales/en/hr.json';
+import viContact from '../locales/vi/contact.json';
+import enContact from '../locales/en/contact.json';
+import viSearch from '../locales/vi/search.json';
+import enSearch from '../locales/en/search.json';
+import viBlog from '../locales/vi/blog.json';
+import enBlog from '../locales/en/blog.json';
+import viPickers from '../locales/vi/pickers.json';
+import enPickers from '../locales/en/pickers.json';
 
 export type { LanguageCode };
 
@@ -36,6 +46,11 @@ const dictionaries: Record<LanguageCode, Record<string, any>> = {
         public_pages: viPublicPages,
         applicant: viApplicant,
         billing: viBilling,
+        hr: viHr,
+        contact: viContact,
+        search: viSearch,
+        blog: viBlog,
+        pickers: viPickers,
     },
     EN: {
         common: enCommon,
@@ -47,6 +62,11 @@ const dictionaries: Record<LanguageCode, Record<string, any>> = {
         public_pages: enPublicPages,
         applicant: enApplicant,
         billing: enBilling,
+        hr: enHr,
+        contact: enContact,
+        search: enSearch,
+        blog: enBlog,
+        pickers: enPickers,
     },
 };
 

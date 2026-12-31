@@ -106,7 +106,7 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
         e.stopPropagation();
 
         if (!user || user.role !== 'applicant') {
-            toast.error(t('companies.save_company_applicant_only', undefined, 'Vui lòng đăng nhập với tư cách ứng viên để lưu công ty!'));
+            toast.error(t('companies.save_company_applicant_only', undefined, 'Vui lòng đăng nhập với tư cách ứng viên để lưu công ty'));
             return;
         }
 
@@ -149,16 +149,8 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
     return (
         <article
             onClick={handleCardClick}
-            className="group/card relative overflow-hidden rounded-2xl p-[1.5px] bg-slate-200/80 dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg font-sans cursor-pointer"
+            className="group/card relative overflow-hidden rounded-2xl p-[1.5px] bg-slate-200/80 dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md font-sans cursor-pointer"
         >
-            {/* Animated Rotating Border Beam: Blue/Sky conic gradient */}
-            <div
-                className="pointer-events-none absolute -inset-[150%] animate-border-beam"
-                style={{
-                    background:
-                        'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(56, 189, 248, 0.15) 305deg, rgba(37, 99, 235, 0.7) 330deg, rgba(56, 189, 248, 0.2) 348deg, transparent 360deg)',
-                }}
-            />
 
             {/* Inner Card Container */}
             <div className="relative z-10 w-full h-full rounded-[14.5px] bg-white dark:bg-slate-900 overflow-hidden">
@@ -168,13 +160,11 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                         <img
                             src={company.banner_url}
                             alt=""
-                            className="h-full w-full object-cover opacity-15 dark:opacity-20 blur-[0.5px] transition-transform duration-700 group-hover/card:scale-105"
+                            className="h-full w-full object-cover opacity-15 dark:opacity-20 blur-[0.5px] transition-transform duration-700"
                         />
-                        <div className="absolute inset-0 bg-linear-to-r from-white via-white/95 to-white/90 dark:from-slate-900 dark:via-slate-900/95 dark:to-slate-900/90" />
                     </div>
                 ) : (
                     <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-30 dark:opacity-20">
-                        <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-400/20 blur-3xl" />
                     </div>
                 )}
 
@@ -191,7 +181,7 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                                     loading="lazy"
                                 />
                             ) : (
-                                <Building2 className="h-7 w-7 text-slate-300 dark:text-slate-600" />
+                                <Building2 className="h-7 w-7 text-slate-300 dark:text-slate-400" />
                             )}
                         </div>
 
@@ -200,7 +190,7 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                             <div>
                                 <div className="inline-flex items-center gap-1.5 max-w-full min-w-0">
                                     <h3
-                                        className="truncate text-base sm:text-lg font-bold text-slate-900 group-hover/card:text-blue-600 dark:text-white dark:group-hover/card:text-blue-400 transition-colors shrink min-w-0"
+                                        className="truncate text-base sm:text-lg font-semibold text-slate-900 group-hover/card:text-blue-600 dark:text-white dark:group-hover/card:text-blue-400 transition-colors shrink min-w-0"
                                         title={company.name}
                                     >
                                         {company.name}
@@ -218,7 +208,7 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                             <div className="flex flex-wrap items-center gap-1.5 text-xs">
                                 {industryText && (
                                     <span className="inline-flex items-center gap-1 rounded-md bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1 font-medium text-slate-600 dark:text-slate-300">
-                                        <BriefcaseIcon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                                        <BriefcaseIcon className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400" />
                                         <span className="max-w-44 truncate">{industryText}</span>
                                     </span>
                                 )}
@@ -227,13 +217,13 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                                     className="inline-flex items-center gap-1 rounded-md bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1 font-medium text-slate-600 dark:text-slate-300"
                                     title={locationTitle || locationText}
                                 >
-                                    <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                                    <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400" />
                                     <span className="max-w-48 truncate">{locationText}</span>
                                 </span>
 
                                 {company.size && (
                                     <span className="hidden md:inline-flex items-center gap-1 rounded-md bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1 font-medium text-slate-600 dark:text-slate-300">
-                                        <Users className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                                        <Users className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400" />
                                         <span>{companySize}</span>
                                     </span>
                                 )}
@@ -256,26 +246,26 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                                     <Star
                                         className={`h-3.5 w-3.5 shrink-0 ${
                                             company.avg_rating > 0
-                                                ? 'fill-amber-500 text-amber-500'
-                                                : 'text-slate-300 dark:text-slate-600'
+                                                ? 'fill-amber-500 text-amber-500 dark:text-amber-400'
+                                                : 'text-slate-300 dark:text-slate-400'
                                         }`}
                                     />
                                     {company.avg_rating > 0 ? (
                                         <span>
                                             {company.avg_rating.toFixed(1)}
-                                            <span className="ml-1 text-[11px] font-normal text-slate-400 dark:text-slate-500">
+                                            <span className="ml-1 text-[11px] font-normal text-slate-500 dark:text-slate-400">
                                                 ({company.review_count})
                                             </span>
                                         </span>
                                     ) : (
-                                        <span className="text-[11px] font-normal text-slate-400 dark:text-slate-500">
+                                        <span className="text-[11px] font-normal text-slate-500 dark:text-slate-400">
                                             {t('companies.card.not_rated') || 'Chưa đánh giá'}
                                         </span>
                                     )}
                                 </div>
 
                                 <div className="flex items-center gap-1">
-                                    <Eye className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                                    <Eye className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400" />
                                     <span>
                                         {(company.view_count || 0).toLocaleString(currentLocale())}{' '}
                                         {t('jobs.details.views') ? ` ${t('jobs.details.views').toLowerCase()}` : ' lượt xem'}
@@ -288,7 +278,7 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                         <div className="shrink-0 flex items-center justify-between sm:justify-between sm:flex-col sm:items-end sm:self-stretch pt-2.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 gap-3 w-full sm:w-auto">
                             {/* Top Right: Active jobs */}
                             <div className="text-left sm:text-right">
-                                <span className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 dark:bg-blue-500/10 px-3 py-1.5 text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 border border-blue-100/80 dark:border-blue-500/20 shadow-2xs">
+                                <span className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 dark:bg-blue-500/10 px-3 py-1.5 text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400 border border-blue-100/80 dark:border-blue-500/20 shadow-2xs">
                                     <BriefcaseIcon className="h-3.5 w-3.5 shrink-0" />
                                     <span>{t('companies.card.active_jobs', { count: company.active_jobs_count ?? 0 }, `${company.active_jobs_count ?? 0} việc làm`)}</span>
                                 </span>
@@ -298,7 +288,7 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                             <div className="flex items-center gap-2">
                                 <button
                                     onClick={handleCardClick}
-                                    className="rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all border border-blue-200 dark:border-blue-800/80 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:border-blue-400 shadow-xs active:scale-95"
+                                    className="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all border border-blue-200 dark:border-blue-800/80 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:border-blue-400 shadow-xs active:scale-95"
                                 >
                                     {t('companies.card.view_company', undefined, 'Xem công ty')}
                                 </button>
@@ -308,8 +298,8 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                                     onClick={handleSave}
                                     className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-all ${
                                         isSaved
-                                            ? 'border-rose-200 bg-rose-50 text-rose-500 dark:border-rose-500/30 dark:bg-rose-500/10'
-                                            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-400 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-500/10'
+                                            ? 'border-rose-200 bg-rose-50 text-rose-600 dark:text-rose-400 dark:border-rose-500/30 dark:bg-rose-500/10'
+                                            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-500/10'
                                     }`}
                                     title={isSaved ? (t('common.actions.saved') || 'Bỏ lưu công ty') : (t('common.actions.save') || 'Lưu công ty')}
                                     aria-label={isSaved ? (t('common.actions.saved') || 'Bỏ lưu công ty') : (t('common.actions.save') || 'Lưu công ty')}
@@ -328,8 +318,8 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                             onClick={handleSave}
                             className={`absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 flex h-8 w-8 items-center justify-center rounded-lg border transition-all ${
                                 isSaved
-                                    ? 'border-rose-200 bg-rose-50 text-rose-500 dark:border-rose-500/30 dark:bg-rose-500/10'
-                                    : 'border-slate-200/80 dark:border-slate-700 bg-white/90 dark:bg-slate-800/90 text-slate-400 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-500/10'
+                                    ? 'border-rose-200 bg-rose-50 text-rose-600 dark:text-rose-400 dark:border-rose-500/30 dark:bg-rose-500/10'
+                                    : 'border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-slate-500 dark:text-slate-400 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-500/10'
                             }`}
                             title={isSaved ? (t('common.actions.saved') || 'Bỏ lưu công ty') : (t('common.actions.save') || 'Lưu công ty')}
                             aria-label={isSaved ? (t('common.actions.saved') || 'Bỏ lưu công ty') : (t('common.actions.save') || 'Lưu công ty')}
@@ -349,14 +339,14 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                                             loading="lazy"
                                         />
                                     ) : (
-                                        <Building2 className="h-6 w-6 sm:h-7 sm:w-7 text-slate-300 dark:text-slate-600" />
+                                        <Building2 className="h-6 w-6 sm:h-7 sm:w-7 text-slate-300 dark:text-slate-400" />
                                     )}
                                 </div>
 
                                 <div className="min-w-0 flex-1">
                                     <div className="inline-flex items-center gap-1.5 max-w-full min-w-0">
                                         <h3
-                                            className="truncate text-sm sm:text-base font-bold text-slate-900 group-hover/card:text-blue-600 dark:text-white dark:group-hover/card:text-blue-400 transition-colors shrink min-w-0"
+                                            className="truncate text-sm sm:text-base font-semibold text-slate-900 group-hover/card:text-blue-600 dark:text-white dark:group-hover/card:text-blue-400 transition-colors shrink min-w-0"
                                             title={company.name}
                                         >
                                             {company.name}
@@ -376,13 +366,13 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                             {/* Tags */}
                             <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
                                 <span className="inline-flex items-center gap-1 rounded-md bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1 font-medium text-slate-600 dark:text-slate-300">
-                                    <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                                    <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400" />
                                     <span className="max-w-36 truncate">{locationText}</span>
                                 </span>
 
                                 {company.size && (
                                     <span className="inline-flex items-center gap-1 rounded-md bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1 font-medium text-slate-600 dark:text-slate-300">
-                                        <Users className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                                        <Users className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400" />
                                         <span>{companySize}</span>
                                     </span>
                                 )}
@@ -392,17 +382,17 @@ export default function CompanyCard({ company, viewMode = 'list' }: CompanyCardP
                         {/* Grid Footer: Rating/Views + Jobs count + View button */}
                         <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
                             <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
-                                <Star className={`h-3.5 w-3.5 ${company.avg_rating > 0 ? 'fill-amber-500 text-amber-500' : 'text-slate-300 dark:text-slate-600'}`} />
-                                <span className="font-bold">{company.avg_rating > 0 ? company.avg_rating.toFixed(1) : (t('companies.card.not_rated') || 'Chưa đánh giá')}</span>
+                                <Star className={`h-3.5 w-3.5 ${company.avg_rating > 0 ? 'fill-amber-500 text-amber-500' : 'text-slate-300 dark:text-slate-400'}`} />
+                                <span className="font-semibold">{company.avg_rating > 0 ? company.avg_rating.toFixed(1) : (t('companies.card.not_rated') || 'Chưa đánh giá')}</span>
                             </div>
 
                             <div className="flex items-center gap-2">
-                                <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 px-2 py-1 rounded-md border border-blue-100/80 dark:border-blue-500/20">
+                                <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 px-2 py-1 rounded-md border border-blue-100/80 dark:border-blue-500/20">
                                     {t('companies.card.active_jobs', { count: company.active_jobs_count ?? 0 }, `${company.active_jobs_count ?? 0} việc làm`)}
                                 </span>
                                 <button
                                     onClick={handleCardClick}
-                                    className="rounded-lg px-3 py-1 text-xs font-bold transition-all border border-blue-200 dark:border-blue-800/80 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:border-blue-400 shadow-xs active:scale-95"
+                                    className="rounded-lg px-3 py-1 text-xs font-semibold transition-all border border-blue-200 dark:border-blue-800/80 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:border-blue-400 shadow-xs active:scale-95"
                                 >
                                     {t('companies.card.view_company', undefined, 'Xem')}
                                 </button>

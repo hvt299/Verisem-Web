@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Save, ChevronRight, ChevronLeft, Briefcase, FileText, BrainCircuit, CheckCircle2, MapPin, GraduationCap } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { JobFormData } from '@/types';
-import { createInitialJobFormData } from './job-form.utils';
+import { createInitialJobFormData, toLocalDateInput } from './job-form.utils';
 import Step1Basic from '@/components/jobs/form/Step1Basic';
 import Step2LocationSalary from '@/components/jobs/form/Step2LocationSalary';
 import Step3JD from '@/components/jobs/form/Step3JD';
@@ -27,7 +27,7 @@ export interface JobCampaignFormProps {
 
 export const JOB_FORM_STEPS = [
     { id: 1, title: 'Cơ bản', description: 'Thông tin vị trí', icon: Briefcase },
-    { id: 2, title: 'Đãi ngộ & Vị trí', description: 'Địa điểm & lương', icon: MapPin },
+    { id: 2, title: 'Đãi ngộ & vị trí', description: 'Địa điểm & lương', icon: MapPin },
     { id: 3, title: 'Nội dung JD', description: 'Mô tả công việc', icon: FileText },
     { id: 4, title: 'Tiêu chí', description: 'Yêu cầu ứng viên', icon: GraduationCap },
     { id: 5, title: 'Kỹ năng & AI', description: 'AI Scoring', icon: BrainCircuit }
@@ -42,7 +42,7 @@ export default function JobCampaignForm({
     submitLabel,
     maxActiveJobs = 1,
     isQuotaExceeded = false,
-    unlockBadgeConfig = { bg: 'bg-primary-100', text: 'text-primary-700', border: 'border-primary-200' },
+    unlockBadgeConfig = { bg: 'bg-primary-100', text: 'text-primary-700 dark:text-primary-400', border: 'border-primary-200' },
     unlockPlanName = 'Enterprise'
 }: JobCampaignFormProps) {
     const router = useRouter();
@@ -57,10 +57,10 @@ export default function JobCampaignForm({
 
     const [isNegotiable, setIsNegotiable] = useState<boolean>(
         Boolean(
-            mode === 'edit' &&
+            // A stored job has null here, not undefined; a copied job (mode "create") counts too.
             initialData &&
-            initialData.salary.min_salary === undefined &&
-            initialData.salary.max_salary === undefined
+            initialData.salary.min_salary == null &&
+            initialData.salary.max_salary == null
         )
     );
 
@@ -104,12 +104,26 @@ export default function JobCampaignForm({
     const validateCurrentStep = () => {
         if (currentStep === 1) {
             if (!formData.title.trim()) {
-                toast.error('Vui lòng nhập Tên vị trí tuyển dụng!');
+                toast.error('Vui lòng nhập Tên vị trí tuyển dụng');
                 return false;
             }
 
             if (!formData.deadline) {
-                toast.error('Vui lòng chọn Hạn nộp hồ sơ!');
+                toast.error('Vui lòng chọn Hạn nộp hồ sơ');
+                return false;
+            }
+
+            // An expired job may keep its old deadline while the other fields are edited.
+            if (formData.deadline < toLocalDateInput(new Date()) && formData.deadline !== initialData?.deadline) {
+                toast.error('Hạn nộp hồ sơ phải từ hôm nay trở đi');
+                return false;
+            }
+        }
+
+        if (currentStep === 2 && !isNegotiable) {
+            const { min_salary: min, max_salary: max } = formData.salary;
+            if (min && max && Number(min) > Number(max)) {
+                toast.error('Lương tối thiểu không được lớn hơn lương tối đa');
                 return false;
             }
         }
@@ -119,7 +133,7 @@ export default function JobCampaignForm({
                 !formData.description.trim() ||
                 formData.description === '<p></p>'
             ) {
-                toast.error('Vui lòng nhập Mô tả công việc!');
+                toast.error('Vui lòng nhập Mô tả công việc');
                 return false;
             }
 
@@ -127,7 +141,23 @@ export default function JobCampaignForm({
                 !formData.requirements.trim() ||
                 formData.requirements === '<p></p>'
             ) {
-                toast.error('Vui lòng nhập Yêu cầu công việc!');
+                toast.error('Vui lòng nhập Yêu cầu công việc');
+                return false;
+            }
+        }
+
+        if (currentStep === 4) {
+            if (formData.gender_requirement !== 'Không yêu cầu' && formData.gender_reason.trim().length < 10) {
+                toast.error('Ghi lý do nghề nghiệp của yêu cầu giới tính (từ 10 ký tự), hoặc chọn "Không yêu cầu"');
+                return false;
+            }
+            const asked = formData.screening_questions.map(q => q.question.trim().toLowerCase()).filter(Boolean);
+            if (asked.some(q => q.length < 5)) {
+                toast.error('Mỗi câu hỏi sàng lọc cần từ 5 ký tự');
+                return false;
+            }
+            if (new Set(asked).size !== asked.length) {
+                toast.error('Có hai câu hỏi sàng lọc giống nhau. Hãy bỏ bớt một câu');
                 return false;
             }
         }
@@ -186,14 +216,14 @@ export default function JobCampaignForm({
 
         if (validReqSkills.length === 0) {
             toast.error(
-                'Cần ít nhất 1 Kỹ năng bắt buộc để AI chấm điểm!'
+                'Cần ít nhất 1 Kỹ năng bắt buộc để AI chấm điểm'
             );
             return;
         }
 
         if (isQuotaExceeded) {
             toast.error(
-                `Đã đạt giới hạn ${maxActiveJobs} chiến dịch. Vui lòng đóng chiến dịch cũ hoặc nâng cấp gói cước!`
+                `Đã đạt giới hạn ${maxActiveJobs} chiến dịch. Vui lòng đóng chiến dịch cũ hoặc nâng cấp gói cước.`
             );
             return;
         }
@@ -284,34 +314,34 @@ export default function JobCampaignForm({
                         <button
                             type="button"
                             onClick={onCancel || (() => router.back())}
-                            className="p-2 bg-slate-50 dark:bg-slate-900 rounded-full shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-700"
+                            className="p-2 bg-slate-50 dark:bg-slate-900 rounded-lg shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-700"
                         >
                             <ArrowLeft className="w-5 h-5 text-slate-600 dark:text-slate-300" />
                         </button>
 
                         <div>
-                            <h1 className="text-2xl font-black text-slate-800 dark:text-white">
+                            <h1 className="text-2xl font-bold text-slate-800 dark:text-white">
                                 {mode === 'create'
-                                    ? 'Tạo Chiến Dịch Mới'
-                                    : 'Cập Nhật Chiến Dịch'}
+                                    ? 'Tạo chiến dịch mới'
+                                    : 'Cập nhật chiến dịch'}
                             </h1>
 
-                            <p className="text-xs text-slate-500 font-medium mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                                 Thiết lập bộ thông số cho AI Scoring
                             </p>
                         </div>
                     </div>
 
                     <div className="hidden sm:flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <span className="text-xs font-bold text-slate-400">
-                            BƯỚC
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            Bước
                         </span>
 
-                        <span className="text-sm font-black text-primary-600 dark:text-primary-400">
+                        <span className="text-sm font-bold text-primary-600 dark:text-primary-400">
                             {currentStep}
                         </span>
 
-                        <span className="text-xs font-bold text-slate-400">
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                             / {JOB_FORM_STEPS.length}
                         </span>
                     </div>
@@ -351,10 +381,10 @@ export default function JobCampaignForm({
                                         >
                                             <div
                                                 className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 border-4 ${isActive
-                                                    ? 'bg-primary-600 text-white border-primary-100 dark:border-primary-900 shadow-lg shadow-primary-500/20 scale-110'
+                                                    ? 'bg-primary-600 text-white border-primary-100 dark:border-primary-900 shadow-lg scale-110'
                                                     : isCompleted
-                                                        ? 'bg-emerald-500 text-white border-emerald-100 dark:border-emerald-900 group-hover:bg-emerald-600 group-hover:scale-105'
-                                                        : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-600'
+                                                        ? 'bg-emerald-500 text-white border-emerald-100 dark:border-emerald-900 group-hover:bg-emerald-600'
+                                                        : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-600'
                                                     }`}
                                             >
                                                 {isCompleted ? (
@@ -369,20 +399,20 @@ export default function JobCampaignForm({
                                                     ? 'text-primary-600 dark:text-primary-400'
                                                     : isCompleted
                                                         ? 'text-emerald-600 dark:text-emerald-500'
-                                                        : 'text-slate-400 dark:text-slate-500'
+                                                        : 'text-slate-500 dark:text-slate-400'
                                                     }`}
                                             >
-                                                <div className="text-[10px] sm:text-xs font-black leading-tight whitespace-normal">
+                                                <div className="text-[11px] sm:text-xs font-bold leading-tight whitespace-normal">
                                                     {step.title}
                                                 </div>
 
-                                                <div className="hidden md:block text-[10px] font-medium mt-1 text-slate-400 dark:text-slate-500">
+                                                <div className="hidden md:block text-[11px] font-medium mt-1 text-slate-500 dark:text-slate-400">
                                                     {step.description}
                                                 </div>
 
                                                 {step.id === 5 && (
                                                     <div
-                                                        className={`w-fit mx-auto mt-1.5 px-2 py-0.5 rounded-md text-[8px] font-black border uppercase tracking-widest shadow-sm ${unlockBadgeConfig.bg} ${unlockBadgeConfig.text} ${unlockBadgeConfig.border}`}
+                                                        className={`w-fit mx-auto mt-1.5 px-2 py-0.5 rounded-md text-[11px] font-bold border shadow-sm ${unlockBadgeConfig.bg} ${unlockBadgeConfig.text} ${unlockBadgeConfig.border}`}
                                                     >
                                                         {unlockPlanName.replace('HR ', '')}
                                                     </div>
@@ -410,14 +440,14 @@ export default function JobCampaignForm({
                     type="button"
                     disabled={currentStep === 1}
                     onClick={handlePreviousStep}
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-200 dark:hover:bg-slate-950 flex items-center justify-center gap-2 transition-all"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-200 dark:hover:bg-slate-950 flex items-center justify-center gap-2 transition-all"
                 >
                     <ChevronLeft className="w-4 h-4" />
                     Quay lại
                 </button>
 
                 <div className="flex items-center justify-between sm:justify-end gap-3">
-                    <span className="text-xs font-bold text-slate-400 sm:hidden">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 sm:hidden">
                         Bước {currentStep} / {JOB_FORM_STEPS.length}
                     </span>
 
@@ -425,7 +455,7 @@ export default function JobCampaignForm({
                         <button
                             type="button"
                             onClick={handleNextStep}
-                            className="w-full sm:w-auto px-7 py-3 rounded-xl font-bold text-white bg-primary-600 hover:bg-primary-700 flex items-center justify-center gap-2 shadow-lg shadow-primary-500/20 transition-all hover:-translate-y-0.5"
+                            className="w-full sm:w-auto px-7 py-3 rounded-xl font-semibold text-white bg-primary-600 hover:bg-primary-700 flex items-center justify-center gap-2 shadow-lg transition-all hover:-translate-y-0.5"
                         >
                             Tiếp tục
                             <ChevronRight className="w-4 h-4" />
@@ -435,7 +465,7 @@ export default function JobCampaignForm({
                             <button
                                 type="submit"
                                 disabled={isSubmitting || isQuotaExceeded}
-                                className="w-full sm:w-auto px-8 py-3 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 disabled:cursor-not-allowed shadow-lg shadow-emerald-500/30 disabled:shadow-none flex items-center justify-center gap-2 transition-all"
+                                className="w-full sm:w-auto px-8 py-3 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 disabled:cursor-not-allowed shadow-lg disabled:shadow-none flex items-center justify-center gap-2 transition-all"
                             >
                                 <Save className="w-5 h-5" />
                                 {isSubmitting

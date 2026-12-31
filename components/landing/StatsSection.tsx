@@ -1,14 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Users, Building2, BriefcaseBusiness, TrendingUp } from 'lucide-react';
-
 import Counter from '@/components/ui/Counter';
 import { systemService } from '@/features/system/system.service';
 import { useTranslation } from '@/store/useLanguageStore';
-
-const STAT_ICONS = [ Users, Building2, BriefcaseBusiness, TrendingUp ];
 
 export default function StatsSection() {
     const { t } = useTranslation();
@@ -57,76 +52,15 @@ export default function StatsSection() {
     ];
 
     return (
-        <section className="border-y border-slate-200 bg-blue-50 py-8 transition-colors dark:border-slate-800 dark:bg-slate-900 sm:py-9 md:py-10">
-            <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-2 md:grid-cols-4">
-                    {stats.map((stat, index) => {
-                        const Icon = STAT_ICONS[index];
-
-                        return (
-                            <motion.div
-                                key={stat.label}
-                                initial={{
-                                    opacity: 0,
-                                    y: 10,
-                                }}
-                                whileInView={{
-                                    opacity: 1,
-                                    y: 0,
-                                }}
-                                viewport={{
-                                    once: true,
-                                    margin: '-40px',
-                                }}
-                                transition={{
-                                    duration: 0.35,
-                                    delay: index * 0.07,
-                                }}
-                                className={`
-                                    flex
-                                    flex-col
-                                    items-center
-                                    justify-center
-                                    px-3
-                                    py-3
-                                    text-center
-                                    sm:px-5
-
-                                    ${index % 2 !== 0
-                                        ? 'border-l border-slate-200 dark:border-slate-800'
-                                        : ''
-                                    }
-
-                                    ${index >= 2
-                                        ? 'border-t border-slate-200 dark:border-slate-800 md:border-t-0'
-                                        : ''
-                                    }
-
-                                    ${index !== 0
-                                        ? 'md:border-l md:border-slate-200 md:dark:border-slate-800'
-                                        : ''
-                                    }
-                                `}
-                            >
-                                <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-md bg-blue-100 text-blue-600 dark:bg-slate-800 dark:text-blue-400">
-                                    <Icon className="h-3.5 w-3.5" />
-                                </div>
-
-                                <div className="text-2xl font-black tracking-tight text-blue-700 dark:text-blue-400 sm:text-3xl md:text-4xl">
-                                    <Counter
-                                        value={stat.value}
-                                        suffix={stat.suffix}
-                                    />
-                                </div>
-
-                                <span className="mt-1 max-w-42.5 text-[10px] font-semibold uppercase leading-4 tracking-[0.08em] text-slate-500 dark:text-slate-400 sm:text-xs">
-                                    {stat.label}
-                                </span>
-                            </motion.div>
-                        );
-                    })}
-                </div>
-            </div>
+        <section className="border-y border-border bg-surface py-10">
+            <dl className="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-6 lg:px-8 gap-x-6 gap-y-8 md:grid-cols-4">
+                {stats.map((stat) => (
+                    <div key={stat.label} className="flex flex-col-reverse justify-end">
+                        <dt className="mt-1 text-sm text-text-muted">{stat.label}</dt>
+                        <dd className="text-3xl font-bold tracking-tight text-text sm:text-4xl"><Counter value={stat.value} suffix={stat.suffix} /></dd>
+                    </div>
+                ))}
+            </dl>
         </section>
     );
 }

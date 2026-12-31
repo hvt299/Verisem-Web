@@ -1,11 +1,14 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Check, ChevronDown, ChevronUp, GraduationCap, Info, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Info, X } from 'lucide-react';
 import { EDUCATION_LEVELS, GENDER_OPTIONS } from '@/constants/job.constants';
 import { JobFormData, FilterRequirement } from '@/types';
 import AsyncSelect from 'react-select/async';
 import { systemService } from '@/features/system/system.service';
+import ScreeningQuestionsEditor from '@/components/jobs/form/ScreeningQuestionsEditor';
+import { inputClass, labelClass } from '@/components/ui/Dialog';
+import { useTranslation } from '@/store/useLanguageStore';
 
 interface Step4Props {
     formData: JobFormData;
@@ -15,6 +18,7 @@ interface Step4Props {
 type RequirementField = 'languages' | 'required_certifications';
 
 export default function Step4Criteria({ formData, setFormData }: Step4Props) {
+    const { t } = useTranslation();
     const [certInput, setCertInput] = useState('');
     const [majorInput, setMajorInput] = useState('');
     const [languageInput, setLanguageInput] = useState('');
@@ -23,10 +27,10 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
     const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
     const asyncSelectStyles = {
         control: (base: any) => ({ ...base, background: 'transparent', borderColor: 'transparent', boxShadow: 'none', minHeight: '36px', '&:hover': { borderColor: 'transparent' } }),
-        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDark ? '#1e293b' : '#ffffff', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}` }),
-        option: (base: any, state: any) => ({ ...base, cursor: 'pointer', fontSize: '13px', backgroundColor: state.isFocused ? (isDark ? '#334155' : '#eff6ff') : 'transparent', color: isDark ? '#f8fafc' : '#1e293b' }),
-        singleValue: (base: any) => ({ ...base, color: isDark ? '#f8fafc' : '#1e293b', fontSize: '13px', fontWeight: 600 }),
-        input: (base: any) => ({ ...base, color: isDark ? '#f8fafc' : '#1e293b', margin: 0, padding: 0 }),
+        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDark ? '#222c42' : '#ffffff', border: `1px solid ${isDark ? '#313b50' : '#dee3eb'}` }),
+        option: (base: any, state: any) => ({ ...base, cursor: 'pointer', fontSize: '13px', backgroundColor: state.isFocused ? (isDark ? '#313b50' : '#f1f5fe') : 'transparent', color: isDark ? '#f6f8fb' : '#222c42' }),
+        singleValue: (base: any) => ({ ...base, color: isDark ? '#f6f8fb' : '#222c42', fontSize: '13px', fontWeight: 600 }),
+        input: (base: any) => ({ ...base, color: isDark ? '#f6f8fb' : '#222c42', margin: 0, padding: 0 }),
         placeholder: (base: any) => ({ ...base, fontSize: '13px' })
     };
 
@@ -194,7 +198,7 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                             <button
                                 type="button"
                                 onClick={() => removeFilterRequirement(field, index)}
-                                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-900/20"
+                                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-slate-500 dark:text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-900/20"
                                 aria-label={`Xóa ${item.name}`}
                             >
                                 <X className="h-3 w-3" />
@@ -230,12 +234,9 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
             {/* HEADER */}
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-5 dark:border-slate-700">
                 <div className="flex items-start gap-3">
-                    <div className="rounded-xl bg-emerald-100 p-2.5 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400">
-                        <GraduationCap className="h-5 w-5" />
-                    </div>
 
                     <div>
-                        <h2 className="text-xl font-bold text-slate-800 dark:text-white">
+                        <h2 className="text-xl font-semibold text-slate-800 dark:text-white">
                             Tiêu chí sàng lọc
                         </h2>
 
@@ -246,11 +247,11 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                 </div>
 
                 <div className="hidden sm:block shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
-                    <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                         Tiêu chí loại trực tiếp
                     </p>
 
-                    <p className="mt-0.5 text-sm font-bold text-rose-500">
+                    <p className="mt-0.5 text-sm font-semibold text-rose-600 dark:text-rose-400">
                         {knockoutCount} tiêu chí
                     </p>
                 </div>
@@ -261,16 +262,16 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                 <div className="border-b border-slate-100 px-5 py-4 dark:border-slate-800">
                     <div className="flex items-center justify-between">
                         <div>
-                            <h3 className="text-sm font-bold text-slate-800 dark:text-white">
+                            <h3 className="text-sm font-semibold text-slate-800 dark:text-white">
                                 Thông tin cơ bản
                             </h3>
 
-                            <p className="mt-0.5 text-xs text-slate-400">
+                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                                 Các điều kiện nền tảng của vị trí tuyển dụng.
                             </p>
                         </div>
 
-                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                        <span className="rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                             Cơ bản
                         </span>
                     </div>
@@ -278,7 +279,7 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
 
                 <div className="grid grid-cols-1 gap-4 p-5 md:grid-cols-2">
                     <div>
-                        <label className="mb-2 block text-xs font-bold text-slate-600 dark:text-slate-300">
+                        <label className="mb-2 block text-xs font-semibold text-slate-600 dark:text-slate-300">
                             Kinh nghiệm tối thiểu
                         </label>
 
@@ -300,14 +301,14 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                                 className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 pr-16 text-sm font-medium text-slate-700 outline-none transition-all focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:focus:bg-slate-900"
                             />
 
-                            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">
+                            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 dark:text-slate-400">
                                 năm
                             </span>
                         </div>
                     </div>
 
                     <div>
-                        <label className="mb-2 block text-xs font-bold text-slate-600 dark:text-slate-300">
+                        <label className="mb-2 block text-xs font-semibold text-slate-600 dark:text-slate-300">
                             Giới tính
                         </label>
 
@@ -328,24 +329,39 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                             ))}
                         </select>
                     </div>
+
+                    {formData.gender_requirement && formData.gender_requirement !== 'Không yêu cầu' && (
+                        <div className="sm:col-span-2">
+                            <label htmlFor="gender-reason" className={labelClass}>{t('contact.gender.reason')}</label>
+                            <input
+                                id="gender-reason"
+                                value={formData.gender_reason}
+                                maxLength={300}
+                                onChange={(e) => setFormData({ ...formData, gender_reason: e.target.value })}
+                                placeholder={t('contact.gender.placeholder')}
+                                className={inputClass}
+                            />
+                            <p className="mt-1.5 text-xs text-text-muted">{t('contact.gender.hint')}</p>
+                        </div>
+                    )}
                 </div>
             </section>
 
             {/* EDUCATION */}
             <section className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
                 <div className="border-b border-slate-100 px-5 py-4 dark:border-slate-800">
-                    <h3 className="text-sm font-bold text-slate-800 dark:text-white">
+                    <h3 className="text-sm font-semibold text-slate-800 dark:text-white">
                         Học vấn & chuyên ngành
                     </h3>
 
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                         Thiết lập trình độ tối thiểu và các chuyên ngành ưu tiên.
                     </p>
                 </div>
 
                 <div className="space-y-4 p-5">
                     <div>
-                        <label className="mb-2 block text-xs font-bold text-slate-600 dark:text-slate-300">
+                        <label className="mb-2 block text-xs font-semibold text-slate-600 dark:text-slate-300">
                             Trình độ tối thiểu
                         </label>
 
@@ -367,7 +383,7 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                     </div>
 
                     <div>
-                        <label className="mb-2 block text-xs font-bold text-slate-600 dark:text-slate-300">
+                        <label className="mb-2 block text-xs font-semibold text-slate-600 dark:text-slate-300">
                             Chuyên ngành ưu tiên
                         </label>
 
@@ -407,7 +423,7 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                                         e.preventDefault();
                                         addMajor();
                                     }}
-                                    className="w-full bg-transparent p-1 text-sm text-slate-700 outline-none placeholder:text-slate-400 dark:text-slate-200"
+                                    className="w-full bg-transparent p-1 text-sm text-slate-700 outline-none placeholder:text-slate-500 dark:text-slate-200"
                                     placeholder="Nhập chuyên ngành rồi nhấn Enter..."
                                 />
                             </div>
@@ -422,16 +438,16 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                     <div className="flex items-start justify-between gap-3">
                         <div>
                             <div className="flex items-center gap-2">
-                                <h3 className="text-sm font-bold text-slate-800 dark:text-white">
+                                <h3 className="text-sm font-semibold text-slate-800 dark:text-white">
                                     Tiêu chí bắt buộc
                                 </h3>
 
-                                <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-500 dark:bg-rose-900/20 dark:text-rose-400">
+                                <span className="rounded-md bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-500 dark:bg-rose-900/20 dark:text-rose-400">
                                     Knockout
                                 </span>
                             </div>
 
-                            <p className="mt-0.5 text-xs text-slate-400">
+                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                                 Ứng viên không đáp ứng tiêu chí được đánh dấu sẽ có thể bị loại trực tiếp.
                             </p>
                         </div>
@@ -439,7 +455,7 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                         <button
                             type="button"
                             onClick={() => setShowKnockoutInfo((value) => !value)}
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
                             aria-label="Thông tin về knockout"
                         >
                             {showKnockoutInfo ? (
@@ -465,17 +481,17 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                     <div>
                         <div className="mb-2.5 flex items-center justify-between">
                             <div>
-                                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                <h4 className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                                     Ngoại ngữ
                                 </h4>
 
-                                <p className="mt-0.5 text-[11px] text-slate-400">
+                                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                                     VD: IELTS 6.5, Tiếng Nhật N2
                                 </p>
                             </div>
 
                             {languages.length > 0 && (
-                                <span className="text-[10px] font-semibold text-slate-400">
+                                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                                     {languages.length} tiêu chí
                                 </span>
                             )}
@@ -492,17 +508,17 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                     <div>
                         <div className="mb-2.5 flex items-center justify-between">
                             <div>
-                                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                <h4 className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                                     Chứng chỉ chuyên môn
                                 </h4>
 
-                                <p className="mt-0.5 text-[11px] text-slate-400">
+                                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                                     VD: PMP, AWS Certified
                                 </p>
                             </div>
 
                             {certifications.length > 0 && (
-                                <span className="text-[10px] font-semibold text-slate-400">
+                                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                                     {certifications.length} tiêu chí
                                 </span>
                             )}
@@ -518,9 +534,14 @@ export default function Step4Criteria({ formData, setFormData }: Step4Props) {
                 </div>
             </section>
 
+            <ScreeningQuestionsEditor
+                questions={formData.screening_questions}
+                onChange={(screening_questions) => setFormData({ ...formData, screening_questions })}
+            />
+
             {/* FOOTER NOTE */}
             <div className="flex items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/50">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
 
                 <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                     Chỉ đánh dấu <strong>Knockout</strong> với những điều kiện thực sự bắt buộc.

@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Logout */
+        post: operations["logout_api_v1_auth_logout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/forgot-password": {
         parameters: {
             query?: never;
@@ -175,6 +192,145 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/me/consents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept Policy */
+        post: operations["accept_policy_api_v1_auth_me_consents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/me/policy-seen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Policy Seen */
+        post: operations["policy_seen_api_v1_auth_me_policy_seen_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/me/processing/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stop Processing */
+        post: operations["stop_processing_api_v1_auth_me_processing_stop_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/me/processing/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resume Processing */
+        post: operations["resume_processing_api_v1_auth_me_processing_resume_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/me/erase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Erase My Data */
+        post: operations["erase_my_data_api_v1_auth_me_erase_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/me/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change Email */
+        post: operations["change_email_api_v1_auth_me_email_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/confirm-email-change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm Email Change
+         * @description Opened from the new mailbox, signed in or not. POST: a mail scanner that opens links changes nothing.
+         */
+        post: operations["confirm_email_change_api_v1_auth_confirm_email_change_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/me/data": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download My Data */
+        get: operations["download_my_data_api_v1_auth_me_data_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/me/anonymize": {
         parameters: {
             query?: never;
@@ -203,6 +359,23 @@ export interface paths {
         put?: never;
         /** Bootstrap Admin */
         post: operations["bootstrap_admin_api_v1_admin_bootstrap_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/system-health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get System Health */
+        get: operations["get_system_health_api_v1_admin_system_health_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -369,7 +542,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Get All Subscription Plans */
+        get: operations["get_all_subscription_plans_api_v1_admin_subscriptions_plans_get"];
         put?: never;
         /** Create Subscription Plan */
         post: operations["create_subscription_plan_api_v1_admin_subscriptions_plans_post"];
@@ -389,7 +563,8 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete?: never;
+        /** Delete Subscription Plan */
+        delete: operations["delete_subscription_plan_api_v1_admin_subscriptions_plans__plan_id__delete"];
         options?: never;
         head?: never;
         /** Update Subscription Plan */
@@ -411,6 +586,134 @@ export interface paths {
         head?: never;
         /** Toggle Subscription Plan Status */
         patch: operations["toggle_subscription_plan_status_api_v1_admin_subscriptions_plans__plan_id__status_patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/subscriptions/grant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Grant Subscription Plan */
+        post: operations["grant_subscription_plan_api_v1_admin_subscriptions_grant_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/plan-quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Plan Quotes
+         * @description Companies asking for a plan of their own.
+         */
+        get: operations["list_plan_quotes_api_v1_admin_plan_quotes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/plan-quotes/{quote_id}/offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Offer Plan */
+        post: operations["offer_plan_api_v1_admin_plan_quotes__quote_id__offer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/plan-quotes/{quote_id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline Plan Quote */
+        post: operations["decline_plan_quote_api_v1_admin_plan_quotes__quote_id__decline_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Orders
+         * @description Every payment order, and the money received less refunds, in total and this month.
+         */
+        get: operations["list_orders_api_v1_admin_orders_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders/{order_code}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refund Order
+         * @description After the money was sent back by bank transfer.
+         */
+        post: operations["refund_order_api_v1_admin_orders__order_code__refund_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders/{order_code}/refund-decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline Refund */
+        post: operations["decline_refund_api_v1_admin_orders__order_code__refund_decline_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/admin/system/settings": {
@@ -473,7 +776,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Get Admin Locations */
+        get: operations["get_admin_locations_api_v1_admin_system_locations_get"];
         put?: never;
         /** Create Location */
         post: operations["create_location_api_v1_admin_system_locations_post"];
@@ -552,6 +856,23 @@ export interface paths {
         patch: operations["suspend_job_api_v1_admin_moderation_jobs__job_id__suspend_patch"];
         trace?: never;
     };
+    "/api/v1/admin/moderation/jobs/{job_id}/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Unlock Job */
+        patch: operations["unlock_job_api_v1_admin_moderation_jobs__job_id__unlock_patch"];
+        trace?: never;
+    };
     "/api/v1/admin/support-tickets": {
         parameters: {
             query?: never;
@@ -593,10 +914,48 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** List Blog Posts */
+        get: operations["list_blog_posts_api_v1_admin_blogs_get"];
         put?: never;
         /** Create Blog Post */
         post: operations["create_blog_post_api_v1_admin_blogs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/blogs/upload-image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload Blog Image */
+        post: operations["upload_blog_image_api_v1_admin_blogs_upload_image_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/blogs/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move Blog Posts
+         * @description Publish now or later, back to draft, archive, delete, restore: one post or many.
+         */
+        post: operations["move_blog_posts_api_v1_admin_blogs_actions_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -610,15 +969,117 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Get Blog Post */
+        get: operations["get_blog_post_api_v1_admin_blogs__blog_id__get"];
         put?: never;
         post?: never;
-        /** Delete Blog Post */
-        delete: operations["delete_blog_post_api_v1_admin_blogs__blog_id__delete"];
+        delete?: never;
         options?: never;
         head?: never;
         /** Update Blog Post */
         patch: operations["update_blog_post_api_v1_admin_blogs__blog_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/jobs/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Job */
+        delete: operations["delete_job_api_v1_admin_jobs__job_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/cvs/{cv_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Cv */
+        delete: operations["delete_cv_api_v1_admin_cvs__cv_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin List Jobs */
+        get: operations["admin_list_jobs_api_v1_admin_jobs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/cvs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin List Cvs */
+        get: operations["admin_list_cvs_api_v1_admin_cvs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/cover-letters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin List Cover Letters */
+        get: operations["admin_list_cover_letters_api_v1_admin_cover_letters_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/cover-letters/{cl_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Admin Delete Cover Letter */
+        delete: operations["admin_delete_cover_letter_api_v1_admin_cover_letters__cl_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/jobs/": {
@@ -628,11 +1089,36 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get My Jobs */
+        /**
+         * Get My Jobs
+         * @description One page, newest first. The list stopped at 100 jobs without saying so (L3): the web app now
+         *     asks for the next page until one comes back shorter than `limit`.
+         */
         get: operations["get_my_jobs_api_v1_jobs__get"];
         put?: never;
         /** Create Job */
         post: operations["create_job_api_v1_jobs__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/quota/active": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Active Job Quota
+         * @description Open jobs of the whole company against the plan limit (what POST /jobs checks). The job list
+         *     of an HR Member holds only their assigned jobs, so the web app cannot count from it.
+         */
+        get: operations["get_active_job_quota_api_v1_jobs_quota_active_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -651,8 +1137,114 @@ export interface paths {
         /** Update Job */
         put: operations["update_job_api_v1_jobs__job_id__put"];
         post?: never;
-        /** Delete Job */
+        /**
+         * Delete Job
+         * @description Only a job without applications. Deleting used to erase every application with it, so the
+         *     applicants lost their history and the company lost the record of whom it hired.
+         */
         delete: operations["delete_job_api_v1_jobs__job_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/closing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Closing Summary
+         * @description What the "close this job" dialog shows (H3, U6): how many were hired, and which applicants
+         *     would be left without an answer. The web app answers them through /cv/applications/bulk-status.
+         */
+        get: operations["closing_summary_api_v1_jobs__job_id__closing_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Set Job Status
+         * @description Close a job (no new applications, every candidate is kept) or open it again. Opening a draft
+         *     posts it (H5); a member who needs the Owner's approval only asks for it.
+         */
+        patch: operations["set_job_status_api_v1_jobs__job_id__status_patch"];
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Return Job
+         * @description H5: the Owner sends a draft back to its writer with the reason.
+         */
+        post: operations["return_job_api_v1_jobs__job_id__return_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/edit-approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decide Edit
+         * @description H5: the Owner applies a member's edit of a posted job, or returns it with a reason.
+         */
+        post: operations["decide_edit_api_v1_jobs__job_id__edit_approval_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/edit-request/{request_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Drop Edit
+         * @description The member gives up the edit; the posted job was never changed.
+         */
+        delete: operations["drop_edit_api_v1_jobs__job_id__edit_request__request_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -669,6 +1261,48 @@ export interface paths {
         get: operations["get_job_ranking_api_v1_jobs__job_id__ranking_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Job Analytics
+         * @description The job's candidates as a file. Every export is written to the audit log: it holds the
+         *     names, e-mails and phone numbers of all candidates.
+         */
+        get: operations["export_job_analytics_api_v1_jobs__job_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/cvs/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Download Job Cvs
+         * @description The CV files of a job in one .zip, with the Excel list. A file starts with the rank the
+         *     candidate has in that list. Same plan feature and audit log as the export.
+         */
+        post: operations["download_job_cvs_api_v1_jobs__job_id__cvs_download_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -699,7 +1333,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Public Jobs */
+        /**
+         * Get Public Jobs
+         * @description P3-1d: always one page (default 20, at most 100). Filtering and sorting run in MongoDB;
+         *     the web pages used to download every job and filter in the browser.
+         */
         get: operations["get_public_jobs_api_v1_jobs_public_list_get"];
         put?: never;
         post?: never;
@@ -719,6 +1357,40 @@ export interface paths {
         /** Get Public Job Detail */
         get: operations["get_public_job_detail_api_v1_jobs_public__job_id__get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/rescore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Manual Rescore Job */
+        post: operations["manual_rescore_job_api_v1_jobs__job_id__rescore_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Assign Job */
+        put: operations["assign_job_api_v1_jobs__job_id__assign_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -760,6 +1432,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cv/pool/new-version": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer New Version
+         * @description HR's answer to "Thay bằng bản mới?" after uploading a CV of someone already in the pool.
+         */
+        post: operations["answer_new_version_api_v1_cv_pool_new_version_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/cv/map-batch": {
         parameters: {
             query?: never;
@@ -795,6 +1487,147 @@ export interface paths {
         patch: operations["update_application_status_api_v1_cv_applications__app_id__patch"];
         trace?: never;
     };
+    "/api/v1/cv/applications/bulk-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bulk Update Applications
+         * @description Move several applications to "reviewing" or "rejected". Each one follows the same rules as a
+         *     single change; those that may not move are reported and the others are changed.
+         */
+        post: operations["bulk_update_applications_api_v1_cv_applications_bulk_status_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/applications/{app_id}/offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send Offer
+         * @description A new or corrected offer for an application already at "offered"; asks for a new answer.
+         */
+        post: operations["send_offer_api_v1_cv_applications__app_id__offer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/applications/{app_id}/offer-approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decide Offer
+         * @description H5: the Owner sends the offer a member prepared, or returns it with a reason.
+         */
+        post: operations["decide_offer_api_v1_cv_applications__app_id__offer_approval_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/applications/{app_id}/onboarding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set Onboarding
+         * @description H9: did the hired person come to work, the papers received and the probation. The applicant is
+         *     not told, but the facts (never the note) are in the copy of their data.
+         */
+        post: operations["set_onboarding_api_v1_cv_applications__app_id__onboarding_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/applications/{app_id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Application History
+         * @description Every status change with who made it and why; it was stored and shown nowhere.
+         */
+        get: operations["application_history_api_v1_cv_applications__app_id__history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/applications/{app_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Messages */
+        get: operations["get_messages_api_v1_cv_applications__app_id__messages_get"];
+        put?: never;
+        /** Send Message */
+        post: operations["send_message_api_v1_cv_applications__app_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/applications/{app_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download Application Cv
+         * @description The CV as a download named after the candidate (the preview link opens it in a tab, under
+         *     the name the applicant gave the file).
+         */
+        get: operations["download_application_cv_api_v1_cv_applications__app_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/cv/{cv_id}": {
         parameters: {
             query?: never;
@@ -812,6 +1645,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cv/bulk-delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bulk Delete Cvs From Pool
+         * @description Delete several talent-pool CVs. Each CV follows the same rules as DELETE /cv/{id}; the
+         *     ones that may not be deleted are skipped and reported, the others are deleted.
+         */
+        post: operations["bulk_delete_cvs_from_pool_api_v1_cv_bulk_delete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/cover-letters/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload Cover Letter For Candidate
+         * @description API dành cho HR tải lên Thư giới thiệu (nhận từ nguồn ngoài) để đính kèm vào Application.
+         *     Không cần lưu vào Thư viện của HR, chỉ tạo bản ghi lấy ID.
+         */
+        post: operations["upload_cover_letter_for_candidate_api_v1_cv_cover_letters_upload_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/cv/pool": {
         parameters: {
             query?: never;
@@ -819,9 +1694,71 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Talent Pool */
+        /**
+         * Get Talent Pool
+         * @description P3 group 3, option A extended: one row per person, from CVs uploaded by HR and from
+         *     applications to the company's jobs (an HR Member: their own uploads and their jobs).
+         */
         get: operations["get_talent_pool_api_v1_cv_pool_get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/pool/do-not-contact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add Do Not Contact
+         * @description H8: a label of the whole company, with a reason. Inviting the person asks for confirmation.
+         */
+        post: operations["add_do_not_contact_api_v1_cv_pool_do_not_contact_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/pool/do-not-contact/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Do Not Contact */
+        delete: operations["remove_do_not_contact_api_v1_cv_pool_do_not_contact__entry_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/pool/labels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set Talent Pool Labels
+         * @description Labels ("Tiềm năng", "Liên hệ sau", custom) and a note on a person of the pool; they replace
+         *     the old "Lưu hồ sơ" bookmark (section 3.4).
+         */
+        put: operations["set_talent_pool_labels_api_v1_cv_pool_labels_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -897,6 +1834,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cv/talent-pool/bookmark/{applicant_user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Candidate From Pool */
+        delete: operations["remove_candidate_from_pool_api_v1_cv_talent_pool_bookmark__applicant_user_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/cv/talent-pool/bookmarked": {
         parameters: {
             query?: never;
@@ -904,8 +1858,33 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Bookmarked Candidates */
+        /**
+         * Get Bookmarked Candidates
+         * @description Ứng viên săn được: real applicant accounts only. Legacy bookmarks that stored a CV id are
+         *     shown in the talent pool as the label "Tiềm năng" instead. E-mail and phone appear only once
+         *     the candidate applied to one of the company's jobs, or agreed to be contacted.
+         */
         get: operations["get_bookmarked_candidates_api_v1_cv_talent_pool_bookmarked_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/talent-pool/discover/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Last Discovery
+         * @description The last scan of this job if it is still valid (no credit).
+         */
+        get: operations["get_last_discovery_api_v1_cv_talent_pool_discover__job_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -923,8 +1902,56 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Discover Talents */
+        /**
+         * Discover Talents
+         * @description Scan searchable applicants for a job. Checks the job and the access first and charges after
+         *     (the old require_credits dependency charged before anything was checked, like COR-12); a valid
+         *     cached scan is returned without charge unless refresh is asked.
+         */
         post: operations["discover_talents_api_v1_cv_talent_pool_discover_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv/talent-pool/invite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Invite Candidate To Apply
+         * @description Mời ứng tuyển: notification + e-mail with a link to the job. The candidate is saved to
+         *     "Ứng viên săn được" if not yet. One invitation per job; an unanswered one may be sent again
+         *     after REINVITE_AFTER_DAYS.
+         */
+        post: operations["invite_candidate_to_apply_api_v1_cv_talent_pool_invite_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/jobs/recommended": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recommended Jobs
+         * @description Open jobs ranked by the skills of the applicant's CVs (P3 3.5): the dashboard used to show
+         *     the newest jobs of the platform under "based on your skills".
+         */
+        get: operations["recommended_jobs_api_v1_apply_jobs_recommended_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -955,10 +1982,172 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** My Applications */
+        /**
+         * My Applications
+         * @description One page of the applicant's applications, newest first, with job title, company name and
+         *     interview rounds. The web app loads the next pages (L4: older ones were never shown).
+         *
+         *     Plain queries instead of $lookup (P3 group 3): the rounds now live in the `interviews`
+         *     collection. Only the fields in MY_APPLICATION_FIELDS leave the server: with a list of hidden
+         *     fields instead, HR's talent-pool note (`pool_note`) was sent to the applicant.
+         */
         get: operations["my_applications_api_v1_apply_my_applications_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/applications/{application_id}/retention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose Retention
+         * @description Let the company keep the application for 12 months, or take that back (30 days).
+         */
+        put: operations["choose_retention_api_v1_apply_applications__application_id__retention_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/applications/{application_id}/nudge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nudge Employer
+         * @description Ask for news, once every NUDGE_AFTER_DAYS, only after the application waited that long.
+         */
+        post: operations["nudge_employer_api_v1_apply_applications__application_id__nudge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/applications/{application_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Messages */
+        get: operations["my_messages_api_v1_apply_applications__application_id__messages_get"];
+        put?: never;
+        /** Send My Message */
+        post: operations["send_my_message_api_v1_apply_applications__application_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/applications/{application_id}/offer-response": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answer Offer */
+        post: operations["answer_offer_api_v1_apply_applications__application_id__offer_response_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/interviews/{interview_id}/respond": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer Interview
+         * @description Confirm a round, ask for another time, or decline it. HR keeps the decision: the round
+         *     itself does not change until HR moves or cancels it.
+         */
+        post: operations["answer_interview_api_v1_apply_interviews__interview_id__respond_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/interviews/{interview_id}/calendar.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Interview Calendar */
+        get: operations["my_interview_calendar_api_v1_apply_interviews__interview_id__calendar_ics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Invitations
+         * @description Employers who invited me to apply. It was one notification among others, with no answer.
+         */
+        get: operations["my_invitations_api_v1_apply_invitations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/invitations/{job_id}/respond": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer Invitation
+         * @description Allow the company to see my e-mail and phone (and my main CV if I say so), or decline. The
+         *     latest answer to a company counts: declining later takes the contact details back.
+         */
+        post: operations["answer_invitation_api_v1_apply_invitations__job_id__respond_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1050,6 +2239,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apply/library/url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Cv Via Url */
+        post: operations["add_cv_via_url_api_v1_apply_library_url_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/apply/jobs/{job_id}": {
         parameters: {
             query?: never;
@@ -1061,6 +2267,27 @@ export interface paths {
         put?: never;
         /** Apply To Job */
         post: operations["apply_to_job_api_v1_apply_jobs__job_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/applications/{application_id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Withdraw Application
+         * @description The applicant withdraws an application (status `withdrawn` existed but nothing set it).
+         *     The person stays in the company's talent pool with the label "Đã rút".
+         */
+        post: operations["withdraw_application_api_v1_apply_applications__application_id__withdraw_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1101,6 +2328,69 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apply/ai-mentor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ai Mentor Review
+         * @description AI Mentor (COR-22): suggestions to rewrite sentences of the CV for one job.
+         *     Needs the plan flag can_use_ai_cv_review and costs APPLICANT_AI_CV_REVIEW credits; a review
+         *     already made for this CV and this version of the job is returned again for free.
+         */
+        post: operations["ai_mentor_review_api_v1_apply_ai_mentor_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/library/{cv_id}/primary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose Primary Cv
+         * @description The first CV ever uploaded stayed the main one forever.
+         */
+        put: operations["choose_primary_cv_api_v1_apply_library__cv_id__primary_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/library/{cv_id}/warning-reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Answer Cv Warning
+         * @description HR sees the warnings found in a CV; its owner can now answer them. The answer is shown next to
+         *     the warning, also on the applications already sent with this CV.
+         */
+        put: operations["answer_cv_warning_api_v1_apply_library__cv_id__warning_reply_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/apply/library/{cv_id}": {
         parameters: {
             query?: never;
@@ -1128,26 +2418,8 @@ export interface paths {
         /** Get Saved Companies */
         get: operations["get_saved_companies_api_v1_apply_saved_companies_get"];
         put?: never;
-        /** Save Company */
-        post: operations["save_company_api_v1_apply_saved_companies_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/apply/saved-companies/{company_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
         post?: never;
-        /** Unsave Company */
-        delete: operations["unsave_company_api_v1_apply_saved_companies__company_id__delete"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1184,6 +2456,342 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/cover-letters/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload Cover Letter */
+        post: operations["upload_cover_letter_api_v1_apply_cover_letters_upload_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/cover-letters/url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Cover Letter Via Url */
+        post: operations["add_cover_letter_via_url_api_v1_apply_cover_letters_url_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/cover-letters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get My Cover Letters */
+        get: operations["get_my_cover_letters_api_v1_apply_cover_letters_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/cover-letters/{cl_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Cover Letter */
+        delete: operations["delete_cover_letter_api_v1_apply_cover_letters__cl_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/dashboard/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Applicant Dashboard Metrics */
+        get: operations["get_applicant_dashboard_metrics_api_v1_apply_dashboard_metrics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/saved-jobs/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Save Job */
+        post: operations["save_job_api_v1_apply_saved_jobs__job_id__post"];
+        /** Unsave Job */
+        delete: operations["unsave_job_api_v1_apply_saved_jobs__job_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/saved-jobs/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Saved Jobs
+         * @description Every saved job, the last one saved first (the list used to stop at 100, in no order).
+         */
+        get: operations["get_saved_jobs_api_v1_apply_saved_jobs_list_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/saved-companies/{company_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Save Company */
+        post: operations["save_company_api_v1_apply_saved_companies__company_id__post"];
+        /** Unsave Company */
+        delete: operations["unsave_company_api_v1_apply_saved_companies__company_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apply/saved-companies/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Saved Companies */
+        get: operations["get_saved_companies_api_v1_apply_saved_companies_list_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/workspace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Workspace */
+        get: operations["get_workspace_api_v1_companies_workspace_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/workspace/offer-approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Offer Approval */
+        put: operations["set_offer_approval_api_v1_companies_workspace_offer_approval_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/workspace/job-approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Job Approval */
+        put: operations["set_job_approval_api_v1_companies_workspace_job_approval_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/workspace/closure": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Close Company
+         * @description Stop using Verisem: jobs close now, accounts in 30 days, data deleted after 90.
+         */
+        post: operations["close_company_api_v1_companies_workspace_closure_post"];
+        /** Keep Company */
+        delete: operations["keep_company_api_v1_companies_workspace_closure_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/workspace/kept-jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose Kept Jobs
+         * @description B3: which open jobs stay when the plan has ended and its limit is lower.
+         */
+        put: operations["choose_kept_jobs_api_v1_companies_workspace_kept_jobs_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/workspace/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Template */
+        post: operations["create_template_api_v1_companies_workspace_templates_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/workspace/templates/{template_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Template */
+        put: operations["update_template_api_v1_companies_workspace_templates__template_id__put"];
+        post?: never;
+        /** Delete Template */
+        delete: operations["delete_template_api_v1_companies_workspace_templates__template_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/workspace/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Waiting Invitations */
+        get: operations["waiting_invitations_api_v1_companies_workspace_invitations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/workspace/invitations/{invitation_id}/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resend Invitation */
+        post: operations["resend_invitation_api_v1_companies_workspace_invitations__invitation_id__resend_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/workspace/invitations/{invitation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke Invitation */
+        delete: operations["revoke_invitation_api_v1_companies_workspace_invitations__invitation_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1258,6 +2866,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/companies/invite/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Invitation
+         * @description What the /invite page shows before anything changes. POST keeps the token out of access logs.
+         */
+        post: operations["preview_invitation_api_v1_companies_invite_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/invite/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept Company Invitation
+         * @description An existing applicant joins the company as HR Member (L2). The account changes role, so the
+         *     web page asks first; the session is renewed because the role is inside the token.
+         */
+        post: operations["accept_company_invitation_api_v1_companies_invite_accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/export/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Company Candidates
+         * @description Every application of the company in one Excel file: the Owner can take the data along.
+         */
+        get: operations["export_company_candidates_api_v1_companies_export_candidates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/companies/{company_id}/analytics": {
         parameters: {
             query?: never;
@@ -1316,7 +2985,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Departments */
+        /**
+         * Get Departments
+         * @description Every HR of the company may read the departments (labels shown on members and jobs).
+         */
         get: operations["get_departments_api_v1_companies_departments_get"];
         put?: never;
         /** Create Department */
@@ -1362,6 +3034,113 @@ export interface paths {
         patch: operations["assign_member_to_department_api_v1_companies_members__user_id__department_patch"];
         trace?: never;
     };
+    "/api/v1/companies/members/{user_id}/role": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Member Role */
+        patch: operations["update_member_role_api_v1_companies_members__user_id__role_patch"];
+        trace?: never;
+    };
+    "/api/v1/companies/members/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Member */
+        delete: operations["remove_member_api_v1_companies_members__user_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/company-reviews/company/{company_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Company Reviews */
+        get: operations["list_company_reviews_api_v1_company_reviews_company__company_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/company-reviews/company/{company_id}/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get My Review */
+        get: operations["get_my_review_api_v1_company_reviews_company__company_id__me_get"];
+        /** Upsert My Review */
+        put: operations["upsert_my_review_api_v1_company_reviews_company__company_id__me_put"];
+        post?: never;
+        /** Delete My Review */
+        delete: operations["delete_my_review_api_v1_company_reviews_company__company_id__me_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/company-reviews/{review_id}/reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Reply To Review
+         * @description Only the Owner speaks for the company. The reply is public; the review itself cannot be removed.
+         */
+        put: operations["reply_to_review_api_v1_company_reviews__review_id__reply_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/company-reviews/{review_id}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Hide Review */
+        patch: operations["hide_review_api_v1_company_reviews__review_id__hide_patch"];
+        trace?: never;
+    };
     "/api/v1/upload": {
         parameters: {
             query?: never;
@@ -1371,7 +3150,12 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Upload General File */
+        /**
+         * Upload General File
+         * @description private=true (SEC-06) for documents with personal or business data, such as the KYC
+         *     licence: the file is stored as an authenticated asset and only opened through short-lived
+         *     links. Logos, avatars and gallery images stay public.
+         */
         post: operations["upload_general_file_api_v1_upload_post"];
         delete?: never;
         options?: never;
@@ -1379,17 +3163,17 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/upload/kyc-document": {
+    "/api/v1/files/view": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** View Private File */
+        get: operations["view_private_file_api_v1_files_view_get"];
         put?: never;
-        /** Upload Kyc Document */
-        post: operations["upload_kyc_document_api_v1_upload_kyc_document_post"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1405,7 +3189,12 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Submit Report */
+        /**
+         * Submit Report
+         * @description Report a job or a company (P3, decided 06/12: the backend existed without any screen).
+         *     The status always starts at "pending" and the reporter comes from the session, not the body;
+         *     the target must exist; the same reporter cannot report the same target twice while pending.
+         */
         post: operations["submit_report_api_v1_system_reports_post"];
         delete?: never;
         options?: never;
@@ -1424,6 +3213,63 @@ export interface paths {
         put?: never;
         /** Submit Support Ticket */
         post: operations["submit_support_ticket_api_v1_system_support_tickets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/system/support-tickets/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Support Tickets
+         * @description What I asked and the answer (sent by e-mail only, before). Admin notes stay internal.
+         */
+        get: operations["my_support_tickets_api_v1_system_support_tickets_mine_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/system/reports/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Reports */
+        get: operations["my_reports_api_v1_system_reports_mine_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/system/sitemap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Public Pages
+         * @description B4: every public page a search engine may read, for the web app's sitemap.xml.
+         */
+        get: operations["public_pages_api_v1_system_sitemap_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1481,6 +3327,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/system/languages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Languages */
+        get: operations["search_languages_api_v1_system_languages_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/system/certifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Certifications */
+        get: operations["search_certifications_api_v1_system_certifications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/system/skills": {
         parameters: {
             query?: never;
@@ -1490,6 +3370,27 @@ export interface paths {
         };
         /** Search Skills */
         get: operations["search_skills_api_v1_system_skills_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/system/locations/names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Location Names
+         * @description Names of areas known only by their code, for example from the address of a shared search page.
+         *     Old and new units reuse the same codes, so each list is looked up in its own version.
+         */
+        get: operations["get_location_names_api_v1_system_locations_names_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1532,6 +3433,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/system/config/industry-weights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Industry Weights */
+        get: operations["get_industry_weights_api_v1_system_config_industry_weights_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search/quick": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Quick
+         * @description The search box of the header: at most 5 results of each kind the user may see.
+         */
+        get: operations["quick_api_v1_search_quick_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/interviews/": {
         parameters: {
             query?: never;
@@ -1539,9 +3477,18 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * List Interviews
+         * @description Rounds of the company by date range, interviewer or job. An HR Member sees the rounds of
+         *     the jobs assigned to them and the rounds they sit on.
+         */
+        get: operations["list_interviews_api_v1_interviews__get"];
         put?: never;
-        /** Schedule Interview */
+        /**
+         * Schedule Interview
+         * @description Another round for an application already at "interview". The first round is created
+         *     together with the status change (PATCH /cv/applications/{id}).
+         */
         post: operations["schedule_interview_api_v1_interviews__post"];
         delete?: never;
         options?: never;
@@ -1549,17 +3496,21 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/interviews/{interview_id}/feedback": {
+    "/api/v1/interviews/conflicts": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Interview Conflicts
+         * @description Rounds that overlap a time HR is choosing. A warning, not a refusal: HR may double-book on
+         *     purpose. Candidate names are left out, the caller may not manage those jobs.
+         */
+        get: operations["interview_conflicts_api_v1_interviews_conflicts_get"];
         put?: never;
-        /** Submit Interview Feedback */
-        post: operations["submit_interview_feedback_api_v1_interviews__interview_id__feedback_post"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1577,6 +3528,90 @@ export interface paths {
         get: operations["get_interviews_for_application_api_v1_interviews_application__application_id__get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/interviews/{interview_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Interview
+         * @description Reschedule a round still ahead, or set its outcome: completed, no_show or cancelled.
+         */
+        patch: operations["update_interview_api_v1_interviews__interview_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/interviews/{interview_id}/calendar.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Interview Calendar */
+        get: operations["interview_calendar_api_v1_interviews__interview_id__calendar_ics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/interviews/{interview_id}/candidate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Interview Candidate
+         * @description What someone on the panel needs to prepare: the CV, the letter, the job. An interviewer who
+         *     is not assigned to the job saw the round but could not open the candidate. HR's internal notes
+         *     and the contact details stay with the people in charge of the job.
+         */
+        get: operations["interview_candidate_api_v1_interviews__interview_id__candidate_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/interviews/{interview_id}/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Interview Feedback
+         * @description The scorecards of a round. An interviewer sees the others' only after sending their own, so
+         *     that one opinion does not steer the next.
+         */
+        get: operations["list_interview_feedback_api_v1_interviews__interview_id__feedback_get"];
+        put?: never;
+        /**
+         * Submit Interview Feedback
+         * @description One scorecard per interviewer and round; sending again corrects it.
+         */
+        post: operations["submit_interview_feedback_api_v1_interviews__interview_id__feedback_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1617,6 +3652,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/subscriptions/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Transactions */
+        get: operations["get_transactions_api_v1_subscriptions_transactions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subscriptions/quote/{plan_code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Quote
+         * @description What buying this plan costs today and when it runs, before any order exists.
+         */
+        get: operations["get_quote_api_v1_subscriptions_quote__plan_code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/subscriptions/checkout/{plan_code}": {
         parameters: {
             query?: never;
@@ -1634,6 +3706,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/subscriptions/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List My Orders */
+        get: operations["list_my_orders_api_v1_subscriptions_orders_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subscriptions/orders/{order_code}/refund-request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request Refund */
+        post: operations["request_refund_api_v1_subscriptions_orders__order_code__refund_request_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subscriptions/quote-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Quote Requests
+         * @description Plans asked for and offered to this company.
+         */
+        get: operations["list_quote_requests_api_v1_subscriptions_quote_requests_get"];
+        put?: never;
+        /** Create Quote Request */
+        post: operations["create_quote_request_api_v1_subscriptions_quote_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subscriptions/orders/{order_code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get My Order */
+        get: operations["get_my_order_api_v1_subscriptions_orders__order_code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/subscriptions/webhook/sepay": {
         parameters: {
             query?: never;
@@ -1645,6 +3789,23 @@ export interface paths {
         put?: never;
         /** Sepay Webhook */
         post: operations["sepay_webhook_api_v1_subscriptions_webhook_sepay_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subscriptions/dev/simulate-payment/{order_code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simulate Payment */
+        post: operations["simulate_payment_api_v1_subscriptions_dev_simulate_payment__order_code__post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1689,6 +3850,33 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AIMentorRequest */
+        AIMentorRequest: {
+            /** Job Id */
+            job_id: string;
+            /** Cv Document Id */
+            cv_document_id: string;
+        };
+        /** AddCVUrlRequest */
+        AddCVUrlRequest: {
+            /** Url */
+            url: string;
+            /**
+             * Display Name
+             * @default CV Của Tôi (Từ URL)
+             */
+            display_name: string;
+        };
+        /** AddCoverLetterUrlRequest */
+        AddCoverLetterUrlRequest: {
+            /** Url */
+            url: string;
+            /**
+             * Display Name
+             * @default Thư giới thiệu (Từ URL)
+             */
+            display_name: string;
+        };
         /**
          * AdminLevel
          * @enum {string}
@@ -1738,8 +3926,17 @@ export interface components {
              */
             send_email: boolean;
             interview_schedule?: components["schemas"]["InterviewSchedule"] | null;
-            /** Rejection Reason */
+            /**
+             * Rejection Reason
+             * @description Nội bộ, ứng viên không thấy
+             */
             rejection_reason?: string | null;
+            /**
+             * Candidate Message
+             * @description Lời nhắn gửi ứng viên
+             */
+            candidate_message?: string | null;
+            offer?: components["schemas"]["OfferDetail"] | null;
         };
         /** ApplyJobRequest */
         ApplyJobRequest: {
@@ -1748,77 +3945,145 @@ export interface components {
              * @description Để trống nếu muốn dùng CV Mặc định (1-Click Apply)
              */
             cv_document_id?: string | null;
-            /** Cover Letter Text */
-            cover_letter_text?: string | null;
-            /** Cover Letter Url */
-            cover_letter_url?: string | null;
+            /**
+             * Cover Letter Id
+             * @description ID của Thư giới thiệu (Optional)
+             */
+            cover_letter_id?: string | null;
+            /**
+             * Answers
+             * @default []
+             */
+            answers: components["schemas"]["ScreeningAnswer"][];
+            /**
+             * Keep Profile
+             * @description Cho công ty giữ hồ sơ 12 tháng nếu không được tuyển
+             * @default false
+             */
+            keep_profile: boolean;
+        };
+        /** ApprovalBody */
+        ApprovalBody: {
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** AssignJobRequest */
+        AssignJobRequest: {
+            /** Hr User Ids */
+            hr_user_ids: string[];
         };
         /** AssignMemberPayload */
         AssignMemberPayload: {
             /**
              * Department Id
-             * @description ID phòng ban (Truyền None nếu muốn gỡ nhân sự khỏi phòng)
+             * @description ID phòng ban (None để gỡ nhân sự khỏi phòng)
              */
             department_id?: string | null;
+        };
+        /** BankAccount */
+        BankAccount: {
+            /** Bank */
+            bank: string;
+            /** Number */
+            number: string;
+            /** Holder */
+            holder: string;
+        };
+        /** BlogAction */
+        BlogAction: {
+            /** Ids */
+            ids: string[];
             /**
-             * Department Roles
-             * @description Quyền hạn: 'interviewer', 'recruiter', 'viewer'
-             * @default [
-             *       "viewer"
-             *     ]
+             * Action
+             * @enum {string}
              */
-            department_roles: string[];
+            action: "publish" | "draft" | "archive" | "delete" | "restore";
+            /**
+             * At
+             * @description publish: ngày giờ đăng, bỏ trống là đăng ngay
+             */
+            at?: string | null;
+        };
+        /** BlogAuthor */
+        BlogAuthor: {
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Role
+             * @default
+             */
+            role: string;
+            /**
+             * Bio
+             * @default
+             */
+            bio: string;
         };
         /**
          * BlogCategory
          * @enum {string}
          */
-        BlogCategory: "interview" | "cv_writing" | "career_path" | "hr_corner";
-        /** BlogCreate */
-        BlogCreate: {
+        BlogCategory: "interview" | "cv_writing" | "career_path" | "hr_corner" | "ai_tech" | "market_insights";
+        /** BlogCover */
+        BlogCover: {
+            /** Url */
+            url: string;
             /**
-             * Title
-             * @description Tiêu đề bài viết
+             * Alt
+             * @description Mô tả ảnh cho người không xem được ảnh
+             * @default
              */
-            title: string;
-            /** @description Danh mục bài viết */
-            category: components["schemas"]["BlogCategory"];
+            alt: string;
             /**
-             * Thumbnail Url
-             * @description Ảnh bìa bài viết
+             * Credit
+             * @description Nguồn ảnh
+             * @default
              */
-            thumbnail_url: string;
-            /**
-             * Content Html
-             * @description Nội dung bài viết (HTML/Rich Text)
-             */
-            content_html: string;
-            /**
-             * Author Name
-             * @description Tên tác giả
-             * @default Ban Biên Tập
-             */
-            author_name: string;
-            /**
-             * Is Published
-             * @description Đăng ngay hay lưu nháp
-             * @default true
-             */
-            is_published: boolean;
+            credit: string;
         };
-        /** BlogUpdate */
-        BlogUpdate: {
+        /**
+         * BlogSave
+         * @description The writing. Only the fields sent are changed; a draft may miss anything but the title.
+         */
+        BlogSave: {
             /** Title */
             title?: string | null;
+            /**
+             * Slug
+             * @description Bỏ trống: lấy theo tiêu đề. Khóa sau khi bài đã đăng
+             */
+            slug?: string | null;
             category?: components["schemas"]["BlogCategory"] | null;
-            /** Thumbnail Url */
-            thumbnail_url?: string | null;
-            /** Content Html */
-            content_html?: string | null;
-            /** Author Name */
-            author_name?: string | null;
-            /** Is Published */
-            is_published?: boolean | null;
+            /**
+             * Target Audience
+             * @default all
+             * @enum {string}
+             */
+            target_audience: "all" | "applicant" | "hr";
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+            /**
+             * Content Html
+             * @default
+             */
+            content_html: string;
+            cover?: components["schemas"]["BlogCover"] | null;
+            /** Tags */
+            tags?: string[];
+            /** Key Takeaways */
+            key_takeaways?: string[];
+            author?: components["schemas"]["BlogAuthor"];
+            /**
+             * Is Featured
+             * @default false
+             */
+            is_featured: boolean;
         };
         /** Body_forgot_password_api_v1_auth_forgot_password_post */
         Body_forgot_password_api_v1_auth_forgot_password_post: {
@@ -1829,6 +4094,26 @@ export interface components {
         Body_suspend_job_api_v1_admin_moderation_jobs__job_id__suspend_patch: {
             /** Reason */
             reason: string;
+        };
+        /** Body_upload_blog_image_api_v1_admin_blogs_upload_image_post */
+        Body_upload_blog_image_api_v1_admin_blogs_upload_image_post: {
+            /** File */
+            file: string;
+        };
+        /** Body_upload_cover_letter_api_v1_apply_cover_letters_upload_post */
+        Body_upload_cover_letter_api_v1_apply_cover_letters_upload_post: {
+            /** File */
+            file: string;
+            /**
+             * Display Name
+             * @default Thư giới thiệu của tôi
+             */
+            display_name: string;
+        };
+        /** Body_upload_cover_letter_for_candidate_api_v1_cv_cover_letters_upload_post */
+        Body_upload_cover_letter_for_candidate_api_v1_cv_cover_letters_upload_post: {
+            /** File */
+            file: string;
         };
         /** Body_upload_cv_to_library_api_v1_apply_library_upload_post */
         Body_upload_cv_to_library_api_v1_apply_library_upload_post: {
@@ -1847,20 +4132,18 @@ export interface components {
              * @description File CV định dạng PDF hoặc DOCX
              */
             file: string;
+            /**
+             * Consent Confirmed
+             * @description HR xác nhận ứng viên đã đồng ý cho công ty xử lý CV
+             * @default false
+             */
+            consent_confirmed: boolean;
         };
         /** Body_upload_general_file_api_v1_upload_post */
         Body_upload_general_file_api_v1_upload_post: {
             /**
              * File
-             * @description File tải lên (PDF, JPG, PNG)
-             */
-            file: string;
-        };
-        /** Body_upload_kyc_document_api_v1_upload_kyc_document_post */
-        Body_upload_kyc_document_api_v1_upload_kyc_document_post: {
-            /**
-             * File
-             * @description Ảnh/PDF giấy phép ĐKKD
+             * @description Ảnh (JPG, PNG, WEBP, GIF), PDF, DOC hoặc DOCX
              */
             file: string;
         };
@@ -1877,6 +4160,37 @@ export interface components {
              * @description Email của tài khoản cần thăng cấp Admin
              */
             email: string;
+        };
+        /** BulkDeleteCVRequest */
+        BulkDeleteCVRequest: {
+            /** Cv Ids */
+            cv_ids: string[];
+        };
+        /** BulkStatusUpdate */
+        BulkStatusUpdate: {
+            /** Application Ids */
+            application_ids: string[];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "reviewing" | "rejected";
+            /** Rejection Reason */
+            rejection_reason?: string | null;
+            /** Candidate Message */
+            candidate_message?: string | null;
+            /**
+             * Send Email
+             * @default false
+             */
+            send_email: boolean;
+        };
+        /** CVDownloadRequest */
+        CVDownloadRequest: {
+            /** Application Ids */
+            application_ids?: string[] | null;
+            /** Statuses */
+            statuses?: string[] | null;
         };
         /** CompanyResponse */
         CompanyResponse: {
@@ -1915,6 +4229,17 @@ export interface components {
              * @description Giới thiệu công ty (trang public)
              */
             description?: string | null;
+            /**
+             * Gallery Urls
+             * @description Thư viện ảnh môi trường làm việc (Max 5)
+             */
+            gallery_urls?: string[];
+            social_links?: components["schemas"]["SocialLinks"] | null;
+            /**
+             * Benefits
+             * @description Danh sách các phúc lợi nổi bật (Tags)
+             */
+            benefits?: string[];
             /** Legal Representative Name */
             legal_representative_name?: string | null;
             /**
@@ -1969,6 +4294,10 @@ export interface components {
              * @default 0
              */
             review_count: number;
+            /** Company Response */
+            company_response?: {
+                [key: string]: unknown;
+            } | null;
             /**
              * Created At
              * Format: date-time
@@ -1976,6 +4305,29 @@ export interface components {
             created_at: string;
             /** Updated At */
             updated_at?: string | null;
+        };
+        /** CompanyReviewHide */
+        CompanyReviewHide: {
+            /** Reason */
+            reason: string;
+        };
+        /**
+         * CompanyReviewReply
+         * @description The Owner's public reply; an empty content removes the reply.
+         */
+        CompanyReviewReply: {
+            /** Content */
+            content?: string | null;
+        };
+        /**
+         * CompanyReviewUpsert
+         * @description A verified candidate's review of the recruitment experience (always shown anonymously).
+         */
+        CompanyReviewUpsert: {
+            /** Rating */
+            rating: number;
+            /** Comment */
+            comment?: string | null;
         };
         /**
          * CompanyStatus
@@ -1992,15 +4344,25 @@ export interface components {
              */
             rejection_reason?: string | null;
         };
+        /** ConsentBody */
+        ConsentBody: {
+            /**
+             * Purposes
+             * @default []
+             */
+            purposes: string[];
+        };
         /**
          * CurrencyEnum
          * @enum {string}
          */
         CurrencyEnum: "VND" | "USD";
-        /** DepartmentCreate */
+        /**
+         * DepartmentCreate
+         * @description P3 group 3: departments are an organisational label only (decided 05/12); access still
+         *     follows job assignment. The company comes from the session, not from the payload.
+         */
         DepartmentCreate: {
-            /** Company Id */
-            company_id: string;
             /**
              * Name
              * @example Phòng Backend
@@ -2008,40 +4370,31 @@ export interface components {
             name: string;
             /** Description */
             description?: string | null;
-            /**
-             * Head User Id
-             * @description Trưởng phòng
-             */
-            head_user_id?: string | null;
         };
         /** DepartmentResponse */
         DepartmentResponse: {
+            /** Id */
+            id: string;
             /** Company Id */
             company_id: string;
-            /**
-             * Name
-             * @example Phòng Backend
-             */
+            /** Name */
             name: string;
             /** Description */
             description?: string | null;
             /**
-             * Head User Id
-             * @description Trưởng phòng
+             * Member Count
+             * @default 0
              */
-            head_user_id?: string | null;
-            /** Id */
-            id: string;
+            member_count: number;
             /**
-             * Created At
-             * Format: date-time
+             * Job Count
+             * @default 0
              */
-            created_at: string;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
+            job_count: number;
+            /** Created At */
+            created_at?: string | null;
+            /** Updated At */
+            updated_at?: string | null;
         };
         /** DepartmentUpdate */
         DepartmentUpdate: {
@@ -2049,52 +4402,41 @@ export interface components {
             name?: string | null;
             /** Description */
             description?: string | null;
-            /** Head User Id */
-            head_user_id?: string | null;
         };
-        /** DiscoveryRequest */
-        DiscoveryRequest: {
+        /** DiscoverRequest */
+        DiscoverRequest: {
+            /** Job Id */
+            job_id: string;
             /**
-             * Title
-             * @description Vị trí cần tìm (VD: Senior Backend Dev)
+             * Refresh
+             * @description Bỏ qua kết quả đã lưu và quét lại (trừ credit)
+             * @default false
              */
-            title: string;
+            refresh: boolean;
+        };
+        /** DoNotContactRequest */
+        DoNotContactRequest: {
             /**
-             * Industry
-             * @default it
+             * Pool Key
+             * @description Một dòng của Kho hồ sơ
              */
-            industry: string;
+            pool_key?: string | null;
             /**
-             * Required Skills
-             * @description Danh sách kỹ năng cần thiết
+             * Applicant User Id
+             * @description Hoặc một ứng viên săn được
              */
-            required_skills: {
-                [key: string]: unknown;
-            }[];
-            /**
-             * Min Yoe
-             * @default 0
-             */
-            min_yoe: number;
-            /** @description Bộ lọc lương an toàn */
-            salary?: components["schemas"]["SalaryFilter"];
-            /** @description Bộ lọc địa điểm an toàn */
-            location?: components["schemas"]["LocationFilter"];
-            /**
-             * Work Mode
-             * @default Office
-             */
-            work_mode: string;
-            /**
-             * Employment Type
-             * @default Full-time
-             */
-            employment_type: string;
-            /**
-             * Description
-             * @description Mô tả công việc (Dùng để so khớp ngữ nghĩa Vector)
-             */
-            description: string;
+            applicant_user_id?: string | null;
+            /** Reason */
+            reason: string;
+        };
+        /** EditDecision */
+        EditDecision: {
+            /** Request Id */
+            request_id: string;
+            /** Approve */
+            approve: boolean;
+            /** Reason */
+            reason?: string | null;
         };
         /** EducationRequirement */
         EducationRequirement: {
@@ -2108,6 +4450,21 @@ export interface components {
              * @default []
              */
             preferred_majors: string[];
+        };
+        /** EmailChangeConfirm */
+        EmailChangeConfirm: {
+            /** Token */
+            token: string;
+        };
+        /** EmailChangeRequest */
+        EmailChangeRequest: {
+            /**
+             * New Email
+             * Format: email
+             */
+            new_email: string;
+            /** Password */
+            password: string;
         };
         /**
          * EmploymentType
@@ -2140,24 +4497,251 @@ export interface components {
              */
             is_knockout: boolean;
         };
+        /** GrantPlanRequest */
+        GrantPlanRequest: {
+            /**
+             * Email
+             * Format: email
+             * @description Email của HR (cấp cho cả công ty) hoặc Ứng viên
+             */
+            email: string;
+            /**
+             * Plan Code
+             * @description Mã gói cước cần cấp
+             */
+            plan_code: string;
+            /**
+             * Days
+             * @description Số ngày sử dụng. Để trống = theo chu kỳ của gói, 0 = vĩnh viễn
+             */
+            days?: number | null;
+            /**
+             * Note
+             * @description Lý do cấp gói (VD: tặng khách, bù sự cố)
+             */
+            note?: string | null;
+        };
+        /**
+         * HRJobResponse
+         * @description A job as the company's HR sees it. JobResponse (also used by the public detail page) drops
+         *     the assignment, so the web app never knew which jobs a member manages: the edit/delete
+         *     buttons stayed hidden for members and the assign dialog always started empty.
+         */
+        HRJobResponse: {
+            /**
+             * Title
+             * @example Senior Frontend Developer
+             */
+            title: string;
+            /** Company Id */
+            company_id: string;
+            /**
+             * Is Hot
+             * @default false
+             */
+            is_hot: boolean;
+            /**
+             * Industry
+             * @description Mã ngành cụ thể của Job này (VD: 'it'). Nếu FE không gửi, backend sẽ tự gán Primary Industry của Company.
+             * @default other
+             */
+            industry: string;
+            /** @default Middle */
+            job_level: components["schemas"]["JobLevel"];
+            /** @default Full-time */
+            employment_type: components["schemas"]["EmploymentType"];
+            /** @default Office */
+            work_mode: components["schemas"]["WorkMode"];
+            /**
+             * Headcount
+             * @default 1
+             */
+            headcount: number | null;
+            /** Deadline */
+            deadline?: string | null;
+            /**
+             * Probation Period
+             * @default 2 tháng
+             */
+            probation_period: string | null;
+            /**
+             * Gender Requirement
+             * @default Không yêu cầu
+             */
+            gender_requirement: string;
+            /**
+             * Gender Reason
+             * @description Lý do nghề nghiệp, bắt buộc khi yêu cầu Nam hoặc Nữ
+             */
+            gender_reason?: string | null;
+            /**
+             * Languages
+             * @default []
+             */
+            languages: components["schemas"]["FilterRequirement"][];
+            /** Required Skills */
+            required_skills: components["schemas"]["SkillDetail"][];
+            /**
+             * Preferred Skills
+             * @default []
+             */
+            preferred_skills: components["schemas"]["SkillDetail"][];
+            /**
+             * Min Yoe
+             * @default 0
+             */
+            min_yoe: number;
+            education?: components["schemas"]["EducationRequirement"] | null;
+            score_weights?: components["schemas"]["ScoreWeights"] | null;
+            /**
+             * Required Certifications
+             * @default []
+             */
+            required_certifications: components["schemas"]["FilterRequirement"][];
+            salary?: components["schemas"]["SalaryRange"] | null;
+            /**
+             * Working Hours
+             * @default 08:00 - 17:30, Thứ 2 - Thứ 6
+             */
+            working_hours: string | null;
+            location?: components["schemas"]["LocationDetail"] | null;
+            /** Description */
+            description: string;
+            /** Requirements */
+            requirements: string;
+            /**
+             * Benefits
+             * @default
+             */
+            benefits: string | null;
+            /**
+             * Other Info
+             * @default
+             */
+            other_info: string | null;
+            /** Jd File Url */
+            jd_file_url?: string | null;
+            /**
+             * Screening Questions
+             * @default []
+             */
+            screening_questions: components["schemas"]["ScreeningQuestion"][];
+            /** Department Id */
+            department_id?: string | null;
+            /** Id */
+            id: string;
+            /**
+             * Company Name
+             * @default Công ty Ẩn danh
+             */
+            company_name: string | null;
+            /** Company Logo */
+            company_logo?: string | null;
+            /**
+             * Company Response
+             * @description Tốc độ phản hồi của công ty; None khi chưa đủ dữ liệu
+             */
+            company_response?: {
+                [key: string]: unknown;
+            } | null;
+            status: components["schemas"]["JobStatus"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Updated At */
+            updated_at?: string | null;
+            /**
+             * View Count
+             * @default 0
+             */
+            view_count: number | null;
+            /**
+             * Save Count
+             * @description Số lượt ứng viên bookmark job này
+             * @default 0
+             */
+            save_count: number | null;
+            /**
+             * Num Applications
+             * @default 0
+             */
+            num_applications: number | null;
+            /** Slug */
+            slug?: string | null;
+            /** Is Hot Until */
+            is_hot_until?: string | null;
+            /**
+             * Edit Count
+             * @default 0
+             */
+            edit_count: number | null;
+            /**
+             * Rescore Count
+             * @default 0
+             */
+            rescore_count: number | null;
+            /**
+             * Rescore Status
+             * @description queued | running | done | failed (P2-2)
+             */
+            rescore_status?: string | null;
+            /** Rescored Count */
+            rescored_count?: number | null;
+            /** Rescored At */
+            rescored_at?: string | null;
+            /** Assigned Hr Ids */
+            assigned_hr_ids?: string[];
+            /** Created By User Id */
+            created_by_user_id?: string | null;
+            /**
+             * Is Suspended
+             * @default false
+             */
+            is_suspended: boolean | null;
+            /** Suspend Reason */
+            suspend_reason?: string | null;
+            /**
+             * Posting Request
+             * @description H5: tin nháp chờ Owner duyệt hoặc bị trả lại
+             */
+            posting_request?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Edit Request
+             * @description H5: phần sửa tin đã đăng, chờ Owner duyệt hoặc bị trả lại
+             */
+            edit_request?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Waiting Applications
+             * @description Đơn chờ phản hồi từ 7 ngày
+             * @default 0
+             */
+            waiting_applications: number | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
-        /** InterviewCreate */
+        /**
+         * InterviewCreate
+         * @description Another round for an application that is already at "interview" (P3 group 3).
+         */
         InterviewCreate: {
-            /** Application Id */
-            application_id: string;
             /**
              * Round Name
-             * @description VD: 'Technical Test', 'Culture Fit'
+             * @description VD: Vòng 1 - Kỹ thuật
              */
-            round_name: string;
+            round_name?: string | null;
             /**
              * Scheduled Time
              * Format: date-time
-             * @description Thời gian phỏng vấn (UTC)
+             * @description Thời gian bắt đầu phỏng vấn
              */
             scheduled_time: string;
             /**
@@ -2166,43 +4750,10 @@ export interface components {
              */
             duration_minutes: number;
             /**
-             * Meeting Url
-             * @description Link Google Meet/Zoom
-             */
-            meeting_url?: string | null;
-            /**
-             * Interviewers
-             * @description Danh sách ID của các HR tham gia phỏng vấn
-             */
-            interviewers: string[];
-        };
-        /** InterviewFeedbackCreate */
-        InterviewFeedbackCreate: {
-            /**
-             * Interview Id
-             * @description Feedback giờ đây gắn cứng vào từng vòng phỏng vấn (Interview), không phải Application
-             */
-            interview_id: string;
-            /** Overall Rating */
-            overall_rating: number;
-            /** Strengths */
-            strengths?: string | null;
-            /** Concerns */
-            concerns?: string | null;
-            recommendation: components["schemas"]["RecommendationEnum"];
-        };
-        /** InterviewSchedule */
-        InterviewSchedule: {
-            /**
-             * Interview Time
-             * @description Thời gian phỏng vấn (VD: 14:00 - 20/10/2026)
-             */
-            interview_time: string;
-            /**
              * Location
              * @description Địa điểm hoặc hình thức phỏng vấn (VD: Tầng 3, Tòa nhà X / Online)
              */
-            location: string;
+            location?: string | null;
             /**
              * Meeting Link
              * @description Link Google Meet / Zoom
@@ -2213,6 +4764,138 @@ export interface components {
              * @description Lời nhắn thêm từ HR
              */
             message?: string | null;
+            /**
+             * Interviewers
+             * @description ID HR trong hội đồng; trống thì là người tạo
+             */
+            interviewers?: string[];
+            /** Application Id */
+            application_id: string;
+            /**
+             * Send Email
+             * @default true
+             */
+            send_email: boolean;
+        };
+        /** InterviewFeedbackCreate */
+        InterviewFeedbackCreate: {
+            /**
+             * Interview Id
+             * @description Feedback giờ đây gắn cứng vào từng vòng phỏng vấn (Interview), không phải Application
+             */
+            interview_id?: string | null;
+            /** Overall Rating */
+            overall_rating: number;
+            /** Strengths */
+            strengths?: string | null;
+            /** Concerns */
+            concerns?: string | null;
+            recommendation: components["schemas"]["RecommendationEnum"];
+        };
+        /**
+         * InterviewReply
+         * @description The applicant's answer to an interview round.
+         */
+        InterviewReply: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "confirmed" | "reschedule_requested" | "declined";
+            /** Note */
+            note?: string | null;
+        };
+        /**
+         * InterviewSchedule
+         * @description One interview round, stored in the `interviews` collection (P3 group 3).
+         *
+         *     It replaces the free-text `interview_time` that was pushed into the application.
+         *     A time without a zone is read as Vietnam time.
+         */
+        InterviewSchedule: {
+            /**
+             * Round Name
+             * @description VD: Vòng 1 - Kỹ thuật
+             */
+            round_name?: string | null;
+            /**
+             * Scheduled Time
+             * Format: date-time
+             * @description Thời gian bắt đầu phỏng vấn
+             */
+            scheduled_time: string;
+            /**
+             * Duration Minutes
+             * @default 60
+             */
+            duration_minutes: number;
+            /**
+             * Location
+             * @description Địa điểm hoặc hình thức phỏng vấn (VD: Tầng 3, Tòa nhà X / Online)
+             */
+            location?: string | null;
+            /**
+             * Meeting Link
+             * @description Link Google Meet / Zoom
+             */
+            meeting_link?: string | null;
+            /**
+             * Message
+             * @description Lời nhắn thêm từ HR
+             */
+            message?: string | null;
+            /**
+             * Interviewers
+             * @description ID HR trong hội đồng; trống thì là người tạo
+             */
+            interviewers?: string[];
+        };
+        /**
+         * InterviewStatus
+         * @enum {string}
+         */
+        InterviewStatus: "scheduled" | "completed" | "cancelled" | "no_show";
+        /**
+         * InterviewUpdate
+         * @description Reschedule a round still ahead, or record what happened to it.
+         */
+        InterviewUpdate: {
+            status?: components["schemas"]["InterviewStatus"] | null;
+            /** Round Name */
+            round_name?: string | null;
+            /** Scheduled Time */
+            scheduled_time?: string | null;
+            /** Duration Minutes */
+            duration_minutes?: number | null;
+            /** Location */
+            location?: string | null;
+            /** Meeting Link */
+            meeting_link?: string | null;
+            /** Message */
+            message?: string | null;
+            /** Interviewers */
+            interviewers?: string[] | null;
+            /** Cancel Reason */
+            cancel_reason?: string | null;
+            /**
+             * Send Email
+             * @default false
+             */
+            send_email: boolean;
+        };
+        /** InvitationReply */
+        InvitationReply: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "allow_contact" | "decline";
+            /**
+             * Share Cv
+             * @description Cho công ty xem CV chính
+             * @default false
+             */
+            share_cv: boolean;
         };
         /** InviteMemberPayload */
         InviteMemberPayload: {
@@ -2234,6 +4917,29 @@ export interface components {
              *     ]
              */
             department_roles: string[];
+        };
+        /** InviteRequest */
+        InviteRequest: {
+            /** Applicant User Id */
+            applicant_user_id: string;
+            /** Job Id */
+            job_id: string;
+            /**
+             * Message
+             * @description Lời nhắn riêng của HR
+             */
+            message?: string | null;
+            /**
+             * Contact Anyway
+             * @description HR đã đọc nhãn "Không liên hệ nữa" và vẫn mời
+             * @default false
+             */
+            contact_anyway: boolean;
+        };
+        /** InviteTokenBody */
+        InviteTokenBody: {
+            /** Token */
+            token: string;
         };
         /** JobCreateEnterprise */
         JobCreateEnterprise: {
@@ -2279,6 +4985,11 @@ export interface components {
              */
             gender_requirement: string;
             /**
+             * Gender Reason
+             * @description Lý do nghề nghiệp, bắt buộc khi yêu cầu Nam hoặc Nữ
+             */
+            gender_reason?: string | null;
+            /**
              * Languages
              * @default []
              */
@@ -2325,12 +5036,19 @@ export interface components {
             other_info: string | null;
             /** Jd File Url */
             jd_file_url?: string | null;
+            /**
+             * Screening Questions
+             * @default []
+             */
+            screening_questions: components["schemas"]["ScreeningQuestion"][];
+            /** Department Id */
+            department_id?: string | null;
         };
         /**
          * JobLevel
          * @enum {string}
          */
-        JobLevel: "Intern" | "Fresher" | "Junior" | "Middle" | "Senior" | "LEAD" | "Manager" | "Director" | "Executive";
+        JobLevel: "Intern" | "Fresher" | "Junior" | "Middle" | "Senior" | "Lead" | "Manager" | "Director" | "Executive";
         /** JobResponse */
         JobResponse: {
             /**
@@ -2375,6 +5093,11 @@ export interface components {
              */
             gender_requirement: string;
             /**
+             * Gender Reason
+             * @description Lý do nghề nghiệp, bắt buộc khi yêu cầu Nam hoặc Nữ
+             */
+            gender_reason?: string | null;
+            /**
              * Languages
              * @default []
              */
@@ -2421,6 +5144,11 @@ export interface components {
             other_info: string | null;
             /** Jd File Url */
             jd_file_url?: string | null;
+            /**
+             * Screening Questions
+             * @default []
+             */
+            screening_questions: components["schemas"]["ScreeningQuestion"][];
             /** Id */
             id: string;
             /**
@@ -2428,6 +5156,15 @@ export interface components {
              * @default Công ty Ẩn danh
              */
             company_name: string | null;
+            /** Company Logo */
+            company_logo?: string | null;
+            /**
+             * Company Response
+             * @description Tốc độ phản hồi của công ty; None khi chưa đủ dữ liệu
+             */
+            company_response?: {
+                [key: string]: unknown;
+            } | null;
             status: components["schemas"]["JobStatus"];
             /**
              * Created At
@@ -2452,12 +5189,48 @@ export interface components {
              * @default 0
              */
             num_applications: number | null;
+            /** Slug */
+            slug?: string | null;
+            /** Is Hot Until */
+            is_hot_until?: string | null;
+            /**
+             * Edit Count
+             * @default 0
+             */
+            edit_count: number | null;
+            /**
+             * Rescore Count
+             * @default 0
+             */
+            rescore_count: number | null;
+            /**
+             * Rescore Status
+             * @description queued | running | done | failed (P2-2)
+             */
+            rescore_status?: string | null;
+            /** Rescored Count */
+            rescored_count?: number | null;
+            /** Rescored At */
+            rescored_at?: string | null;
+            /**
+             * Assigned Hr Ids
+             * @default []
+             */
+            assigned_hr_ids: string[];
         };
         /**
          * JobStatus
          * @enum {string}
          */
         JobStatus: "draft" | "open" | "paused" | "closed" | "expired";
+        /** JobStatusRequest */
+        JobStatusRequest: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "closed";
+        };
         /** KYCDocument */
         KYCDocument: {
             /**
@@ -2475,6 +5248,11 @@ export interface components {
              * Format: date-time
              */
             submitted_at?: string;
+        };
+        /** KeptJobs */
+        KeptJobs: {
+            /** Job Ids */
+            job_ids: string[];
         };
         /** LocationDetail */
         LocationDetail: {
@@ -2506,13 +5284,6 @@ export interface components {
             /** Full Address Snapshot */
             full_address_snapshot?: string | null;
         };
-        /** LocationFilter */
-        LocationFilter: {
-            /** Province Code */
-            province_code?: string | null;
-            /** District Code */
-            district_code?: string | null;
-        };
         /** MapBatchCVRequest */
         MapBatchCVRequest: {
             /** Cv Ids */
@@ -2524,8 +5295,17 @@ export interface components {
         MapCVRequest: {
             /** Job Id */
             job_id: string;
+            /**
+             * Cover Letter Id
+             * @description ID của Thư giới thiệu (nếu HR có đính kèm thêm)
+             */
+            cover_letter_id?: string | null;
         };
-        /** MatchingPreferencesCreate */
+        /**
+         * MatchingPreferencesCreate
+         * @description What the applicant wants to be offered in "Gợi ý cho bạn" and the weekly e-mail. The salary and
+         *     the places are normally those of the profile.
+         */
         MatchingPreferencesCreate: {
             /**
              * Expected Salary Min
@@ -2556,7 +5336,7 @@ export interface components {
             preferred_locations: string[];
             /**
              * Strictly Avoided Keywords
-             * @description Từ khóa cấm kỵ để AI loại trừ
+             * @description Không gợi ý tin có từ này trong tên tin hoặc tên công ty
              * @default []
              */
             strictly_avoided_keywords: string[];
@@ -2577,6 +5357,108 @@ export interface components {
             /** Is Active */
             is_active?: boolean | null;
         };
+        /** MessageCreate */
+        MessageCreate: {
+            /** Text */
+            text: string;
+        };
+        /** NewVersionAnswer */
+        NewVersionAnswer: {
+            /** Pending Cv Id */
+            pending_cv_id: string;
+            /** Replace */
+            replace: boolean;
+        };
+        /**
+         * OfferDecision
+         * @description The Owner's answer to an offer a member wants to send (H5).
+         */
+        OfferDecision: {
+            /** Approve */
+            approve: boolean;
+            /** Reason */
+            reason?: string | null;
+        };
+        /**
+         * OfferDetail
+         * @description What HR offers; the applicant accepts or declines it on the web page (30/12).
+         */
+        OfferDetail: {
+            /** Offered Salary */
+            offered_salary: number;
+            /**
+             * Currency
+             * @default VND
+             */
+            currency: string;
+            /** Start Date */
+            start_date?: string | null;
+            /** Offer File Url */
+            offer_file_url?: string | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Respond By
+             * @description Hạn trả lời của ứng viên
+             */
+            respond_by?: string | null;
+        };
+        /** OfferReply */
+        OfferReply: {
+            /** Accept */
+            accept: boolean;
+            /** Note */
+            note?: string | null;
+        };
+        /**
+         * OnboardingDocument
+         * @description A paper the new employee has to hand in: only its name and whether it was received.
+         */
+        OnboardingDocument: {
+            /** Name */
+            name: string;
+            /**
+             * Done
+             * @default false
+             */
+            done: boolean;
+        };
+        /**
+         * OnboardingUpdate
+         * @description What happened after "hired" (H9); an empty form clears it.
+         */
+        OnboardingUpdate: {
+            /** Result */
+            result?: ("started" | "no_show") | null;
+            /** Start Date */
+            start_date?: string | null;
+            /** Probation End */
+            probation_end?: string | null;
+            /** Probation Result */
+            probation_result?: ("passed" | "failed" | "extended") | null;
+            /**
+             * Documents
+             * @default []
+             */
+            documents: components["schemas"]["OnboardingDocument"][];
+            /** Note */
+            note?: string | null;
+        };
+        /** OrderRefund */
+        OrderRefund: {
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "extra" | "plan";
+            /** Amount */
+            amount: number;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
         /** PasswordChange */
         PasswordChange: {
             /** Current Password */
@@ -2584,12 +5466,28 @@ export interface components {
             /** New Password */
             new_password: string;
         };
+        /**
+         * PlanType
+         * @enum {string}
+         */
+        PlanType: "subscription" | "topup";
+        /** PoolLabelsRequest */
+        PoolLabelsRequest: {
+            /** Pool Key */
+            pool_key: string;
+            /** Tags */
+            tags?: string[];
+            /** Note */
+            note?: string | null;
+        };
         /** ProfileUpdate */
         ProfileUpdate: {
             /** Full Name */
             full_name?: string | null;
             /** Avatar */
             avatar?: string | null;
+            /** Avatar Url */
+            avatar_url?: string | null;
             /** Phone */
             phone?: string | null;
             /** Bio */
@@ -2611,18 +5509,127 @@ export interface components {
             external_cv_links?: components["schemas"]["ExternalCVLinkDTO"][] | null;
             /** Is Searchable */
             is_searchable?: boolean | null;
+            /**
+             * Hidden From Company Ids
+             * @description Công ty không được thấy tôi khi săn ứng viên
+             */
+            hidden_from_company_ids?: string[] | null;
+            /**
+             * Email Prefs
+             * @description Email được nhận; loại không ghi là vẫn nhận
+             */
+            email_prefs?: {
+                [key: string]: boolean;
+            } | null;
+            /**
+             * Job Alerts
+             * @description Nhận email việc phù hợp mỗi tuần
+             */
+            job_alerts?: boolean | null;
             /** Headline */
             headline?: string | null;
             /** Expected Salary Min */
             expected_salary_min?: number | null;
             /** Expected Salary Max */
             expected_salary_max?: number | null;
+            /** Language */
+            language?: ("vi" | "en") | null;
+        };
+        /** QuoteDecline */
+        QuoteDecline: {
+            /** Note */
+            note: string;
+        };
+        /** QuoteNeeds */
+        QuoteNeeds: {
+            /**
+             * Jobs
+             * @description Số tin cùng mở
+             */
+            jobs: number;
+            /**
+             * Cvs
+             * @description Số CV mỗi tháng
+             */
+            cvs: number;
+            /**
+             * Credits
+             * @description Credit AI mỗi kỳ
+             * @default 0
+             */
+            credits: number;
+            /**
+             * Cycle Days
+             * @default 30
+             * @enum {integer}
+             */
+            cycle_days: 30 | 90 | 180 | 365;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /** QuoteOffer */
+        QuoteOffer: {
+            /**
+             * Jobs
+             * @description Số tin cùng mở
+             */
+            jobs: number;
+            /**
+             * Cvs
+             * @description Số CV mỗi tháng
+             */
+            cvs: number;
+            /**
+             * Credits
+             * @description Credit AI mỗi kỳ
+             * @default 0
+             */
+            credits: number;
+            /**
+             * Cycle Days
+             * @default 30
+             * @enum {integer}
+             */
+            cycle_days: 30 | 90 | 180 | 365;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Name */
+            name: string;
+            /** Price */
+            price: number;
+            /**
+             * Valid Until
+             * Format: date
+             */
+            valid_until: string;
         };
         /**
          * RecommendationEnum
          * @enum {string}
          */
         RecommendationEnum: "hire" | "no_hire" | "maybe" | "strong_hire";
+        /** RefundDecline */
+        RefundDecline: {
+            /** Note */
+            note: string;
+        };
+        /** RefundRequest */
+        RefundRequest: {
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "extra" | "plan";
+            /** Reason */
+            reason: string;
+            bank: components["schemas"]["BankAccount"];
+        };
         /** RegisterRequest */
         RegisterRequest: {
             /**
@@ -2676,8 +5683,16 @@ export interface components {
              * @description Mã số thuế, bắt buộc nếu role=hr_owner
              */
             tax_code?: string | null;
-            /** Industry */
+            /**
+             * Industry
+             * @description Cũ: một mã ngành. Dùng `industries`.
+             */
             industry?: string | null;
+            /**
+             * Industries
+             * @description Mã ngành của công ty (tối đa 3), phần tử đầu là ngành chính.
+             */
+            industries?: string[] | null;
             /** Size */
             size?: string | null;
             /** Address */
@@ -2689,6 +5704,36 @@ export interface components {
              * @description Token từ email mời
              */
             invite_token?: string | null;
+            /**
+             * Language
+             * @description Ngôn ngữ đang chọn trên web, dùng cho email
+             */
+            language?: ("vi" | "en") | null;
+            /**
+             * Terms Accepted
+             * @description Đồng ý Điều khoản dịch vụ. Server lưu từng lựa chọn kèm thời điểm và phiên bản.
+             */
+            terms_accepted?: boolean | null;
+            /**
+             * Privacy Accepted
+             * @description Đồng ý xử lý dữ liệu cá nhân theo Chính sách Quyền riêng tư.
+             */
+            privacy_accepted?: boolean | null;
+            /**
+             * Ai Transfer Accepted
+             * @description Ứng viên đồng ý gửi nội dung CV tới dịch vụ AI ở nước ngoài.
+             */
+            ai_transfer_accepted?: boolean | null;
+            /**
+             * Marketing Consent
+             * @description Đồng ý nhận tin tư vấn (tùy chọn).
+             */
+            marketing_consent?: boolean | null;
+            /**
+             * Cf Turnstile Response
+             * @description Token xác minh Cloudflare Turnstile
+             */
+            cf_turnstile_response?: string | null;
         };
         /**
          * RemoteFlexibilityEnum
@@ -2720,13 +5765,6 @@ export interface components {
              * @description Email người báo cáo để phản hồi
              */
             reporter_email: string;
-            /**
-             * Reporter User Id
-             * @description ID người báo cáo (nếu đã đăng nhập)
-             */
-            reporter_user_id?: string | null;
-            /** @default pending */
-            status: components["schemas"]["ReportStatus"];
         };
         /** ReportResolve */
         ReportResolve: {
@@ -2750,7 +5788,7 @@ export interface components {
          * ReportTargetType
          * @enum {string}
          */
-        ReportTargetType: "job" | "company" | "user" | "system";
+        ReportTargetType: "job" | "company" | "user" | "system" | "review";
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
             /** Token */
@@ -2758,12 +5796,20 @@ export interface components {
             /** New Password */
             new_password: string;
         };
-        /** SalaryFilter */
-        SalaryFilter: {
-            /** Min Salary */
-            min_salary?: number | null;
-            /** Max Salary */
-            max_salary?: number | null;
+        /** RetentionChoice */
+        RetentionChoice: {
+            /** Keep */
+            keep: boolean;
+        };
+        /** ReturnRequest */
+        ReturnRequest: {
+            /** Reason */
+            reason: string;
+        };
+        /** RoleUpdateRequest */
+        RoleUpdateRequest: {
+            /** Role */
+            role: string;
         };
         /** SalaryRange */
         SalaryRange: {
@@ -2776,14 +5822,6 @@ export interface components {
              * @default VND
              */
             currency: string;
-        };
-        /** SavedCompanyCreate */
-        SavedCompanyCreate: {
-            /**
-             * Company Id
-             * @description ID công ty mà ứng viên muốn theo dõi
-             */
-            company_id: string;
         };
         /** ScoreWeights */
         ScoreWeights: {
@@ -2807,6 +5845,35 @@ export interface components {
              * @description Trọng số Học vấn (0% - 30%)
              */
             education_weight: number;
+        };
+        /** ScreeningAnswer */
+        ScreeningAnswer: {
+            /** Question */
+            question: string;
+            /**
+             * Answer
+             * @default
+             */
+            answer: string;
+        };
+        /**
+         * ScreeningQuestion
+         * @description A question answered when applying (H1). HR reads the answers; they take no part in the AI score.
+         */
+        ScreeningQuestion: {
+            /** Question */
+            question: string;
+            /**
+             * Kind
+             * @default text
+             * @enum {string}
+             */
+            kind: "text" | "yes_no";
+            /**
+             * Required
+             * @default true
+             */
+            required: boolean;
         };
         /** SelfScoreRequest */
         SelfScoreRequest: {
@@ -2891,8 +5958,16 @@ export interface components {
             company_name?: string | null;
             /** Tax Code */
             tax_code?: string | null;
-            /** Industry */
+            /**
+             * Industry
+             * @description Cũ: một mã ngành. Dùng `industries`.
+             */
             industry?: string | null;
+            /**
+             * Industries
+             * @description Mã ngành của công ty (tối đa 3), phần tử đầu là ngành chính.
+             */
+            industries?: string[] | null;
             /** Size */
             size?: string | null;
             /** Address */
@@ -2904,6 +5979,40 @@ export interface components {
              * @description Token từ email mời
              */
             invite_token?: string | null;
+            /**
+             * Language
+             * @description Ngôn ngữ đang chọn trên web, dùng cho email
+             */
+            language?: ("vi" | "en") | null;
+            /**
+             * Terms Accepted
+             * @description Đồng ý Điều khoản dịch vụ. Server lưu từng lựa chọn kèm thời điểm và phiên bản.
+             */
+            terms_accepted?: boolean | null;
+            /**
+             * Privacy Accepted
+             * @description Đồng ý xử lý dữ liệu cá nhân theo Chính sách Quyền riêng tư.
+             */
+            privacy_accepted?: boolean | null;
+            /**
+             * Ai Transfer Accepted
+             * @description Ứng viên đồng ý gửi nội dung CV tới dịch vụ AI ở nước ngoài.
+             */
+            ai_transfer_accepted?: boolean | null;
+            /**
+             * Marketing Consent
+             * @description Đồng ý nhận tin tư vấn (tùy chọn).
+             */
+            marketing_consent?: boolean | null;
+        };
+        /** SocialLinks */
+        SocialLinks: {
+            /** Facebook */
+            facebook?: string | null;
+            /** Linkedin */
+            linkedin?: string | null;
+            /** Youtube */
+            youtube?: string | null;
         };
         /** SubscriptionPlanCreate */
         SubscriptionPlanCreate: {
@@ -2930,7 +6039,29 @@ export interface components {
              * @default 0
              */
             display_order: number;
+            /**
+             * Tier Level
+             * @description Cấp độ gói cước (VD: 0=Free, 1=Basic, 2=Pro, 3=Enterprise)
+             * @default 0
+             */
+            tier_level: number;
             target_audience: components["schemas"]["TargetAudience"];
+            /**
+             * @description subscription = thuê bao theo kỳ, topup = gói lẻ mua credit
+             * @default subscription
+             */
+            plan_type: components["schemas"]["PlanType"];
+            /**
+             * Credits Granted
+             * @description Số credit được cộng mỗi lần mua / mỗi kỳ
+             * @default 0
+             */
+            credits_granted: number;
+            /**
+             * Credit Validity Days
+             * @description Chỉ cho topup: hạn dùng credit (ngày). None = không hết hạn
+             */
+            credit_validity_days?: number | null;
             /**
              * Original Price
              * @default 0
@@ -2978,6 +6109,16 @@ export interface components {
             badge?: string | null;
             /** Display Order */
             display_order?: number | null;
+            /**
+             * Tier Level
+             * @description Cấp độ gói cước
+             */
+            tier_level?: number | null;
+            plan_type?: components["schemas"]["PlanType"] | null;
+            /** Credits Granted */
+            credits_granted?: number | null;
+            /** Credit Validity Days */
+            credit_validity_days?: number | null;
             /** Original Price */
             original_price?: number | null;
             /** Current Price */
@@ -3047,6 +6188,10 @@ export interface components {
             action_costs?: {
                 [key: string]: unknown;
             } | null;
+            /** Payment Config */
+            payment_config?: {
+                [key: string]: unknown;
+            } | null;
         };
         /** TalentPoolCreate */
         TalentPoolCreate: {
@@ -3066,12 +6211,30 @@ export interface components {
              * @default []
              */
             tags: string[];
+            /**
+             * Job Id
+             * @description Tin vừa quét ra ứng viên này, để giữ lại điểm và kỹ năng khớp
+             */
+            job_id?: string | null;
         };
         /**
          * TargetAudience
          * @enum {string}
          */
         TargetAudience: "hr" | "applicant";
+        /** TemplateBody */
+        TemplateBody: {
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @default message
+             * @enum {string}
+             */
+            kind: "message" | "rejected" | "offered" | "interview" | "invite";
+            /** Body */
+            body: string;
+        };
         /**
          * TicketCategory
          * @enum {string}
@@ -3081,7 +6244,7 @@ export interface components {
          * TicketStatus
          * @enum {string}
          */
-        TicketStatus: "open" | "in_progress" | "resolved" | "closed";
+        TicketStatus: "open" | "in_progress" | "waiting_for_user" | "resolved" | "closed";
         /** TogglePlanStatusRequest */
         TogglePlanStatusRequest: {
             /**
@@ -3119,6 +6282,8 @@ export interface components {
             email: string;
             /** Password */
             password: string;
+            /** Cf Turnstile Response */
+            cf_turnstile_response?: string | null;
         };
         /**
          * UserRole
@@ -3142,6 +6307,11 @@ export interface components {
         ViewToggleRequest: {
             /** Is Viewed */
             is_viewed: boolean;
+        };
+        /** WarningReply */
+        WarningReply: {
+            /** Text */
+            text: string;
         };
         /**
          * WorkMode
@@ -3250,6 +6420,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    logout_api_v1_auth_logout_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
         };
@@ -3492,6 +6682,218 @@ export interface operations {
             };
         };
     };
+    accept_policy_api_v1_auth_me_consents_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsentBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    policy_seen_api_v1_auth_me_policy_seen_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    stop_processing_api_v1_auth_me_processing_stop_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    resume_processing_api_v1_auth_me_processing_resume_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsentBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    erase_my_data_api_v1_auth_me_erase_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    change_email_api_v1_auth_me_email_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailChangeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_email_change_api_v1_auth_confirm_email_change_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailChangeConfirm"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_my_data_api_v1_auth_me_data_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
     anonymize_account_api_v1_auth_me_anonymize_delete: {
         parameters: {
             query?: never;
@@ -3545,7 +6947,7 @@ export interface operations {
             };
         };
     };
-    list_users_api_v1_admin_users_get: {
+    get_system_health_api_v1_admin_system_health_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -3561,6 +6963,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    list_users_api_v1_admin_users_get: {
+        parameters: {
+            query?: {
+                /** @description Lọc theo role */
+                role?: string | null;
+                /** @description Tìm theo email hoặc họ tên */
+                search?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -3782,7 +7218,10 @@ export interface operations {
     };
     get_admin_dashboard_api_v1_admin_dashboard_metrics_get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Số ngày tính người dùng, tin, CV mới */
+                days?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3798,9 +7237,50 @@ export interface operations {
                     "application/json": unknown;
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
     };
     get_admin_analytics_api_v1_admin_analytics_get: {
+        parameters: {
+            query?: {
+                /** @description Số ngày cần xem */
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_all_subscription_plans_api_v1_admin_subscriptions_plans_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -3832,6 +7312,37 @@ export interface operations {
                 "application/json": components["schemas"]["SubscriptionPlanCreate"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_subscription_plan_api_v1_admin_subscriptions_plans__plan_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
@@ -3900,6 +7411,245 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["TogglePlanStatusRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    grant_subscription_plan_api_v1_admin_subscriptions_grant_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrantPlanRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_plan_quotes_api_v1_admin_plan_quotes_get: {
+        parameters: {
+            query?: {
+                status?: ("new" | "offered" | "accepted" | "declined") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    offer_plan_api_v1_admin_plan_quotes__quote_id__offer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quote_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuoteOffer"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decline_plan_quote_api_v1_admin_plan_quotes__quote_id__decline_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quote_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuoteDecline"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_orders_api_v1_admin_orders_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                /** @description Mã đơn */
+                q?: string | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refund_order_api_v1_admin_orders__order_code__refund_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrderRefund"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decline_refund_api_v1_admin_orders__order_code__refund_decline_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefundDecline"];
             };
         };
         responses: {
@@ -4071,6 +7821,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_admin_locations_api_v1_admin_system_locations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
         };
@@ -4279,6 +8049,37 @@ export interface operations {
             };
         };
     };
+    unlock_job_api_v1_admin_moderation_jobs__job_id__unlock_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_support_tickets_api_v1_admin_support_tickets_get: {
         parameters: {
             query?: {
@@ -4346,6 +8147,42 @@ export interface operations {
             };
         };
     };
+    list_blog_posts_api_v1_admin_blogs_get: {
+        parameters: {
+            query?: {
+                state?: ("draft" | "scheduled" | "published" | "archived" | "deleted") | null;
+                q?: string | null;
+                category?: components["schemas"]["BlogCategory"] | null;
+                audience?: ("all" | "applicant" | "hr") | null;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     create_blog_post_api_v1_admin_blogs_post: {
         parameters: {
             query?: never;
@@ -4355,7 +8192,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["BlogCreate"];
+                "application/json": components["schemas"]["BlogSave"];
             };
         };
         responses: {
@@ -4379,7 +8216,73 @@ export interface operations {
             };
         };
     };
-    delete_blog_post_api_v1_admin_blogs__blog_id__delete: {
+    upload_blog_image_api_v1_admin_blogs_upload_image_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_blog_image_api_v1_admin_blogs_upload_image_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    move_blog_posts_api_v1_admin_blogs_actions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BlogAction"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_blog_post_api_v1_admin_blogs__blog_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -4421,7 +8324,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["BlogUpdate"];
+                "application/json": components["schemas"]["BlogSave"];
             };
         };
         responses: {
@@ -4445,9 +8348,74 @@ export interface operations {
             };
         };
     };
-    get_my_jobs_api_v1_jobs__get: {
+    delete_job_api_v1_admin_jobs__job_id__delete: {
         parameters: {
             query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_cv_api_v1_admin_cvs__cv_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                cv_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_list_jobs_api_v1_admin_jobs_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                limit?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -4460,7 +8428,141 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["JobResponse"][];
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_list_cvs_api_v1_admin_cvs_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_list_cover_letters_api_v1_admin_cover_letters_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_delete_cover_letter_api_v1_admin_cover_letters__cl_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                cl_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_my_jobs_api_v1_jobs__get: {
+        parameters: {
+            query?: {
+                skip?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HRJobResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -4498,6 +8600,26 @@ export interface operations {
             };
         };
     };
+    get_active_job_quota_api_v1_jobs_quota_active_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
     get_job_detail_api_v1_jobs__job_id__get: {
         parameters: {
             query?: never;
@@ -4515,7 +8637,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["JobResponse"];
+                    "application/json": components["schemas"]["HRJobResponse"];
                 };
             };
             /** @description Validation Error */
@@ -4531,7 +8653,10 @@ export interface operations {
     };
     update_job_api_v1_jobs__job_id__put: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description H5: phần sửa chờ duyệt đã điền sẵn trong form */
+                edit_request_id?: string | null;
+            };
             header?: never;
             path: {
                 job_id: string;
@@ -4595,7 +8720,7 @@ export interface operations {
             };
         };
     };
-    get_job_ranking_api_v1_jobs__job_id__ranking_get: {
+    closing_summary_api_v1_jobs__job_id__closing_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -4605,6 +8730,246 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_job_status_api_v1_jobs__job_id__status_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JobStatusRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    return_job_api_v1_jobs__job_id__return_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReturnRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_edit_api_v1_jobs__job_id__edit_approval_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditDecision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    drop_edit_api_v1_jobs__job_id__edit_request__request_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_job_ranking_api_v1_jobs__job_id__ranking_get: {
+        parameters: {
+            query?: {
+                skip?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_job_analytics_api_v1_jobs__job_id__export_get: {
+        parameters: {
+            query?: {
+                /** @description xlsx (Excel, cho HR) hoặc csv (cho phần mềm khác) */
+                format?: string;
+            };
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_job_cvs_api_v1_jobs__job_id__cvs_download_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CVDownloadRequest"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -4660,7 +9025,47 @@ export interface operations {
     };
     get_public_jobs_api_v1_jobs_public_list_get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Số trang */
+                page?: number;
+                /** @description Kích thước trang (tối đa 100) */
+                page_size?: number;
+                /** @description Từ khóa: tiêu đề, công ty, mô tả, địa chỉ */
+                q?: string | null;
+                /** @description open | closed | expired (mặc định: cả ba) */
+                status?: string | null;
+                /** @description Mã ngành, nhiều giá trị cách nhau bởi dấu phẩy */
+                industry?: string | null;
+                /** @description Cấp bậc, nhiều giá trị (không phân biệt hoa/thường) */
+                job_level?: string | null;
+                /** @description Office, Hybrid, Remote (nhiều giá trị) */
+                work_mode?: string | null;
+                /** @description Full-time, Part-time... (nhiều giá trị) */
+                employment_type?: string | null;
+                /** @description Chỉ job của công ty này */
+                company_id?: string | null;
+                /** @description Tên công ty (khớp chính xác) */
+                company?: string | null;
+                /** @description Mã tỉnh/thành, nhiều giá trị */
+                provinces?: string | null;
+                /** @description Mã quận/huyện, nhiều giá trị */
+                districts?: string | null;
+                /** @description Mã phường/xã, nhiều giá trị */
+                wards?: string | null;
+                /** @description Địa điểm nước ngoài (tìm trong địa chỉ) */
+                foreign?: string | null;
+                /** @description true: chỉ job hot; false: chỉ job thường */
+                is_hot?: boolean | null;
+                /** @description 'negotiable' hoặc 'min-max' theo VND ('50000000-' = không trần) */
+                salary?: string | null;
+                /** @description 'none', 'intern', 'fresher' hoặc 'min-max' năm */
+                experience?: string | null;
+                /** @description Kỹ năng bắt buộc, nhiều giá trị (có ít nhất một) */
+                skills?: string | null;
+                /** @description ID job: trả các job cùng công ty hoặc cùng ngành, trừ chính nó */
+                related_to?: string | null;
+                sort?: "newest" | "oldest" | "salary_high" | "salary_low";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -4673,12 +9078,55 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["JobResponse"][];
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
     };
     get_public_job_detail_api_v1_jobs_public__job_id__get: {
+        parameters: {
+            query?: {
+                /** @description false: không tính lượt xem (máy chủ web đọc để làm thẻ chia sẻ) */
+                track?: boolean;
+            };
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    manual_rescore_job_api_v1_jobs__job_id__rescore_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -4695,7 +9143,42 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["JobResponse"];
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assign_job_api_v1_jobs__job_id__assign_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignJobRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
@@ -4754,6 +9237,39 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["MapCVRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_new_version_api_v1_cv_pool_new_version_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewVersionAnswer"];
             };
         };
         responses: {
@@ -4876,6 +9392,274 @@ export interface operations {
             };
         };
     };
+    bulk_update_applications_api_v1_cv_applications_bulk_status_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkStatusUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_offer_api_v1_cv_applications__app_id__offer_post: {
+        parameters: {
+            query?: {
+                send_email?: boolean;
+            };
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferDetail"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_offer_api_v1_cv_applications__app_id__offer_approval_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferDecision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_onboarding_api_v1_cv_applications__app_id__onboarding_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OnboardingUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    application_history_api_v1_cv_applications__app_id__history_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_messages_api_v1_cv_applications__app_id__messages_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_message_api_v1_cv_applications__app_id__messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_application_cv_api_v1_cv_applications__app_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     delete_cv_from_pool_api_v1_cv__cv_id__delete: {
         parameters: {
             query?: never;
@@ -4886,6 +9670,72 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    bulk_delete_cvs_from_pool_api_v1_cv_bulk_delete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkDeleteCVRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_cover_letter_for_candidate_api_v1_cv_cover_letters_upload_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_cover_letter_for_candidate_api_v1_cv_cover_letters_upload_post"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -4923,6 +9773,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    add_do_not_contact_api_v1_cv_pool_do_not_contact_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DoNotContactRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_do_not_contact_api_v1_cv_pool_do_not_contact__entry_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_talent_pool_labels_api_v1_cv_pool_labels_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PoolLabelsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -5046,6 +9993,37 @@ export interface operations {
             };
         };
     };
+    remove_candidate_from_pool_api_v1_cv_talent_pool_bookmark__applicant_user_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                applicant_user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_bookmarked_candidates_api_v1_cv_talent_pool_bookmarked_get: {
         parameters: {
             query?: never;
@@ -5066,6 +10044,37 @@ export interface operations {
             };
         };
     };
+    get_last_discovery_api_v1_cv_talent_pool_discover__job_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     discover_talents_api_v1_cv_talent_pool_discover_post: {
         parameters: {
             query?: never;
@@ -5075,7 +10084,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["DiscoveryRequest"];
+                "application/json": components["schemas"]["DiscoverRequest"];
             };
         };
         responses: {
@@ -5095,6 +10104,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    invite_candidate_to_apply_api_v1_cv_talent_pool_invite_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recommended_jobs_api_v1_apply_jobs_recommended_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
         };
@@ -5121,6 +10183,271 @@ export interface operations {
     };
     my_applications_api_v1_apply_my_applications_get: {
         parameters: {
+            query?: {
+                skip?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    choose_retention_api_v1_apply_applications__application_id__retention_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetentionChoice"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    nudge_employer_api_v1_apply_applications__application_id__nudge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_messages_api_v1_apply_applications__application_id__messages_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_my_message_api_v1_apply_applications__application_id__messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_offer_api_v1_apply_applications__application_id__offer_response_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferReply"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_interview_api_v1_apply_interviews__interview_id__respond_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                interview_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InterviewReply"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_interview_calendar_api_v1_apply_interviews__interview_id__calendar_ics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                interview_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_invitations_api_v1_apply_invitations_get: {
+        parameters: {
             query?: never;
             header?: never;
             path?: never;
@@ -5135,6 +10462,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    answer_invitation_api_v1_apply_invitations__job_id__respond_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvitationReply"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -5274,6 +10636,39 @@ export interface operations {
             };
         };
     };
+    add_cv_via_url_api_v1_apply_library_url_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddCVUrlRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     apply_to_job_api_v1_apply_jobs__job_id__post: {
         parameters: {
             query?: never;
@@ -5288,6 +10683,37 @@ export interface operations {
                 "application/json": components["schemas"]["ApplyJobRequest"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_application_api_v1_apply_applications__application_id__withdraw_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
@@ -5362,6 +10788,105 @@ export interface operations {
             };
         };
     };
+    ai_mentor_review_api_v1_apply_ai_mentor_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AIMentorRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    choose_primary_cv_api_v1_apply_library__cv_id__primary_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                cv_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_cv_warning_api_v1_apply_library__cv_id__warning_reply_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                cv_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WarningReply"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     delete_cv_from_library_api_v1_apply_library__cv_id__delete: {
         parameters: {
             query?: never;
@@ -5409,70 +10934,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
-                };
-            };
-        };
-    };
-    save_company_api_v1_apply_saved_companies_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SavedCompanyCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    unsave_company_api_v1_apply_saved_companies__company_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                company_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -5579,6 +11040,647 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    upload_cover_letter_api_v1_apply_cover_letters_upload_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_cover_letter_api_v1_apply_cover_letters_upload_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_cover_letter_via_url_api_v1_apply_cover_letters_url_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddCoverLetterUrlRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_my_cover_letters_api_v1_apply_cover_letters_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    delete_cover_letter_api_v1_apply_cover_letters__cl_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                cl_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_applicant_dashboard_metrics_api_v1_apply_dashboard_metrics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    save_job_api_v1_apply_saved_jobs__job_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unsave_job_api_v1_apply_saved_jobs__job_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_saved_jobs_api_v1_apply_saved_jobs_list_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    save_company_api_v1_apply_saved_companies__company_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unsave_company_api_v1_apply_saved_companies__company_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_saved_companies_api_v1_apply_saved_companies_list_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_workspace_api_v1_companies_workspace_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    set_offer_approval_api_v1_companies_workspace_offer_approval_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApprovalBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_job_approval_api_v1_companies_workspace_job_approval_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApprovalBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    close_company_api_v1_companies_workspace_closure_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    keep_company_api_v1_companies_workspace_closure_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    choose_kept_jobs_api_v1_companies_workspace_kept_jobs_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KeptJobs"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_template_api_v1_companies_workspace_templates_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplateBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_template_api_v1_companies_workspace_templates__template_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                template_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplateBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_template_api_v1_companies_workspace_templates__template_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                template_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    waiting_invitations_api_v1_companies_workspace_invitations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    resend_invitation_api_v1_companies_workspace_invitations__invitation_id__resend_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_invitation_api_v1_companies_workspace_invitations__invitation_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -5722,9 +11824,97 @@ export interface operations {
             };
         };
     };
-    get_company_analytics_api_v1_companies__company_id__analytics_get: {
+    preview_invitation_api_v1_companies_invite_preview_post: {
         parameters: {
             query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteTokenBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_company_invitation_api_v1_companies_invite_accept_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteTokenBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_company_candidates_api_v1_companies_export_candidates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_company_analytics_api_v1_companies__company_id__analytics_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
             header?: never;
             path: {
                 company_id: string;
@@ -5755,7 +11945,14 @@ export interface operations {
     };
     get_public_companies_api_v1_companies_public_list_get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Số trang */
+                page?: number | null;
+                /** @description Kích thước trang */
+                page_size?: number | null;
+                /** @description Từ khóa tìm kiếm (text index) */
+                q?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -5768,14 +11965,26 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CompanyResponse"][];
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
     };
     get_public_company_detail_api_v1_companies_public__company_id__get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description false: không tính lượt xem (trang job tải kèm công ty) */
+                track?: boolean;
+            };
             header?: never;
             path: {
                 company_id: string;
@@ -5958,9 +12167,275 @@ export interface operations {
             };
         };
     };
-    upload_general_file_api_v1_upload_post: {
+    update_member_role_api_v1_companies_members__user_id__role_patch: {
         parameters: {
             query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_member_api_v1_companies_members__user_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_company_reviews_api_v1_company_reviews_company__company_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_my_review_api_v1_company_reviews_company__company_id__me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upsert_my_review_api_v1_company_reviews_company__company_id__me_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompanyReviewUpsert"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_my_review_api_v1_company_reviews_company__company_id__me_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reply_to_review_api_v1_company_reviews__review_id__reply_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompanyReviewReply"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    hide_review_api_v1_company_reviews__review_id__hide_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompanyReviewHide"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_general_file_api_v1_upload_post: {
+        parameters: {
+            query?: {
+                private?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -5991,18 +12466,16 @@ export interface operations {
             };
         };
     };
-    upload_kyc_document_api_v1_upload_kyc_document_post: {
+    view_private_file_api_v1_files_view_get: {
         parameters: {
-            query?: never;
+            query: {
+                token: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "multipart/form-data": components["schemas"]["Body_upload_kyc_document_api_v1_upload_kyc_document_post"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
@@ -6090,11 +12563,75 @@ export interface operations {
             };
         };
     };
+    my_support_tickets_api_v1_system_support_tickets_mine_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    my_reports_api_v1_system_reports_mine_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    public_pages_api_v1_system_sitemap_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
     get_public_blogs_api_v1_system_blogs_get: {
         parameters: {
             query?: {
-                /** @description Lọc theo danh mục */
-                category?: string | null;
+                q?: string | null;
+                category?: components["schemas"]["BlogCategory"] | null;
+                audience?: ("applicant" | "hr") | null;
+                tag?: string | null;
+                sort?: "latest" | "popular";
+                page?: number;
                 limit?: number;
             };
             header?: never;
@@ -6125,7 +12662,10 @@ export interface operations {
     };
     get_blog_detail_api_v1_system_blogs__slug__get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description false: không tính lượt xem (máy chủ web đọc để làm thẻ chia sẻ) */
+                track?: boolean;
+            };
             header?: never;
             path: {
                 slug: string;
@@ -6174,6 +12714,70 @@ export interface operations {
             };
         };
     };
+    search_languages_api_v1_system_languages_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_certifications_api_v1_system_certifications_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     search_skills_api_v1_system_skills_get: {
         parameters: {
             query?: {
@@ -6181,6 +12785,42 @@ export interface operations {
                 q?: string | null;
                 /** @description Lọc theo ngành nghề (Cross-filtering) */
                 industry?: string | null;
+                /** @description Giới hạn số kết quả */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_location_names_api_v1_system_locations_names_get: {
+        parameters: {
+            query?: {
+                /** @description Mã quận, huyện (địa giới trước 1/7/2025), cách nhau bằng dấu phẩy */
+                districts?: string;
+                /** @description Mã phường, xã (địa giới hiện nay), cách nhau bằng dấu phẩy */
+                wards?: string;
             };
             header?: never;
             path?: never;
@@ -6259,6 +12899,93 @@ export interface operations {
             };
         };
     };
+    get_industry_weights_api_v1_system_config_industry_weights_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    quick_api_v1_search_quick_get: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_interviews_api_v1_interviews__get: {
+        parameters: {
+            query?: {
+                from?: string | null;
+                to?: string | null;
+                /** @description 'me' hoặc ID của HR */
+                interviewer?: string | null;
+                job_id?: string | null;
+                status?: components["schemas"]["InterviewStatus"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     schedule_interview_api_v1_interviews__post: {
         parameters: {
             query?: never;
@@ -6271,6 +12998,201 @@ export interface operations {
                 "application/json": components["schemas"]["InterviewCreate"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    interview_conflicts_api_v1_interviews_conflicts_get: {
+        parameters: {
+            query: {
+                start: string;
+                duration_minutes?: number;
+                /** @description ID cách nhau bằng dấu phẩy; trống thì là người gọi */
+                interviewers?: string;
+                application_id?: string | null;
+                exclude_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_interviews_for_application_api_v1_interviews_application__application_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_interview_api_v1_interviews__interview_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                interview_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InterviewUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    interview_calendar_api_v1_interviews__interview_id__calendar_ics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                interview_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    interview_candidate_api_v1_interviews__interview_id__candidate_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                interview_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_interview_feedback_api_v1_interviews__interview_id__feedback_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                interview_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
@@ -6306,37 +13228,6 @@ export interface operations {
                 "application/json": components["schemas"]["InterviewFeedbackCreate"];
             };
         };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_interviews_for_application_api_v1_interviews_application__application_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                application_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
@@ -6409,12 +13300,205 @@ export interface operations {
             };
         };
     };
-    create_checkout_session_api_v1_subscriptions_checkout__plan_code__post: {
+    get_transactions_api_v1_subscriptions_transactions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_quote_api_v1_subscriptions_quote__plan_code__get: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 plan_code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_checkout_session_api_v1_subscriptions_checkout__plan_code__post: {
+        parameters: {
+            query?: {
+                /** @description Số phải trả mà người mua đã xem */
+                expected?: number | null;
+            };
+            header?: never;
+            path: {
+                plan_code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_my_orders_api_v1_subscriptions_orders_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    request_refund_api_v1_subscriptions_orders__order_code__refund_request_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefundRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_quote_requests_api_v1_subscriptions_quote_requests_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    create_quote_request_api_v1_subscriptions_quote_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuoteNeeds"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_my_order_api_v1_subscriptions_orders__order_code__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_code: string;
             };
             cookie?: never;
         };
@@ -6456,6 +13540,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    simulate_payment_api_v1_subscriptions_dev_simulate_payment__order_code__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
