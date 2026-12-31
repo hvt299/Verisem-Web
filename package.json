@@ -49,11 +49,11 @@
   "overrides": {
     "sharp": "^0.35.3",
     "postcss": "^8.5.14",
-    "brace-expansion": "^5.0.8",
+    "brace-expansion": "5.1.6",
     "braces": "3.0.3",
     "eslint": {
       "minimatch": {
-        "brace-expansion": "^1.1.22"
+        "brace-expansion": "1.1.22"
       }
     }
   }
