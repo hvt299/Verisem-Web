@@ -15,12 +15,15 @@ import CompanyGallery from './CompanyGallery';
 import CompanyLegal from './CompanyLegal';
 import CompanyMembers from './CompanyMembers';
 import CompanyDepartments from './CompanyDepartments';
+import { FormSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function CompanySettingsSection({ user }: { user: any }) {
     const [activeTab, setActiveTab] = useState('info');
     const [company, setCompany] = useState<any>(null);
     const [isSaving, setIsSaving] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
 
     // 1. Fetch dữ liệu khởi tạo
     useEffect(() => {
@@ -32,10 +35,10 @@ export default function CompanySettingsSection({ user }: { user: any }) {
             setCompany(compData);
             setIsLoading(false);
         }).catch(() => {
-            toast.error("Lỗi khi tải dữ liệu doanh nghiệp");
+            setHasError(true);
             setIsLoading(false);
         });
-    }, []);
+    }, [attempt, setHasError, setIsLoading]);
 
     // 2. Logic Lưu thông tin
     const handleSaveCompany = async () => {
@@ -66,7 +69,7 @@ export default function CompanySettingsSection({ user }: { user: any }) {
                 // Đổi tên, mã số thuế hoặc giấy phép sau khi đã xác thực cần Admin duyệt lại (BUG-25)
                 toast("Đã lưu. Thông tin pháp lý thay đổi nên công ty chờ Admin duyệt lại; trong thời gian này tin tuyển dụng tạm ẩn.", { icon: '⏳', duration: 6000 });
             } else {
-                toast.success("Đã cập nhật thông tin công ty thành công!");
+                toast.success("Đã cập nhật thông tin công ty thành công");
             }
         } catch (e: any) {
             toast.error(e.response?.data?.detail || "Lỗi khi lưu thông tin");
@@ -75,7 +78,8 @@ export default function CompanySettingsSection({ user }: { user: any }) {
         }
     };
 
-    if (isLoading) return <div className="py-20 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary-500" /></div>;
+    if (isLoading) return <FormSkeleton fields={8} />;
+    if (hasError) return <LoadError onRetry={retry} />;
     if (!company) return null;
 
     return (
@@ -84,19 +88,19 @@ export default function CompanySettingsSection({ user }: { user: any }) {
             <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
                 <button
                     onClick={() => setActiveTab('info')}
-                    className={`px-5 py-2 font-bold text-sm rounded-xl transition-colors ${activeTab === 'info' ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+                    className={`px-5 py-2 font-semibold text-sm rounded-xl transition-colors ${activeTab === 'info' ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                 >
-                    Hồ sơ Doanh nghiệp
+                    Hồ sơ doanh nghiệp
                 </button>
                 <button
                     onClick={() => setActiveTab('members')}
-                    className={`px-5 py-2 font-bold text-sm rounded-xl transition-colors ${activeTab === 'members' ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+                    className={`px-5 py-2 font-semibold text-sm rounded-xl transition-colors ${activeTab === 'members' ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                 >
-                    Đội ngũ & Phân quyền
+                    Đội ngũ & phân quyền
                 </button>
                 <button
                     onClick={() => setActiveTab('departments')}
-                    className={`px-5 py-2 font-bold text-sm rounded-xl transition-colors ${activeTab === 'departments' ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+                    className={`px-5 py-2 font-semibold text-sm rounded-xl transition-colors ${activeTab === 'departments' ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                 >
                     Phòng ban
                 </button>
@@ -106,7 +110,7 @@ export default function CompanySettingsSection({ user }: { user: any }) {
             {activeTab === 'info' && (
                 <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-slate-700 space-y-8 animate-in fade-in">
 
-                    <CompanyStatusBanner status={company.status} />
+                    <CompanyStatusBanner status={company.status} reason={company.rejection_reason} />
 
                     <CompanyBrandAssets company={company} setCompany={setCompany} />
 
@@ -123,7 +127,7 @@ export default function CompanySettingsSection({ user }: { user: any }) {
                     </div>
 
                     <div className="flex justify-end pt-6 border-t border-slate-200 dark:border-slate-700">
-                        <button onClick={handleSaveCompany} disabled={isSaving} className="px-8 py-3 bg-primary-600 text-white font-bold rounded-xl hover:bg-primary-700 flex items-center gap-2 shadow-lg shadow-primary-500/30 transition-all disabled:opacity-70">
+                        <button onClick={handleSaveCompany} disabled={isSaving} className="px-8 py-3 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 flex items-center gap-2 shadow-lg transition-all disabled:opacity-70">
                             {isSaving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
                             {isSaving ? 'Đang lưu...' : 'Lưu thay đổi'}
                         </button>

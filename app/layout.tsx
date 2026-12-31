@@ -7,18 +7,14 @@ import { LANGUAGE_COOKIE, languageFromCookie } from "@/lib/language";
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-be-vietnam",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Verisem | Nền tảng Tuyển dụng & Đánh giá Ứng viên AI",
-  description: "Verisem - Nền tảng quản lý tuyển dụng và xếp hạng CV thông minh ứng dụng trí tuệ nhân tạo (Version 3.0)",
-  icons: {
-    icon: "/icon.ico",
-  },
+  title: "Verisem – Tuyển dụng dựa trên bằng chứng",
+  description: "Verisem giúp ứng viên tìm việc phù hợp và giúp nhà tuyển dụng đọc CV nhanh hơn: mỗi điểm số đều đi kèm dòng CV làm bằng chứng.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -27,16 +23,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const language = languageFromCookie((await cookies()).get(LANGUAGE_COOKIE)?.value);
 
   return (
-    <html lang={language.toLowerCase()} className={beVietnamPro.className} suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className={`${beVietnamPro.variable} ${beVietnamPro.className} font-sans antialiased`} suppressHydrationWarning>
+    <html lang={language.toLowerCase()} className={beVietnamPro.variable} suppressHydrationWarning>
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <Providers initialLanguage={language}>
           {children}
         </Providers>

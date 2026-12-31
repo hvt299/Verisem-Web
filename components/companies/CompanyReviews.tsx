@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BadgeCheck, Flag, Loader2, MessageSquareQuote, Pencil, Star, Trash2 } from 'lucide-react';
+import { BadgeCheck, Flag, Loader2, Pencil, Star, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import apiClient from '@/lib/api-client';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -9,6 +9,9 @@ import { useTranslation } from '@/store/useLanguageStore';
 import { currentLocale } from '@/lib/i18n-label';
 import { UserRole } from '@/types';
 import ReportModal from '@/components/modals/ReportModal';
+import { RowListSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 interface Review {
     id: string;
@@ -37,7 +40,7 @@ function Stars({ value, size = 'w-4 h-4' }: { value: number; size?: string }) {
     return (
         <span className="inline-flex items-center gap-0.5">
             {[1, 2, 3, 4, 5].map(i => (
-                <Star key={i} className={`${size} ${i <= Math.round(value) ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`} />
+                <Star key={i} className={`${size} ${i <= Math.round(value) ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-400'}`} />
             ))}
         </span>
     );
@@ -59,7 +62,7 @@ export default function CompanyReviews({ companyId, onSummary }: {
 
     const [reviews, setReviews] = useState<Review[]>([]);
     const [summary, setSummary] = useState<Summary | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [visible, setVisible] = useState(PAGE);
     const [eligible, setEligible] = useState(false);
     const [mine, setMine] = useState<Review | null>(null);
@@ -85,13 +88,13 @@ export default function CompanyReviews({ companyId, onSummary }: {
                 setMine(me.data?.review || null);
             }
         } catch {
-            // a failed review load should not break the company page
+            setHasError(true); // the rest of the company page stays
         } finally {
             setIsLoading(false);
         }
-    }, [companyId, isApplicant]);
+    }, [companyId, isApplicant, setHasError, setIsLoading]);
 
-    useEffect(() => { load(); }, [load]);
+    useEffect(() => { load(); }, [load, attempt]);
 
     const startEdit = () => {
         setRating(mine?.rating || 0);
@@ -145,32 +148,31 @@ export default function CompanyReviews({ companyId, onSummary }: {
     return (
         <section className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl dark:shadow-black/10">
             <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100 dark:border-slate-800">
-                <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-500">
-                    <MessageSquareQuote className="w-5 h-5" />
-                </span>
                 <div className="min-w-0">
-                    <h3 className="text-base md:text-lg font-black text-slate-900 dark:text-white">{t('companies.reviews.title', undefined, 'Đánh giá từ ứng viên')}</h3>
+                    <h3 className="text-base md:text-lg font-bold text-slate-900 dark:text-white">{t('companies.reviews.title', undefined, 'Đánh giá từ ứng viên')}</h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">{t('companies.reviews.subtitle', undefined, '')}</p>
                 </div>
             </div>
 
             {isLoading ? (
-                <div className="py-10 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-primary-500" /></div>
+                <RowListSkeleton bare items={3} avatar />
+            ) : hasError ? (
+                <LoadError compact onRetry={retry} />
             ) : (
                 <div className="pt-5 space-y-6">
                     {count > 0 && summary && (
                         <div className="flex flex-col sm:flex-row gap-6 sm:items-center">
                             <div className="text-center sm:w-36 shrink-0">
-                                <p className="text-4xl font-black text-slate-900 dark:text-white">{summary.avg_rating.toFixed(1)}</p>
+                                <p className="text-4xl font-bold text-slate-900 dark:text-white">{summary.avg_rating.toFixed(1)}</p>
                                 <Stars value={summary.avg_rating} />
-                                <p className="text-xs text-slate-500 mt-1">{t('companies.reviews.count', { count }, `${count} đánh giá`)}</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{t('companies.reviews.count', { count }, `${count} đánh giá`)}</p>
                             </div>
                             <div className="flex-1 space-y-1.5">
                                 {[5, 4, 3, 2, 1].map(star => {
                                     const n = summary.distribution[String(star)] || 0;
                                     return (
-                                        <div key={star} className="flex items-center gap-2 text-xs text-slate-500">
-                                            <span className="w-6 text-right font-bold">{star}★</span>
+                                        <div key={star} className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                                            <span className="w-6 text-right font-semibold">{star}★</span>
                                             <div className="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                                                 <div className="h-full bg-amber-400 rounded-full" style={{ width: `${count ? (n / count) * 100 : 0}%` }} />
                                             </div>
@@ -185,11 +187,11 @@ export default function CompanyReviews({ companyId, onSummary }: {
                     {isApplicant && (eligible || mine) && (
                         editing || (!mine && eligible) ? (
                             <div className="p-4 rounded-2xl border border-primary-100 dark:border-primary-900/50 bg-primary-50/40 dark:bg-primary-500/5 space-y-3">
-                                <p className="text-sm font-bold text-slate-700 dark:text-slate-200">{mine ? t('companies.reviews.edit', undefined, 'Sửa đánh giá') : t('companies.reviews.write', undefined, 'Viết đánh giá')}</p>
+                                <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">{mine ? t('companies.reviews.edit', undefined, 'Sửa đánh giá') : t('companies.reviews.write', undefined, 'Viết đánh giá')}</p>
                                 <div className="flex items-center gap-1" onMouseLeave={() => setHover(0)}>
                                     {[1, 2, 3, 4, 5].map(i => (
                                         <button key={i} type="button" onClick={() => setRating(i)} onMouseEnter={() => setHover(i)} aria-label={`${i}`}>
-                                            <Star className={`w-7 h-7 transition-colors ${i <= (hover || rating) ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`} />
+                                            <Star className={`w-7 h-7 transition-colors ${i <= (hover || rating) ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-400'}`} />
                                         </button>
                                     ))}
                                 </div>
@@ -197,11 +199,11 @@ export default function CompanyReviews({ companyId, onSummary }: {
                                     placeholder={t('companies.reviews.comment_placeholder', undefined, '')} className={box} />
                                 <div className="flex justify-end gap-2">
                                     {mine && (
-                                        <button type="button" onClick={() => setEditing(false)} className="px-4 py-2 text-sm font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                        <button type="button" onClick={() => setEditing(false)} className="px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl">
                                             {t('companies.reviews.cancel', undefined, 'Hủy')}
                                         </button>
                                     )}
-                                    <button type="button" onClick={save} disabled={isSaving} className="px-4 py-2 text-sm font-bold text-white bg-primary-600 hover:bg-primary-700 rounded-xl flex items-center gap-2 disabled:opacity-60">
+                                    <button type="button" onClick={save} disabled={isSaving} className="px-4 py-2 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl flex items-center gap-2 disabled:opacity-60">
                                         {isSaving && <Loader2 className="w-4 h-4 animate-spin" />}
                                         {t('companies.reviews.save', undefined, 'Gửi đánh giá')}
                                     </button>
@@ -209,10 +211,10 @@ export default function CompanyReviews({ companyId, onSummary }: {
                             </div>
                         ) : mine ? (
                             <div className="flex flex-wrap items-center gap-3 text-sm">
-                                <span className="font-bold text-slate-700 dark:text-slate-200">{t('companies.reviews.your_review', undefined, 'Đánh giá của bạn')}:</span>
+                                <span className="font-semibold text-slate-700 dark:text-slate-200">{t('companies.reviews.your_review', undefined, 'Đánh giá của bạn')}:</span>
                                 <Stars value={mine.rating} />
-                                <button type="button" onClick={startEdit} className="inline-flex items-center gap-1 text-primary-600 font-bold"><Pencil className="w-3.5 h-3.5" /> {t('companies.reviews.edit', undefined, 'Sửa')}</button>
-                                <button type="button" onClick={remove} className="inline-flex items-center gap-1 text-rose-600 font-bold"><Trash2 className="w-3.5 h-3.5" /> {t('companies.reviews.delete', undefined, 'Xóa')}</button>
+                                <button type="button" onClick={startEdit} className="inline-flex items-center gap-1 text-primary-600 dark:text-primary-400 font-semibold"><Pencil className="w-3.5 h-3.5" /> {t('companies.reviews.edit', undefined, 'Sửa')}</button>
+                                <button type="button" onClick={remove} className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold"><Trash2 className="w-3.5 h-3.5" /> {t('companies.reviews.delete', undefined, 'Xóa')}</button>
                             </div>
                         ) : null
                     )}
@@ -222,7 +224,7 @@ export default function CompanyReviews({ companyId, onSummary }: {
                     )}
 
                     {reviews.length === 0 ? (
-                        <p className="text-sm text-slate-400 text-center py-4">{t('companies.reviews.none', undefined, 'Chưa có đánh giá nào.')}</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 text-center py-4">{t('companies.reviews.none', undefined, 'Chưa có đánh giá nào.')}</p>
                     ) : (
                         <div className="divide-y divide-slate-100 dark:divide-slate-800">
                             {reviews.slice(0, visible).map(r => (
@@ -230,10 +232,10 @@ export default function CompanyReviews({ companyId, onSummary }: {
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                             <Stars value={r.rating} />
-                                            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400" title={t('companies.reviews.verified_hint', undefined, '')}>
+                                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400" title={t('companies.reviews.verified_hint', undefined, '')}>
                                                 <BadgeCheck className="w-3.5 h-3.5" /> {t('companies.reviews.verified', undefined, 'Ứng viên đã xác minh')}
                                             </span>
-                                            <span className="text-xs text-slate-400">
+                                            <span className="text-xs text-slate-500 dark:text-slate-400">
                                                 {formatDate(r.created_at)}
                                                 {r.updated_at && r.updated_at !== r.created_at && ` · ${t('companies.reviews.edited', undefined, 'đã sửa')}`}
                                             </span>
@@ -249,7 +251,7 @@ export default function CompanyReviews({ companyId, onSummary }: {
 
                                     {r.reply && replyFor?.id !== r.id && (
                                         <div className="mt-3 ml-4 pl-4 border-l-2 border-primary-200 dark:border-primary-800">
-                                            <p className="text-xs font-bold text-primary-700 dark:text-primary-300">{t('companies.reviews.reply_label', undefined, 'Phản hồi từ công ty')}</p>
+                                            <p className="text-xs font-semibold text-primary-700 dark:text-primary-300">{t('companies.reviews.reply_label', undefined, 'Phản hồi từ công ty')}</p>
                                             <p className="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-wrap break-words">{r.reply.content}</p>
                                         </div>
                                     )}
@@ -259,12 +261,12 @@ export default function CompanyReviews({ companyId, onSummary }: {
                                                 <textarea value={replyFor.value} onChange={(e) => setReplyFor({ id: r.id, value: e.target.value })} rows={2} maxLength={1000}
                                                     placeholder={t('companies.reviews.reply_placeholder', undefined, '')} className={box} />
                                                 <div className="flex justify-end gap-2">
-                                                    <button type="button" onClick={() => setReplyFor(null)} className="px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg">{t('companies.reviews.cancel', undefined, 'Hủy')}</button>
-                                                    <button type="button" onClick={saveReply} className="px-3 py-1.5 text-xs font-bold text-white bg-primary-600 rounded-lg">{t('companies.reviews.reply_save', undefined, 'Lưu phản hồi')}</button>
+                                                    <button type="button" onClick={() => setReplyFor(null)} className="px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg">{t('companies.reviews.cancel', undefined, 'Hủy')}</button>
+                                                    <button type="button" onClick={saveReply} className="px-3 py-1.5 text-xs font-semibold text-white bg-primary-600 rounded-lg">{t('companies.reviews.reply_save', undefined, 'Lưu phản hồi')}</button>
                                                 </div>
                                             </div>
                                         ) : (
-                                            <button type="button" onClick={() => setReplyFor({ id: r.id, value: r.reply?.content || '' })} className="mt-2 text-xs font-bold text-primary-600 hover:underline">
+                                            <button type="button" onClick={() => setReplyFor({ id: r.id, value: r.reply?.content || '' })} className="mt-2 text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline">
                                                 {t('companies.reviews.reply', undefined, 'Trả lời')}
                                             </button>
                                         )
@@ -275,7 +277,7 @@ export default function CompanyReviews({ companyId, onSummary }: {
                     )}
 
                     {reviews.length > visible && (
-                        <button type="button" onClick={() => setVisible(v => v + PAGE)} className="w-full py-2.5 text-sm font-bold text-primary-600 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">
+                        <button type="button" onClick={() => setVisible(v => v + PAGE)} className="w-full py-2.5 text-sm font-semibold text-primary-600 dark:text-primary-400 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">
                             {t('companies.reviews.show_more', undefined, 'Xem thêm đánh giá')}
                         </button>
                     )}

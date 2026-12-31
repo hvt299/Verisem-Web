@@ -20,7 +20,7 @@
       "recommended_jobs": "Việc làm phù hợp với bạn"
     },
     "profile": {
-      "title": "Thiết lập Hồ sơ cá nhân",
+      "title": "Thiết lập hồ sơ cá nhân",
       "subtitle": "Cập nhật thông tin chính xác giúp AI chấm điểm độ tương thích tốt nhất.",
       "avatar_title": "Ảnh đại diện",
       "avatar_change": "Thay đổi ảnh",
@@ -35,14 +35,14 @@
       "save_btn": "Lưu thay đổi"
     },
     "cv": {
-      "title": "Kho Lưu trữ CV & Đánh giá AI",
+      "title": "Kho lưu trữ CV & đánh giá AI",
       "subtitle": "Quản lý các bản CV và nhận báo cáo phân tích ATS từ AI Mentor.",
       "upload_btn": "Tải lên CV mới (PDF/DOCX)",
       "score_badge": "Điểm ATS",
       "score_now": "Chấm điểm ngay",
       "download": "Tải xuống",
       "delete": "Xóa CV",
-      "no_cvs": "Bạn chưa tải lên CV nào. Hãy tải lên ngay để bắt đầu ứng tuyển!"
+      "no_cvs": "Bạn chưa tải lên CV nào. Hãy tải lên ngay để bắt đầu ứng tuyển."
     }
   },
   "hr": {
@@ -52,11 +52,11 @@
       "jobs": "Tin tuyển dụng",
       "candidates": "Hồ sơ ứng viên",
       "company_profile": "Hồ sơ công ty",
-      "billing": "Gói cước & Dịch vụ",
+      "billing": "Gói cước & dịch vụ",
       "settings": "Cài đặt tổ chức"
     },
     "dashboard": {
-      "title": "Bảng điều khiển Tuyển dụng",
+      "title": "Bảng điều khiển tuyển dụng",
       "active_jobs": "Tin đang đăng",
       "total_candidates": "Tổng ứng viên",
       "interviews": "Phỏng vấn chờ duyệt",
@@ -64,7 +64,7 @@
       "recent_applicants": "Ứng viên mới nộp gần đây"
     },
     "kanban": {
-      "title": "Quy trình Tuyển dụng Ứng viên",
+      "title": "Quy trình tuyển dụng ứng viên",
       "new": "Ứng tuyển mới",
       "reviewing": "Đang xem xét",
       "interview": "Phỏng vấn",
@@ -77,9 +77,9 @@
   },
   "admin": {
     "nav": {
-      "dashboard": "Trung tâm Quản trị",
-      "companies": "Duyệt Doanh nghiệp (KYC)",
-      "users": "Quản lý Người dùng",
+      "dashboard": "Trung tâm quản trị",
+      "companies": "Duyệt doanh nghiệp (KYC)",
+      "users": "Quản lý người dùng",
       "subscriptions": "Gói cước hệ thống",
       "audit_logs": "Nhật ký hệ thống",
       "settings": "Cấu hình chung"

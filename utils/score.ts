@@ -5,12 +5,12 @@ import { tr } from '@/lib/i18n-label';
  */
 export const getSubScoreClass = (score: number): string => {
     if (score >= 80)
-        return 'bg-success-50 text-success-700 border border-success-100';
+        return 'bg-success-50 text-success-700 border border-success-100 dark:bg-success-500/15 dark:text-success-300';
 
     if (score >= 50)
-        return 'bg-warning-50 text-warning-700 border border-warning-100';
+        return 'bg-warning-50 text-warning-700 border border-warning-100 dark:bg-warning-500/15 dark:text-warning-300';
 
-    return 'bg-error-50 text-error-700 border border-error-100';
+    return 'bg-error-50 text-error-700 border border-error-100 dark:bg-error-500/15 dark:text-error-300';
 };
 
 /**
@@ -19,29 +19,29 @@ export const getSubScoreClass = (score: number): string => {
 export const getScoreTheme = (score: number) => {
     if (score >= 80) {
         return {
-            ring: 'text-success-500',
+            ring: 'text-success-500 dark:text-success-400',
             bg: 'text-success-100',
             border: 'border-success-500',
-            badge: 'bg-success-100 text-success-700',
+            badge: 'bg-success-100 text-success-700 dark:bg-success-500/15 dark:text-success-300',
             label: tr('common.score.fit'),
         };
     }
 
     if (score >= 50) {
         return {
-            ring: 'text-warning-500',
+            ring: 'text-warning-500 dark:text-warning-400',
             bg: 'text-warning-100',
             border: 'border-warning-500',
-            badge: 'bg-warning-100 text-warning-700',
+            badge: 'bg-warning-100 text-warning-700 dark:bg-warning-500/15 dark:text-warning-300',
             label: tr('common.score.fair'),
         };
     }
 
     return {
-        ring: 'text-error-500',
+        ring: 'text-error-500 dark:text-error-400',
         bg: 'text-error-100',
         border: 'border-error-500',
-        badge: 'bg-error-100 text-error-700',
+        badge: 'bg-error-100 text-error-700 dark:bg-error-500/15 dark:text-error-300',
         label: tr('common.score.not_met'),
     };
 };
@@ -117,4 +117,10 @@ export const getPenaltyReasons = (cvInfo: any, breakdown: any, aiScore?: any): s
     return reasons.length
         ? reasons.join(' + ')
         : tr('common.score.below_criteria');
+};
+
+/** The warnings HR would see on this CV whatever the job, or null. */
+export const getCvWarning = (cvInfo: any): string | null => {
+    const text = getPenaltyReasons(cvInfo, {});
+    return text === tr('common.score.below_criteria') ? null : text;
 };

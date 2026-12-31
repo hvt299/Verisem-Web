@@ -5,12 +5,15 @@ import { companyService, Department } from './company.service';
 export function useDepartments(enabled: boolean = true) {
     const [departments, setDepartments] = useState<Department[]>([]);
     const [isLoading, setIsLoading] = useState(enabled);
+    const [hasError, setHasError] = useState(false);
 
     const refetch = useCallback(async () => {
         try {
             setDepartments(await companyService.getDepartments());
+            setHasError(false);
         } catch {
             setDepartments([]);
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -22,5 +25,5 @@ export function useDepartments(enabled: boolean = true) {
 
     const nameOf = (id?: string | null) => (id ? departments.find(d => d.id === id)?.name : undefined);
 
-    return { departments, isLoading, refetch, nameOf };
+    return { departments, isLoading, hasError, refetch, nameOf };
 }

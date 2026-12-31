@@ -1,56 +1,91 @@
 'use client';
 
 import { useState } from 'react';
-import { Ban, Loader2, X } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import Dialog, { btnDanger, btnPrimary, btnSecondary, inputClass, labelClass } from '@/components/ui/Dialog';
+import TemplatePicker from '@/components/contact/TemplatePicker';
+import { useTranslation } from '@/store/useLanguageStore';
 
-const QUICK_REASONS = ['Chưa đủ kinh nghiệm', 'Thiếu kỹ năng bắt buộc', 'Mức lương không phù hợp', 'Không đạt phỏng vấn', 'Ứng viên từ chối đề nghị'];
+export interface ResultMessage {
+    reason?: string;
+    candidate_message?: string;
+    send_email: boolean;
+}
 
-/** Bắt buộc nhập lý do khi từ chối đơn (P3 nhóm 3). Lý do chỉ HR thấy, ứng viên không thấy. */
-export default function RejectReasonModal({ candidateName, onClose, onConfirm }: {
+const QUICK_REASONS = ['experience', 'skills', 'salary', 'interview', 'declined'];
+
+/**
+ * Rejecting (reason required, HR only) or hiring, with the words the candidate will read. The
+ * candidate used to see only a status change; the internal reason still never reaches them.
+ */
+export default function RejectReasonModal({ kind = 'rejected', candidateName, jobTitle, count = 1, hasEmail = true, onClose, onConfirm }: {
+    kind?: 'rejected' | 'hired';
     candidateName: string;
+    jobTitle?: string;
+    count?: number;
+    hasEmail?: boolean;
     onClose: () => void;
-    onConfirm: (reason: string) => Promise<void> | void;
+    onConfirm: (result: ResultMessage) => Promise<void> | void;
 }) {
+    const { t } = useTranslation();
+    const rejecting = kind === 'rejected';
     const [reason, setReason] = useState('');
+    const readyMade = t(`contact.result.${kind}_template`, { job: jobTitle || t('contact.result.this_job') });
+    const [message, setMessage] = useState(readyMade);
+    const [sendEmail, setSendEmail] = useState(hasEmail);
     const [isSaving, setIsSaving] = useState(false);
 
     const submit = async () => {
-        if (!reason.trim()) return toast.error('Vui lòng nhập lý do từ chối');
+        if (rejecting && !reason.trim()) return toast.error(t('contact.result.reason_required'));
         setIsSaving(true);
-        try { await onConfirm(reason.trim()); } finally { setIsSaving(false); }
+        try {
+            await onConfirm({ reason: reason.trim() || undefined, candidate_message: message.trim() || undefined, send_email: sendEmail });
+        } finally {
+            setIsSaving(false);
+        }
     };
 
     return (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-100 flex items-center justify-center p-4 animate-in fade-in duration-200">
-            <div className="bg-white dark:bg-slate-800 rounded-3xl w-full max-w-md shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-                <div className="p-6 border-b border-slate-100 dark:border-slate-700 flex items-start justify-between">
+        <Dialog title={t(`contact.result.${kind}_title`)} subtitle={count > 1 ? t('contact.result.many', { count }) : candidateName} onClose={onClose} footer={
+            <>
+                <button type="button" onClick={onClose} className={btnSecondary}>{t('contact.common.cancel')}</button>
+                <button type="button" onClick={submit} disabled={isSaving} className={rejecting ? btnDanger : btnPrimary}>
+                    {isSaving && <Loader2 className="h-4 w-4 animate-spin" />} {t(`contact.result.${kind}_confirm`)}
+                </button>
+            </>
+        }>
+            <div className="space-y-4">
+                {rejecting && (
                     <div>
-                        <h3 className="text-lg font-black text-slate-800 dark:text-white flex items-center gap-2"><Ban className="w-5 h-5 text-rose-500" /> Từ chối ứng viên</h3>
-                        <p className="text-sm text-slate-500 mt-1">{candidateName}</p>
+                        <label htmlFor="reject-reason" className={labelClass}>{t('contact.result.reason')}</label>
+                        <div className="mb-2 flex flex-wrap gap-2">
+                            {QUICK_REASONS.map(key => {
+                                const text = t(`contact.result.quick.${key}`);
+                                return (
+                                    <button key={key} type="button" onClick={() => setReason(text)} aria-pressed={reason === text}
+                                        className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${reason === text ? 'border-primary-600 text-primary-600' : 'border-border text-text-muted hover:border-border-hover'}`}>
+                                        {text}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <textarea id="reject-reason" rows={2} maxLength={500} value={reason} onChange={e => setReason(e.target.value)} placeholder={t('contact.result.reason_placeholder')} className={`${inputClass} resize-none`} />
                     </div>
-                    <button onClick={onClose} className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400"><X className="w-4 h-4" /></button>
+                )}
+                <div>
+                    <label htmlFor="result-message" className={labelClass}>{t('contact.result.message')}</label>
+                    <TemplatePicker kind={rejecting ? 'rejected' : 'message'} value={message} onChange={setMessage} maxLength={2000} readyMade={readyMade}
+                        candidateName={count > 1 ? undefined : candidateName} jobTitle={jobTitle} />
+                    <textarea id="result-message" rows={5} maxLength={2000} value={message} onChange={e => setMessage(e.target.value)} className={`${inputClass} resize-none`} />
                 </div>
-                <div className="p-6 space-y-3">
-                    <div className="flex flex-wrap gap-2">
-                        {QUICK_REASONS.map(r => (
-                            <button key={r} type="button" onClick={() => setReason(r)}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${reason === r ? 'bg-rose-50 border-rose-300 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-rose-300'}`}>
-                                {r}
-                            </button>
-                        ))}
-                    </div>
-                    <textarea rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Lý do từ chối (chỉ nội bộ HR thấy)"
-                        className="w-full p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-sm focus:border-rose-400 resize-none dark:text-white" />
-                    <p className="text-xs text-slate-400">Từ chối là trạng thái kết thúc. Chỉ Owner mở lại được.</p>
-                </div>
-                <div className="p-6 pt-0 flex justify-end gap-3">
-                    <button onClick={onClose} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700">Hủy</button>
-                    <button onClick={submit} disabled={isSaving} className="px-5 py-2.5 text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl flex items-center gap-2 disabled:opacity-70">
-                        {isSaving && <Loader2 className="w-4 h-4 animate-spin" />} Từ chối
-                    </button>
-                </div>
+                {hasEmail && (
+                    <label className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" className="h-4 w-4 accent-primary-600" checked={sendEmail} onChange={e => setSendEmail(e.target.checked)} /> {t('contact.common.send_email')}
+                    </label>
+                )}
+                {rejecting && <p className="text-xs text-text-muted">{t('contact.result.final')}</p>}
             </div>
-        </div>
+        </Dialog>
     );
 }

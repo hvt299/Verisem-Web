@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react';
 import Link from 'next/link';
-import { Lock, Mail, ArrowRight, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { Lock, Mail, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { useGoogleLogin } from '@react-oauth/google';
 import { useLinkedInAuth } from '@/hooks/useLinkedInAuth';
 import toast from 'react-hot-toast';
@@ -11,6 +11,7 @@ import { TURNSTILE_SITE_KEY } from '@/constants/turnstile';
 import { useAuthFlow } from '@/features/auth/useAuthFlow';
 import AuthSocialButtons from '@/components/auth/AuthSocialButtons';
 import SocialRoleModal from '@/components/auth/SocialRoleModal';
+import type { SignupConsent } from '@/components/auth/ConsentCheckboxes';
 import { UserRole } from '@/types';
 import { HrInfoState } from '@/components/auth/HrEnterpriseForm';
 import { ROUTES } from '@/constants/routes';
@@ -50,13 +51,15 @@ export default function LoginPage() {
         accessToken: string,
         provider: 'google' | 'linkedin',
         roleToSubmit?: UserRole.HR_OWNER | UserRole.HR_MEMBER | UserRole.APPLICANT,
-        companyData?: HrInfoState
+        companyData?: HrInfoState,
+        consent?: SignupConsent
     ) => {
         const payload: any = provider === 'google'
             ? { access_token: accessToken }
             : { code: accessToken, redirect_uri: `${window.location.origin}/linkedin` };
 
         if (roleToSubmit) payload.role = roleToSubmit;
+        if (consent) Object.assign(payload, consent);
         if (companyData && roleToSubmit === UserRole.HR_OWNER) {
             payload.company_name = companyData.companyName;
             payload.tax_code = companyData.taxCode;
@@ -91,8 +94,8 @@ export default function LoginPage() {
 
     return (
         <AuthShell variant="login">
-            <div className="flex flex-col items-center mb-8 text-center transition-all">
-                <h1 className="text-2xl font-bold text-text">{t('auth.login.title', undefined, 'Chào mừng trở lại')}</h1>
+            <div className="mb-8">
+                <h1 className="text-2xl font-bold tracking-tight text-text sm:text-3xl">{t('auth.login.title', undefined, 'Chào mừng trở lại')}</h1>
                 <p className="text-text-muted text-sm mt-1.5">{t('auth.login.subtitle', undefined, 'Đăng nhập để tiếp tục quản lý tuyển dụng')}</p>
             </div>
 
@@ -112,7 +115,7 @@ export default function LoginPage() {
                 <div>
                     <div className="flex justify-between items-center mb-1.5">
                         <label className="text-sm font-semibold text-text">{t('auth.login.password_label', undefined, 'Mật khẩu')}</label>
-                        <Link href={ROUTES.FORGOT_PASSWORD} className="text-sm text-primary-600 font-medium hover:underline transition-colors">{t('auth.login.forgot_password', undefined, 'Quên mật khẩu?')}</Link>
+                        <Link href={ROUTES.FORGOT_PASSWORD} className="text-sm text-primary-600 dark:text-primary-400 font-medium hover:underline transition-colors">{t('auth.login.forgot_password', undefined, 'Quên mật khẩu?')}</Link>
                     </div>
                     <div className="relative">
                         <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-subtle w-5 h-5" />
@@ -122,7 +125,7 @@ export default function LoginPage() {
                             className="w-full pl-11 pr-11 py-2.5 bg-input-bg border border-input-border rounded-button outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-input-focus transition-all text-text placeholder-text-subtle"
                             placeholder="••••••••"
                         />
-                        <button
+                        <button aria-label={t('common.a11y.toggle_password')}
                             type="button" onClick={() => setShowPassword(!showPassword)}
                             className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-subtle hover:text-text transition-colors"
                         >
@@ -143,9 +146,9 @@ export default function LoginPage() {
                     />
                 </div>
 
-                {error && <p className="text-error-700 text-sm font-medium bg-error-50 dark:bg-error-500/10 p-3 rounded-button border border-error-100 dark:border-error-500/20">{error}</p>}
+                {error && <p className="text-error-700 dark:text-error-400 text-sm font-medium bg-error-50 dark:bg-error-500/10 p-3 rounded-button border border-error-100 dark:border-error-500/20">{error}</p>}
 
-                <button type="submit" disabled={isLoading || !turnstileToken} className="w-full bg-button-primary-bg hover:bg-button-primary-hover disabled:opacity-70 disabled:cursor-not-allowed text-button-primary-text font-bold py-3 rounded-button flex items-center justify-center gap-2 group mt-2 transition-colors">
+                <button type="submit" disabled={isLoading || !turnstileToken} className="w-full bg-button-primary-bg hover:bg-button-primary-hover disabled:opacity-70 disabled:cursor-not-allowed text-button-primary-text font-semibold py-3 rounded-button flex items-center justify-center gap-2 group mt-2 transition-colors">
                     {isLoading ? t('auth.login.submitting', undefined, 'Đang xử lý...') : t('auth.login.submit', undefined, 'Đăng nhập')}
                     {!isLoading && <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}
                 </button>
@@ -153,7 +156,7 @@ export default function LoginPage() {
 
             <div className="mt-6 flex items-center gap-4">
                 <div className="h-px bg-border flex-1"></div>
-                <span className="text-xs font-semibold text-text-subtle uppercase tracking-wider">{t('auth.login.or_continue_with', undefined, 'Hoặc tiếp tục với')}</span>
+                <span className="text-xs font-semibold text-text-subtle">{t('auth.login.or_continue_with', undefined, 'Hoặc tiếp tục với')}</span>
                 <div className="h-px bg-border flex-1"></div>
             </div>
 
@@ -161,14 +164,14 @@ export default function LoginPage() {
                 <AuthSocialButtons onGoogleClick={loginWithGoogle} onLinkedInClick={linkedInLogin} mode="login" />
             </div>
 
-            <p className="text-center mt-8 text-text-muted text-sm font-medium">
-                {t('auth.login.no_account', undefined, 'Chưa có tài khoản?')} <Link href={ROUTES.REGISTER} className="text-primary-600 font-bold hover:underline transition-colors">{t('auth.login.create_account', undefined, 'Tạo tài khoản')}</Link>
+            <p className="mt-8 text-text-muted text-sm font-medium">
+                {t('auth.login.no_account', undefined, 'Chưa có tài khoản?')} <Link href={ROUTES.REGISTER} className="text-primary-600 dark:text-primary-400 font-semibold hover:underline transition-colors">{t('auth.login.create_account', undefined, 'Tạo tài khoản')}</Link>
             </p>
 
             <SocialRoleModal
                 isOpen={showRoleModal}
                 isLoading={isLoading}
-                onSubmit={(role, companyData) => handleSocialAuth(tempSocialToken, socialProvider, role, companyData)}
+                onSubmit={(role, companyData, consent) => handleSocialAuth(tempSocialToken, socialProvider, role, companyData, consent)}
             />
         </AuthShell>
     );

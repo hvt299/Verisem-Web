@@ -1,7 +1,7 @@
 'use client';
 
 import { JobSkillForm } from '@/types';
-import { BrainCircuit, Trash2, CheckCircle2, Plus, X, Check } from 'lucide-react';
+import { BrainCircuit, Trash2, Plus, X, Check } from 'lucide-react';
 import AsyncSelect from 'react-select/async';
 import { systemService } from '@/features/system/system.service';
 import { useRef, useEffect, useState } from 'react';
@@ -129,10 +129,10 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
 
     const asyncSelectStyles = {
         control: (base: any) => ({ ...base, background: 'transparent', borderColor: 'transparent', boxShadow: 'none', minHeight: '40px', '&:hover': { borderColor: 'transparent' } }),
-        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDark ? '#1e293b' : '#ffffff', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}` }),
-        option: (base: any, state: any) => ({ ...base, cursor: 'pointer', fontSize: '14px', backgroundColor: state.isFocused ? (isDark ? '#334155' : '#eff6ff') : 'transparent', color: isDark ? '#f8fafc' : '#1e293b' }),
-        singleValue: (base: any) => ({ ...base, color: isDark ? '#f8fafc' : '#1e293b', fontSize: '14px', fontWeight: 600 }),
-        input: (base: any) => ({ ...base, color: isDark ? '#f8fafc' : '#1e293b', margin: 0, padding: 0 }),
+        menu: (base: any) => ({ ...base, zIndex: 9999, backgroundColor: isDark ? '#222c42' : '#ffffff', border: `1px solid ${isDark ? '#313b50' : '#dee3eb'}` }),
+        option: (base: any, state: any) => ({ ...base, cursor: 'pointer', fontSize: '14px', backgroundColor: state.isFocused ? (isDark ? '#313b50' : '#f1f5fe') : 'transparent', color: isDark ? '#f6f8fb' : '#222c42' }),
+        singleValue: (base: any) => ({ ...base, color: isDark ? '#f6f8fb' : '#222c42', fontSize: '14px', fontWeight: 600 }),
+        input: (base: any) => ({ ...base, color: isDark ? '#f6f8fb' : '#222c42', margin: 0, padding: 0 }),
         placeholder: (base: any) => ({ ...base, fontSize: '14px' })
     };
 
@@ -156,23 +156,23 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
 
                 <div className="grid grid-cols-3 lg:flex gap-2">
                     <div className="lg:w-24">
-                        <label className="lg:hidden block text-[10px] font-bold text-slate-400 mb-1 text-center">Trọng số</label>
-                        <input type="number" min="0.1" max="1" step="0.1" className="w-full lg:w-24 p-2 bg-slate-50 dark:bg-slate-800 rounded-lg outline-none text-sm text-center dark:text-white font-bold" value={skill.weight} onChange={e => handleSkillChange(type, index, 'weight', Number(e.target.value))} title="Từ 0.1 đến 1.0" />
+                        <label className="lg:hidden block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1 text-center">Trọng số</label>
+                        <input type="number" min="0.1" max="1" step="0.1" className="w-full lg:w-24 p-2 bg-slate-50 dark:bg-slate-800 rounded-lg outline-none text-sm text-center dark:text-white font-semibold" value={skill.weight} onChange={e => handleSkillChange(type, index, 'weight', Number(e.target.value))} title="Từ 0.1 đến 1.0" />
                     </div>
 
                     <div className="lg:w-24">
-                        <label className="lg:hidden block text-[10px] font-bold text-slate-400 mb-1 text-center">Năm KN</label>
-                        <input type="number" min="0" step="0.5" className="w-full lg:w-24 p-2 bg-slate-50 dark:bg-slate-800 rounded-lg outline-none text-sm text-center dark:text-white font-bold" value={skill.min_years} onChange={e => handleSkillChange(type, index, 'min_years', Number(e.target.value))} />
+                        <label className="lg:hidden block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1 text-center">Năm KN</label>
+                        <input type="number" min="0" step="0.5" className="w-full lg:w-24 p-2 bg-slate-50 dark:bg-slate-800 rounded-lg outline-none text-sm text-center dark:text-white font-semibold" value={skill.min_years} onChange={e => handleSkillChange(type, index, 'min_years', Number(e.target.value))} />
                     </div>
 
                     <div>
-                        <label className="lg:hidden block text-[10px] font-bold text-slate-400 mb-1 text-center">Knockout</label>
-                        <button type="button" onClick={() => handleSkillChange(type, index, 'is_knockout', !skill.is_knockout)} className={`w-full lg:w-10 h-9 lg:h-9 flex justify-center items-center rounded-lg border transition-all ${skill.is_knockout ? 'bg-rose-500 border-rose-500 text-white shadow-sm' : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:border-rose-300 hover:text-rose-400'}`} title={isRequired ? 'Tiêu chí tử thần (Knockout)' : 'Đánh dấu là tiêu chí tử thần'}>
+                        <label className="lg:hidden block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1 text-center">Knockout</label>
+                        <button type="button" onClick={() => handleSkillChange(type, index, 'is_knockout', !skill.is_knockout)} className={`w-full lg:w-10 h-9 lg:h-9 flex justify-center items-center rounded-lg border transition-all ${skill.is_knockout ? 'bg-rose-500 border-rose-500 text-white shadow-sm' : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-rose-300 hover:text-rose-400'}`} title={isRequired ? 'Tiêu chí loại (Knockout)' : 'Đánh dấu là tiêu chí loại'}>
                             {skill.is_knockout ? <Check className="w-4 h-4" /> : <span className="text-xs">K</span>}
                         </button>
                     </div>
 
-                    <button type="button" onClick={() => removeSkillRow(type, index)} disabled={isRequired && requiredSkills.length === 1} className="w-9 h-9 self-end lg:self-auto flex items-center justify-center text-slate-400 hover:text-rose-500 transition-colors rounded-lg hover:bg-rose-50 dark:hover:bg-rose-900/30 disabled:opacity-30 disabled:cursor-not-allowed" title="Xóa dòng">
+                    <button type="button" onClick={() => removeSkillRow(type, index)} disabled={isRequired && requiredSkills.length === 1} className="w-9 h-9 self-end lg:self-auto flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-rose-500 transition-colors rounded-lg hover:bg-rose-50 dark:hover:bg-rose-900/30 disabled:opacity-30 disabled:cursor-not-allowed" title="Xóa dòng">
                         <Trash2 className="w-4 h-4" />
                     </button>
                 </div>
@@ -184,11 +184,8 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
         <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-300">
             <div>
                 <div className="flex items-start gap-3 border-b border-slate-100 dark:border-slate-700 pb-5">
-                    <div className="p-2.5 bg-primary-100 dark:bg-primary-900/30 rounded-xl text-primary-600 dark:text-primary-400">
-                        <CheckCircle2 className="w-5 h-5" />
-                    </div>
                     <div>
-                        <h2 className="text-xl font-bold text-slate-800 dark:text-white">Kỹ năng chuyên môn</h2>
+                        <h2 className="text-xl font-semibold text-slate-800 dark:text-white">Kỹ năng chuyên môn</h2>
                         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Xác định kỹ năng cốt lõi để hệ thống tìm kiếm và đánh giá CV chính xác hơn.</p>
                     </div>
                 </div>
@@ -197,16 +194,16 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
                     <section>
                         <div className="flex items-center justify-between gap-3 mb-4">
                             <div>
-                                <h3 className="font-bold text-slate-800 dark:text-white">Kỹ năng bắt buộc <span className="text-rose-500">*</span></h3>
-                                <p className="text-xs text-slate-400 mt-1">Những kỹ năng ứng viên cần có để đạt yêu cầu.</p>
+                                <h3 className="font-semibold text-slate-800 dark:text-white">Kỹ năng bắt buộc <span className="text-rose-600 dark:text-rose-400">*</span></h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Những kỹ năng ứng viên cần có để đạt yêu cầu.</p>
                             </div>
-                            <button type="button" onClick={() => addSkillRow('required')} className="inline-flex items-center gap-1.5 text-xs bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 px-3 py-2 rounded-lg font-bold hover:bg-primary-200 dark:hover:bg-primary-900/50 transition-colors">
+                            <button type="button" onClick={() => addSkillRow('required')} className="inline-flex items-center gap-1.5 text-xs bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 px-3 py-2 rounded-lg font-semibold hover:bg-primary-200 dark:hover:bg-primary-900/50 transition-colors">
                                 <Plus className="w-3.5 h-3.5" />
                                 Thêm
                             </button>
                         </div>
 
-                        <div className="hidden lg:grid grid-cols-[minmax(0,1fr)_96px_96px_40px_36px] gap-3 px-2 mb-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        <div className="hidden lg:grid grid-cols-[minmax(0,1fr)_96px_96px_40px_36px] gap-3 px-2 mb-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                             <span>Kỹ năng</span>
                             <span className="text-center">Trọng số</span>
                             <span className="text-center">Năm KN</span>
@@ -218,7 +215,7 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
                             {requiredSkills.map((skill, index) => renderSkillRow(skill, index, 'required'))}
 
                             {requiredSkills.length === 0 && (
-                                <div className="py-8 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-400">
+                                <div className="py-8 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
                                     Chưa có kỹ năng bắt buộc. Hãy thêm ít nhất một kỹ năng.
                                 </div>
                             )}
@@ -230,16 +227,16 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
                     <section>
                         <div className="flex items-center justify-between gap-3 mb-4">
                             <div>
-                                <h3 className="font-bold text-slate-800 dark:text-white">Kỹ năng ưu tiên <span className="text-xs font-normal text-slate-400">(Nice-to-have)</span></h3>
-                                <p className="text-xs text-slate-400 mt-1">Có thêm sẽ giúp ứng viên được đánh giá cao hơn.</p>
+                                <h3 className="font-semibold text-slate-800 dark:text-white">Kỹ năng ưu tiên <span className="text-xs font-normal text-slate-500 dark:text-slate-400">(Nice-to-have)</span></h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Có thêm sẽ giúp ứng viên được đánh giá cao hơn.</p>
                             </div>
-                            <button type="button" onClick={() => addSkillRow('preferred')} className="inline-flex items-center gap-1.5 text-xs bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-lg font-bold hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">
+                            <button type="button" onClick={() => addSkillRow('preferred')} className="inline-flex items-center gap-1.5 text-xs bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-lg font-semibold hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">
                                 <Plus className="w-3.5 h-3.5" />
                                 Thêm
                             </button>
                         </div>
 
-                        <div className="hidden lg:grid grid-cols-[minmax(0,1fr)_96px_96px_40px_36px] gap-3 px-2 mb-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        <div className="hidden lg:grid grid-cols-[minmax(0,1fr)_96px_96px_40px_36px] gap-3 px-2 mb-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                             <span>Kỹ năng</span>
                             <span className="text-center">Trọng số</span>
                             <span className="text-center">Năm KN</span>
@@ -251,7 +248,7 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
                             {preferredSkills.map((skill, index) => renderSkillRow(skill, index, 'preferred'))}
 
                             {preferredSkills.length === 0 && (
-                                <div className="py-8 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-400">
+                                <div className="py-8 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
                                     Chưa có kỹ năng ưu tiên.
                                 </div>
                             )}
@@ -268,14 +265,14 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
 
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Trọng số thuật toán AI</h2>
+                            <h2 className="text-xl font-semibold text-slate-800 dark:text-white">Trọng số thuật toán AI</h2>
 
                             {canCustomizeAI ? (
-                                <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest shadow-sm border ${userPlanColor.bg} ${userPlanColor.text} ${userPlanColor.border}`}>
+                                <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold shadow-sm border ${userPlanColor.bg} ${userPlanColor.text} ${userPlanColor.border}`}>
                                     {currentPlan?.name || 'Đã mở khóa'}
                                 </span>
                             ) : (
-                                <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest shadow-sm border ${unlockTierConfig.bg} ${unlockTierConfig.text} ${unlockTierConfig.border}`}>
+                                <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold shadow-sm border ${unlockTierConfig.bg} ${unlockTierConfig.text} ${unlockTierConfig.border}`}>
                                     {unlockPlanName.replace('HR ', '')}
                                 </span>
                             )}
@@ -291,11 +288,11 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
                     </div>
 
                     {!canCustomizeAI && (
-                        <div className="absolute inset-0 z-20 flex items-center justify-center p-4 sm:p-8 bg-white/60 dark:bg-slate-900/80 backdrop-blur-md">
+                        <div className="absolute inset-0 z-20 flex items-center justify-center p-4 sm:p-8 bg-white/60 dark:bg-slate-900">
                             <div className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 p-2 sm:p-4">
                                 <ProFeatureLock
                                     title="Mở khóa tinh chỉnh AI"
-                                    description="Tự do điều chỉnh tỷ trọng Kỹ năng, Ngữ nghĩa, Kinh nghiệm và Học vấn theo nhu cầu tuyển dụng của công ty."
+                                    description="Tự do điều chỉnh tỷ trọng kỹ năng, Ngữ nghĩa, Kinh nghiệm và học vấn theo nhu cầu tuyển dụng của công ty."
                                     requiredTierName={unlockPlanName.replace('HR ', '')}
                                     requiredTierLevel={unlockPlan?.tier_level || 3}
                                 />
@@ -306,11 +303,11 @@ export default function Step5SkillsAI({ formData, setFormData, aiWeights, setAiW
                     <div className={`relative z-10 w-full ${!canCustomizeAI ? 'filter blur-[5px] pointer-events-none select-none opacity-40' : ''}`}>
                         <div className="flex items-center justify-between gap-4 mb-6">
                             <div>
-                                <h3 className="text-lg font-black text-slate-800 dark:text-white">Tổng phân bổ</h3>
-                                <p className="text-xs text-slate-400 mt-1">Tổng trọng số nên bằng 100%.</p>
+                                <h3 className="text-lg font-bold text-slate-800 dark:text-white">Tổng phân bổ</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Tổng trọng số nên bằng 100%.</p>
                             </div>
 
-                            <span className={`px-3 py-1.5 rounded-xl text-sm font-black shadow-sm ${totalWeight === 100 ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}`}>
+                            <span className={`px-3 py-1.5 rounded-xl text-sm font-bold shadow-sm ${totalWeight === 100 ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}`}>
                                 {totalWeight}% / 100%
                             </span>
                         </div>
@@ -348,7 +345,7 @@ function WeightCard({ label, value, color, disabled, onChange }: WeightCardProps
 
     return (
         <div className={`bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/50 transition-colors ${config.hover}`}>
-            <p className={`text-xs font-bold text-slate-500 uppercase mb-3 tracking-wider text-center ${config.text}`}>{label}</p>
+            <p className={`text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3 text-center ${config.text}`}>{label}</p>
 
             <input
                 disabled={disabled}
@@ -357,7 +354,7 @@ function WeightCard({ label, value, color, disabled, onChange }: WeightCardProps
                 max="100"
                 value={value}
                 onChange={e => onChange(Math.min(100, Math.max(0, Number(e.target.value))))}
-                className={`w-full bg-transparent text-center text-4xl font-black outline-none mb-3 ${config.text}`}
+                className={`w-full bg-transparent text-center text-4xl font-bold outline-none mb-3 ${config.text}`}
             />
 
             <div className="flex items-center gap-2">
@@ -370,7 +367,7 @@ function WeightCard({ label, value, color, disabled, onChange }: WeightCardProps
                     onChange={e => onChange(Number(e.target.value))}
                     className={`w-full ${config.accent} ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                 />
-                <span className="text-xs font-bold text-slate-400 w-8 text-right">%</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 w-8 text-right">%</span>
             </div>
         </div>
     );

@@ -27,6 +27,29 @@ export const authService = {
         return response.data;
     },
 
+    changePassword: async (current_password: string, new_password: string) => {
+        const response = await apiClient.patch('/auth/change-password', { current_password, new_password });
+        return response.data;
+    },
+
+    /** Sends a link to the new address; nothing changes until it is opened. */
+    changeEmail: async (new_email: string, password: string): Promise<{ message: string }> =>
+        (await apiClient.post('/auth/me/email', { new_email, password })).data,
+
+    confirmEmailChange: async (token: string): Promise<{ message: string }> =>
+        (await apiClient.post('/auth/confirm-email-change', { token })).data,
+
+    acceptPolicy: async (purposes: string[]): Promise<{ message: string }> => (await apiClient.post('/auth/me/consents', { purposes })).data,
+    policySeen: async () => { await apiClient.post('/auth/me/policy-seen'); },
+    stopProcessing: async (): Promise<{ message: string }> => (await apiClient.post('/auth/me/processing/stop')).data,
+    resumeProcessing: async (purposes: string[]): Promise<{ message: string }> => (await apiClient.post('/auth/me/processing/resume', { purposes })).data,
+    eraseData: async (): Promise<{ message: string }> => (await apiClient.post('/auth/me/erase', undefined, { timeout: 120_000 })).data,
+
+    deleteAccount: async () => {
+        const response = await apiClient.delete('/auth/me/anonymize');
+        return response.data;
+    },
+
     verifyAccount: async (token: string) => {
         const response = await apiClient.get(`/auth/verify?token=${token}`);
         return response.data;

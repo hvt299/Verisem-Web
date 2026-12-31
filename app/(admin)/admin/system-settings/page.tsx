@@ -1,14 +1,18 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { adminService } from '@/features/admin/admin.service';
-import { Sliders, Loader2, Save, CreditCard, Zap, BarChart2, Check, QrCode, ChevronDown, Search } from 'lucide-react';
+import { Loader2, Save, Check, QrCode, ChevronDown, Search } from 'lucide-react';
 import toast from 'react-hot-toast';
+import Popover from '@/components/ui/Popover';
 import { cn } from '@/utils/utils';
+import { FormSkeleton, PageSkeleton } from '@/components/ui/Skeletons';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AdminSystemSettingsPage() {
     const [settings, setSettings] = useState<any>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [isSaving, setIsSaving] = useState(false);
     const [banks, setBanks] = useState<any[]>([]);
 
@@ -18,7 +22,7 @@ export default function AdminSystemSettingsPage() {
             const data = await adminService.getSystemSettings();
             setSettings(data.data || data);
         } catch (e) {
-            toast.error('Không thể tải cấu hình hệ thống');
+            setHasError(true);
         } finally {
             setIsLoading(false);
         }
@@ -36,7 +40,7 @@ export default function AdminSystemSettingsPage() {
                 }
             })
             .catch(console.error);
-    }, []);
+    }, [attempt]);
 
     const handleSave = async () => {
         try {
@@ -82,13 +86,8 @@ export default function AdminSystemSettingsPage() {
         });
     };
 
-    if (isLoading) {
-        return (
-            <div className="py-20 flex justify-center items-center text-slate-500 animate-in fade-in">
-                <Loader2 className="w-8 h-8 animate-spin" />
-            </div>
-        );
-    }
+    if (isLoading) return <PageSkeleton><FormSkeleton fields={8} /></PageSkeleton>;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     if (!settings) return null;
 
@@ -98,18 +97,18 @@ export default function AdminSystemSettingsPage() {
     const qrPreviewUrl = `https://img.vietqr.io/image/${bank_id || '970422'}-${account_no || '123456789'}-${template}.png?amount=50000&addInfo=ThanhToanGoiCuoc&accountName=${safeAccountName}`;
     
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="space-y-6 animate-in fade-in pb-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight flex items-center gap-3">
-                        Cấu hình Hệ thống
+                    <h1 className="text-2xl font-semibold tracking-tight text-text flex items-center gap-3">
+                        Cấu hình hệ thống
                     </h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Điều chỉnh các trọng số thuật toán AI, cấu hình thanh toán hệ thống.</p>
+                    <p className="mt-1 text-sm text-text-muted">Điều chỉnh các trọng số thuật toán AI, cấu hình thanh toán hệ thống.</p>
                 </div>
                 <button 
                     onClick={handleSave} 
                     disabled={isSaving}
-                    className="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-xl text-sm font-bold transition-all disabled:opacity-50 shadow-sm hover:shadow-md shrink-0"
+                    className="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-xl text-sm font-semibold transition-all disabled:opacity-50 shadow-sm hover:shadow-md shrink-0"
                 >
                     {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                     Lưu thay đổi
@@ -120,11 +119,8 @@ export default function AdminSystemSettingsPage() {
                 {/* Payment Config */}
                 <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col col-span-1 lg:col-span-2">
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2.5 rounded-xl bg-green-50 dark:bg-green-500/10 text-green-500">
-                            <CreditCard className="w-5 h-5" />
-                        </div>
                         <div>
-                            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Cấu hình Thanh toán VietQR</h2>
+                            <h2 className="text-xl font-semibold text-slate-800 dark:text-white">Cấu hình Thanh toán VietQR</h2>
                             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Sử dụng Quick Link từ NAPAS VietQR để tạo mã thanh toán tự động</p>
                         </div>
                     </div>
@@ -133,7 +129,7 @@ export default function AdminSystemSettingsPage() {
                         {/* Form Inputs */}
                         <div className="space-y-5">
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Ngân hàng thụ hưởng</label>
+                                <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Ngân hàng thụ hưởng</label>
                                 <BankSelect 
                                     banks={banks} 
                                     value={bank_id} 
@@ -142,29 +138,29 @@ export default function AdminSystemSettingsPage() {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Số tài khoản</label>
+                                <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Số tài khoản</label>
                                 <input 
                                     type="text" 
                                     value={account_no} 
                                     onChange={(e) => updatePaymentConfig('account_no', e.target.value)}
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 text-sm font-medium dark:text-white font-mono uppercase"
+                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 text-sm font-medium dark:text-white font-mono"
                                     placeholder="VD: 113366668888"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Tên chủ tài khoản</label>
+                                <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Tên chủ tài khoản</label>
                                 <input 
                                     type="text" 
                                     value={account_name} 
                                     onChange={(e) => updatePaymentConfig('account_name', e.target.value)}
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 text-sm font-medium dark:text-white uppercase"
+                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 text-sm font-medium dark:text-white"
                                     placeholder="VD: NGUYEN VAN A"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Giao diện (Template VietQR)</label>
+                                <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Giao diện (Template VietQR)</label>
                                 <div className="relative">
                                     <select 
                                         value={template} 
@@ -186,9 +182,9 @@ export default function AdminSystemSettingsPage() {
 
                         {/* QR Preview Area */}
                         <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center relative overflow-hidden">
-                            <div className="absolute top-4 left-4 flex items-center gap-2 text-slate-400">
+                            <div className="absolute top-4 left-4 flex items-center gap-2 text-slate-500 dark:text-slate-400">
                                 <QrCode className="w-4 h-4" />
-                                <span className="text-xs font-bold uppercase tracking-wider">Live Preview</span>
+                                <span className="text-xs font-semibold">Live Preview</span>
                             </div>
                             
                             <div className="mt-8 mb-4 w-full max-w-[280px] bg-white p-3 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center aspect-auto min-h-[300px]">
@@ -204,16 +200,16 @@ export default function AdminSystemSettingsPage() {
                                 ) : (
                                     <div className="text-center p-6 space-y-3 opacity-60">
                                         <div className="w-16 h-16 mx-auto bg-slate-100 rounded-2xl flex items-center justify-center">
-                                            <QrCode className="w-8 h-8 text-slate-400" />
+                                            <QrCode className="w-8 h-8 text-slate-500 dark:text-slate-400" />
                                         </div>
-                                        <p className="text-xs font-medium text-slate-500">Vui lòng chọn Ngân hàng và Số tài khoản để xem mã QR</p>
+                                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Vui lòng chọn ngân hàng và số tài khoản để xem mã QR</p>
                                     </div>
                                 )}
                             </div>
                             
                             {bank_id && account_no && (
-                                <p className="text-[10px] text-slate-400 text-center max-w-xs break-all">
-                                    <span className="font-bold">Mẫu link test (50.000đ):</span><br/>
+                                <p className="text-[11px] text-slate-500 dark:text-slate-400 text-center max-w-xs break-all">
+                                    <span className="font-semibold">Mẫu link test (50.000đ):</span><br/>
                                     {qrPreviewUrl}
                                 </p>
                             )}
@@ -224,25 +220,22 @@ export default function AdminSystemSettingsPage() {
                 {/* Action Costs */}
                 <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col col-span-1 lg:col-span-2">
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-500">
-                            <Zap className="w-5 h-5" />
-                        </div>
-                        <h2 className="text-xl font-bold text-slate-800 dark:text-white">Chi phí Tính năng (Credits)</h2>
+                        <h2 className="text-xl font-semibold text-slate-800 dark:text-white">Chi phí tính năng (Credits)</h2>
                     </div>
                     
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                         {Object.entries(settings.action_costs || {}).map(([action, cost]) => (
                             <div key={action} className="bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700/50">
-                                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 truncate" title={action}>{action}</label>
+                                <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 truncate" title={action}>{action}</label>
                                 <div className="flex items-center gap-2">
                                     <input 
                                         type="number" 
                                         value={String(cost)} 
                                         onChange={(e) => updateActionCost(action, e.target.value)}
-                                        className="flex-1 w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 text-sm font-bold dark:text-white text-primary-600 font-mono"
+                                        className="flex-1 w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-primary-500 text-sm font-semibold dark:text-white text-primary-600 font-mono"
                                         min="0"
                                     />
-                                    <span className="text-xs font-bold text-slate-400">Credits</span>
+                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Credits</span>
                                 </div>
                             </div>
                         ))}
@@ -252,18 +245,15 @@ export default function AdminSystemSettingsPage() {
                 {/* Industry Weights */}
                 <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col col-span-1 lg:col-span-2">
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-500">
-                            <BarChart2 className="w-5 h-5" />
-                        </div>
                         <div>
-                            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Trọng số AI (Industry Weights)</h2>
-                            <p className="text-xs text-slate-500 mt-1">Tổng 4 chỉ số = 1.0 (chuẩn xác nhất)</p>
+                            <h2 className="text-xl font-semibold text-slate-800 dark:text-white">Trọng số AI (Industry Weights)</h2>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Tổng 4 chỉ số = 1.0 (chuẩn xác nhất)</p>
                         </div>
                     </div>
 
                     <div className="overflow-x-auto">
                         <table className="w-full text-left min-w-[800px]">
-                            <thead className="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase tracking-wider text-slate-500 font-bold border-b border-slate-200 dark:border-slate-700">
+                            <thead className="bg-slate-50 dark:bg-slate-800/50 text-xs text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-700">
                                 <tr>
                                     <th className="p-4 pl-6 w-1/4">Ngành nghề</th>
                                     <th className="p-4 w-32">Kỹ năng</th>
@@ -281,7 +271,7 @@ export default function AdminSystemSettingsPage() {
                                     const isPerfect = sum === 1.0;
                                     return (
                                         <tr key={industry} className="hover:bg-slate-50 dark:hover:bg-slate-800/20 transition-colors">
-                                            <td className="p-4 pl-6 font-bold text-sm text-slate-700 dark:text-slate-300">{industry}</td>
+                                            <td className="p-4 pl-6 font-semibold text-sm text-slate-700 dark:text-slate-300">{industry}</td>
                                             {[0, 1, 2, 3, 4].map(idx => (
                                                 <td key={idx} className="p-3">
                                                     <input 
@@ -296,7 +286,7 @@ export default function AdminSystemSettingsPage() {
                                                 </td>
                                             ))}
                                             <td className="p-4 pr-6 text-right">
-                                                <span className={`text-xs font-bold px-2 py-1 rounded-lg ${isPerfect ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'}`}>
+                                                <span className={`text-xs font-semibold px-2 py-1 rounded-lg ${isPerfect ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'}`}>
                                                     {sum}
                                                 </span>
                                             </td>
@@ -312,89 +302,62 @@ export default function AdminSystemSettingsPage() {
     );
 }
 
-// Custom Select Component for Banks
 function BankSelect({ banks, value, onChange }: { banks: any[], value: string, onChange: (val: string) => void }) {
-    const [isOpen, setIsOpen] = useState(false);
     const [search, setSearch] = useState('');
-    const dropdownRef = useRef<HTMLDivElement>(null);
-    
-    useEffect(() => {
-        const handleClickOutside = (e: MouseEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-                setIsOpen(false);
-            }
-        };
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
-
     const selectedBank = banks.find(b => String(b.bin) === String(value) || b.shortName === value || b.code === value);
-    const filteredBanks = banks.filter(b => 
-        b.shortName.toLowerCase().includes(search.toLowerCase()) || 
-        b.name.toLowerCase().includes(search.toLowerCase()) || 
-        String(b.bin).includes(search)
-    );
+    const query = search.trim().toLowerCase();
+    const shown = banks.filter(b => b.shortName.toLowerCase().includes(query) || b.name.toLowerCase().includes(query) || String(b.bin).includes(query));
 
     return (
-        <div className="relative" ref={dropdownRef}>
-            <div 
-                onClick={() => setIsOpen(!isOpen)}
-                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-between cursor-pointer focus-within:border-primary-500 transition-colors min-h-[50px]"
-            >
-                {selectedBank ? (
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-7 bg-white rounded-sm border border-slate-200 flex items-center justify-center p-0.5 overflow-hidden shrink-0">
-                            <img src={selectedBank.logo} alt={selectedBank.shortName} className="max-w-full max-h-full object-contain" />
-                        </div>
-                        <span className="text-sm font-bold text-slate-700 dark:text-slate-200">{selectedBank.shortName}</span>
-                    </div>
-                ) : (
-                    <span className="text-sm font-medium text-slate-400">-- Chọn Ngân hàng thụ hưởng --</span>
-                )}
-                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-            </div>
-            
-            {isOpen && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl z-50 overflow-hidden flex flex-col max-h-[350px]">
-                    <div className="p-3 border-b border-slate-100 dark:border-slate-700">
-                        <div className="relative">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                            <input 
-                                type="text" 
-                                placeholder="Tìm theo tên hoặc BIN..." 
-                                value={search}
-                                onChange={e => setSearch(e.target.value)}
-                                className="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium outline-none focus:border-primary-500 transition-colors dark:text-white"
-                                autoFocus
-                            />
-                        </div>
-                    </div>
-                    <div className="overflow-y-auto p-2 space-y-1">
-                        {filteredBanks.length === 0 ? (
-                            <div className="p-4 text-center text-sm text-slate-500">Không tìm thấy ngân hàng phù hợp</div>
-                        ) : (
-                            filteredBanks.map(bank => (
-                                <div 
-                                    key={bank.id} 
-                                    onClick={() => { onChange(bank.bin); setIsOpen(false); setSearch(''); }}
-                                    className={`flex items-center gap-3 p-2 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors ${String(selectedBank?.bin) === String(bank.bin) ? 'bg-primary-50 dark:bg-primary-500/10' : ''}`}
-                                >
-                                    <div className="w-12 h-8 bg-white rounded-md border border-slate-100 flex items-center justify-center p-0.5 overflow-hidden shrink-0">
-                                        <img src={bank.logo} alt={bank.shortName} className="max-w-full max-h-full object-contain" />
-                                    </div>
-                                    <div className="min-w-0 flex-1">
-                                        <div className="text-sm font-bold text-slate-700 dark:text-slate-200 flex justify-between items-center">
-                                            <span>{bank.shortName}</span>
-                                            {String(selectedBank?.bin) === String(bank.bin) && <Check className="w-4 h-4 text-primary-600" />}
-                                        </div>
-                                        <div className="text-xs text-slate-500 truncate mt-0.5">{bank.name}</div>
-                                    </div>
-                                </div>
-                            ))
-                        )}
-                    </div>
-                </div>
+        <Popover
+            label="Ngân hàng thụ hưởng"
+            align="start"
+            matchWidth
+            onOpenChange={open => { if (!open) setSearch(''); }}
+            trigger={(props, open) => (
+                <button type="button" {...props} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-2.5 text-left transition-colors hover:border-border-hover">
+                    {selectedBank ? (
+                        <span className="flex min-w-0 items-center gap-3">
+                            <BankLogo bank={selectedBank} />
+                            <span className="truncate text-sm font-semibold text-text">{selectedBank.shortName}</span>
+                        </span>
+                    ) : <span className="text-sm text-text-muted">Chọn ngân hàng thụ hưởng</span>}
+                    <ChevronDown className={cn('h-4 w-4 shrink-0 text-text-muted transition-transform', open && 'rotate-180')} />
+                </button>
             )}
-        </div>
-    )
+        >
+            {close => (
+                <>
+                    <label className="flex shrink-0 items-center gap-2 border-b border-border px-4 py-3">
+                        <Search className="h-4 w-4 shrink-0 text-text-muted" />
+                        <input data-autofocus type="search" placeholder="Tìm theo tên hoặc BIN" aria-label="Tìm theo tên hoặc BIN" value={search} onChange={e => setSearch(e.target.value)} className="w-full bg-transparent text-sm text-text outline-none placeholder:text-text-subtle" />
+                    </label>
+                    <ul className="min-h-0 flex-1 overflow-y-auto p-1.5 sm:max-h-72">
+                        {shown.length === 0 && <li className="px-3 py-6 text-center text-sm text-text-muted">Không tìm thấy ngân hàng phù hợp</li>}
+                        {shown.map(bank => {
+                            const isSelected = bank === selectedBank;
+                            return (
+                                <li key={bank.id}>
+                                    <button type="button" aria-pressed={isSelected} onClick={() => { onChange(bank.bin); close(); }} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-surface-hover">
+                                        <BankLogo bank={bank} />
+                                        <span className="min-w-0 flex-1">
+                                            <span className="block text-sm font-semibold text-text">{bank.shortName}</span>
+                                            <span className="block truncate text-xs text-text-muted">{bank.name}</span>
+                                        </span>
+                                        {isSelected && <Check className="h-4 w-4 shrink-0 text-primary-600 dark:text-primary-400" />}
+                                    </button>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </>
+            )}
+        </Popover>
+    );
 }
+
+const BankLogo = ({ bank }: { bank: any }) => (
+    <span className="flex h-8 w-12 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-white p-0.5">
+        <img src={bank.logo} alt="" className="max-h-full max-w-full object-contain" />
+    </span>
+);

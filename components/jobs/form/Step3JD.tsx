@@ -170,12 +170,9 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
             {/* HEADER */}
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-700 pb-5">
                 <div className="flex items-start gap-3">
-                    <div className="p-2.5 bg-blue-100 dark:bg-blue-900/30 rounded-xl text-blue-600 dark:text-blue-400">
-                        <FileText className="w-5 h-5" />
-                    </div>
 
                     <div>
-                        <h2 className="text-xl font-bold text-slate-800 dark:text-white">
+                        <h2 className="text-xl font-semibold text-slate-800 dark:text-white">
                             Nội dung JD
                         </h2>
 
@@ -188,11 +185,11 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                 {/* REQUIRED COMPLETION */}
                 <div className="hidden sm:block w-48">
                     <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-xs font-semibold text-slate-500">
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                             Nội dung bắt buộc
                         </span>
 
-                        <span className="text-xs font-bold text-blue-600 dark:text-blue-400">
+                        <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
                             {completedRequiredCount}/{requiredTabs.length}
                         </span>
                     </div>
@@ -208,14 +205,14 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                     </div>
 
                     <div className="flex items-center justify-between mt-1.5">
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
                             {requiredCompletionPercent === 100
                                 ? 'Đã hoàn tất nội dung bắt buộc'
                                 : 'Cần hoàn thiện 2 mục bắt buộc'}
                         </span>
 
                         {completedOptionalCount > 0 && (
-                            <span className="text-[10px] text-slate-400">
+                            <span className="text-[11px] text-slate-500 dark:text-slate-400">
                                 +{completedOptionalCount} tùy chọn
                             </span>
                         )}
@@ -238,7 +235,7 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                                 onClick={() => handleTabChange(tab.id)}
                                 className={`flex-1 min-w-fit px-5 py-3.5 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${active
                                         ? 'border-blue-600 text-blue-700 bg-white dark:bg-slate-900 dark:text-blue-400'
-                                        : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                        : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
                                     }`}
                             >
                                 <span className="flex items-center justify-center gap-2">
@@ -251,7 +248,7 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                                     )}
 
                                     {tab.required && !completed && (
-                                        <span className="text-rose-500">*</span>
+                                        <span className="text-rose-600 dark:text-rose-400">*</span>
                                     )}
                                 </span>
                             </button>
@@ -265,16 +262,16 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                     <div className="flex items-start justify-between gap-4 mb-4">
                         <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                                <h3 className="font-bold text-slate-800 dark:text-white">
+                                <h3 className="font-semibold text-slate-800 dark:text-white">
                                     {activeTabMeta.title}
                                 </h3>
 
                                 {activeTabRequired && (
-                                    <span className="text-rose-500">*</span>
+                                    <span className="text-rose-600 dark:text-rose-400">*</span>
                                 )}
 
                                 {activeTabCompleted && (
-                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400 text-[10px] font-bold">
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400 text-[11px] font-semibold">
                                         <Check className="w-3 h-3" />
                                         Đã nhập
                                     </span>
@@ -289,7 +286,7 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                         <button
                             type="button"
                             onClick={() => setShowTips((value) => !value)}
-                            className="hidden sm:flex shrink-0 items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors"
+                            className="hidden sm:flex shrink-0 items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors"
                         >
                             <Lightbulb className="w-4 h-4" />
                             Gợi ý
@@ -326,7 +323,7 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
 
                     {/* FOOTER */}
                     <div className="flex items-center justify-between mt-2 px-1">
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
                             {activeTabRequired
                                 ? 'Nội dung này bắt buộc'
                                 : 'Nội dung này không bắt buộc'}
@@ -334,10 +331,10 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
 
                         <span
                             className={`text-[11px] font-medium ${activeTabCompleted
-                                    ? 'text-emerald-500'
+                                    ? 'text-emerald-500 dark:text-emerald-400'
                                     : activeTabRequired
                                         ? 'text-rose-400'
-                                        : 'text-slate-400'
+                                        : 'text-slate-500 dark:text-slate-400'
                                 }`}
                         >
                             {activeTabCompleted
@@ -354,16 +351,16 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
             <div className="sm:hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4">
                 <div className="flex items-center justify-between mb-2">
                     <div>
-                        <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                        <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                             Nội dung bắt buộc
                         </p>
 
-                        <p className="text-[10px] text-slate-400 mt-0.5">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                             Mô tả công việc + Yêu cầu ứng viên
                         </p>
                     </div>
 
-                    <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
+                    <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
                         {completedRequiredCount}/{requiredTabs.length}
                     </span>
                 </div>
@@ -384,16 +381,16 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                 <div className="flex items-start justify-between gap-4 mb-4">
                     <div>
                         <div className="flex items-center gap-2">
-                            <h3 className="text-sm font-bold text-slate-800 dark:text-white">
+                            <h3 className="text-sm font-semibold text-slate-800 dark:text-white">
                                 File JD gốc
                             </h3>
 
-                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                            <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                                 Tùy chọn
                             </span>
                         </div>
 
-                        <p className="text-xs text-slate-400 mt-1">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                             Đính kèm file PDF, Word hoặc nhập URL tài liệu JD.
                         </p>
                     </div>
@@ -412,9 +409,9 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                 {!formData?.jd_file_name && !formData?.jd_file_url ? (
                     <label className={`group flex min-h-28 flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30 transition-all hover:border-blue-400 hover:bg-blue-50/30 dark:hover:border-blue-700 dark:hover:bg-blue-900/10 ${isUploadingJD ? "opacity-60 cursor-wait" : "cursor-pointer"}`}>
                         {isUploadingJD ? (
-                            <Loader2 className="mb-2 h-7 w-7 text-blue-500 animate-spin" />
+                            <Loader2 className="mb-2 h-7 w-7 text-blue-500 dark:text-blue-400 animate-spin" />
                         ) : (
-                            <UploadCloud className="mb-2 h-7 w-7 text-slate-400 transition-colors group-hover:text-blue-500" />
+                            <UploadCloud className="mb-2 h-7 w-7 text-slate-500 dark:text-slate-400 transition-colors group-hover:text-blue-500" />
                         )}
 
                         <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">
@@ -422,7 +419,7 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                         </span>
 
                         {!isUploadingJD && (
-                            <span className="mt-1 text-[11px] text-slate-400">
+                            <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                                 PDF, DOC, DOCX · Tối đa 10MB
                             </span>
                         )}
@@ -452,13 +449,13 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                         </div>
 
                         {formData?.jd_file_url && (
-                            <a href={formData?.jd_file_url} target="_blank" rel="noreferrer" className="text-sm font-bold text-primary-600 hover:underline mr-2">Xem file</a>
+                            <a href={formData?.jd_file_url} target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline mr-2">Xem file</a>
                         )}
 
                         <button
                             type="button"
                             onClick={handleRemoveFile}
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white hover:text-rose-500 dark:hover:bg-slate-800"
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-white hover:text-rose-500 dark:hover:bg-slate-800"
                             aria-label="Xóa file JD"
                         >
                             <X className="h-4 w-4" />
@@ -466,7 +463,7 @@ export default function Step3JD({ formData, setFormData }: Step3Props) {
                     </div>
                 )}
 
-                <p className="mt-3 text-[11px] text-slate-400">
+                <p className="mt-3 text-[11px] text-slate-500 dark:text-slate-400">
                     File gốc có thể được sử dụng để đối chiếu hoặc hỗ trợ AI phân tích JD.
                 </p>
             </div>

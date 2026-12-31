@@ -86,7 +86,28 @@ export interface AiWeights {
     education: number;
 }
 
+/** How fast a company answers; null until there is enough data. */
+export interface CompanyResponse {
+    typical_days: number;
+    response_rate: number;
+    sample: number;
+}
+
+/** Answered by the applicant when applying; no part in the AI score. */
+export interface ScreeningQuestion {
+    question: string;
+    kind: 'text' | 'yes_no';
+    required: boolean;
+}
+
+export interface ScreeningAnswer {
+    question: string;
+    kind: 'text' | 'yes_no';
+    answer: string;
+}
+
 export interface Job {
+    company_response?: CompanyResponse | null;
     id: string;
     slug?: string;
     title: string;
@@ -97,6 +118,24 @@ export interface Job {
     /** HR-only (HRJobResponse): Member assignment and department label. */
     assigned_hr_ids?: string[];
     department_id?: string | null;
+    /** HR-only: locked by an administrator, HR cannot reopen it. */
+    is_suspended?: boolean | null;
+    suspend_reason?: string | null;
+    /** HR-only: a member's draft that an Owner has to post, or returned with a reason. */
+    posting_request?: { status: 'pending' | 'returned'; reason: string | null; requested_by?: string } | null;
+    /** HR-only: a member's edit of this posted job. `data` comes with the job, `changes` with the ranking. */
+    edit_request?: {
+        id: string;
+        status: 'pending' | 'returned' | 'applying';
+        reason: string | null;
+        requested_by?: string;
+        data?: Partial<Job>;
+        changes?: { field: string; before: string; after: string }[];
+    } | null;
+    /** HR-only: false while the semantic part of the score cannot be computed. */
+    semantic_ready?: boolean;
+    /** HR-only, job list: applications without an answer for 7 days or more. */
+    waiting_applications?: number;
 
     is_hot?: boolean;
     is_hot_until?: string;
@@ -110,7 +149,10 @@ export interface Job {
     deadline?: string;
     probation_period?: string;
     gender_requirement?: string;
-    
+    /** Why the work requires this gender; mandatory with 'Nam' or 'Nữ'. */
+    gender_reason?: string | null;
+    screening_questions?: ScreeningQuestion[];
+
     languages?: FilterRequirement[];
     required_certifications?: FilterRequirement[];
 
@@ -160,6 +202,8 @@ export interface JobPayload {
     deadline?: string;
     probation_period?: string;
     gender_requirement?: string;
+    gender_reason?: string | null;
+    screening_questions?: ScreeningQuestion[];
 
     languages?: FilterRequirement[];
     required_certifications?: FilterRequirement[];
@@ -195,6 +239,8 @@ export interface JobFormData {
     deadline: string;
     probation_period: string;
     gender_requirement: string;
+    gender_reason: string;
+    screening_questions: ScreeningQuestion[];
 
     languages: FilterRequirement[];
     required_certifications: FilterRequirement[];

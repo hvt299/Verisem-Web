@@ -1,4 +1,12 @@
 import apiClient from '@/lib/api-client';
+import type { Company } from '@/types';
+
+export interface InvitationPreview {
+    state: 'register' | 'login' | 'wrong_account' | 'accept' | 'member' | 'blocked';
+    email: string;
+    company_name: string;
+    reason: string | null;
+}
 
 export interface Department {
     id: string;
@@ -62,6 +70,33 @@ export const companyService = {
             return response.data;
         }
         return response.data?.items || [];
+    },
+
+    /** One page of public companies whose name holds the text, for a picker that searches while typing. */
+    searchPublicCompanies: async (name: string, page: number): Promise<{ items: Company[]; total_pages: number }> => {
+        const { data } = await apiClient.get('/companies/public/list', { params: { name: name || undefined, page, page_size: 20 } });
+        return { items: data.items || [], total_pages: data.total_pages || 1 };
+    },
+
+    /** Every public company: the first page tells how many follow, the others load side by side. */
+    getAllPublicCompanies: async (): Promise<Company[]> => {
+        const page = async (n: number) =>
+            (await apiClient.get('/companies/public/list', { params: { page: n, page_size: 100 } })).data;
+        const first = await page(1);
+        const rest = await Promise.all(Array.from({ length: Math.max(0, (first.total_pages || 1) - 1) }, (_, i) => page(i + 2)));
+        const byId = new Map<string, Company>();
+        [first, ...rest].forEach(p => (p.items || []).forEach((c: Company) => byId.set(c.id, c)));
+        return [...byId.values()];
+    },
+
+    previewInvitation: async (token: string): Promise<InvitationPreview> => {
+        const response = await apiClient.post('/companies/invite/preview', { token });
+        return response.data;
+    },
+
+    acceptInvitation: async (token: string): Promise<{ message: string }> => {
+        const response = await apiClient.post('/companies/invite/accept', { token });
+        return response.data;
     },
 
     inviteMember: async (email: string) => {

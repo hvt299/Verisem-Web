@@ -1,247 +1,141 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
-import { Search, Loader2, Edit, Trash2, ChevronLeft, ChevronRight, Filter, Plus, ExternalLink, Eye, Star, Flame, ImageOff } from 'lucide-react';
-import toast from 'react-hot-toast';
-import { adminService } from '@/features/admin/admin.service';
-import { BLOG_CATEGORY_LABELS, BlogCategory } from '@/features/blog/blog.service';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { ChevronLeft, ChevronRight, MoreHorizontal, PenLine, Search } from 'lucide-react';
+import { ACTION_LABELS, ALLOWED, useBlogActions, useGapText } from '@/components/admin/blog/useBlogActions';
+import StateBadge from '@/components/admin/blog/StateBadge';
+import OptionPicker from '@/components/pickers/OptionPicker';
+import OnQueryParam from '@/components/shared/OnQueryParam';
+import EmptyState from '@/components/ui/EmptyState';
+import Menu from '@/components/ui/Menu';
+import { btnPrimary, btnSecondary, btnSmall } from '@/components/ui/Dialog';
+import { BLOG_CATEGORIES, BLOG_STATES, blogService, type BlogState } from '@/features/blog/blog.service';
 import { ROUTES } from '@/constants/routes';
+import { useDebounce } from '@/hooks/useDebounce';
+import { useTranslation } from '@/store/useLanguageStore';
+import { formatDate, formatDateTimeShort } from '@/utils/format';
+import { cn } from '@/utils/utils';
+
+const LIMIT = 20;
 
 export default function AdminBlogsPage() {
-    const [blogs, setBlogs] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [searchTerm, setSearchTerm] = useState('');
-    const [categoryFilter, setCategoryFilter] = useState('All');
-    const [statusFilter, setStatusFilter] = useState('All');
-    const [currentPage, setCurrentPage] = useState(1);
-    const [togglingId, setTogglingId] = useState<string | null>(null);
-    const pageSize = 10;
-
-    const getVisiblePages = (current: number, total: number) => {
-        if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
-        if (current <= 3) return [1, 2, 3, 4, '...', total];
-        if (current >= total - 2) return [1, '...', total - 3, total - 2, total - 1, total];
-        return [1, '...', current - 1, current, current + 1, '...', total];
-    };
-
-    const fetchBlogs = async () => {
-        try {
-            setIsLoading(true);
-            setBlogs(await adminService.getBlogs());
-        } catch {
-            toast.error('Không thể tải danh sách bài viết');
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
-    useEffect(() => {
-        fetchBlogs();
-    }, []);
-
-    useEffect(() => {
-        setCurrentPage(1);
-    }, [searchTerm, categoryFilter, statusFilter]);
-
-    const togglePublished = async (blog: any) => {
-        try {
-            setTogglingId(blog.id);
-            await adminService.updateBlog(blog.id, { is_published: !blog.is_published });
-            toast.success(blog.is_published ? 'Đã chuyển bài viết về bản nháp' : 'Đã đăng bài viết');
-            fetchBlogs();
-        } catch {
-            toast.error('Lỗi khi cập nhật trạng thái');
-        } finally {
-            setTogglingId(null);
-        }
-    };
-
-    const handleDelete = async (blog: any) => {
-        if (!confirm(`Xóa vĩnh viễn bài viết "${blog.title}"?`)) return;
-        try {
-            await adminService.deleteBlog(blog.id);
-            toast.success('Đã xóa bài viết');
-            fetchBlogs();
-        } catch {
-            toast.error('Lỗi khi xóa bài viết');
-        }
-    };
-
-    const filtered = blogs.filter(b => {
-        const keyword = searchTerm.toLowerCase();
-        const matchSearch = b.title?.toLowerCase().includes(keyword) || b.tags?.some((t: string) => t.toLowerCase().includes(keyword));
-        const matchCategory = categoryFilter === 'All' || b.category === categoryFilter;
-        const matchStatus = statusFilter === 'All' || (statusFilter === 'Published' ? b.is_published : !b.is_published);
-        return matchSearch && matchCategory && matchStatus;
+    const { t } = useTranslation();
+    const gapText = useGapText();
+    const [state, setState] = useState<BlogState | ''>('');
+    const [text, setText] = useState('');
+    const [category, setCategory] = useState('');
+    const [audience, setAudience] = useState('');
+    const [page, setPage] = useState(1);
+    const [chosen, setChosen] = useState<string[]>([]);
+    const q = useDebounce(text.trim(), 300);
+    const { data, isLoading, isError, refetch } = useQuery({
+        queryKey: ['admin-blogs', state, q, category, audience, page],
+        queryFn: () => blogService.adminList({ state, q, category, audience, page, limit: LIMIT }), placeholderData: keepPreviousData,
     });
+    const { run, dialogs, menuOf, busy } = useBlogActions(() => setChosen([]));
 
-    const totalPages = Math.ceil(filtered.length / pageSize);
-    const paginatedBlogs = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+    /** Any change of the list starts it over: page one, nothing selected. */
+    const narrow = (change: () => void) => { change(); setPage(1); setChosen([]); };
+    const rows = data?.data || [];
+    const pages = Math.max(1, Math.ceil((data?.total || 0) / LIMIT));
+    const picked = rows.filter(r => chosen.includes(r.id));
+    // Only what every selected post allows.
+    const bulk = (['publish', 'schedule', 'draft', 'archive', 'restore', 'delete'] as const).filter(a => picked.length > 0 && picked.every(p => ALLOWED[p.state].includes(a)));
+    const total = data ? BLOG_STATES.reduce((sum, s) => sum + (s === 'deleted' ? 0 : data.counts[s]), 0) : 0;
+    const allChosen = rows.length > 0 && picked.length === rows.length;
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="space-y-5 pb-8">
+            <OnQueryParam name="q" onValue={value => narrow(() => { setText(value); setState(''); })} />
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Quản lý Blog</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Soạn, đăng và quản lý các bài viết trên trang Blog.</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-text">{t('blog.admin.title')}</h1>
+                    <p className="mt-1 text-sm text-text-muted">{t('blog.admin.subtitle')}</p>
                 </div>
-                <Link href={ROUTES.ADMIN_BLOG_NEW} className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-primary-600 hover:bg-primary-700 transition-colors shadow-sm">
-                    <Plus className="w-4 h-4" /> Viết bài mới
-                </Link>
+                <Link href={ROUTES.ADMIN_BLOG_NEW} className={btnPrimary}><PenLine className="h-4 w-4" /> {t('blog.admin.new')}</Link>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div role="group" aria-label={t('blog.admin.states_label')} className="flex gap-6 overflow-x-auto border-b border-border">
+                {(['', ...BLOG_STATES] as const).map(s => (
+                    <button key={s} type="button" aria-pressed={state === s} onClick={() => narrow(() => setState(s))} className={cn('-mb-px flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 pb-2.5 pt-1 text-sm font-semibold transition-colors', state === s ? 'border-primary-600 text-text dark:border-primary-400' : 'border-transparent text-text-muted hover:text-text')}>
+                        {t(`blog.admin.states.${s || 'all'}`)} <span className="font-medium tabular-nums text-text-muted">{data ? (s ? data.counts[s] : total) : ''}</span>
+                    </button>
+                ))}
+            </div>
+
+            <div className="flex flex-col gap-3 md:flex-row">
                 <div className="relative flex-1">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
-                    <input
-                        type="text"
-                        placeholder="Tìm theo tiêu đề hoặc tag..."
-                        className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm focus:border-primary-500 shadow-sm transition-colors text-slate-700 dark:text-slate-200 font-medium"
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                    />
+                    <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" aria-hidden="true" />
+                    <input type="search" data-page-search value={text} onChange={e => narrow(() => setText(e.target.value))} aria-label={t('blog.admin.search')} placeholder={t('blog.admin.search')} className="h-11 w-full rounded-xl border border-input-border bg-input-bg pl-10 pr-3 text-sm text-text outline-none placeholder:text-text-subtle focus:border-primary-500" />
                 </div>
-                <div className="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
-                    <div className="relative min-w-40 flex-1">
-                        <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
-                        <select
-                            className="w-full pl-10 pr-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm font-bold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-primary-500 shadow-sm"
-                            value={categoryFilter}
-                            onChange={(e) => setCategoryFilter(e.target.value)}
-                        >
-                            <option value="All">Tất cả danh mục</option>
-                            {Object.entries(BLOG_CATEGORY_LABELS).map(([value, label]) => (
-                                <option key={value} value={value}>{label}</option>
-                            ))}
-                        </select>
-                    </div>
-                    <div className="relative min-w-40 flex-1">
-                        <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
-                        <select
-                            className="w-full pl-10 pr-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-sm font-bold text-slate-600 dark:text-slate-300 appearance-none cursor-pointer focus:border-primary-500 shadow-sm"
-                            value={statusFilter}
-                            onChange={(e) => setStatusFilter(e.target.value)}
-                        >
-                            <option value="All">Tất cả trạng thái</option>
-                            <option value="Published">Đã đăng</option>
-                            <option value="Draft">Bản nháp</option>
-                        </select>
-                    </div>
-                </div>
+                <OptionPicker label={t('blog.category')} placeholder={t('blog.all_categories')} value={category ? [category] : []} onChange={([value = '']) => narrow(() => setCategory(value))} groups={[{ options: BLOG_CATEGORIES.map(c => ({ value: c, label: t(`blog.categories.${c}`) })) }]} className="md:w-56" />
+                <OptionPicker label={t('blog.admin.f_audience')} placeholder={t('blog.admin.all_audiences')} value={audience ? [audience] : []} onChange={([value = '']) => narrow(() => setAudience(value))} groups={[{ options: (['applicant', 'hr'] as const).map(a => ({ value: a, label: t(`blog.audience.${a}`) })) }]} className="md:w-48" />
             </div>
 
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
-                <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse">
-                        <thead className="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase text-slate-500 font-bold">
-                            <tr>
-                                <th className="p-5 pl-6">Bài viết</th>
-                                <th className="p-5">Danh mục</th>
-                                <th className="p-5 text-center">Lượt xem</th>
-                                <th className="p-5">Ngày tạo</th>
-                                <th className="p-5 text-center">Trạng thái</th>
-                                <th className="p-5 pr-6 text-right">Thao tác</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                            {isLoading ? (
-                                <tr><td colSpan={6} className="p-10 text-center"><Loader2 className="w-6 h-6 animate-spin text-primary-500 mx-auto" /></td></tr>
-                            ) : paginatedBlogs.length === 0 ? (
-                                <tr><td colSpan={6} className="p-10 text-center text-sm font-medium text-slate-500">Không có bài viết nào.</td></tr>
-                            ) : (
-                                paginatedBlogs.map((blog) => (
-                                    <tr key={blog.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/20 transition-colors">
-                                        <td className="p-5 pl-6">
-                                            <div className="flex items-center gap-4 min-w-72">
-                                                <div className="w-20 h-12 shrink-0 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-                                                    {blog.thumbnail_url ? (
-                                                        <img src={blog.thumbnail_url} alt="" className="w-full h-full object-cover" />
-                                                    ) : (
-                                                        <ImageOff className="w-5 h-5 text-slate-400" />
-                                                    )}
-                                                </div>
-                                                <div className="min-w-0">
-                                                    <p className="text-sm font-bold text-slate-800 dark:text-white line-clamp-2">{blog.title}</p>
-                                                    <div className="flex items-center gap-2 mt-1">
-                                                        {blog.is_featured && (
-                                                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400"><Star className="w-3 h-3" /> Tiêu điểm</span>
-                                                        )}
-                                                        {blog.is_hot && (
-                                                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 dark:text-rose-400"><Flame className="w-3 h-3" /> Thịnh hành</span>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td className="p-5 text-sm font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                                            {BLOG_CATEGORY_LABELS[blog.category as BlogCategory] || blog.category}
-                                        </td>
-                                        <td className="p-5 text-center text-sm font-bold text-slate-700 dark:text-slate-200">
-                                            <span className="inline-flex items-center gap-1"><Eye className="w-3.5 h-3.5 text-slate-400" /> {blog.view_count || 0}</span>
-                                        </td>
-                                        <td className="p-5 text-sm text-slate-500 whitespace-nowrap">
-                                            {blog.created_at ? new Date(blog.created_at).toLocaleDateString('vi-VN') : '-'}
-                                        </td>
-                                        <td className="p-5 text-center">
-                                            <button
-                                                onClick={() => togglePublished(blog)}
-                                                disabled={togglingId === blog.id}
-                                                title="Bấm để đổi trạng thái"
-                                                className={`px-3 py-1 rounded-full text-xs font-black whitespace-nowrap transition-colors disabled:opacity-50 ${blog.is_published ? 'bg-success-50 text-success-600 dark:bg-success-500/10 hover:bg-success-100' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'}`}
-                                            >
-                                                {togglingId === blog.id ? <Loader2 className="w-3.5 h-3.5 animate-spin inline" /> : blog.is_published ? 'Đã đăng' : 'Bản nháp'}
-                                            </button>
-                                        </td>
-                                        <td className="p-5 pr-6 text-right">
-                                            <div className="flex items-center justify-end gap-2">
-                                                {blog.is_published && (
-                                                    <a href={`${ROUTES.BLOG}/${blog.slug}`} target="_blank" rel="noreferrer" className="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" title="Xem bài trên trang Blog">
-                                                        <ExternalLink className="w-4 h-4" />
-                                                    </a>
-                                                )}
-                                                <Link href={`${ROUTES.ADMIN_BLOGS}/${blog.id}`} className="p-2 text-primary-500 hover:bg-primary-50 dark:hover:bg-primary-500/10 rounded-lg transition-colors" title="Sửa">
-                                                    <Edit className="w-4 h-4" />
-                                                </Link>
-                                                <button onClick={() => handleDelete(blog)} className="p-2 text-error-500 hover:bg-error-50 dark:hover:bg-error-500/10 rounded-lg transition-colors" title="Xóa">
-                                                    <Trash2 className="w-4 h-4" />
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))
-                            )}
-                        </tbody>
-                    </table>
-                </div>
-
-                {!isLoading && totalPages > 1 && (
-                    <div className="flex items-center justify-between p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20 mt-auto">
-                        <p className="text-sm font-medium text-slate-500">
-                            Hiển thị <span className="font-bold text-slate-800 dark:text-white">{(currentPage - 1) * pageSize + 1}</span> đến <span className="font-bold text-slate-800 dark:text-white">{Math.min(currentPage * pageSize, filtered.length)}</span> trong {filtered.length} bài viết
-                        </p>
-                        <div className="flex items-center gap-2">
-                            <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
-                                <ChevronLeft className="w-5 h-5" />
-                            </button>
-                            <div className="flex items-center gap-1">
-                                {getVisiblePages(currentPage, totalPages).map((page, idx) => (
-                                    <button
-                                        key={idx}
-                                        onClick={() => typeof page === 'number' && setCurrentPage(page)}
-                                        disabled={page === '...'}
-                                        className={`w-9 h-9 rounded-lg text-sm font-bold transition-colors ${page !== '...' ? 'shadow-sm' : ''} ${currentPage === page ? 'bg-primary-600 text-white' : page === '...' ? 'text-slate-400 bg-transparent cursor-default' : 'text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700'}`}>
-                                        {page}
-                                    </button>
-                                ))}
+            {isLoading ? (
+                <div role="status" aria-label={t('blog.loading')} className="animate-pulse space-y-px overflow-hidden rounded-xl border border-border">{[0, 1, 2, 3, 4, 5].map(n => <div key={n} className="h-18 bg-surface-sunken" />)}</div>
+            ) : isError || !data ? (
+                <EmptyState art="article" title={t('blog.error_title')} description={t('blog.error_desc')} action={<button type="button" onClick={() => refetch()} className={btnSecondary}>{t('blog.retry')}</button>} />
+            ) : !rows.length ? (
+                q || category || audience
+                    ? <EmptyState art="search" title={t('blog.none_title')} description={t('blog.none_desc')} action={<button type="button" onClick={() => narrow(() => { setText(''); setCategory(''); setAudience(''); })} className={btnSecondary}>{t('blog.clear')}</button>} />
+                    : <EmptyState art="article" title={t('blog.admin.empty_title')} description={t('blog.admin.empty_desc')} />
+            ) : (
+                <div className="rounded-xl border border-border bg-surface">
+                    <div className="flex min-h-13 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-4 py-2 text-sm">
+                        <input type="checkbox" checked={allChosen} onChange={() => setChosen(allChosen ? [] : rows.map(r => r.id))} aria-label={t('blog.admin.select_all')} className="h-4 w-4 accent-primary-600" />
+                        {picked.length > 0 ? (
+                            <>
+                                <span role="status" className="font-semibold text-text">{t('blog.admin.selected', { count: picked.length })}</span>
+                                {bulk.map(action => <button key={action} type="button" disabled={busy} onClick={() => run(picked.map(p => p.id), action)} className={cn(btnSmall, action === 'delete' && 'text-error-600 dark:text-error-400')}>{t(`blog.admin.${ACTION_LABELS[action]}`)}</button>)}
+                                <button type="button" onClick={() => setChosen([])} className="px-1 text-xs font-semibold text-text-muted hover:text-text">{t('blog.admin.unselect')}</button>
+                            </>
+                        ) : (
+                            <div className="hidden flex-1 items-center gap-4 text-xs font-semibold text-text-muted md:flex">
+                                <span className="flex-1">{t('blog.admin.col_post')}</span><span className="w-40">{t('blog.admin.col_state')}</span><span className="w-20 text-right">{t('blog.admin.col_views')}</span><span className="w-28 text-right">{t('blog.admin.col_updated')}</span><span className="w-9" />
                             </div>
-                            <button onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
-                                <ChevronRight className="w-5 h-5" />
-                            </button>
-                        </div>
+                        )}
                     </div>
-                )}
-            </div>
+                    <ul className="divide-y divide-border">
+                        {rows.map(post => (
+                            <li key={post.id} className={cn('flex items-start gap-3 px-4 py-3.5 md:items-center', chosen.includes(post.id) && 'bg-primary-50/60 dark:bg-primary-500/10')}>
+                                <input type="checkbox" checked={chosen.includes(post.id)} onChange={() => setChosen(c => c.includes(post.id) ? c.filter(x => x !== post.id) : [...c, post.id])} aria-label={t('blog.admin.select', { title: post.title })} className="mt-1 h-4 w-4 shrink-0 accent-primary-600 md:mt-0" />
+                                <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-4">
+                                    <div className="min-w-0 flex-1">
+                                        <p className="font-semibold leading-snug text-text">
+                                            {post.state === 'deleted' ? post.title : <Link href={`${ROUTES.ADMIN_BLOGS}/${post.id}`} className="underline-offset-4 hover:underline">{post.title}</Link>}
+                                            {post.is_featured && <span className="ml-2 whitespace-nowrap rounded-md bg-primary-50 px-1.5 py-0.5 align-middle text-xs font-semibold text-primary-700 dark:bg-primary-500/15 dark:text-primary-300">{t('blog.admin.featured')}</span>}
+                                        </p>
+                                        <p className="mt-0.5 text-[13px] text-text-muted">{[post.category && t(`blog.categories.${post.category}`), post.target_audience === 'all' ? t('blog.admin.for_all') : t(`blog.audience.${post.target_audience}`)].filter(Boolean).join(' · ')}</p>
+                                        {post.missing.length > 0 && post.state !== 'deleted' && <p className="mt-0.5 text-[13px] text-warning-700 dark:text-warning-400">{t('blog.admin.missing', { parts: gapText(post.missing) })}</p>}
+                                    </div>
+                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-text-muted md:contents">
+                                        <div className="md:w-40">
+                                            <StateBadge state={post.state} />
+                                            {post.state === 'scheduled' && post.published_at && <p className="mt-1 text-xs">{t('blog.admin.scheduled_for', { time: formatDateTimeShort(post.published_at) })}</p>}
+                                        </div>
+                                        <span className="tabular-nums md:w-20 md:text-right">{post.view_count.toLocaleString('vi-VN')}<span className="md:hidden"> {t('blog.admin.col_views').toLowerCase()}</span></span>
+                                        <span className="tabular-nums md:w-28 md:text-right">{formatDate(post.updated_at)}</span>
+                                    </div>
+                                </div>
+                                <Menu label={t('blog.admin.actions_for', { title: post.title })} align="end" groups={menuOf(post)} trigger={props => (
+                                    <button type="button" {...props} aria-label={t('blog.admin.actions_for', { title: post.title })} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-hover hover:text-text"><MoreHorizontal className="h-4 w-4" /></button>
+                                )} />
+                            </li>
+                        ))}
+                    </ul>
+                    {pages > 1 && (
+                        <nav aria-label={t('blog.pages')} className="flex items-center justify-between gap-4 border-t border-border px-4 py-3 text-sm text-text-muted">
+                            <button type="button" disabled={page <= 1} onClick={() => { setPage(page - 1); setChosen([]); }} className={btnSmall}><ChevronLeft className="h-4 w-4" /> {t('blog.newer')}</button>
+                            <span className="tabular-nums">{page} / {pages}</span>
+                            <button type="button" disabled={page >= pages} onClick={() => { setPage(page + 1); setChosen([]); }} className={btnSmall}>{t('blog.older')} <ChevronRight className="h-4 w-4" /></button>
+                        </nav>
+                    )}
+                </div>
+            )}
+            {dialogs}
         </div>
     );
 }

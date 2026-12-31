@@ -9,7 +9,10 @@ import { queryClient } from '@/lib/query-client';
 import GlobalUrlListener from '@/components/shared/GlobalUrlListener';
 import ApplyModalGate from '@/components/modals/ApplyModalGate';
 import { Toaster, ToastBar, toast } from 'react-hot-toast';
+import { MotionConfig } from 'framer-motion';
 import { X } from 'lucide-react';
+import apiClient from '@/lib/api-client';
+import { useAuthStore } from '@/store/useAuthStore';
 import { initLanguage, LanguageCode, RequestLanguageContext, useLanguageStore } from '@/store/useLanguageStore';
 
 export function Providers({ children, initialLanguage }: { children: React.ReactNode; initialLanguage: LanguageCode }) {
@@ -26,12 +29,23 @@ export function Providers({ children, initialLanguage }: { children: React.React
         document.documentElement.lang = language.toLowerCase();
     }, [language]);
 
+    // The language in use is saved on the account: e-mails are written in it (L9).
+    const user = useAuthStore((state) => state.user);
+    const updateUser = useAuthStore((state) => state.updateUser);
+    useEffect(() => {
+        const code = language === 'EN' ? 'en' : 'vi';
+        if (!user || user.language === code) return;
+        updateUser({ language: code });
+        apiClient.patch('/auth/profile', { language: code }).catch(() => { /* saved at the next change or visit */ });
+    }, [language, user, updateUser]);
+
     return (
         <RequestLanguageContext.Provider value={initialLanguage}>
         <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || ''}>
             <QueryClientProvider client={queryClient}>
                 <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
 
+                    <MotionConfig reducedMotion="user">
                     <Suspense fallback={null}>
                         <GlobalUrlListener />
                     </Suspense>
@@ -64,7 +78,7 @@ export function Providers({ children, initialLanguage }: { children: React.React
                                         {t.type !== 'loading' && (
                                             <button
                                                 onClick={() => toast.dismiss(t.id)}
-                                                className="p-1 ml-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors shrink-0"
+                                                className="p-1 ml-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors shrink-0"
                                             >
                                                 <X className="w-4 h-4" />
                                             </button>
@@ -74,6 +88,7 @@ export function Providers({ children, initialLanguage }: { children: React.React
                             </ToastBar>
                         )}
                     </Toaster>
+                    </MotionConfig>
 
                 </ThemeProvider>
                 {/* <ReactQueryDevtools initialIsOpen={false} /> */}

@@ -1,36 +1,27 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { useInView, useMotionValue, useSpring, animate } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { animate, useInView, useReducedMotion } from 'framer-motion';
+import { currentLocale } from '@/lib/i18n-label';
+import { cn } from '@/utils/utils';
 
-export default function Counter({ value, suffix = "" }: { value: number, suffix?: string }) {
+/** A number that runs up once when it becomes visible. Size and colour come from the parent or className. */
+export default function Counter({ value, suffix = '', delay = 0, className }: { value: number; suffix?: string; delay?: number; className?: string }) {
     const ref = useRef<HTMLSpanElement>(null);
-    // Kích hoạt khi component vào vùng nhìn thấy (chỉ chạy 1 lần)
-    const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-    const motionValue = useMotionValue(0);
-    const springValue = useSpring(motionValue, { damping: 50, stiffness: 100 });
-    const [displayValue, setDisplayValue] = useState(0);
+    const isInView = useInView(ref, { once: true });
+    const reduced = useReducedMotion();
 
     useEffect(() => {
-        if (isInView) {
-            animate(motionValue, value, { duration: 2, ease: "easeOut" });
+        const node = ref.current;
+        if (!node || !isInView) return;
+        const show = (n: number) => { node.textContent = Math.round(n).toLocaleString(currentLocale()) + suffix; };
+        if (reduced) {
+            show(value);
+            return;
         }
-    }, [isInView, value, motionValue]);
+        const run = animate(0, value, { duration: 1.1, delay, ease: [0.2, 0.7, 0.2, 1], onUpdate: show });
+        return () => run.stop();
+    }, [isInView, value, suffix, delay, reduced]);
 
-    useEffect(() => {
-        return springValue.on("change", (latest) => {
-            setDisplayValue(Math.floor(latest));
-        });
-    }, [springValue]);
-
-    return (
-        <span
-            ref={ref}
-            // FIX: Dùng text-current để kế thừa màu trắng từ component cha (StatsSection)
-            className="text-4xl md:text-5xl font-black text-current"
-        >
-            {displayValue.toLocaleString('en-US')}{suffix}
-        </span>
-    );
+    return <span ref={ref} className={cn('tabular-nums', className)}>0{suffix}</span>;
 }

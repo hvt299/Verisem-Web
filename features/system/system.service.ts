@@ -16,6 +16,12 @@ export const systemService = {
         return response.data;
     },
 
+    /** Names of districts (old boundaries) and wards (new boundaries) known only by code. */
+    async getLocationNames(districts: string[], wards: string[]): Promise<{ districts: LocationUnit[]; wards: LocationUnit[] }> {
+        const response = await apiClient.get('/system/locations/names', { params: { districts: districts.join(','), wards: wards.join(',') } });
+        return response.data;
+    },
+
     async searchLanguages(query?: string): Promise<any[]> {
         const params: any = {};
         if (query) params.q = query;

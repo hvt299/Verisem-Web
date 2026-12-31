@@ -14,7 +14,7 @@ export default function CompanyGallery({ company, setCompany }: { company: any, 
 
         const currentGallery = company?.gallery_urls || [];
         if (currentGallery.length + files.length > 5) {
-            return toast.error('Chỉ được tải lên tối đa 5 ảnh!');
+            return toast.error('Chỉ được tải lên tối đa 5 ảnh');
         }
 
         setIsUploadingGallery(true);
@@ -27,7 +27,7 @@ export default function CompanyGallery({ company, setCompany }: { company: any, 
                 uploadedUrls.push(res.file_url || res.url);
             }
             setCompany((prev: any) => ({ ...prev, gallery_urls: [...(prev.gallery_urls || []), ...uploadedUrls] }));
-            toast.success('Đã tải ảnh lên thư viện!');
+            toast.success('Đã tải ảnh lên thư viện');
         } catch (error) {
             toast.error('Lỗi khi tải ảnh lên');
         } finally {
@@ -44,7 +44,7 @@ export default function CompanyGallery({ company, setCompany }: { company: any, 
 
     return (
         <div className="md:col-span-2">
-            <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Thư viện không gian làm việc (Tối đa 5 ảnh)</label>
+            <label className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">Thư viện không gian làm việc (Tối đa 5 ảnh)</label>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                 {(company.gallery_urls || []).filter((u: string) => Boolean(u && u.trim())).map((url: string, i: number) => (
                     <div key={i} className="aspect-square rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden relative group">
@@ -54,10 +54,10 @@ export default function CompanyGallery({ company, setCompany }: { company: any, 
                 ))}
 
                 {(company.gallery_urls || []).filter((u: string) => Boolean(u && u.trim())).length < 5 && (
-                    <label className={`aspect-square rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center text-slate-400 hover:text-primary-500 hover:border-primary-500 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-colors cursor-pointer ${isUploadingGallery ? 'opacity-50 pointer-events-none' : ''}`}>
+                    <label className={`aspect-square rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary-500 hover:border-primary-500 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-colors cursor-pointer ${isUploadingGallery ? 'opacity-50 pointer-events-none' : ''}`}>
                         <input type="file" multiple accept="image/*" className="hidden" onChange={handleGalleryUpload} />
                         {isUploadingGallery ? <Loader2 className="w-6 h-6 animate-spin" /> : <ImageIcon className="w-6 h-6" />}
-                        <span className="text-[10px] font-bold mt-2">Thêm ảnh</span>
+                        <span className="text-[11px] font-semibold mt-2">Thêm ảnh</span>
                     </label>
                 )}
             </div>

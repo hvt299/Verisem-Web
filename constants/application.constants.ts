@@ -55,10 +55,10 @@ export const APPLICATION_STATUS_CONFIG: Record<string, any> = {
     [ApplicationStatus.REJECTED]: {
         id: ApplicationStatus.REJECTED,
         label: 'Từ chối',
-        color: 'bg-error-50 text-error-700 dark:bg-error-500/10 dark:text-error-400',
-        borderColor: 'border-error-500',
-        headerBg: 'bg-error-50 dark:bg-error-500/5',
-        headerText: 'text-error-700 dark:text-error-400',
+        color: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
+        borderColor: 'border-slate-400',
+        headerBg: 'bg-slate-100 dark:bg-slate-800/60',
+        headerText: 'text-slate-600 dark:text-slate-400',
         icon: XCircle,
     },
 

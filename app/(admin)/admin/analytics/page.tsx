@@ -3,13 +3,17 @@
 import { useState, useEffect } from 'react';
 import { adminService } from '@/features/admin/admin.service';
 import AdminAnalytics from '@/components/admin/AdminAnalytics';
-import { Activity, Server, Users, Building2, Briefcase, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Activity, RefreshCw } from 'lucide-react';
+import StatStrip from '@/components/ui/StatStrip';
 import { systemService } from '@/features/system/system.service';
+import DashboardSkeleton from '@/components/ui/DashboardSkeleton';
+import LoadError from '@/components/ui/LoadError';
+import { useLoadState } from '@/hooks/useLoadState';
 
 export default function AdminAnalyticsPage() {
     const [dashboardData, setDashboardData] = useState<any>(null);
     const [metricsData, setMetricsData] = useState<any>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { isLoading, setIsLoading, hasError, setHasError, attempt, retry } = useLoadState();
     const [days, setDays] = useState(14);
 
     useEffect(() => {
@@ -22,30 +26,25 @@ export default function AdminAnalyticsPage() {
             setDashboardData(analytics);
             setMetricsData(metrics);
         })
-        .catch(console.error)
+        .catch(() => setHasError(true))
         .finally(() => setIsLoading(false));
-    }, [days]);
+    }, [days, attempt, setHasError, setIsLoading]);
 
-    if (isLoading) {
-        return (
-            <div className="flex justify-center py-20">
-                <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" />
-            </div>
-        );
-    }
+    if (isLoading) return <DashboardSkeleton label="Đang tải dữ liệu phân tích" />;
+    if (hasError) return <LoadError onRetry={retry} />;
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="space-y-6 animate-in fade-in pb-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Phân tích Hệ thống</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Giám sát tổng quan, tải hệ thống, và biểu đồ tăng trưởng từ dữ liệu thực.</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-text">Phân tích hệ thống</h1>
+                    <p className="mt-1 text-sm text-text-muted">Giám sát tổng quan, tải hệ thống, và biểu đồ tăng trưởng từ dữ liệu thực.</p>
                 </div>
                 <div className="flex gap-2 shrink-0">
                     <select 
                         value={days}
                         onChange={(e) => setDays(Number(e.target.value))}
-                        className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-bold rounded-xl px-4 py-2.5 outline-none focus:border-primary-500 shadow-sm cursor-pointer"
+                        className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold rounded-xl px-4 py-2.5 outline-none focus:border-primary-500 shadow-sm cursor-pointer"
                     >
                         <option value="7">7 ngày qua</option>
                         <option value="14">14 ngày qua</option>
@@ -60,73 +59,20 @@ export default function AdminAnalyticsPage() {
 
             {/* Metrics Cards */}
             {metricsData && metricsData.overview_stats && (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                    <MetricCard 
-                        title="Tổng Người Dùng" 
-                        value={metricsData.overview_stats.total_users?.value || 0} 
-                        subtitle={`+${metricsData.overview_stats.total_users?.trend || 0} (${days} ngày)`}
-                        icon={Users} 
-                        colorClass="text-blue-600 bg-blue-50 border-blue-100 dark:bg-blue-500/10 dark:border-blue-500/20" 
-                    />
-                    <MetricCard 
-                        title="Doanh Nghiệp" 
-                        value={metricsData.overview_stats.total_companies?.value || 0} 
-                        subtitle={`(${days} ngày)`}
-                        icon={Building2} 
-                        colorClass="text-indigo-600 bg-indigo-50 border-indigo-100 dark:bg-indigo-500/10 dark:border-indigo-500/20" 
-                    />
-                    <MetricCard 
-                        title="DN Đã Duyệt" 
-                        value={metricsData.overview_stats.total_companies?.trend || 0} 
-                        subtitle={`(${days} ngày)`}
-                        icon={CheckCircle2} 
-                        colorClass="text-green-600 bg-green-50 border-green-100 dark:bg-green-500/10 dark:border-green-500/20" 
-                    />
-                    <MetricCard 
-                        title="DN Chờ Duyệt" 
-                        value={metricsData.overview_stats.pending_kyc?.value || 0} 
-                        subtitle={`(${days} ngày)`}
-                        icon={AlertCircle} 
-                        colorClass="text-amber-600 bg-amber-50 border-amber-100 dark:bg-amber-500/10 dark:border-amber-500/20" 
-                    />
-                    <MetricCard 
-                        title="Tin Tuyển Dụng" 
-                        value={metricsData.overview_stats.active_jobs?.value || 0} 
-                        subtitle={`(${days} ngày)`}
-                        icon={Briefcase} 
-                        colorClass="text-pink-600 bg-pink-50 border-pink-100 dark:bg-pink-500/10 dark:border-pink-500/20" 
-                    />
-                    <MetricCard 
-                        title="Việc Làm Mới" 
-                        value={metricsData.overview_stats.active_jobs?.trend || metricsData.overview_stats.active_jobs?.value || 0} 
-                        subtitle={`(${days} ngày)`}
-                        icon={Activity} 
-                        colorClass="text-primary-600 bg-primary-50 border-primary-100 dark:bg-primary-500/10 dark:border-primary-500/20" 
-                    />
-                </div>
+                <StatStrip className="md:grid-cols-3 xl:grid-cols-6" stats={[
+                    { label: 'Tổng người dùng', value: metricsData.overview_stats.total_users?.value || 0, note: `+${metricsData.overview_stats.total_users?.trend || 0} ${days >= 3650 ? 'toàn thời gian' : `trong ${days} ngày`}` },
+                    { label: 'Doanh nghiệp', value: metricsData.overview_stats.total_companies?.value || 0 },
+                    { label: 'Đã duyệt', value: metricsData.overview_stats.total_companies?.trend || 0 },
+                    { label: 'Chờ duyệt', value: metricsData.overview_stats.pending_kyc?.value || 0, attention: true },
+                    { label: 'Tin đang mở', value: metricsData.overview_stats.active_jobs?.value || 0 },
+                    { label: 'Việc làm mới', value: metricsData.overview_stats.active_jobs?.trend || 0, note: days >= 3650 ? 'Toàn thời gian' : `Trong ${days} ngày` },
+                ]} />
             )}
 
             <AdminAnalytics charts={dashboardData?.charts} />
 
             <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <SystemHealthMonitor />
-            </div>
-        </div>
-    );
-}
-
-function MetricCard({ title, value, subtitle, icon: Icon, colorClass }: any) {
-    return (
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-            <div className="flex items-center justify-between mb-4">
-                <div className={`p-2.5 rounded-xl border ${colorClass}`}>
-                    <Icon className="w-5 h-5" />
-                </div>
-            </div>
-            <div>
-                <p className="text-3xl font-black text-slate-800 dark:text-white mb-1">{value.toLocaleString()}</p>
-                <h3 className="text-sm font-bold text-slate-600 dark:text-slate-300">{title}</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">{subtitle}</p>
             </div>
         </div>
     );
@@ -158,8 +104,8 @@ function SystemHealthMonitor() {
 
     const getStatusColor = (status: string) => {
         if (!status) return 'bg-slate-500';
-        if (status === 'connected' || status === 'healthy' || status === 'Hoạt động' || status === 'Bỏ qua') return 'bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]';
-        return 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]';
+        if (status === 'connected' || status === 'healthy' || status === 'Hoạt động' || status === 'Bỏ qua') return 'bg-green-500';
+        return 'bg-red-500';
     };
 
     const getStatusText = (status: string) => {
@@ -171,8 +117,8 @@ function SystemHealthMonitor() {
 
     if (!health) {
         return (
-            <div className="flex items-center gap-3 text-slate-500">
-                <Activity className="w-5 h-5 animate-spin" />
+            <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                <Activity className="w-5 h-5" />
                 <span className="text-sm font-medium">Đang kiểm tra tín hiệu máy chủ...</span>
             </div>
         );
@@ -182,18 +128,15 @@ function SystemHealthMonitor() {
         <div>
             <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                    <div className="p-2 bg-blue-50 dark:bg-blue-500/10 rounded-xl border border-blue-100 dark:border-blue-500/20 flex items-center justify-center shrink-0">
-                        <Server className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                    </div>
                     <div>
-                        <h2 className="text-lg font-black text-slate-800 dark:text-white tracking-tight">Giám sát Kết nối Backend (Real-time)</h2>
-                        <p className="text-xs text-slate-500 mt-1">Tự động kiểm tra định kỳ mỗi 60s (Cache 5 phút bảo vệ Quota AI)</p>
+                        <h2 className="text-lg font-bold text-slate-800 dark:text-white tracking-tight">Giám sát kết nối backend</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Tự động kiểm tra định kỳ mỗi 60s (Cache 5 phút bảo vệ Quota AI)</p>
                     </div>
                 </div>
                 <button
                     onClick={() => fetchHealth(true)}
                     disabled={isRefreshing}
-                    className="flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-xl transition-all cursor-pointer disabled:opacity-50"
+                    className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-xl transition-all cursor-pointer disabled:opacity-50"
                     title="Làm mới trạng thái kết nối"
                 >
                     <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -217,13 +160,12 @@ function SystemHealthMonitor() {
         const isError = !['connected', 'healthy', 'Hoạt động', 'Bỏ qua'].includes(status);
         return (
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 flex flex-col justify-between">
-                <p className="text-xs font-bold text-slate-600 dark:text-slate-400 mb-3 truncate" title={title}>{title}</p>
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-3 truncate" title={title}>{title}</p>
                 <div className="flex items-center gap-2">
                     <span className="relative flex w-2.5 h-2.5 shrink-0">
-                        <span className={`absolute inline-flex w-full h-full rounded-full animate-ping opacity-75 ${isError ? 'bg-red-400' : 'bg-green-400'}`} />
                         <span className={`relative inline-flex w-2.5 h-2.5 rounded-full ${getStatusColor(status)}`} />
                     </span>
-                    <span className={`text-sm font-black truncate ${isError ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'}`}>
+                    <span className={`text-sm font-bold truncate ${isError ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'}`}>
                         {getStatusText(status)}
                     </span>
                 </div>
