@@ -125,6 +125,9 @@ Trang chủ và danh sách việc làm.
 ### Ứng viên: theo dõi hồ sơ và lịch phỏng vấn
 ![Việc làm đã nộp](public/demo/applicant-applications.png)
 
+### Ứng viên: tự chấm điểm CV trước khi nộp
+![Tự chấm điểm](public/demo/applicant-self-score.png)
+
 ### Nhà tuyển dụng: bảng xếp hạng có câu trích từ CV
 ![Bảng xếp hạng ứng viên](public/demo/hr-ranking.png)
 
@@ -134,14 +137,15 @@ Trang chủ và danh sách việc làm.
 ### Nhà tuyển dụng: Kanban
 ![Kanban tuyển dụng](public/demo/hr-kanban.png)
 
-### Nhà tuyển dụng: lịch phỏng vấn và phiếu đánh giá
+### Nhà tuyển dụng: lịch phỏng vấn theo tuần
 ![Lịch phỏng vấn](public/demo/hr-interviews.png)
 
 ### Nhà tuyển dụng: gói cước và credit
 ![Gói cước và credit](public/demo/hr-billing.png)
 
-### Quản trị viên: tổng quan và soạn cẩm nang
+### Quản trị viên: tổng quan, phân tích và soạn cẩm nang
 ![Tổng quan hệ thống](public/demo/admin-dashboard.png)
+![Phân tích hệ thống](public/demo/admin-analytics.png)
 ![Soạn bài cẩm nang](public/demo/admin-blog-editor.png)
 
 ---
