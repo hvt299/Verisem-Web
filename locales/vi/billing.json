@@ -32,7 +32,8 @@
       "REFUND_REVERSE_MATCHING": "Hoàn credit tìm ứng viên do AI gián đoạn",
       "HR_PARSE_CV": "Bóc tách dữ liệu CV"
     },
-    "custom": "gói riêng của công ty"
+    "custom": "gói riêng của công ty",
+    "period": "Credit định kỳ 30 ngày, {plan}"
   },
   "checkout": {
     "timeout": "Đã hết thời gian thanh toán. Hãy tạo đơn mới.",
@@ -117,7 +118,8 @@
     "monthly": "Gói tháng",
     "yearly": "Gói năm",
     "save_20": "Tiết kiệm 20%",
-    "topup": "Nạp lẻ credit AI"
+    "topup": "Nạp lẻ credit AI",
+    "next_credits": "Thêm {amount} credit vào ngày {date}"
   },
   "refund": {
     "title": "Yêu cầu hoàn tiền",
@@ -233,9 +235,25 @@
     "reason": "Lý do từ chối",
     "reason_required": "Nhập lý do, ít nhất 5 ký tự",
     "required": "Nhập tên gói, giá từ 10.000 ₫ và ngày hết hiệu lực",
-    "load_error": "Không tải được danh sách báo giá. Hãy tải lại trang.",
     "empty": "Chưa có yêu cầu báo giá",
     "empty_hint": "Yêu cầu của HR Owner từ trang Gói cước hiện ở đây.",
     "private": "Riêng cho {company}"
+  },
+  "topup_note": {
+    "text": "Credit mua lẻ dùng cho AI Mentor, và AI Mentor cần gói {plan} trở lên. Ở gói thấp hơn, credit được giữ lại nhưng chưa dùng được.",
+    "see": "Xem gói {plan}"
+  },
+  "soon": {
+    "title": "Sắp ra mắt",
+    "status": "Đang phát triển",
+    "hint": "Chưa dùng được và không nằm trong quyền lợi của gói đang bán.",
+    "priority": "Ưu tiên hiển thị có ghi nhãn",
+    "priority_desc": "Khi hai ứng viên bằng điểm ở trang Săn ứng viên, hồ sơ gói VIP đứng trước và có nhãn cho nhà tuyển dụng biết. Điểm không thay đổi.",
+    "calendar": "Đồng bộ lịch Google và Outlook",
+    "calendar_desc": "Lịch phỏng vấn tự vào lịch của người phỏng vấn. Hiện nay bạn tải file lịch rồi thêm bằng tay.",
+    "invoice": "Hóa đơn điện tử",
+    "invoice_desc": "Nhận hóa đơn cho mỗi đơn mua gói hoặc credit.",
+    "crosspost": "Đăng tin sang trang khác",
+    "crosspost_desc": "Đăng một lần trên Verisem, tin hiện ở các trang tuyển dụng khác."
   }
 }

@@ -32,7 +32,8 @@
       "REFUND_REVERSE_MATCHING": "Credits returned: candidate search interrupted",
       "HR_PARSE_CV": "CV parsing"
     },
-    "custom": "the company's own plan"
+    "custom": "the company's own plan",
+    "period": "30-day credits, {plan}"
   },
   "checkout": {
     "timeout": "The payment time is over. Please create a new order.",
@@ -117,7 +118,8 @@
     "monthly": "Monthly",
     "yearly": "Yearly",
     "save_20": "Save 20%",
-    "topup": "AI credit top-ups"
+    "topup": "AI credit top-ups",
+    "next_credits": "{amount} more credits on {date}"
   },
   "refund": {
     "title": "Request refund",
@@ -233,9 +235,25 @@
     "reason": "Reason",
     "reason_required": "Enter a reason of at least 5 characters",
     "required": "Enter the plan name, a price from 10,000 ₫ and the last day",
-    "load_error": "Could not load the requests. Please reload the page.",
     "empty": "No requests yet",
     "empty_hint": "Requests from HR Owners on the billing page appear here.",
     "private": "Only for {company}"
+  },
+  "topup_note": {
+    "text": "Credits bought on their own are for the AI Mentor, which needs the {plan} plan or higher. On a lower plan they are kept but cannot be used yet.",
+    "see": "See {plan}"
+  },
+  "soon": {
+    "title": "Coming later",
+    "status": "In development",
+    "hint": "Not available yet, and not part of the plans on sale.",
+    "priority": "Labelled priority",
+    "priority_desc": "When two candidates have the same score in Find talent, the VIP profile comes first, with a label the employer can see. Scores do not change.",
+    "calendar": "Google and Outlook calendar sync",
+    "calendar_desc": "Interviews go to the interviewers' calendars by themselves. For now you download a calendar file and add it by hand.",
+    "invoice": "E-invoices",
+    "invoice_desc": "An invoice for every plan or credit order.",
+    "crosspost": "Posting to other sites",
+    "crosspost_desc": "Post once on Verisem, and the job also appears on other job sites."
   }
 }

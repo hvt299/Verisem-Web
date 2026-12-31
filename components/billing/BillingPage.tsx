@@ -10,6 +10,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useTranslation } from '@/store/useLanguageStore';
 import { UserRole } from '@/types';
 import BillingLedger from '@/components/billing/BillingLedger';
+import ComingSoon from '@/components/billing/ComingSoon';
 import CurrentPlan from '@/components/billing/CurrentPlan';
 import CustomPlan from '@/components/billing/CustomPlan';
 import OrderHistory from '@/components/billing/OrderHistory';
@@ -46,6 +47,7 @@ export default function BillingPage({ target }: { target: 'hr' | 'applicant' }) 
             <CurrentPlan mine={mine} title={t(`billing.page.${target}_plan`)} onCancelScheduled={canCancel ? () => setCancelling(true) : undefined} />
             <PlanPicker plans={plansRes?.data || []} mine={mine} processing={processingPlanCode} onSubscribe={subscribe} chooseLabel={t('billing.plan_card.choose')} />
             {role === UserRole.HR_OWNER && <CustomPlan currentPlanCode={mine?.current_plan_code} processing={processingPlanCode} onSubscribe={subscribe} />}
+            <ComingSoon target={target} />
             <OrderHistory orders={orders} isLoading={isOrdersLoading} onRetry={isOrdersError ? refetchOrders : undefined} scheduledCode={mine?.scheduled?.order_code} />
             <BillingLedger transactions={txRes?.data || []} isLoading={isTxLoading} onRetry={isTxError ? refetchTx : undefined} showUser={target === 'hr'} />
             {dialogs}

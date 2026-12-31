@@ -51,6 +51,9 @@ const formatAction = (actionType: string, t: Translate) => {
     if (actionType.startsWith('PURCHASE_')) {
         return t('billing.ledger.purchase', { plan: formatPlanName(actionType.replace('PURCHASE_', ''), t) });
     }
+    if (actionType.startsWith('PERIOD_')) {
+        return t('billing.ledger.period', { plan: formatPlanName(actionType.replace('PERIOD_', ''), t) });
+    }
     if (actionType.startsWith('UPGRADE_')) {
         return t('billing.ledger.upgrade', { plan: formatPlanName(actionType.replace('UPGRADE_', ''), t) });
     }

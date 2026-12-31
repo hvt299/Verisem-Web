@@ -2,7 +2,7 @@
 
 import { btnSmall } from '@/components/ui/Dialog';
 import { useTranslation } from '@/store/useLanguageStore';
-import { formatDate } from '@/utils/format';
+import { formatCurrency, formatDate } from '@/utils/format';
 
 const CREDIT_SOURCES = new Set(['subscription', 'topup', 'admin', 'free', 'legacy']);
 
@@ -39,6 +39,7 @@ export default function CurrentPlan({ mine, title, onCancelScheduled }: {
                             {', '}{item.expires_at ? t('billing.applicant.expires_on', { date: formatDate(item.expires_at) }) : t('billing.applicant.never_expires')}
                         </li>
                     ))}
+                    {mine?.credits?.next && <li>{t('billing.applicant.next_credits', { amount: formatCurrency(mine.credits.next.amount), date: formatDate(mine.credits.next.at) })}</li>}
                 </ul>
             </div>
         </section>

@@ -68,6 +68,7 @@ export enum AuditAction {
     COMPANY_CLOSING = "company_closing",
     ORDER_REFUNDED = "order_refunded",
     PASSWORD_RESET = "password_reset",
+    LOGIN_SUCCEEDED = "login_succeeded",
     LOGIN_FAILED = "login_failed",
 }
 

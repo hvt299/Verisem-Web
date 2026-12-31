@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { Info } from 'lucide-react';
+import { btnSmall } from '@/components/ui/Dialog';
 import PlanCard, { type PlanState } from '@/components/billing/PlanCard';
 import { useTranslation } from '@/store/useLanguageStore';
 import { cn } from '@/utils/utils';
@@ -32,9 +34,10 @@ export function CycleTabs({ value, onChange }: { value: PlanCycle; onChange: (va
 }
 
 /** `mine`: the plan this buyer is on, from /my-plan; undefined for a visitor. */
-export function PlanGrid({ plans, cycle, mine, processing, onSubscribe, chooseLabel }: {
+export function PlanGrid({ plans, cycle, onCycle, mine, processing, onSubscribe, chooseLabel }: {
     plans: any[];
     cycle: PlanCycle;
+    onCycle: (value: PlanCycle) => void;
     mine?: any;
     processing: string | null;
     onSubscribe: (plan: any) => void;
@@ -62,14 +65,26 @@ export function PlanGrid({ plans, cycle, mine, processing, onSubscribe, chooseLa
         return { action: 'later', label: t('billing.plan_card.switch_from', { date }) };
     };
 
+    // A candidate can buy credits on any plan, but only spend them from the first plan with the AI Mentor.
+    const mentorPlan = plans.filter(p => p.target_audience === 'applicant' && p.features?.can_use_ai_cv_review && p.billing_cycle_days === 30).sort((a, b) => a.tier_level - b.tier_level)[0];
+    const showNote = cycle === 'topup' && mentorPlan && !mine?.features?.can_use_ai_cv_review;
+
     return (
-        <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {shown.map(plan => <PlanCard key={plan.plan_code} plan={plan} state={state(plan)} isProcessing={processing === plan.plan_code} onSubscribe={onSubscribe} />)}
+        <div className="space-y-5">
+            {showNote && (
+                <div role="note" className="flex flex-col gap-3 rounded-lg border border-border bg-surface px-4 py-3 text-sm text-text sm:flex-row sm:items-center sm:justify-between">
+                    <p className="flex max-w-prose items-start gap-2.5 leading-relaxed"><Info className="mt-1 h-4 w-4 shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" /> {t('billing.topup_note.text', { plan: mentorPlan.name })}</p>
+                    <button type="button" onClick={() => onCycle('monthly')} className={cn(btnSmall, 'shrink-0 justify-center')}>{t('billing.topup_note.see', { plan: mentorPlan.name })}</button>
+                </div>
+            )}
+            <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-4">
+                {shown.map(plan => <PlanCard key={plan.plan_code} plan={plan} state={state(plan)} isProcessing={processing === plan.plan_code} onSubscribe={onSubscribe} />)}
+            </div>
         </div>
     );
 }
 
-export function PlanPicker(props: Omit<Parameters<typeof PlanGrid>[0], 'cycle'>) {
+export function PlanPicker(props: Omit<Parameters<typeof PlanGrid>[0], 'cycle' | 'onCycle'>) {
     const { t } = useTranslation();
     const [cycle, setCycle] = useState<PlanCycle>('monthly');
     return (
@@ -81,7 +96,7 @@ export function PlanPicker(props: Omit<Parameters<typeof PlanGrid>[0], 'cycle'>)
                 </div>
                 <CycleTabs value={cycle} onChange={setCycle} />
             </div>
-            <PlanGrid {...props} cycle={cycle} />
+            <PlanGrid {...props} cycle={cycle} onCycle={setCycle} />
         </section>
     );
 }

@@ -16,6 +16,7 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { ROUTES } from '@/constants/routes';
 import { UserRole } from '@/types';
 
+import ComingSoon from '@/components/billing/ComingSoon';
 import { CycleTabs, PlanGrid, type PlanCycle } from '@/components/billing/PlanPicker';
 import { usePlanCheckout } from '@/hooks/usePlanCheckout';
 
@@ -102,12 +103,15 @@ export default function PricingPage() {
                     <PlanGrid
                         plans={plans}
                         cycle={cycleFilter}
+                        onCycle={setCycleFilter}
                         mine={mine && (mine.entity_type === 'company') === (audience === 'hr') ? mine : undefined}
                         processing={processingPlanCode}
                         onSubscribe={handleSubscribe}
                         chooseLabel={t(isAuthenticated ? 'public_pages.pricing.btn_select' : 'public_pages.pricing.btn_start')}
                     />
                 )}
+
+                <div className="mt-10"><ComingSoon target={audience} /></div>
 
                 {/* A plan of your own */}
                 <div className="mt-14 flex flex-col gap-5 border-t border-border pt-10 sm:flex-row sm:items-center sm:justify-between">

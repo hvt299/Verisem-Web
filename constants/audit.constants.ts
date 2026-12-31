@@ -23,6 +23,7 @@ export const AUDIT_ACTION_CONFIG: Record<string, { label: string; colorClass: st
     [AuditAction.USER_ANONYMIZED]: { label: 'Ẩn danh User', colorClass: 'text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-500/10' },
 
     [AuditAction.PASSWORD_RESET]: { label: 'Reset Mật khẩu', colorClass: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10' },
+    [AuditAction.LOGIN_SUCCEEDED]: { label: 'Đăng nhập quản trị', colorClass: 'text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-500/10' },
     [AuditAction.LOGIN_FAILED]: { label: 'Đăng nhập Thất bại', colorClass: 'text-error-600 dark:text-error-400 bg-error-50 dark:bg-error-500/10' },
 
     // Báo cáo vi phạm và đánh giá công ty (P3, 06/12); mã do backend ghi, chưa có trong enum FE
