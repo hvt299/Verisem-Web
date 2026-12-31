@@ -9,6 +9,7 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 import { useJobList } from '@/features/job/useJob';
 import OwnerAnalytics from './OwnerAnalytics';
+import WeekStrip from '@/components/interviews/WeekStrip';
 import { CampaignTable, RecentApplicantList } from './DashboardBlocks';
 import Panel, { PanelLink } from '@/components/ui/Panel';
 import StatStrip from '@/components/ui/StatStrip';
@@ -87,6 +88,8 @@ export default function OwnerDashboard({ currentTime }: { currentTime: string })
                 { label: 'CV chất lượng cao', value: stats.high_quality_cvs?.value || 0, note: trendNote(stats.high_quality_cvs) },
                 { label: 'Chuyên viên HR', value: stats.total_hr?.value || 0, note: trendNote(stats.total_hr) },
             ]} />
+
+            <WeekStrip />
 
             <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
                 <Panel flush className="xl:col-span-2" title="Chiến dịch đang mở" action={<PanelLink href={ROUTES.HR_JOBS}>Xem tất cả</PanelLink>}>

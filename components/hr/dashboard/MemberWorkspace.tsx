@@ -8,6 +8,7 @@ import { ROUTES } from '@/constants/routes';
 import MemberAnalytics from './MemberAnalytics';
 import { CampaignTable, RecentApplicantList } from './DashboardBlocks';
 import Panel, { PanelLink } from '@/components/ui/Panel';
+import WeekStrip from '@/components/interviews/WeekStrip';
 import StatStrip from '@/components/ui/StatStrip';
 import DashboardSkeleton from '@/components/ui/DashboardSkeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -55,7 +56,7 @@ export default function MemberWorkspace({ currentTime }: { currentTime: string }
 
             <StatStrip stats={[
                 { label: 'CV mới cần duyệt', value: stats.new_cvs_to_review || 0, attention: true },
-                { label: 'Phỏng vấn trong tuần', value: stats.interviews_this_week || 0 },
+                { label: 'Phỏng vấn còn lại tuần này', value: stats.interviews_this_week || 0 },
                 { label: 'Chiến dịch phụ trách', value: stats.total_assigned_jobs || 0, href: ROUTES.HR_JOBS },
                 { label: 'Tổng CV quản lý', value: stats.total_cvs_managed || 0, href: ROUTES.HR_CANDIDATES },
             ]} />
@@ -78,6 +79,8 @@ export default function MemberWorkspace({ currentTime }: { currentTime: string }
                     <EmptyState compact art="calendar" title="Hôm nay không có lịch" description="Lịch phỏng vấn trong ngày sẽ hiện ở đây. Bạn có thể dùng thời gian này để xem hồ sơ mới." />
                 )}
             </Panel>
+
+            <WeekStrip mine />
 
             <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
                 <Panel flush className="xl:col-span-2" title="Chiến dịch đang phụ trách" action={<PanelLink href={ROUTES.HR_JOBS}>Xem tất cả</PanelLink>}>

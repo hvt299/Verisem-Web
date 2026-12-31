@@ -6,7 +6,6 @@
   },
   "messages": {
     "title": "Tin nhắn",
-    "load_error": "Không tải được tin nhắn",
     "send_error": "Không gửi được tin nhắn",
     "hr_blocked": "Ứng viên này không có tài khoản trên Verisem, hoặc hồ sơ đã đóng, nên không nhắn tin được. Hãy liên hệ qua e-mail hoặc điện thoại trong CV.",
     "applicant_blocked": "Bạn nhắn tin được sau khi nhà tuyển dụng liên hệ trước (nhắn tin, mời phỏng vấn hoặc gửi đề nghị).",
@@ -115,7 +114,6 @@
   },
   "scorecard": {
     "title": "Phiếu đánh giá phỏng vấn",
-    "load_error": "Không tải được phiếu đánh giá",
     "required": "Chọn điểm và đề xuất trước khi gửi",
     "saved": "Đã lưu phiếu đánh giá",
     "error": "Không lưu được phiếu đánh giá",
@@ -230,7 +228,6 @@
   "invitations": {
     "title": "Lời mời ứng tuyển",
     "subtitle": "Nhà tuyển dụng tìm thấy hồ sơ của bạn và mời bạn ứng tuyển. Họ chỉ thấy e-mail và số điện thoại khi bạn đồng ý.",
-    "load_error": "Không tải được lời mời",
     "empty": "Chưa có lời mời nào",
     "empty_hint": "Bật tìm việc trong hồ sơ cá nhân để nhà tuyển dụng tìm thấy bạn.",
     "invited_on": "Mời ngày {date}",
@@ -351,8 +348,7 @@
   },
   "schedule": {
     "title": "Lịch phỏng vấn",
-    "subtitle": "Mọi vòng phỏng vấn của công ty theo tuần. Bấm một vòng để đọc hồ sơ và gửi phiếu đánh giá.",
-    "load_error": "Không tải được lịch phỏng vấn",
+    "subtitle": "Mọi vòng phỏng vấn của công ty, theo giờ Việt Nam. Bấm một vòng để xem chi tiết, đọc hồ sơ và gửi phiếu đánh giá.",
     "prev": "Tuần trước",
     "next": "Tuần sau",
     "this_week": "Tuần này",
@@ -367,7 +363,29 @@
     "scorecard": "Phiếu đánh giá",
     "calendar": "Thêm vào lịch",
     "join": "Vào phòng họp",
-    "open_job": "Mở trong tin tuyển dụng"
+    "open_job": "Mở trong tin tuyển dụng",
+    "view_as": "Kiểu xem",
+    "views": {
+      "week": "Tuần",
+      "month": "Tháng",
+      "list": "Danh sách"
+    },
+    "prev_month": "Tháng trước",
+    "next_month": "Tháng sau",
+    "this_week_month": "Tháng này",
+    "empty_month": "Không có vòng phỏng vấn nào trong tháng này",
+    "more": "+{count} nữa",
+    "count": "{count} vòng phỏng vấn",
+    "wants_change": "Ứng viên xin đổi hoặc không tham gia",
+    "when": "Thời gian",
+    "status": "Trạng thái",
+    "panel": "Người phỏng vấn",
+    "place": "Địa điểm",
+    "answer": "Ứng viên trả lời",
+    "cancel_reason": "Lý do hủy",
+    "strip": "Phỏng vấn tuần này",
+    "strip_mine": "Phỏng vấn của tôi tuần này",
+    "open": "Mở lịch"
   },
   "status": {
     "scheduled": "Đã lên lịch",
@@ -384,7 +402,6 @@
     "tickets": "Yêu cầu hỗ trợ",
     "reports": "Báo cáo vi phạm",
     "none": "Bạn chưa gửi mục nào",
-    "load_error": "Không tải được yêu cầu của bạn",
     "answer": "Trả lời: {text}",
     "ticket_status": {
       "open": "Đã nhận",
@@ -421,7 +438,6 @@
     "search": "Tìm theo mã đơn",
     "title": "Đơn hàng & Doanh thu",
     "subtitle": "Các đơn nâng cấp gói và mua credit qua chuyển khoản. Hoàn tiền được chuyển bằng tay rồi ghi nhận ở đây.",
-    "load_error": "Không tải được đơn hàng",
     "all_time": "Tổng doanh thu",
     "this_month": "Doanh thu tháng này",
     "needs_check": "Cần kiểm tra",
@@ -543,7 +559,6 @@
     "save": "Lưu mẫu",
     "error": "Không lưu được mẫu",
     "required": "Nhập tên mẫu và nội dung",
-    "load_error": "Không tải được mẫu tin nhắn. Hãy tải lại trang.",
     "empty": "Chưa có mẫu nào. Thêm mẫu đầu tiên để cả đội không phải viết lại.",
     "name": "Tên mẫu",
     "name_placeholder": "Ví dụ: Hẹn phỏng vấn online",

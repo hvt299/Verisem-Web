@@ -6,7 +6,6 @@
   },
   "messages": {
     "title": "Messages",
-    "load_error": "Could not load the messages",
     "send_error": "Could not send the message",
     "hr_blocked": "This candidate has no Verisem account, or the application is closed, so messages are off. Use the e-mail or phone number on the CV.",
     "applicant_blocked": "You can write after the employer contacts you first (a message, an interview or an offer).",
@@ -115,7 +114,6 @@
   },
   "scorecard": {
     "title": "Interview scorecard",
-    "load_error": "Could not load the scorecards",
     "required": "Choose a rating and a recommendation first",
     "saved": "Scorecard saved",
     "error": "Could not save the scorecard",
@@ -230,7 +228,6 @@
   "invitations": {
     "title": "Job invitations",
     "subtitle": "Employers who found your profile and invited you to apply. They see your e-mail and phone number only if you agree.",
-    "load_error": "Could not load the invitations",
     "empty": "No invitations yet",
     "empty_hint": "Turn on job seeking in your profile so that employers can find you.",
     "invited_on": "Invited on {date}",
@@ -351,8 +348,7 @@
   },
   "schedule": {
     "title": "Interviews",
-    "subtitle": "Every interview round of the company by week. Open a round to read the application and send a scorecard.",
-    "load_error": "Could not load the interviews",
+    "subtitle": "Every interview round of the company, in Vietnam time. Open a round to see the details, read the application and send a scorecard.",
     "prev": "Previous week",
     "next": "Next week",
     "this_week": "This week",
@@ -367,7 +363,29 @@
     "scorecard": "Scorecard",
     "calendar": "Add to calendar",
     "join": "Join the meeting",
-    "open_job": "Open in the job"
+    "open_job": "Open in the job",
+    "view_as": "View",
+    "views": {
+      "week": "Week",
+      "month": "Month",
+      "list": "List"
+    },
+    "prev_month": "Previous month",
+    "next_month": "Next month",
+    "this_week_month": "This month",
+    "empty_month": "No interview rounds this month",
+    "more": "+{count} more",
+    "count": "{count} interview rounds",
+    "wants_change": "Candidate asked to move it or will not attend",
+    "when": "Time",
+    "status": "Status",
+    "panel": "Interviewers",
+    "place": "Place",
+    "answer": "Candidate's answer",
+    "cancel_reason": "Reason",
+    "strip": "Interviews this week",
+    "strip_mine": "My interviews this week",
+    "open": "Open the calendar"
   },
   "status": {
     "scheduled": "Scheduled",
@@ -384,7 +402,6 @@
     "tickets": "Support requests",
     "reports": "Reports",
     "none": "You have not sent any",
-    "load_error": "Could not load your requests",
     "answer": "Answer: {text}",
     "ticket_status": {
       "open": "Received",
@@ -421,7 +438,6 @@
     "search": "Search by order code",
     "title": "Orders & revenue",
     "subtitle": "Plan upgrades and credit purchases by bank transfer. Refunds are sent by hand, then recorded here.",
-    "load_error": "Could not load the orders",
     "all_time": "Total revenue",
     "this_month": "Revenue this month",
     "needs_check": "Needs checking",
@@ -543,7 +559,6 @@
     "save": "Save template",
     "error": "The template could not be saved",
     "required": "Enter a name and the text",
-    "load_error": "The templates could not be loaded. Reload the page.",
     "empty": "No templates yet. Add the first one so the team stops rewriting it.",
     "name": "Template name",
     "name_placeholder": "For example: Online interview",
